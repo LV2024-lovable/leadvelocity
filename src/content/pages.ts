@@ -1,12 +1,13 @@
 import { analysis, formatEuro } from "./pricing";
+import type { FaqId } from "./types";
 export const home = {
   seoTitle: "Lead Velocity — Jouw AI-partner voor het MKB",
   seoDescription: "Wij bouwen en beheren AI-oplossingen die het handwerk uit aanvragen, klantcontact en opvolging halen. Voor groothandels, importeurs, servicebedrijven en maatwerkbedrijven.",
   hero: {
-    eyebrow: "AI-oplossingen, gebouwd en beheerd",
+    eyebrow: "Aanvragen, claims en meldingen: compleet en opgevolgd",
     h1Prefix: "Jouw AI-partner voor",
     audienceGeneric: "het MKB",
-    sub: "Wij bouwen en beheren AI-oplossingen die het handwerk uit aanvragen, klantcontact en opvolging halen. Ingericht op jullie werkwijze, jullie team houdt de controle.",
+    sub: "Wij halen het overtypen, nabellen en nazoeken uit aanvragen, claims en meldingen. Jullie team controleert en verstuurt; wij richten het in en beheren het.",
     forWho: "Voor technische groothandels, importeurs, servicebedrijven en maatwerkbedrijven met 10‑75 medewerkers.",
     secondary: "Bekijk een voorbeeld",
     secondaryMicro: "Eén aanvraag, stap voor stap.",
@@ -22,12 +23,30 @@ export const home = {
   ] as [string, string, string],
   recognize: {
     h2: "Herken je dit?",
-    costLine: "Tel eens hoeveel aanvragen er gisteren binnenkwamen, en hoeveel daarvan niet compleet waren. Daar zit de tijd die je team terugkrijgt.",
+    costLine: "Elke onvolledige aanvraag betekent terugmailen, wachten en opnieuw beginnen. Ondertussen ligt de offerte stil en mailt de klant een tweede keer. Tel eens hoeveel aanvragen er gisteren niet compleet waren: daar zit de tijd die je team terugkrijgt.",
   },
+  /** Status quo (M2): de antwoorden komen uit faq.ts (zelfde tekst als de FAQ-items). */
+  alternatives: {
+    title: "Waarom niet gewoon…",
+    items: [
+      { lead: "…iemand extra aannemen?", faqId: "aannemen" },
+      { lead: "…ChatGPT of Copilot gebruiken?", faqId: "chatgpt" },
+      { lead: "…een module van ons ERP?", faqId: "erp-module" },
+    ] as { lead: string; faqId: FaqId }[],
+  },
+  /** Waarom nu (M3). De enige bronclaim op de site: één plek, met link. */
+  whyNow: {
+    text: "Extra mensen vinden is lastig: UWV meldt in de groothandel een tekort aan commercieel medewerkers binnendienst en medewerkers klantenservice. Daarom halen we het voorwerk weg bij de mensen die je al hebt.",
+    sourceLabel: "Bron: UWV, Personeelstekort groothandel blijft, aantal vacatures daalt",
+    sourceUrl: "https://www.uwv.nl/nl/arbeidsmarktinformatie/sector/detail-groothandel/personeelstekort-blijft-aantal-vacatures-daalt",
+  },
+  /** Onderscheid (M11): intro onder de H2 van "Wat we bouwen". */
+  difference: "Geen losse AI-tool en geen nieuw systeem. Wij richten één terugkerend proces in, van binnenkomende aanvraag tot opvolging, naast de mailbox en het pakket dat jullie al hebben. Jullie team keurt alles goed. Wij beheren het daarna en breiden uit als het werkt.",
   fits: {
     points: [
-      "Werkt vanuit jullie mailbox.",
-      "Waar het kan koppelen we met jullie ERP of administratie; anders werken we via export of Excel.",
+      "Werkt vanuit jullie mailbox, bijvoorbeeld Outlook of Gmail.",
+      "Leest Excel-lijsten, pdf's en foto's die klanten nu al sturen.",
+      "Met jullie pakket, zoals Exact, AFAS, Business Central of SAP Business One, koppelen we waar dat kan. Anders werken we via export of Excel; dat zie je terug in de analyse.",
       "Jullie medewerker houdt de laatste stap: controleren en versturen.",
     ],
     needTitle: "Wat we nodig hebben om te starten",
@@ -72,7 +91,8 @@ export const home = {
     cta: "Over Lead Velocity",
   },
   faqTitle: "Vragen, beantwoord.",
-  faqIds: ["mensen", "ai", "software", "zelfstandig", "kosten", "maandelijks", "loont"] as const,
+  /** Max 8 (C9). aannemen/chatgpt/erp-module staan al in "Waarom niet gewoon…"; software, zelfstandig en maandelijks staan op /prijzen en de doelgroeppagina's. */
+  faqIds: ["fouten", "rommelig", "inzet", "doorlooptijd", "mensen", "ai", "kosten", "loont"] as const,
   closing: {
     h2: "Hoeveel aanvragen waren gisteren niet compleet?",
     body: "In 20 minuten kijken we samen of automatiseren bij jullie loont. Past het niet, dan zeggen we dat ook.",
@@ -154,6 +174,8 @@ export const prijzenPage = {
   matrixTitle: "Pakketten vergeleken",
   managementTitle: "Inbegrepen in het beheer",
   extraTitle: "Wat niet inbegrepen is",
+  /** M10: waarom wij niet de goedkoopste losse tool zijn. */
+  notATool: "Je betaalt niet voor een losse tool, maar voor één proces dat werkt, getest is op jullie voorbeelden en daarna door ons wordt beheerd.",
   analysisTitle: "Betaalde analyse",
   analysisBody: "Als het adviesgesprek voldoende aanleiding geeft, volgt een analyse. Die wordt verrekend bij een implementatie binnen de verrekentermijn.",
   termsTitle: "Voorwaarden",
@@ -161,7 +183,7 @@ export const prijzenPage = {
     "Prijzen zijn vanaf-prijzen, exclusief btw.",
     "De scope leggen we vooraf vast in het voorstel.",
     "De maandkosten starten na acceptatie.",
-    "Een bestaande passende template kan doorgaans in 4–6 weken worden gepland, na de inputcheck.",
+    "Een passende standaardoplossing kan doorgaans in 4–6 weken worden gepland, na de inputcheck.",
   ],
   faqIds: ["kosten", "maandelijks", "uitbreiden", "loont", "oplevert"] as const,
 };

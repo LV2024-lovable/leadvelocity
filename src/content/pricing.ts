@@ -11,12 +11,12 @@ export const packages: Package[] = [
     name: "Start",
     setupFrom: 2950,
     monthlyFrom: 595,
-    promise: "Relevante informatie en conceptacties klaarzetten voor je team.",
+    promise: "Aanvragen uitlezen, ontbrekende gegevens markeren en een conceptbericht klaarzetten voor je team.",
     includes: [
-      "Eén bestaand templateproces",
+      "Eén standaardoplossing die we al eerder inrichtten",
       "Eén invoerkanaal en één team",
       "Informatie structureren en ontbrekende gegevens markeren",
-      "Conceptactie met medewerkerreview",
+      "Conceptbericht dat je medewerker controleert",
       "Resultaatrapport",
     ],
     notIncluded: ["Nieuwe complexe connectoren"],
@@ -91,7 +91,13 @@ export const managementIncludes = [
 ];
 
 export const costMicrocopy =
-  "Prijzen vanaf, exclusief btw. Volume, koppelingen en verbruik leggen we vooraf vast. Bestaande softwarelicenties en bijzondere data- of berichtkosten kunnen aanvullend zijn.";
+  "Prijzen vanaf, exclusief btw. De prijs hangt vooral af van het aantal aanvragen, het aantal bronnen en of er een koppeling met jullie pakket nodig is. Volume, koppelingen en verbruik leggen we vooraf vast. Bestaande softwarelicenties en bijzondere data- of berichtkosten kunnen aanvullend zijn.";
+
+/** Eerste jaar (M10): inrichting + 12 maanden beheer. Altijd berekend, nooit als letterlijk bedrag. */
+export const firstYearFrom = (p: Pick<Package, "setupFrom" | "monthlyFrom">) => p.setupFrom + 12 * p.monthlyFrom;
+/** "Eerste jaar vanaf €19.950, bij 12 maanden beheer". De maandkosten starten pas na acceptatie. */
+export const firstYearLine = (p: Pick<Package, "setupFrom" | "monthlyFrom">) =>
+  `Eerste jaar vanaf ${formatEuro(firstYearFrom(p))}, bij 12 maanden beheer`;
 
 /** Rij- en kolomlabels van de vergelijking op /prijzen (tabel vanaf md, kaarten op mobiel). */
 export const scopeTableLabels = {

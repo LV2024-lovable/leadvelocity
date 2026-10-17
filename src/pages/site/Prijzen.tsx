@@ -11,6 +11,7 @@ export default function Prijzen() {
         <SectionHead as="h1" eyebrow="Prijzen" title={prijzenPage.h1} intro={prijzenPage.intro} />
         <div className="mt-12"><PricingCards source="prijzen" showIncludes /></div>
         <p className="mt-6 text-[15px] font-medium">{scopeLine}</p>
+        <p className="mt-2 max-w-3xl text-[15px] leading-relaxed text-lv-body">{prijzenPage.notATool}</p>
       </Section>
 
       <Section tone="raised">

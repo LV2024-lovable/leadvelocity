@@ -8,6 +8,7 @@ import {
   packages, analysis, formatEuro, categories, processes, demos, campaigns, faqs,
   demoById, processById, categoryById, DEMO_CLOSING, redirects, home,
   storyLabels, STORY_ORDER, mainNav, partnership, samenwerken, checkPage,
+  prijzenPage, firstYearFrom, firstYearLine, indexableRoutes, archivedRoutes,
 } from "../src/content";
 import * as content from "../src/content";
 
@@ -56,7 +57,7 @@ for (const d of demos) {
   check(d.input.fields.some((f) => f.value === null), `demo ${d.id}: moet een ontbrekend veld hebben`);
 }
 check(DEMO_CLOSING === "Dit voorbeeld laat de werkwijze zien. De inrichting en uitkomst hangen af van jullie proces en gegevens.", "DEMO_CLOSING wijkt af van §14");
-check(faqs.length === 11, `verwacht 11 FAQ-items, kreeg ${faqs.length}`);
+check(faqs.length === 18, `verwacht 18 FAQ-items, kreeg ${faqs.length}`);
 check(processById("commerciele-voorbereiding")?.ctaProcess === "sales", "commerciële voorbereiding moet ctaProcess 'sales' hebben");
 
 // --- tone (§3, §6) over ALLE strings in src/content ---
@@ -187,6 +188,46 @@ check(!koppen.some(({ s }) => /automatiser/i.test(s)), `'automatiser' in kop/seo
 check(checkPage.nextSteps.length === 4, "checkPage.nextSteps moet 4 stappen hebben");
 check(!checkPage.nextSteps.some((s) => /bevestiging/i.test(s)), "checkPage.nextSteps belooft een bevestiging die niet wordt verstuurd");
 check(!checkPage.nextSteps.some((s) => /werkdag|binnen \d/i.test(s)), "checkPage.nextSteps noemt een reactietermijn");
+
+// --- Ronde 4: boodschap en marktfit ---
+// FAQ: nieuwe ids bestaan; de vier bezwaar-FAQ's staan op home en bij minstens één doelgroep; home max 8.
+const faqIdSet = new Set(faqs.map((f) => f.id));
+const nieuweFaqs = ["fouten", "doorlooptijd", "inzet", "rommelig"] as const;
+for (const id of [...nieuweFaqs, "aannemen", "chatgpt", "erp-module"]) check(faqIdSet.has(id as never), `FAQ ${id} ontbreekt`);
+check(home.faqIds.length <= 8, `home.faqIds heeft ${home.faqIds.length} items (max 8)`);
+for (const id of nieuweFaqs) {
+  check((home.faqIds as readonly string[]).includes(id), `home.faqIds mist ${id}`);
+  check(categories.some((c) => (c.faqIds as string[]).includes(id)), `FAQ ${id} staat bij geen enkele doelgroep`);
+}
+const alleFaqLijsten: [string, readonly string[]][] = [
+  ["home", home.faqIds], ["prijzenPage", prijzenPage.faqIds], ["samenwerken", samenwerken.faqIds],
+  ...categories.map((c) => [c.id, c.faqIds] as [string, string[]]), ...campaigns.map((c) => [`campagne ${c.id}`, c.faqIds] as [string, string[]]),
+];
+for (const [naam, ids] of alleFaqLijsten) for (const id of ids) check(faqIdSet.has(id as never), `${naam}: onbekende FAQ ${id}`);
+// "Waarom niet gewoon…" leunt op dezelfde FAQ-teksten (één bron).
+check(home.alternatives.items.map((i) => i.faqId).join(",") === "aannemen,chatgpt,erp-module", "home.alternatives moet aannemen, chatgpt en erp-module tonen");
+// UWV is de enige nieuwe bronclaim: precies één keer in alle content, met link.
+const uwv = strings.filter(({ s }) => /uwv/i.test(s));
+check(uwv.filter(({ s }) => /^https:\/\/www\.uwv\.nl\//.test(s)).length === 1, `UWV-link moet precies één keer in content staan (${uwv.map((u) => u.pad).join(", ")})`);
+check(/^https:\/\/www\.uwv\.nl\//.test(home.whyNow.sourceUrl), "home.whyNow.sourceUrl moet naar uwv.nl wijzen");
+// Eerste jaar = inrichting + 12 × beheer, berekend uit pricing.ts (geen letterlijk bedrag).
+for (const p of packages) {
+  const som = p.setupFrom + 12 * p.monthlyFrom;
+  check(firstYearFrom(p) === som, `${p.id}: firstYearFrom ${firstYearFrom(p)} ≠ ${som}`);
+  const regel = firstYearLine(p);
+  check(regel.includes(formatEuro(som)) && /vanaf/.test(regel) && /bij 12 maanden beheer/.test(regel), `${p.id}: eerstejaarsregel onjuist: "${regel}"`);
+}
+check(firstYearFrom(packages.find((p) => p.id === "werkstroom")!) === 19950, "Compleet: eerste jaar moet €19.950 zijn (4.950 + 12 × 1.250)");
+// Geen jargon in de pakketten (M10).
+for (const p of packages) for (const s of [p.promise, ...p.includes]) check(!/template|conceptactie/i.test(s), `${p.id}: jargon in "${s}"`);
+check(!prijzenPage.terms.some((s) => /template/i.test(s)), "prijzenPage.terms bevat nog 'template'");
+// Archief (M9): bereikbaar, maar noindex en niet in de sitemap.
+check(archivedRoutes.length === 10, `verwacht 10 gearchiveerde routes, kreeg ${archivedRoutes.length}`);
+for (const r of archivedRoutes) check(!indexableRoutes.includes(r), `${r} is gearchiveerd maar staat nog in indexableRoutes`);
+// Maatwerk (M12): geen commerciële voorbereiding meer als oplossing.
+const maatwerk = categoryById("maatwerk-montage")!;
+check(maatwerk.solutions.length === 4 && maatwerk.solutions[3].title === "Offerte na inmeting opvolgen", "maatwerk: 4e oplossing moet 'Offerte na inmeting opvolgen' zijn");
+check(!maatwerk.solutions.some((s) => s.processId === "commerciele-voorbereiding"), "maatwerk: geen oplossing uit commerciële voorbereiding");
 
 if (fouten.length) { console.error(`✗ ${fouten.length} fout(en):\n- ${fouten.join("\n- ")}`); process.exit(1); }
 console.log("✓ content klopt met de handover");

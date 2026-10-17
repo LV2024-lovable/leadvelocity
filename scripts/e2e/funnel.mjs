@@ -50,7 +50,10 @@ await t("alle interne links wijzen naar bestaande pagina's", async () => {
 });
 
 await t("noindex op campagnes en /bedankt, niet op categorieën", async () => {
-  for (const [r, want] of [["/campagnes/aftersales", true], ["/bedankt", true], ["/groothandels", false]]) {
+  for (const [r, want] of [["/campagnes/aftersales", true], ["/bedankt", true], ["/groothandels", false],
+    // Ronde 4 (M9): off-positioning archief blijft bereikbaar, maar noindex; groothandelsartikel blijft indexeerbaar
+    ["/inzichten/vrachtwagenheffing-2026-ai-compensatie", true], ["/whitepapers/ai-voor-nederlandse-transport-2026", true],
+    ["/bronnen/prompts/maakindustrie-2026", true], ["/inzichten/ai-in-nederlandse-technische-groothandel-2026", false]]) {
     await page.goto(BASE + r, { waitUntil: "networkidle" });
     const has = await page.locator('meta[name="robots"][content*="noindex"]').count();
     expect(!!has === want, `${r}: noindex=${!!has}`);
@@ -469,6 +472,63 @@ await t("'Herken je dit?': redactionele lijst op home en doelgroeppagina's, met 
   }
   await page.goto(BASE + "/", { waitUntil: "networkidle" });
   expect((await page.locator("[data-story='herkenbaar']").innerText()).includes("Tel eens hoeveel aanvragen"), "kostregel ontbreekt op home");
+});
+
+// Ronde 4 (M2, M3): status quo verslaan binnen Herkenbaar, met één UWV-bron op de hele site.
+await t("home: 'Waarom niet gewoon…' binnen Herkenbaar, met UWV-bron als link", async () => {
+  await page.goto(BASE + "/", { waitUntil: "networkidle" });
+  const sec = page.locator("[data-story='herkenbaar']");
+  const alt = sec.locator("[data-alternatives]");
+  expect(await alt.count() === 1, "'Waarom niet gewoon…' ontbreekt in Herkenbaar");
+  const txt = await alt.innerText();
+  expect(txt.includes("Waarom niet gewoon"), "kop 'Waarom niet gewoon…' ontbreekt");
+  for (const s of ["iemand extra aannemen?", "ChatGPT of Copilot gebruiken?", "een module van ons ERP?"]) expect(txt.includes(s), `alternatief ontbreekt: ${s}`);
+  const uwv = sec.locator("a[href^='https://www.uwv.nl/']");
+  expect(await uwv.count() === 1, `verwacht 1 UWV-link in Herkenbaar, kreeg ${await uwv.count()}`);
+  expect(await page.locator("a[href*='uwv.nl']").count() === 1, "UWV-link staat vaker dan één keer op home");
+  for (const r of ["/groothandels", "/prijzen", "/samenwerken"]) {
+    await page.goto(BASE + r, { waitUntil: "networkidle" });
+    expect(await page.locator("a[href*='uwv.nl']").count() === 0, `${r}: UWV-bron hoort alleen op home`);
+  }
+});
+
+await t("home: FAQ heeft max 8 vragen, met fouten, doorlooptijd, inzet en rommelig", async () => {
+  await page.goto(BASE + "/", { waitUntil: "networkidle" });
+  const faq = page.locator("[data-story='vragen']");
+  const n = await faq.locator("button[aria-expanded]").count();
+  expect(n >= 4 && n <= 8, `verwacht 4–8 vragen, kreeg ${n}`);
+  const txt = await faq.innerText();
+  for (const q of ["Wat als het systeem iets verkeerd leest?", "Hoe lang duurt het voordat het werkt?", "Hoeveel tijd kost het ons?", "Onze aanvragen zijn rommelig. Werkt dit dan wel?"]) {
+    expect(txt.includes(q), `FAQ-vraag ontbreekt: ${q}`);
+  }
+});
+
+await t("home: hero-eyebrow en onderscheid onder 'Wat we bouwen'", async () => {
+  await page.goto(BASE + "/", { waitUntil: "networkidle" });
+  const hero = await page.locator("section").first().innerText();
+  expect(hero.includes("Aanvragen, claims en meldingen: compleet en opgevolgd"), "nieuwe eyebrow ontbreekt");
+  expect(hero.includes("Wij halen het overtypen, nabellen en nazoeken uit aanvragen, claims en meldingen."), "nieuwe sub ontbreekt");
+  const bouwen = await page.locator("[data-story='bouwen']").innerText();
+  expect(bouwen.includes("Geen losse AI-tool en geen nieuw systeem."), "onderscheid ontbreekt onder 'Wat we bouwen'");
+  for (const s of ["Outlook", "Exact", "AFAS", "Business Central", "SAP Business One"]) expect(bouwen.includes(s), `systeem ontbreekt: ${s}`);
+});
+
+await t("/prijzen: eerste jaar vanaf (inrichting + 12 × beheer) en regel 'geen losse tool'", async () => {
+  const norm = (s) => s.replace(/[  ]/g, " ");
+  await page.goto(BASE + "/prijzen", { waitUntil: "networkidle" });
+  const body = norm(await page.evaluate(() => document.body.innerText));
+  // 2.950 + 12 × 595 = 10.090 · 4.950 + 12 × 1.250 = 19.950 · 7.950 + 12 × 1.950 = 31.350
+  for (const b of ["€10.090", "€19.950", "€31.350"]) expect(body.includes(b), `eerstejaarsbedrag ${b} ontbreekt`);
+  expect(body.includes("bij 12 maanden beheer"), "'bij 12 maanden beheer' ontbreekt");
+  expect(body.includes("niet voor een losse tool"), "regel 'geen losse tool' ontbreekt");
+  expect(!/templateproces|conceptactie/i.test(body), "jargon staat nog op /prijzen");
+});
+
+await t("/maatwerk-montage: 4e oplossing is 'Offerte na inmeting opvolgen'", async () => {
+  await page.goto(BASE + "/maatwerk-montage", { waitUntil: "networkidle" });
+  const body = await page.evaluate(() => document.body.innerText);
+  expect(body.includes("Offerte na inmeting opvolgen"), "nieuwe oplossing ontbreekt");
+  expect(!body.includes("Geschikte projecten en bedrijven onderzoeken"), "oude oplossing staat er nog");
 });
 
 await t("/samenwerken: tijdlijn, groepskop alleen bij fasen met meer stappen", async () => {

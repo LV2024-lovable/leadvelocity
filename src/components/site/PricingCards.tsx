@@ -1,5 +1,5 @@
 import { Check } from "lucide-react";
-import { standardPackages, customPackage, formatEuro, costMicrocopy } from "@/content/pricing";
+import { standardPackages, customPackage, formatEuro, costMicrocopy, firstYearLine } from "@/content/pricing";
 import { checkHref } from "@/lib/cta";
 import { CtaLink } from "./CtaLink";
 import { cn } from "@/lib/utils";
@@ -21,6 +21,7 @@ export function PricingCards({ source, showIncludes = false }: { source: string;
                 <div className="flex items-baseline gap-2"><dt className="sr-only">Inrichting vanaf</dt><dd className="font-display text-[32px] font-normal tracking-[-0.015em]">{formatEuro(p.setupFrom)}</dd><span className={cn("text-[13px]", featured ? "text-white/60" : "text-lv-muted")}>inrichting vanaf</span></div>
                 <div className="flex items-baseline gap-2"><dt className="sr-only">Beheer per maand vanaf</dt><dd className="font-display text-[20px] font-medium">{formatEuro(p.monthlyFrom)}</dd><span className={cn("text-[13px]", featured ? "text-white/60" : "text-lv-muted")}>per maand vanaf</span></div>
               </dl>
+              <p data-first-year className={cn("mt-2 text-[13px]", featured ? "text-white/60" : "text-lv-muted")}>{firstYearLine(p)}</p>
               {showIncludes && (
                 <ul className="mt-6 space-y-2 text-[14px]">
                   {p.includes.map((x) => <li key={x} className="flex gap-2"><Check aria-hidden className={cn("mt-0.5 h-4 w-4 shrink-0", featured && "text-lv-lime")} />{x}</li>)}
@@ -38,6 +39,7 @@ export function PricingCards({ source, showIncludes = false }: { source: string;
           <h3 className="font-display text-[19px] font-medium tracking-[-0.015em]">{customPackage.name}</h3>
           <p className="mt-1 text-[14.5px] text-lv-body">{customPackage.promise}</p>
           <p className="mt-1 font-mono text-[12.5px] text-lv-muted">{formatEuro(customPackage.setupFrom)} inrichting vanaf · {formatEuro(customPackage.monthlyFrom)} per maand vanaf</p>
+          <p data-first-year className="mt-1 text-[13px] text-lv-muted">{firstYearLine(customPackage)}</p>
         </div>
         <CtaLink to={checkHref({ source, package: "custom" })} ctaId="package-custom" trackParams={{ package_id: "custom" }} variant="secondary">{customPackage.ctaLabel}</CtaLink>
       </div>

@@ -12,6 +12,15 @@ export const faqs: FaqItem[] = [
   { id: "veilig", q: "Zijn onze gegevens veilig?", a: "Toegang, verwerking, bewaartermijnen en verantwoordelijkheden worden per inrichting vastgelegd. We gebruiken alleen gegevens die nodig zijn voor het afgesproken proces." },
   { id: "ai", q: "Gebruiken jullie AI? En wat gebeurt er met onze data?", a: "Ja, waar het helpt: om tekst uit mails en bijlagen te lezen en concepten te schrijven. Daarnaast gebruiken we vaste regels. We gebruiken alleen de gegevens die nodig zijn voor het afgesproken proces, en leggen toegang, verwerking en bewaartermijnen per inrichting vast." },
   { id: "mensen", q: "Vervangt dit mijn mensen?", a: "Nee. Het systeem doet het voorwerk; jullie medewerkers controleren, beslissen en houden het klantcontact. Zo houden ze meer tijd over voor verkopen en helpen." },
+  // Status quo (M2): ook getoond in "Waarom niet gewoon…" op home.
+  { id: "aannemen", q: "Waarom niet gewoon iemand extra aannemen?", a: "Dat kan, als je die persoon vindt. Een extra medewerker gaat ook overtypen en nabellen. Wij halen dat voorwerk weg, zodat de mensen die je hebt toekomen aan prijzen, adviseren en klantcontact." },
+  { id: "chatgpt", q: "Waarom niet gewoon ChatGPT of Copilot gebruiken?", a: "Prima voor één mail. Maar het kent jullie artikelen, eisen en klanten niet, het houdt niet bij wat nog openstaat, en iedere medewerker doet het anders. Wij richten één vaste werkwijze in op jullie eigen bronnen, met een overzicht van wat open staat." },
+  { id: "erp-module", q: "Waarom niet gewoon een module van ons ERP?", a: "Kijk daar eerst naar; dat doen we in het adviesgesprek ook. ERP-modules werken vaak alleen voor nette orders of één pakket. Aanvragen die per mail, pdf of Excel binnenkomen en eerst compleet moeten worden, vallen daar vaak buiten." },
+  // Bezwaren (M6, C9)
+  { id: "fouten", q: "Wat als het systeem iets verkeerd leest?", a: "Dan ziet je medewerker dat in het concept, want niets gaat zonder controle de deur uit. Bij twijfel markeert het systeem het veld in plaats van te gokken. In de acceptatie testen we op jullie eigen voorbeelden, en correcties tellen mee in de meting." },
+  { id: "rommelig", q: "Onze aanvragen zijn rommelig. Werkt dit dan wel?", a: "Dat toetsen we met jullie eigen voorbeelden, voordat er iets gebouwd wordt. Wat het systeem niet zeker weet, markeert het voor jullie team in plaats van te gokken. Is de variatie te groot, dan zeggen we dat in de analyse." },
+  { id: "inzet", q: "Hoeveel tijd kost het ons?", a: "Eén persoon die beslist en meedenkt, voorbeelden van aanvragen, en twee gerichte werksessies. Daarna testen met het team." },
+  { id: "doorlooptijd", q: "Hoe lang duurt het voordat het werkt?", a: "Een passende standaardoplossing kunnen we doorgaans 4–6 weken na de inputcheck inplannen. De exacte planning staat in het voorstel." },
 ];
 
 export function faqById(id: FaqId): FaqItem {

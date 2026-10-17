@@ -4,6 +4,7 @@ import { ArrowRight, Check, X } from "lucide-react";
 import { home, buildH2For } from "@/content/pages";
 import { categories, categoryById } from "@/content/categories";
 import { demoById, demos } from "@/content/demos";
+import { faqById } from "@/content/faq";
 import { ctaLabels } from "@/content/site";
 import type { CategoryId } from "@/content/types";
 import { checkHref, demoHref, parseCheckContext } from "@/lib/cta";
@@ -67,15 +68,36 @@ export default function Home() {
         <SectionHead story="herkenbaar" align="center" title={home.recognize.h2} />
         <SituationList items={situations} className="mx-auto mt-10 max-w-4xl md:mt-12" />
         <p className="mx-auto mt-8 max-w-2xl text-center text-[15.5px] leading-relaxed text-lv-body">{home.recognize.costLine}</p>
+
+        {/* Status quo (M2) en waarom nu (M3): binnen Herkenbaar, geen eigen verhaalstap */}
+        <div data-alternatives className="mx-auto mt-16 max-w-5xl md:mt-20">
+          <Reveal>
+            <h3 className="text-balance text-center font-display text-[26px] font-normal leading-tight tracking-[-0.015em]">{home.alternatives.title}</h3>
+          </Reveal>
+          <ul className="mt-8 grid gap-3 md:grid-cols-3">
+            {home.alternatives.items.map((x, i) => (
+              <li key={x.faqId} className="h-full">
+                <Reveal delay={i * 0.05} className="h-full rounded-[24px] bg-white p-7 ring-1 ring-lv-line">
+                  <h4 className="font-display text-[19px] font-medium leading-snug tracking-[-0.015em]">{x.lead}</h4>
+                  <p className="mt-3 text-[15px] leading-relaxed text-lv-body">{faqById(x.faqId).a}</p>
+                </Reveal>
+              </li>
+            ))}
+          </ul>
+          <p className="mx-auto mt-8 max-w-2xl text-center text-[14px] leading-relaxed text-lv-muted">
+            {home.whyNow.text}{" "}
+            <a href={home.whyNow.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-lv-ink">{home.whyNow.sourceLabel}</a>
+          </p>
+        </div>
       </Section>
 
       {/* 3 — Wat we bouwen */}
       <Section story="bouwen">
-        <SectionHead story="bouwen" align="center" title={buildH2For(c?.audience)} />
+        <SectionHead story="bouwen" align="center" title={buildH2For(c?.audience)} intro={home.difference} />
         <div className="mt-12">
           <NumberedTabs value={segment} onChange={setSegment} />
         </div>
-        <ul className="mx-auto mt-10 grid max-w-4xl gap-3 text-[15px] text-lv-body sm:grid-cols-3">
+        <ul className="mx-auto mt-10 grid max-w-4xl gap-x-8 gap-y-3 text-[15px] text-lv-body sm:grid-cols-2">
           {home.fits.points.map((p) => <li key={p} className="flex gap-3"><Check aria-hidden className="mt-1 h-4 w-4 shrink-0" />{p}</li>)}
         </ul>
       </Section>

@@ -7,7 +7,8 @@ export type DemoId = ProcessKey;
 export type CampaignId = ProcessKey;
 export type FaqId =
   | "software" | "zelfstandig" | "oplevert" | "kosten" | "maandelijks"
-  | "uitbreiden" | "whatsapp" | "loont" | "veilig" | "ai" | "mensen";
+  | "uitbreiden" | "whatsapp" | "loont" | "veilig" | "ai" | "mensen"
+  | "aannemen" | "chatgpt" | "erp-module" | "fouten" | "doorlooptijd" | "inzet" | "rommelig";
 export type Evidence = "illustrative" | "verified" | "planned";
 
 export type Package = {

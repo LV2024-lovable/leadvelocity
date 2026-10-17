@@ -24,7 +24,7 @@ Homepage (besluit Bart 2026-10-12, vervangt de regel "geen AI in H1" uit de mess
 
 Merkbelofte: **Minder uitzoekwerk. Meer werk gedaan.**
 
-Homepage (besluit Bart 2026-10-12, vervangt de regel "geen AI in H1" uit de messagingstrategie van 2026-10-11): H1 **"Jouw AI-partner voor [doelgroep]."** — zonder gekozen doelgroep "Jouw AI-partner voor het MKB."; met een keuzeknop of `?category=` wordt [doelgroep] `categories[].audience` en de subkop `categories[].sub`. Per doelgroep tonen we 3–4 oplossingen (`categories[].solutions`). Geen automatisch wisselende tekst.
+Homepage (besluit Bart 2026-10-12, vervangt de regel "geen AI in H1" uit de messagingstrategie van 2026-10-11): H1 **"Jouw AI-partner voor [doelgroep]."** — zonder gekozen doelgroep "Jouw AI-partner voor het MKB."; met een keuzeknop of `?category=` wordt [doelgroep] `categories[].audience` en de subkop `categories[].sub`. Per doelgroep tonen we 3–4 oplossingen (`categories[].solutions`). Geen automatisch wisselende tekst. Generieke eyebrow en sub (ronde 4, 2026-10-17): "Aanvragen, claims en meldingen: compleet en opgevolgd" en "Wij halen het overtypen, nabellen en nazoeken uit aanvragen, claims en meldingen. Jullie team controleert en verstuurt; wij richten het in en beheren het."
 
 Ondersteunende uitleg: **Wij automatiseren terugkerend werk rond aanvragen, klantcommunicatie en opvolging. Ingericht op jullie werkwijze, met jullie team in controle.**
 
@@ -42,14 +42,14 @@ Iedere pagina beantwoordt: welk werk, voor wie, wat verandert, wat blijft bij he
 
 Prijzen staan in `src/content/pricing.ts` (vanaf, excl. btw). Wijzig je een prijs, wijzig hem daar én hier; de check controleert dat. Pakketnamen Start · Compleet · Opschalen · Maatwerk (besluit Bart 2026-10-12); de interne id's (`voorbereiden`, `werkstroom`, `opschalen`, `custom`) blijven gelijk voor bestaande `?package=`-links en worden nergens getoond.
 
-- **Start — €2.950 + €595** per maand — relevante informatie en conceptacties klaarzetten voor je team
+- **Start — €2.950 + €595** per maand — aanvragen uitlezen, ontbrekende gegevens markeren en een conceptbericht klaarzetten voor je team
 - **Compleet — €4.950 + €1.250** per maand — aanbevolen start; één proces van intake tot afgesproken opvolging
 - **Opschalen — €7.950 + €1.950** per maand — een bewezen oplossing uitbreiden
 - **Maatwerk — €12.500 + €2.500** per maand — meerdere processen of bijzondere koppelingen
 
 Funnel: gratis adviesgesprek (20 min) → gelabeld voorbeeld → analyse €750 (verrekenbaar binnen 60 dagen) → vaste scope en prijs → inrichting → acceptatie → maanddienst → uitbreiding.
 
-Op de site: "We leggen vooraf vast wat wordt opgeleverd en wanneer de maanddienst start." Geen garantie of "geld terug" tot de contracttekst er is.
+Op de site: "We leggen vooraf vast wat wordt opgeleverd en wanneer de maanddienst start." Per pakket tonen we "Eerste jaar vanaf …, bij 12 maanden beheer", berekend uit `pricing.ts` (`firstYearFrom`). Geen garantie of "geld terug" tot de contracttekst er is.
 
 Vier procesfamilies: aanvragen en dossiers · communicatie en opvolging · data en inzicht · commerciële voorbereiding.
 
@@ -124,7 +124,7 @@ Vraag jezelf voor elk blok af:
 
 ### Routes (fase 1)
 
-`/` · `/voor-wie` · `/groothandels` · `/importeurs-distributeurs` · `/service-onderhoud` · `/maatwerk-montage` · `/oplossingen` (+ 4 detailpagina's) · `/samenwerken` (`/werkwijze` verwijst door) · `/prijzen` · `/voorbeelden` · `/over` · `/adviesgesprek` · `/bedankt` (noindex) · `/privacy` · `/campagnes/*` (4, noindex) · `/inzichten` (footer-only). Oude routes: `src/content/redirects.ts`.
+`/` · `/voor-wie` · `/groothandels` · `/importeurs-distributeurs` · `/service-onderhoud` · `/maatwerk-montage` · `/oplossingen` (+ 4 detailpagina's) · `/samenwerken` (`/werkwijze` verwijst door) · `/prijzen` · `/voorbeelden` · `/over` · `/adviesgesprek` · `/bedankt` (noindex) · `/privacy` · `/campagnes/*` (4, noindex) · `/inzichten` (footer-only). Oude routes: `src/content/redirects.ts`. Archief (transport, maakindustrie, CSRD, OEE, vrachtwagenheffing, whitepapers, promptpacks): bereikbaar maar `noindex`, via `archivedRoutes` in `src/content/site.ts`.
 
 ### Structuur
 
