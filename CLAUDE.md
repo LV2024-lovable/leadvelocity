@@ -42,7 +42,7 @@ Iedere pagina beantwoordt: welk werk, voor wie, wat verandert, wat blijft bij he
 
 Prijzen staan in `src/content/pricing.ts` (vanaf, excl. btw). Wijzig je een prijs, wijzig hem daar én hier; de check controleert dat. Pakketnamen Start · Compleet · Opschalen · Maatwerk (besluit Bart 2026-10-12); de interne id's (`voorbereiden`, `werkstroom`, `opschalen`, `custom`) blijven gelijk voor bestaande `?package=`-links en worden nergens getoond.
 
-- **Start — €2.950 + €595** per maand — aanvragen uitlezen, ontbrekende gegevens markeren en een conceptbericht klaarzetten voor je team
+- **Start — €2.950 + €595** per maand — relevante informatie en concepten voor de volgende stap klaarzetten voor je team
 - **Compleet — €4.950 + €1.250** per maand — aanbevolen start; één proces van intake tot afgesproken opvolging
 - **Opschalen — €7.950 + €1.950** per maand — een bewezen oplossing uitbreiden
 - **Maatwerk — €12.500 + €2.500** per maand — meerdere processen of bijzondere koppelingen

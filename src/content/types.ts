@@ -68,7 +68,8 @@ export type ProcessFamily = {
   result: string;
   humanLimit: string;
   neededInput: string[];
-  categoryIds: [CategoryId, CategoryId];
+  /** 1–2 voorbeeldcategorieën. */
+  categoryIds: [CategoryId] | [CategoryId, CategoryId];
   ctaProcess: CtaProcess;
   ctaLabel: string;
   demoId?: DemoId;

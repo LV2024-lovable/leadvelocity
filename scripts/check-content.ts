@@ -44,7 +44,7 @@ for (const c of categories) {
   check(c.seoTitle.endsWith("| Lead Velocity"), `categorie ${c.id}: seoTitle eindigt niet op '| Lead Velocity'`);
 }
 for (const p of processes) {
-  check(p.categoryIds.length === 2, `proces ${p.id}: verwacht 2 categorievoorbeelden`);
+  check(p.categoryIds.length >= 1 && p.categoryIds.length <= 2, `proces ${p.id}: verwacht 1–2 categorievoorbeelden`);
   p.categoryIds.forEach((id) => check(!!categoryById(id), `proces ${p.id}: onbekende categorie ${id}`));
 }
 for (const c of campaigns) {
@@ -224,6 +224,14 @@ check(!prijzenPage.terms.some((s) => /template/i.test(s)), "prijzenPage.terms be
 // Archief (M9): bereikbaar, maar noindex en niet in de sitemap.
 check(archivedRoutes.length === 10, `verwacht 10 gearchiveerde routes, kreeg ${archivedRoutes.length}`);
 for (const r of archivedRoutes) check(!indexableRoutes.includes(r), `${r} is gearchiveerd maar staat nog in indexableRoutes`);
+// Fix-ronde: geen onbewezen of absolute claims, geen intern jargon, korte SEO-titels.
+for (const { pad, s } of strings) {
+  check(!/in plaats van te gokken/i.test(s), `${pad}: "in plaats van te gokken" is een onbewezen claim`);
+  check(!/inputcheck/i.test(s), `${pad}: intern jargon "inputcheck"`);
+  check(!/keurt alles goed/i.test(s), `${pad}: absolute claim "keurt alles goed"`);
+}
+for (const c of categories) check(c.seoTitle.length <= 65, `categorie ${c.id}: seoTitle ${c.seoTitle.length} tekens (max 65)`);
+check(!processById("commerciele-voorbereiding")!.categoryIds.includes("maatwerk-montage" as never), "commerciële voorbereiding mag maatwerk-montage niet als voorbeeld noemen");
 // Maatwerk (M12): geen commerciële voorbereiding meer als oplossing.
 const maatwerk = categoryById("maatwerk-montage")!;
 check(maatwerk.solutions.length === 4 && maatwerk.solutions[3].title === "Offerte na inmeting opvolgen", "maatwerk: 4e oplossing moet 'Offerte na inmeting opvolgen' zijn");

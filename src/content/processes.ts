@@ -75,7 +75,7 @@ export const processes: ProcessFamily[] = [
     result: "Werklijst met reden en volgende actie",
     humanLimit: "Je team voert de gesprekken en beoordeelt de kansen.",
     neededInput: ["Een helder B2B-aanbod", "Een omschreven doelgroep", "Een team dat contacten oppakt"],
-    categoryIds: ["groothandels", "maatwerk-montage"],
+    categoryIds: ["groothandels"],
     ctaProcess: "sales",
     ctaLabel: "Bekijk jullie commerciële voorbereiding",
   },

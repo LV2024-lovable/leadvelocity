@@ -41,12 +41,12 @@ export const home = {
     sourceUrl: "https://www.uwv.nl/nl/arbeidsmarktinformatie/sector/detail-groothandel/personeelstekort-blijft-aantal-vacatures-daalt",
   },
   /** Onderscheid (M11): intro onder de H2 van "Wat we bouwen". */
-  difference: "Geen losse AI-tool en geen nieuw systeem. Wij richten één terugkerend proces in, van binnenkomende aanvraag tot opvolging, naast de mailbox en het pakket dat jullie al hebben. Jullie team keurt alles goed. Wij beheren het daarna en breiden uit als het werkt.",
+  difference: "Geen losse AI-tool en geen nieuw systeem. Wij richten één terugkerend proces in, van binnenkomende aanvraag tot opvolging, naast de mailbox en het pakket dat jullie al hebben. Jullie team keurt goed wat de deur uitgaat, tenzij we samen iets anders hebben afgesproken en getest. Wij beheren het daarna en breiden uit als het werkt.",
   fits: {
     points: [
       "Werkt vanuit jullie mailbox, bijvoorbeeld Outlook of Gmail.",
       "Leest Excel-lijsten, pdf's en foto's die klanten nu al sturen.",
-      "Met jullie pakket, zoals Exact, AFAS, Business Central of SAP Business One, koppelen we waar dat kan. Anders werken we via export of Excel; dat zie je terug in de analyse.",
+      "Met jullie pakket, zoals Exact, AFAS, Business Central of SAP Business One, koppelen we waar dat kan. Anders werken we via export of Excel; dat zien jullie terug in de analyse.",
       "Jullie medewerker houdt de laatste stap: controleren en versturen.",
     ],
     needTitle: "Wat we nodig hebben om te starten",
@@ -175,7 +175,7 @@ export const prijzenPage = {
   managementTitle: "Inbegrepen in het beheer",
   extraTitle: "Wat niet inbegrepen is",
   /** M10: waarom wij niet de goedkoopste losse tool zijn. */
-  notATool: "Je betaalt niet voor een losse tool, maar voor één proces dat werkt, getest is op jullie voorbeelden en daarna door ons wordt beheerd.",
+  notATool: "Je betaalt niet voor een losse tool, maar voor een oplossing die getest is op jullie voorbeelden en daarna door ons wordt beheerd.",
   analysisTitle: "Betaalde analyse",
   analysisBody: "Als het adviesgesprek voldoende aanleiding geeft, volgt een analyse. Die wordt verrekend bij een implementatie binnen de verrekentermijn.",
   termsTitle: "Voorwaarden",
@@ -183,7 +183,7 @@ export const prijzenPage = {
     "Prijzen zijn vanaf-prijzen, exclusief btw.",
     "De scope leggen we vooraf vast in het voorstel.",
     "De maandkosten starten na acceptatie.",
-    "Een passende standaardoplossing kan doorgaans in 4–6 weken worden gepland, na de inputcheck.",
+    "Een passende standaardoplossing kan doorgaans in 4–6 weken worden ingericht, na de analyse.",
   ],
   faqIds: ["kosten", "maandelijks", "uitbreiden", "loont", "oplevert"] as const,
 };

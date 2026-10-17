@@ -11,12 +11,12 @@ export const packages: Package[] = [
     name: "Start",
     setupFrom: 2950,
     monthlyFrom: 595,
-    promise: "Aanvragen uitlezen, ontbrekende gegevens markeren en een conceptbericht klaarzetten voor je team.",
+    promise: "Relevante informatie en concepten voor de volgende stap klaarzetten voor je team.",
     includes: [
-      "Eén standaardoplossing die we al eerder inrichtten",
+      "Eén bestaande standaardoplossing",
       "Eén invoerkanaal en één team",
       "Informatie structureren en ontbrekende gegevens markeren",
-      "Conceptbericht dat je medewerker controleert",
+      "Concept voor de volgende stap, met controle door je medewerker",
       "Resultaatrapport",
     ],
     notIncluded: ["Nieuwe complexe connectoren"],
@@ -91,7 +91,7 @@ export const managementIncludes = [
 ];
 
 export const costMicrocopy =
-  "Prijzen vanaf, exclusief btw. De prijs hangt vooral af van het aantal aanvragen, het aantal bronnen en of er een koppeling met jullie pakket nodig is. Volume, koppelingen en verbruik leggen we vooraf vast. Bestaande softwarelicenties en bijzondere data- of berichtkosten kunnen aanvullend zijn.";
+  "Prijzen vanaf, exclusief btw. De prijs hangt vooral af van het aantal aanvragen, het aantal bronnen en of er een koppeling met jullie pakket nodig is; dat leggen we vooraf vast, net als het verbruik. Bestaande softwarelicenties en bijzondere data- of berichtkosten kunnen aanvullend zijn.";
 
 /** Eerste jaar (M10): inrichting + 12 maanden beheer. Altijd berekend, nooit als letterlijk bedrag. */
 export const firstYearFrom = (p: Pick<Package, "setupFrom" | "monthlyFrom">) => p.setupFrom + 12 * p.monthlyFrom;

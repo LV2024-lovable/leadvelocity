@@ -569,7 +569,7 @@ await t("/prijzen: lijsten in de tabel, badge op één regel, costMicrocopy éé
   expect(!(await table.innerText()).includes(" · "), "tabel bevat nog ·-opsommingen");
   const ws = await table.locator("th span.rounded-full").first().evaluate((e) => getComputedStyle(e).whiteSpace);
   expect(ws === "nowrap", `badge white-space ${ws}`);
-  const n = await page.locator("text=Volume, koppelingen en verbruik leggen we vooraf vast").count();
+  const n = await page.locator("text=dat leggen we vooraf vast, net als het verbruik").count();
   expect(n === 1, `costMicrocopy staat ${n}× op /prijzen`);
 });
 
