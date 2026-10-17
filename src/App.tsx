@@ -1,9 +1,6 @@
-import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import React from "react";
+import React, { lazy, Suspense } from "react";
 import { redirects } from "./content/redirects";
 import Home from "./pages/site/Home";
 import VoorWie from "./pages/site/VoorWie";
@@ -19,29 +16,28 @@ import { RedirectWithQuery } from "./components/site/RedirectWithQuery";
 import Bedankt from "./pages/site/Bedankt";
 import Privacy from "./pages/site/Privacy";
 import CampaignPage from "./pages/site/CampaignPage";
-import Inzichten from "./pages/Inzichten";
-import AiInGroothandel2026 from "./pages/inzichten/AiInGroothandel2026";
-import AiPricingVoorGroothandel from "./pages/inzichten/AiPricingVoorGroothandel";
-import AiVoorMaakindustrieOee from "./pages/inzichten/AiVoorMaakindustrieOee";
-import PredictiveMaintenanceMachinebouw from "./pages/inzichten/PredictiveMaintenanceMachinebouw";
-import VrachtwagenheffingAiCompensatie from "./pages/inzichten/VrachtwagenheffingAiCompensatie";
-import CsrdScope3AutomatiseringTransport from "./pages/inzichten/CsrdScope3AutomatiseringTransport";
-import GroothandelWhitepaper2026 from "./pages/whitepapers/GroothandelWhitepaper2026";
-import MaakindustrieWhitepaper2026 from "./pages/whitepapers/MaakindustrieWhitepaper2026";
-import TransportWhitepaper2026 from "./pages/whitepapers/TransportWhitepaper2026";
-import GroothandelPromptPack from "./pages/promptpacks/GroothandelPromptPack";
-import MaakindustriePromptPack from "./pages/promptpacks/MaakindustriePromptPack";
-import TransportPromptPack from "./pages/promptpacks/TransportPromptPack";
-import BrandAssets from "./pages/BrandAssets";
 import NotFound from "./pages/NotFound";
 
-const queryClient = new QueryClient();
+const Inzichten = lazy(() => import("./pages/Inzichten"));
+const AiInGroothandel2026 = lazy(() => import("./pages/inzichten/AiInGroothandel2026"));
+const AiPricingVoorGroothandel = lazy(() => import("./pages/inzichten/AiPricingVoorGroothandel"));
+const AiVoorMaakindustrieOee = lazy(() => import("./pages/inzichten/AiVoorMaakindustrieOee"));
+const PredictiveMaintenanceMachinebouw = lazy(() => import("./pages/inzichten/PredictiveMaintenanceMachinebouw"));
+const VrachtwagenheffingAiCompensatie = lazy(() => import("./pages/inzichten/VrachtwagenheffingAiCompensatie"));
+const CsrdScope3AutomatiseringTransport = lazy(() => import("./pages/inzichten/CsrdScope3AutomatiseringTransport"));
+const GroothandelWhitepaper2026 = lazy(() => import("./pages/whitepapers/GroothandelWhitepaper2026"));
+const MaakindustrieWhitepaper2026 = lazy(() => import("./pages/whitepapers/MaakindustrieWhitepaper2026"));
+const TransportWhitepaper2026 = lazy(() => import("./pages/whitepapers/TransportWhitepaper2026"));
+const GroothandelPromptPack = lazy(() => import("./pages/promptpacks/GroothandelPromptPack"));
+const MaakindustriePromptPack = lazy(() => import("./pages/promptpacks/MaakindustriePromptPack"));
+const TransportPromptPack = lazy(() => import("./pages/promptpacks/TransportPromptPack"));
+const BrandAssets = lazy(() => import("./pages/BrandAssets"));
 
 const App = () => (
   <React.StrictMode>
-    <QueryClientProvider client={queryClient}>
       <BrowserRouter>
-        <TooltipProvider>
+          {/* Inzichten, whitepapers, promptpacks en brand laden pas bij bezoek — houdt de hoofdbundel klein */}
+          <Suspense fallback={null}>
           <Routes>
             {/* Oude URL's → inhoudelijk passende nieuwe route (client-side; 301 op hosting = livegang-punt) */}
             {redirects.map((r) => <Route key={r.from} path={r.from} element={<RedirectWithQuery to={r.to} />} />)}
@@ -83,11 +79,9 @@ const App = () => (
             <Route path="/brand" element={<BrandAssets />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
-          <Toaster />
+          </Suspense>
           <Sonner />
-        </TooltipProvider>
       </BrowserRouter>
-    </QueryClientProvider>
   </React.StrictMode>
 );
 

@@ -4,7 +4,6 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { Link, useNavigate } from "react-router-dom";
 import { makeSchema } from "../../../supabase/functions/werkstroomcheck/schema";
-import { supabase } from "@/integrations/supabase/client";
 import { checkPage } from "@/content/pages";
 import { categoryOptions, processOptions, frequencyOptions, contact } from "@/content/site";
 import type { CheckContext } from "@/lib/cta";
@@ -53,6 +52,8 @@ export function CheckForm({ ctx }: { ctx: CheckContext }) {
       },
     };
     try {
+      // Supabase-client pas laden bij versturen: houdt de hoofdbundel klein
+      const { supabase } = await import("@/integrations/supabase/client");
       const { data, error } = await supabase.functions.invoke("werkstroomcheck", { body });
       if (error || !data?.ok) throw error ?? new Error("Niet geaccepteerd");
       track("form_submit_success", { category: ctx.category, process: ctx.process, campaign_id: ctx.campaign, package_id: ctx.package });
