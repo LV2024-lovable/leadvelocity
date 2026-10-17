@@ -21,6 +21,8 @@ export const ctaLabels = {
   primary: "Plan een gratis adviesgesprek",
   short: "Gratis adviesgesprek",
   micro: "20 minuten · vrijblijvend",
+  /** Risico-omkering onder de primaire knoppen in hero's (C7). Geen garantie, geen termijn. */
+  reassure: "20 minuten, gratis. Past het niet, dan zeggen we dat, en stopt het daar.",
   /** Compacte headerknop op mobiel. */
   compact: "Adviesgesprek",
 };

@@ -1,5 +1,17 @@
 import type { Campaign, CampaignId } from "./types";
 
+/** Gedeelde copy van de campagnepagina's. De primaire knop is overal `ctaLabels.primary` (C10). */
+export const campaignCopy = {
+  demoLabel: "Bekijk het voorbeeld",
+  howTitle: "Hoe het gratis adviesgesprek werkt",
+  howIntro: "In 20 minuten bekijken we welk werk bij jullie steeds terugkomt, wat jullie huidige software al doet en of automatiseren loont. Gratis en vrijblijvend.",
+  howSteps: [
+    "Je vraagt het gesprek aan met een kort formulier. We nemen contact op om een moment te plannen.",
+    "In 20 minuten bespreken we één proces: wat binnenkomt, wat jullie software al doet en of automatiseren loont.",
+    "Daarna weet je of een analyse zinvol is. Zo niet, dan zeggen we dat. Geen vervolgverplichting.",
+  ] as [string, string, string],
+};
+
 export const campaigns: Campaign[] = [
   {
     id: "offerte-intake",
@@ -9,7 +21,7 @@ export const campaigns: Campaign[] = [
     seoDescription: "Informatie uit offerteaanvragen verzamelen en ontbrekende velden zichtbaar maken, voordat je binnendienst de offerte voorbereidt.",
     h1: "Minder handwerk tussen aanvraag en offertevoorbereiding.",
     sub: "Informatie uit aanvragen en bijlagen verzamelen, ontbrekende gegevens zichtbaar maken en open offertes opvolgen.",
-    primaryLabel: "Bekijk jullie offertestroom",
+    ctaMicro: "20 minuten over jullie offertestroom · vrijblijvend",
     message: "Informatie verzamelen en ontbrekende velden zichtbaar maken.",
     tasks: ["Productreferenties en aantallen overnemen", "Ontbrekende informatie navragen", "Werkelijk open offertes volgen"],
     faqIds: ["software", "zelfstandig", "kosten"],
@@ -23,7 +35,7 @@ export const campaigns: Campaign[] = [
     seoDescription: "Bewijsstukken en gegevens bij elkaar voordat je team een claim beoordeelt.",
     h1: "Complete claims voordat je team ze beoordeelt.",
     sub: "Serienummer, model en bewijsstukken verzamelen en de juiste procedure erbij zoeken, zodat je team de claim kan beoordelen.",
-    primaryLabel: "Bekijk jullie claimproces",
+    ctaMicro: "20 minuten over jullie claimproces · vrijblijvend",
     message: "Bewijsstukken en gegevens bij elkaar.",
     tasks: ["Serienummer en model verzamelen", "Bewijsstukken opvragen", "Statusvragen voorbereiden"],
     faqIds: ["software", "zelfstandig", "kosten"],
@@ -37,7 +49,7 @@ export const campaigns: Campaign[] = [
     seoDescription: "Identificatie en klachtomschrijving verzamelen voordat je servicedesk een melding oppakt.",
     h1: "Minder nabellen om een servicemelding compleet te krijgen.",
     sub: "Klant-, locatie- en apparatuurgegevens verzamelen en de melding samenvatten voordat je servicedesk hem oppakt.",
-    primaryLabel: "Bekijk jullie service-intake",
+    ctaMicro: "20 minuten over jullie service-intake · vrijblijvend",
     message: "Identificatie en klachtomschrijving verzamelen.",
     tasks: ["Ontbrekende machinegegevens opvragen", "Melding samenvatten", "Doorzetten naar de juiste eigenaar"],
     faqIds: ["software", "zelfstandig", "kosten"],
@@ -51,7 +63,7 @@ export const campaigns: Campaign[] = [
     seoDescription: "Documenten, wensen en de volgende stap bij elkaar, zodat je team verder kan met gesprek, opname of offerte.",
     h1: "Projectaanvragen waar je team mee verder kan.",
     sub: "Wensen, foto's en documenten bundelen en de volgende stap voorbereiden: gesprek, opname of offerte.",
-    primaryLabel: "Bekijk jullie projectintake",
+    ctaMicro: "20 minuten over jullie projectintake · vrijblijvend",
     message: "Documenten, wensen en volgende stap.",
     tasks: ["Adres en wensen bundelen", "Ontbrekende documenten markeren", "Open aanvragen volgen"],
     faqIds: ["software", "zelfstandig", "kosten"],

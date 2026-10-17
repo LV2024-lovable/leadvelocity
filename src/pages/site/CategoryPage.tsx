@@ -4,7 +4,7 @@ import type { CategoryId } from "@/content/types";
 import { categoryById, GENERIC_NOT_FIT } from "@/content/categories";
 import { demoById } from "@/content/demos";
 import { home, buildH2For, categoryHero, categoryPricingTitle, categoryFaqTitle } from "@/content/pages";
-import { solutionProcessLink } from "@/content/site";
+import { solutionProcessLink, ctaLabels } from "@/content/site";
 import { checkHref, demoHref } from "@/lib/cta";
 import {
   SiteLayout, Seo, Section, SectionHead, Reveal, CtaLink, DemoStepper, PricingCards, Faq, Eyebrow,
@@ -30,7 +30,8 @@ export default function CategoryPage({ id }: { id: CategoryId }) {
               <CtaLink to={checkHref({ ...checkCtx, source: `category-${c.id}` })} ctaId={`category-${c.id}-check`} trackParams={{ category: c.id, process: c.processKey }}>{c.primaryCta}</CtaLink>
               <CtaLink to={demoHref(c.demoId, `category-${c.id}`)} ctaId={`category-${c.id}-demo`} variant="secondary">{c.secondaryCta}</CtaLink>
             </Reveal>
-            <p className="mt-6 font-mono text-[12px] text-lv-muted">Bijvoorbeeld: {c.subsegments.join(" · ")}</p>
+            <p className="mt-4 text-[13px] leading-relaxed text-lv-muted">{ctaLabels.reassure}</p>
+            <p className="mt-5 font-mono text-[12px] text-lv-muted">Bijvoorbeeld: {c.subsegments.join(" · ")}</p>
           </div>
           <ExposureArt tone={CATEGORY_TONE[c.id]} className="min-h-[440px] lg:min-h-[520px]">
             <div className="flex min-h-[440px] items-center justify-center p-3 sm:p-6 lg:min-h-[520px] lg:p-8">

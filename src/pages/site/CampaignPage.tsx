@@ -1,9 +1,10 @@
 import { Check } from "lucide-react";
 import type { CampaignId } from "@/content/types";
-import { campaignById } from "@/content/campaigns";
+import { campaignById, campaignCopy } from "@/content/campaigns";
 import { categoryById } from "@/content/categories";
 import { demoById } from "@/content/demos";
 import { standardPackages, formatEuro, scopeLine, costMicrocopy } from "@/content/pricing";
+import { ctaLabels } from "@/content/site";
 import { checkHref } from "@/lib/cta";
 import {
   Seo, Section, SectionHead, Reveal, CtaLink, DemoStepper, HumanControl, Faq, Eyebrow,
@@ -21,15 +22,16 @@ export default function CampaignPage({ id }: { id: CampaignId }) {
   return (
     <div className="min-h-screen bg-lv-paper text-lv-ink">
       <Seo title={c.seoTitle} description={c.seoDescription} path={`/campagnes/${c.id}`} noindex />
-      <CampaignHeader ctaHref={href(`campaign-${c.id}-header`)} ctaLabel={c.primaryLabel} ctaId={`campaign-${c.id}-header`} />
+      <CampaignHeader ctaHref={href(`campaign-${c.id}-header`)} ctaLabel={ctaLabels.short} ctaId={`campaign-${c.id}-header`} />
       <main id="main">
         <Section className="pt-14 md:pt-20">
           <Eyebrow>{cat.name}</Eyebrow>
           <SectionHead as="h1" title={c.h1} intro={c.sub} />
           <Reveal delay={0.1} className="mt-8 flex flex-wrap gap-3">
-            <CtaLink to={href(`campaign-${c.id}-hero`)} ctaId={`campaign-${c.id}-hero`} trackParams={{ campaign_id: c.id }}>{c.primaryLabel}</CtaLink>
-            <CtaLink to="#demo" ctaId={`campaign-${c.id}-demo`} variant="secondary">Bekijk het voorbeeld</CtaLink>
+            <CtaLink to={href(`campaign-${c.id}-hero`)} ctaId={`campaign-${c.id}-hero`} trackParams={{ campaign_id: c.id }}>{ctaLabels.primary}</CtaLink>
+            <CtaLink to="#demo" ctaId={`campaign-${c.id}-demo`} variant="secondary">{campaignCopy.demoLabel}</CtaLink>
           </Reveal>
+          <p className="mt-4 text-[13px] text-lv-muted">{c.ctaMicro}</p>
           <ExposureArt tone={CATEGORY_TONE[cat.id]} className="mt-12 min-h-[260px]">
             <div className="flex min-h-[260px] flex-wrap content-center items-center justify-center gap-2 p-6 sm:p-8">
               {cat.exampleFlow.map((s) => <Pill key={s} tone="dark" dot>{s}</Pill>)}
@@ -56,7 +58,20 @@ export default function CampaignPage({ id }: { id: CampaignId }) {
         </Section>
 
         <Section>
-          <SectionHead title="Hoe het gratis adviesgesprek werkt" intro="In 20 minuten bekijken we welk werk bij jullie steeds terugkomt, wat jullie huidige software al doet en of automatiseren loont. Gratis en vrijblijvend." />
+          <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
+            <SectionHead title={campaignCopy.howTitle} intro={campaignCopy.howIntro} />
+            <div>
+              <ol data-campaign-steps className="divide-y divide-lv-line border-y border-lv-line">
+                {campaignCopy.howSteps.map((s, i) => (
+                  <li key={s} className="flex gap-5 py-5 text-[15.5px] leading-relaxed text-lv-body">
+                    <span className="font-mono text-[12px] leading-[1.9] text-lv-muted">{String(i + 1).padStart(2, "0")}</span>{s}
+                  </li>
+                ))}
+              </ol>
+              <CtaLink to={href(`campaign-${c.id}-how`)} ctaId={`campaign-${c.id}-how`} trackParams={{ campaign_id: c.id }} className="mt-8">{ctaLabels.primary}</CtaLink>
+              <p className="mt-4 text-[13px] text-lv-muted">{c.ctaMicro}</p>
+            </div>
+          </div>
         </Section>
 
         <Section tone="raised">
@@ -72,7 +87,7 @@ export default function CampaignPage({ id }: { id: CampaignId }) {
           </div>
           <div className="mt-16 rounded-[28px] bg-lv-ink p-10 text-center text-white">
             <h2 className="font-display text-[clamp(1.8rem,3.6vw,2.6rem)] font-normal tracking-[-0.015em]">{c.h1}</h2>
-            <CtaLink to={href(`campaign-${c.id}-bottom`)} ctaId={`campaign-${c.id}-bottom`} variant="lime" className="mt-8">{c.primaryLabel}</CtaLink>
+            <CtaLink to={href(`campaign-${c.id}-bottom`)} ctaId={`campaign-${c.id}-bottom`} variant="lime" className="mt-8">{ctaLabels.primary}</CtaLink>
           </div>
         </Section>
       </main>

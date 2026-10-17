@@ -37,10 +37,9 @@ export default function Home() {
             <CtaLink to={ctx("home-hero")} ctaId="home-hero-check" trackParams={{ category: c?.id }}>{ctaLabels.primary}</CtaLink>
             <CtaLink to={demoHref(c?.demoId, "home-hero")} ctaId="home-hero-demo" variant="secondary">{home.hero.secondary}</CtaLink>
           </div>
-          <p className="mx-auto mt-4 max-w-3xl text-[13px] leading-relaxed text-lv-muted">
-            {!c && <span className="hidden sm:inline">{home.hero.forWho} </span>}
-            {home.hero.factsLine}
-          </p>
+          {/* C7: regel 1 de risico-omkering; regel 2 (vanaf sm, zonder gekozen doelgroep) voor wie. Het analysebedrag staat in Samenwerken en Prijzen. */}
+          <p className="mx-auto mt-4 max-w-3xl text-[13px] leading-relaxed text-lv-muted">{ctaLabels.reassure}</p>
+          {!c && <p className="mx-auto mt-1 hidden max-w-3xl text-[13px] leading-relaxed text-lv-muted sm:block">{home.hero.forWho}</p>}
           <div className="mt-6">
             <SegmentPicker value={segment} onChange={setSegment} label={home.hero.pickerLabel} align="center" inline />
           </div>

@@ -131,10 +131,18 @@ await t("homepage: 'Wat we bouwen' volgt doelgroep (klik en ?category=)", async 
   expect((await h.textContent()).includes("technische groothandels"), `via query: ${await h.textContent()}`);
 });
 
-await t("homepage: feitenregel met analysebedrag onder de knoppen", async () => {
+// Ronde 3 (C7): onder de knoppen staat de risico-omkering; het analysebedrag verhuist naar Samenwerken en Prijzen.
+await t("homepage: risico-omkering onder de knoppen; analysebedrag in PartnerTrack en op /prijzen", async () => {
+  const norm = (s) => s.replace(/[\u00a0\u202f]/g, " ");
   await page.goto(BASE + "/", { waitUntil: "networkidle" });
-  const hero = await page.locator("section").first().innerText();
-  expect(/analyse €\s?750/.test(hero.replace(/\u00a0/g, " ")), "feitenregel met analysebedrag ontbreekt in hero");
+  const hero = norm(await page.locator("section").first().innerText());
+  expect(hero.includes("20 minuten, gratis. Past het niet, dan zeggen we dat, en stopt het daar."), "risico-omkering ontbreekt in hero");
+  expect(!/analyse €\s?750/.test(hero), "analysebedrag staat nog in de hero");
+  const track = norm(await page.locator("[data-partner-track]").innerText());
+  expect(/Analyse \(€\s?750, verrekenbaar binnen 60 dagen\)/.test(track), "analysebedrag ontbreekt in PartnerTrack");
+  await page.goto(BASE + "/prijzen", { waitUntil: "networkidle" });
+  const prijzen = norm(await page.evaluate(() => document.body.innerText));
+  expect(/€\s?750/.test(prijzen) && prijzen.includes("verrekenbaar binnen 60 dagen"), "analysebedrag ontbreekt op /prijzen");
 });
 
 await t("tabs 'wat we bouwen' werken; geen nep-bewijs op home", async () => {
@@ -513,6 +521,121 @@ await t("slotblok heeft ruimte boven zich (/voor-wie)", async () => {
     return block.querySelector(".isolate").getBoundingClientRect().top - prev;
   });
   expect(gap >= 24, `slotblok plakt tegen de vorige band (${Math.round(gap)}px)`);
+});
+
+// ── Ronde 3: formulier en bedankpagina ──────────────────────────────────
+
+const visibleFields = async () => {
+  const all = page.locator("form [data-field]");
+  let n = 0;
+  for (let i = 0; i < await all.count(); i++) if (await all.nth(i).isVisible()) n++;
+  return n;
+};
+
+await t("formulier: 5 velden met context, telefoon pas na 'Bel mij', extra context ingeklapt", async () => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(BASE + "/adviesgesprek?category=groothandels&process=offerte-intake", { waitUntil: "networkidle" });
+  expect(await visibleFields() === 5, `verwacht 5 zichtbare velden, kreeg ${await visibleFields()}`);
+  expect(await page.locator("#phone").count() === 0, "telefoonveld zichtbaar zonder 'Bel mij'");
+  const details = page.locator("form details");
+  expect(await details.count() === 1 && !(await details.evaluate((d) => d.open)), "'Meer context geven' ontbreekt of staat open");
+  expect((await details.locator("summary").innerText()).includes("Meer context geven (optioneel)"), "summary-tekst onjuist");
+  expect(!(await page.locator("#frequency").isVisible()) && !(await page.locator("#software").isVisible()), "frequentie/software zichtbaar buiten <details>");
+  await page.check("input[value=bel]");
+  expect(await page.locator("#phone").isVisible(), "telefoonveld verschijnt niet na 'Bel mij'");
+  expect(await visibleFields() === 6, `verwacht 6 velden na 'Bel mij', kreeg ${await visibleFields()}`);
+  await details.locator("summary").click();
+  expect(await page.locator("#frequency").isVisible() && await page.locator("#software").isVisible(), "<details> opent niet");
+  // werkveld: placeholder en hulptekst
+  expect(((await page.locator("#work").getAttribute("placeholder")) ?? "").startsWith("Bijvoorbeeld:"), "placeholder ontbreekt");
+  expect((await page.locator("#work").getAttribute("aria-describedby") ?? "").includes("work-help"), "hulptekst niet gekoppeld");
+  expect((await page.locator("#work-help").innerText()).includes("Eén of twee zinnen is genoeg"), "hulptekst ontbreekt");
+  // zonder context: categorie en proces zichtbaar als keuzelijst met eigen chevron
+  await page.goto(BASE + "/adviesgesprek", { waitUntil: "networkidle" });
+  expect(await visibleFields() === 7, `zonder context verwacht 7 velden, kreeg ${await visibleFields()}`);
+  expect(await page.locator("select#category").isVisible() && await page.locator("select#process").isVisible(), "categorie/proces niet zichtbaar zonder context");
+  expect(await page.locator("select#category").evaluate((e) => getComputedStyle(e).appearance) === "none", "select heeft nog de native chevron");
+});
+
+await t("formulier: contactvoorkeur als segmentpillen, echte radio's met zichtbare focus", async () => {
+  await page.goto(BASE + "/adviesgesprek?category=groothandels&process=offerte-intake", { waitUntil: "networkidle" });
+  const radios = page.locator("input[type=radio][name=contact_preference]");
+  expect(await radios.count() === 2, "verwacht 2 radio-inputs");
+  expect(await radios.first().evaluate((e) => getComputedStyle(e).accentColor !== "auto" || getComputedStyle(e).opacity === "0"), "native radio-stip nog zichtbaar");
+  await page.locator("#work").focus();
+  await page.keyboard.press("Tab");
+  const focused = await page.evaluate(() => document.activeElement?.getAttribute("type"));
+  expect(focused === "radio", `Tab na werkveld landt op ${focused}`);
+  const ring = await page.evaluate(() => getComputedStyle(document.activeElement.nextElementSibling).boxShadow);
+  expect(ring && ring !== "none", "geen zichtbare focusring op de pil");
+  await page.keyboard.press("ArrowRight");
+  expect(await page.locator("input[value=bel]").isChecked(), "pijltjestoets wisselt de keuze niet");
+  expect(await page.locator("#phone").isVisible(), "telefoonveld verschijnt niet na keuze met toetsenbord");
+});
+
+await t("formulier: verborgen categorie en proces worden toch meegestuurd (gestubde body)", async () => {
+  let body = null;
+  await page.route("**/functions/v1/werkstroomcheck", async (r) => { body = r.request().postDataJSON(); await r.fulfill({ status: 200, contentType: "application/json", body: '{"ok":true}' }); });
+  await page.goto(BASE + "/adviesgesprek?source=e2e&category=groothandels&process=offerte-intake", { waitUntil: "networkidle" });
+  expect(!(await page.locator("#category").isVisible()) && !(await page.locator("#process").isVisible()), "categorie/proces zichtbaar terwijl de link ze invult");
+  await page.fill("#name", "Test Persoon"); await page.fill("#company", "Testbedrijf"); await page.fill("#email", "t@testbedrijf.nl"); await page.fill("#work", "Offertes overtypen");
+  await page.click("button[type=submit]");
+  await page.waitForURL("**/bedankt");
+  expect(body?.category === "groothandels" && body?.process === "offerte-intake", `body mist categorie/proces: ${JSON.stringify(body && { category: body.category, process: body.process })}`);
+  expect(body?.website === "" || body?.website === undefined, "honeypot niet leeg");
+  expect(/^[0-9a-f-]{36}$/.test(body?.request_id ?? ""), "request_id ontbreekt");
+  await page.unroute("**/functions/v1/werkstroomcheck");
+});
+
+await t("/adviesgesprek: vervolgstappen, oprichterregel, telefoon en geruststelling onder de knop", async () => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(BASE + "/adviesgesprek", { waitUntil: "networkidle" });
+  const steps = page.locator("[data-next-steps] li");
+  expect(await steps.count() === 4, `verwacht 4 stappen, kreeg ${await steps.count()}`);
+  const txt = await page.locator("main").innerText();
+  expect(await page.locator("main h2", { hasText: "Zo gaat het verder" }).count() === 1, "kop 'Zo gaat het verder' ontbreekt");
+  expect(txt.includes("Je spreekt de oprichter van Lead Velocity, geen verkoper."), "oprichterregel ontbreekt");
+  expect(await page.locator("main a[href='tel:+31625471528']").count() >= 1, "telefoonnummer ontbreekt");
+  for (const bad of ["werkdag", "Bart", "binnen 24"]) expect(!txt.includes(bad), `'${bad}' hoort niet op /adviesgesprek`);
+  const after = await page.locator("button[type=submit] + p, button[type=submit] ~ p").first().innerText();
+  expect(after.includes("Geen vervolgverplichting. Je zit nergens aan vast tot je een voorstel tekent."), "geruststelling onder verzendknop ontbreekt");
+  expect(await page.locator("[data-next-steps]").evaluate((e) => getComputedStyle(e.closest("[data-aside]")).position) === "sticky", "linkerkolom niet sticky op desktop");
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(BASE + "/adviesgesprek", { waitUntil: "networkidle" });
+  const pos = await page.evaluate(() => ({ steps: document.querySelector("[data-next-steps]").getBoundingClientRect().top, form: document.querySelector("form").getBoundingClientRect().top }));
+  expect(pos.steps < pos.form, "op mobiel staan de stappen niet boven het formulier");
+  await page.setViewportSize({ width: 1440, height: 900 });
+});
+
+await t("/bedankt: voorbereidingsblok en telefoon, geen termijn of agenda", async () => {
+  await page.goto(BASE + "/bedankt", { waitUntil: "networkidle" });
+  const block = page.locator("[data-prepare]");
+  expect(await block.count() === 1, "voorbereidingsblok ontbreekt");
+  expect((await block.innerText()).includes("Handig om klaar te hebben"), "kop 'Handig om klaar te hebben' ontbreekt");
+  expect(await block.locator("li").count() === 3, "verwacht 3 punten uit home.fits.need");
+  expect((await block.innerText()).includes("Voorbeelden van aanvragen uit de afgelopen weken"), "punten komen niet uit home.fits.need");
+  expect(await page.locator("main a[href='tel:+31625471528']").count() === 1, "telefoonnummer ontbreekt");
+  const txt = await page.locator("main").innerText();
+  for (const bad of ["werkdag", "agenda", "binnen 24"]) expect(!txt.toLowerCase().includes(bad), `'${bad}' hoort niet op /bedankt`);
+});
+
+await t("campagnes: knop 'Plan een gratis adviesgesprek' met campagnemicroregel, 3 stappen en knop", async () => {
+  for (const [id, word] of [["offerte-intake", "offertestroom"], ["aftersales", "claimproces"]]) {
+    await page.goto(BASE + "/campagnes/" + id, { waitUntil: "networkidle" });
+    const hero = page.locator("main section").first();
+    expect(await hero.locator("a:has-text('Plan een gratis adviesgesprek')").count() === 1, `${id}: hero-knop onjuist`);
+    expect((await hero.innerText()).includes(`20 minuten over jullie ${word}`), `${id}: campagnemicroregel ontbreekt`);
+    expect(!(await page.locator("body").innerText()).includes("Bekijk jullie"), `${id}: oud 'Bekijk jullie …'-label nog zichtbaar`);
+    const how = page.locator("[data-campaign-steps]");
+    expect(await how.locator("li").count() === 3, `${id}: verwacht 3 stappen`);
+    const link = how.locator("xpath=ancestor::section[1]").locator("a[href^='/adviesgesprek']");
+    expect(await link.count() === 1 && (await link.getAttribute("href")).includes(`campaign=${id}`), `${id}: knop in adviesgesprek-sectie ontbreekt`);
+  }
+});
+
+await t("doelgroeppagina: risico-omkering onder de knoppen", async () => {
+  await page.goto(BASE + "/groothandels", { waitUntil: "networkidle" });
+  expect((await page.locator("main section").first().innerText()).includes("20 minuten, gratis. Past het niet, dan zeggen we dat, en stopt het daar."), "risico-omkering ontbreekt in doelgroep-hero");
 });
 
 const mobile = await browser.newPage({ viewport: { width: 390, height: 844 } });

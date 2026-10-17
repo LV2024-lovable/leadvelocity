@@ -3,6 +3,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { Link, useNavigate } from "react-router-dom";
+import { ChevronDown } from "lucide-react";
 import { makeSchema } from "../../../supabase/functions/werkstroomcheck/schema";
 import { checkPage } from "@/content/pages";
 import { categoryOptions, processOptions, frequencyOptions, contact } from "@/content/site";
@@ -65,6 +66,31 @@ export function CheckForm({ ctx }: { ctx: CheckContext }) {
   };
 
   const err = (k: string) => (errors as Record<string, { message?: string } | undefined>)[k]?.message;
+  const f = checkPage.form;
+  const optional = <span className="font-normal text-lv-muted">{f.optional}</span>;
+  const textField = (id: "name" | "company" | "email", autoComplete: string, type = "text") => (
+    <div data-field>
+      <label htmlFor={id} className={label}>{f[id]}</label>
+      <input id={id} type={type} autoComplete={autoComplete} className={cn(field, err(id) && "border-red-600")} aria-invalid={!!err(id)} aria-describedby={err(id) ? `${id}-err` : undefined} {...register(id)} />
+      {err(id) && <p id={`${id}-err`} className="mt-1 text-[13px] text-red-700">{err(id)}</p>}
+    </div>
+  );
+  /** Keuzelijst met eigen chevron (D9). */
+  const select = (id: "category" | "process" | "frequency", title: string, options: readonly { value: string; label: string }[], opts?: { setValueAs: (x: string) => string | undefined }) => (
+    <div data-field>
+      <label htmlFor={id} className={label}>{title} {optional}</label>
+      <div className="relative">
+        <select id={id} className={cn(field, "appearance-none pr-10")} {...register(id, opts)}>
+          <option value="">{f.choose}</option>
+          {options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
+        </select>
+        <ChevronDown aria-hidden className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-lv-muted" />
+      </div>
+    </div>
+  );
+  // Categorie en proces uit de link: verborgen, maar wel meegestuurd (C3).
+  const showCategory = !ctx.category;
+  const showProcess = !ctx.process;
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} onInput={onFirstInput} noValidate className="space-y-5" aria-describedby={status === "error" ? "form-error" : undefined}>
@@ -73,79 +99,66 @@ export function CheckForm({ ctx }: { ctx: CheckContext }) {
         <label htmlFor="website">Website</label>
         <input id="website" tabIndex={-1} autoComplete="off" {...register("website")} />
       </div>
+      {!showCategory && <input type="hidden" id="category" {...register("category")} />}
+      {!showProcess && <input type="hidden" id="process" {...register("process")} />}
 
       <div className="grid gap-5 sm:grid-cols-2">
-        <div>
-          <label htmlFor="name" className={label}>Naam</label>
-          <input id="name" autoComplete="name" className={cn(field, err("name") && "border-red-600")} aria-invalid={!!err("name")} aria-describedby={err("name") ? "name-err" : undefined} {...register("name")} />
-          {err("name") && <p id="name-err" className="mt-1 text-[13px] text-red-700">{err("name")}</p>}
-        </div>
-        <div>
-          <label htmlFor="company" className={label}>Bedrijf</label>
-          <input id="company" autoComplete="organization" className={cn(field, err("company") && "border-red-600")} aria-invalid={!!err("company")} aria-describedby={err("company") ? "company-err" : undefined} {...register("company")} />
-          {err("company") && <p id="company-err" className="mt-1 text-[13px] text-red-700">{err("company")}</p>}
-        </div>
+        {textField("name", "name")}
+        {textField("company", "organization")}
       </div>
 
-      <div>
-        <label htmlFor="email" className={label}>Zakelijk e-mailadres</label>
-        <input id="email" type="email" autoComplete="email" className={cn(field, err("email") && "border-red-600")} aria-invalid={!!err("email")} aria-describedby={err("email") ? "email-err" : undefined} {...register("email")} />
-        {err("email") && <p id="email-err" className="mt-1 text-[13px] text-red-700">{err("email")}</p>}
-      </div>
+      {textField("email", "email", "email")}
 
-      <div className="grid gap-5 sm:grid-cols-2">
-        <div>
-          <label htmlFor="category" className={label}>Categorie <span className="font-normal text-lv-muted">(optioneel)</span></label>
-          <select id="category" className={field} {...register("category")}>
-            <option value="">Kies…</option>
-            {categoryOptions.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
-          </select>
+      {(showCategory || showProcess) && (
+        <div className="grid gap-5 sm:grid-cols-2">
+          {showCategory && select("category", f.category, categoryOptions)}
+          {showProcess && select("process", f.process, processOptions)}
         </div>
-        <div>
-          <label htmlFor="process" className={label}>Proces <span className="font-normal text-lv-muted">(optioneel)</span></label>
-          <select id="process" className={field} {...register("process")}>
-            <option value="">Kies…</option>
-            {processOptions.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
-          </select>
-        </div>
-      </div>
+      )}
 
-      <div>
-        <label htmlFor="work" className={label}>Welk werk komt steeds terug?</label>
-        <textarea id="work" rows={4} className={cn(field, err("work") && "border-red-600")} aria-invalid={!!err("work")} aria-describedby={err("work") ? "work-err" : undefined} {...register("work")} />
+      <div data-field>
+        <label htmlFor="work" className={label}>{f.work}</label>
+        <textarea id="work" rows={4} placeholder={f.workPlaceholder} className={cn(field, "placeholder:text-lv-muted/80", err("work") && "border-red-600")} aria-invalid={!!err("work")} aria-describedby={cn("work-help", err("work") && "work-err")} {...register("work")} />
+        <p id="work-help" className="mt-1.5 text-[13px] text-lv-muted">{f.workHelp}</p>
         {err("work") && <p id="work-err" className="mt-1 text-[13px] text-red-700">{err("work")}</p>}
       </div>
 
-      <fieldset>
-        <legend className={label}>Contactvoorkeur</legend>
-        <div className="flex gap-3">
+      {/* Segmentpillen (D9): echte radio's over de pil heen, onzichtbaar; focus en keuze via peer-klassen. */}
+      <fieldset data-field>
+        <legend className={label}>{f.preference}</legend>
+        <div className="inline-flex gap-1 rounded-[12px] bg-lv-surface p-1 ring-1 ring-lv-line">
           {(["email", "bel"] as const).map((p) => (
-            <label key={p} className="flex cursor-pointer items-center gap-2 rounded-xl border border-lv-line bg-lv-surface px-4 py-2.5 text-[15px]">
-              <input type="radio" value={p} {...register("contact_preference")} />{p === "email" ? "E-mail" : "Bel mij"}
+            <label key={p} className="relative cursor-pointer">
+              <input type="radio" value={p} className="peer absolute inset-0 h-full w-full cursor-pointer opacity-0" {...register("contact_preference")} />
+              <span className="block rounded-[10px] px-4 py-2 text-[15px] text-lv-body transition-colors peer-checked:bg-lv-ink peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-lv-ink peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-lv-surface">
+                {p === "email" ? f.preferenceEmail : f.preferenceCall}
+              </span>
             </label>
           ))}
         </div>
       </fieldset>
 
-      <div>
-        <label htmlFor="phone" className={label}>Telefoon {pref !== "bel" && <span className="font-normal text-lv-muted">(optioneel)</span>}</label>
-        <input id="phone" type="tel" autoComplete="tel" className={cn(field, err("phone") && "border-red-600")} aria-invalid={!!err("phone")} aria-describedby={err("phone") ? "phone-err" : undefined} {...register("phone")} />
-        {err("phone") && <p id="phone-err" className="mt-1 text-[13px] text-red-700">{err("phone")}</p>}
-      </div>
+      {pref === "bel" && (
+        <div data-field>
+          <label htmlFor="phone" className={label}>{f.phone}</label>
+          <input id="phone" type="tel" autoComplete="tel" className={cn(field, err("phone") && "border-red-600")} aria-invalid={!!err("phone")} aria-describedby={err("phone") ? "phone-err" : undefined} {...register("phone")} />
+          {err("phone") && <p id="phone-err" className="mt-1 text-[13px] text-red-700">{err("phone")}</p>}
+        </div>
+      )}
 
-      <div className="grid gap-5 sm:grid-cols-2">
-        <div>
-          <label htmlFor="frequency" className={label}>Hoe vaak komt het voor? <span className="font-normal text-lv-muted">(optioneel)</span></label>
-          <select id="frequency" className={field} {...register("frequency", { setValueAs: (x) => x || undefined })}>
-            <option value="">Kies…</option>
-            {frequencyOptions.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
-          </select>
+      <details className="group rounded-xl border border-lv-line bg-lv-surface/60">
+        <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-xl px-4 py-3 text-[14.5px] font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lv-ink [&::-webkit-details-marker]:hidden">
+          {f.more}
+          <ChevronDown aria-hidden className="h-4 w-4 text-lv-muted transition-transform group-open:rotate-180" />
+        </summary>
+        <div className="grid gap-5 px-4 pb-4 pt-1 sm:grid-cols-2">
+          {select("frequency", f.frequency, frequencyOptions, { setValueAs: (x) => x || undefined })}
+          <div data-field>
+            <label htmlFor="software" className={label}>{f.software} {optional}</label>
+            <input id="software" className={field} {...register("software")} />
+          </div>
         </div>
-        <div>
-          <label htmlFor="software" className={label}>Huidige software <span className="font-normal text-lv-muted">(optioneel)</span></label>
-          <input id="software" className={field} {...register("software")} />
-        </div>
-      </div>
+      </details>
 
       <p className="text-[13.5px] text-lv-muted">{checkPage.privacy} <Link to="/privacy" className="underline underline-offset-4">{checkPage.privacyLink}</Link></p>
 
@@ -158,6 +171,7 @@ export function CheckForm({ ctx }: { ctx: CheckContext }) {
       <button type="submit" disabled={status === "submitting"} className="inline-flex w-full items-center justify-center rounded-[10px] bg-lv-ink px-6 py-3.5 text-[15.5px] font-medium text-white disabled:opacity-60 sm:w-auto">
         {status === "submitting" ? checkPage.submitting : checkPage.submit}
       </button>
+      <p className="text-[13.5px] text-lv-muted">{checkPage.submitReassure}</p>
     </form>
   );
 }

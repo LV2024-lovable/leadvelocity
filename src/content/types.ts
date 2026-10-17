@@ -94,7 +94,8 @@ export type Campaign = {
   seoDescription: string;
   h1: string;
   sub: string;
-  primaryLabel: string;
+  /** Microregel onder de primaire knop, bv. "20 minuten over jullie offertestroom · vrijblijvend". */
+  ctaMicro: string;
   message: string;
   tasks: [string, string, string];
   faqIds: FaqId[];
