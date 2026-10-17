@@ -4,13 +4,15 @@ import { Reveal } from "./Reveal";
 import { Pill } from "./Pill";
 import { storyLabels, type StoryStep } from "@/content/site";
 
-export function Section({ id, children, className, tone = "paper", story }: { id?: string; children: React.ReactNode; className?: string; tone?: "paper" | "raised" | "ink"; story?: StoryStep }) {
+/** Vast sectieritme (D3): `py-16 md:py-24`; `size="lg"` (md:py-32) alleen naast een donker paneel. */
+export function Section({ id, children, className, tone = "paper", story, size = "md" }: { id?: string; children: React.ReactNode; className?: string; tone?: "paper" | "raised" | "ink"; story?: StoryStep; size?: "md" | "lg" }) {
   return (
     <section
       id={id}
       data-story={story}
       className={cn(
-        "px-5 py-24 sm:px-6 md:py-32",
+        "px-5 py-16 sm:px-6",
+        size === "lg" ? "md:py-32" : "md:py-24",
         tone === "raised" && "bg-lv-raised",
         tone === "ink" && "bg-lv-ink text-white",
         className,

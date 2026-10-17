@@ -21,6 +21,8 @@ export const ctaLabels = {
   primary: "Plan een gratis adviesgesprek",
   short: "Gratis adviesgesprek",
   micro: "20 minuten · vrijblijvend",
+  /** Compacte headerknop op mobiel. */
+  compact: "Adviesgesprek",
 };
 
 export type StoryStep = "herkenbaar" | "bouwen" | "voorbeelden" | "samenwerken" | "prijzen" | "vragen";
@@ -76,10 +78,15 @@ export const footerNav = [
       { label: "Voorbeelden", href: "/voorbeelden" },
       { label: "Inzichten", href: "/inzichten" },
       { label: "Over", href: "/over" },
-      { label: "Privacy", href: "/privacy" },
     ],
   },
 ];
+
+/** Onderste rij van de footer (D12). Het jaartal komt uit `new Date()`; KvK pas na akkoord van Bart. */
+export const footerLegal = {
+  privacy: { label: "Privacy", href: "/privacy" },
+  linkedin: "LinkedIn",
+};
 
 export const categoryOptions: { value: CategoryId | "anders"; label: string }[] = [
   { value: "groothandels", label: "Technische groothandel" },

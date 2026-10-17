@@ -359,6 +359,111 @@ await t("/voorbeelden: elke demo linkt naar zijn doelgroep", async () => {
   }
 });
 
+// ── Ronde 1: gedeelde basis ──────────────────────────────────────────────
+
+await t("slotblok (ClosingCta) op hoofdpagina's, niet op formulier, bedankt en privacy", async () => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  for (const r of ["/", "/prijzen", "/voorbeelden", "/samenwerken", "/voor-wie", "/over", "/groothandels"]) {
+    await page.goto(BASE + r, { waitUntil: "networkidle" });
+    const block = page.locator("[data-closing-cta]");
+    expect(await block.count() === 1, `${r}: verwacht één slotblok, kreeg ${await block.count()}`);
+    expect(await block.locator("a:has-text('Plan een gratis adviesgesprek'), a[href^='/adviesgesprek']").count() >= 1, `${r}: slotblok zonder knop`);
+    expect((await block.innerText()).includes("20 minuten · vrijblijvend"), `${r}: microregel ontbreekt in slotblok`);
+    expect(await block.getAttribute("data-story") === null, `${r}: slotblok mag geen data-story hebben`);
+  }
+  for (const r of ["/adviesgesprek", "/bedankt", "/privacy", "/campagnes/aftersales"]) {
+    await page.goto(BASE + r, { waitUntil: "networkidle" });
+    expect(await page.locator("[data-closing-cta]").count() === 0, `${r}: slotblok hoort hier niet`);
+  }
+  await page.goto(BASE + "/", { waitUntil: "networkidle" });
+  expect((await page.locator("[data-closing-cta]").innerText()).includes("Of kies je situatie"), "keuzeregel ontbreekt op home");
+  await page.goto(BASE + "/prijzen", { waitUntil: "networkidle" });
+  expect(!(await page.locator("[data-closing-cta]").innerText()).includes("Of kies je situatie"), "keuzeregel hoort alleen op home");
+  await page.goto(BASE + "/groothandels", { waitUntil: "networkidle" });
+  expect(await page.locator("[data-closing-cta] a[href*='category=groothandels']").count() >= 1, "slotblok op doelgroeppagina zonder categoriecontext");
+});
+
+await t("footer: onderste rij met ©-jaar, Privacy en LinkedIn", async () => {
+  await page.goto(BASE + "/", { waitUntil: "networkidle" });
+  const row = page.locator("footer [data-footer-legal]");
+  expect(await row.count() === 1, "onderste rij ontbreekt");
+  const txt = await row.innerText();
+  expect(txt.includes(`© ${new Date().getFullYear()} Lead Velocity`), `©-regel onjuist: ${txt}`);
+  expect(await row.locator("a[href='/privacy']").count() === 1, "Privacy-link ontbreekt in onderste rij");
+  expect(await row.locator("a[href*='linkedin.com']").count() === 1, "LinkedIn-link ontbreekt in onderste rij");
+});
+
+await t("tabs 'wat we bouwen': eerste tab zichtbaar actief zonder keuze, H1 blijft generiek", async () => {
+  await page.goto(BASE + "/", { waitUntil: "networkidle" });
+  const tabs = page.locator("[aria-label='Kies een aanvraagstroom'] button");
+  expect(await tabs.nth(0).getAttribute("data-active") === "true", "eerste tab niet actief");
+  expect(await page.locator("[aria-label='Kies een aanvraagstroom'] button[data-active='true']").count() === 1, "meer dan één actieve tab");
+  expect((await page.locator("h1").textContent()).includes("Jouw AI-partner voor het MKB"), "H1 veranderd door voorbeeldtab");
+  await tabs.nth(2).click();
+  expect(await tabs.nth(2).getAttribute("data-active") === "true" && await tabs.nth(0).getAttribute("data-active") !== "true", "actieve staat volgt klik niet");
+});
+
+await t("header: haarlijn pas na scrollen, op 1440", async () => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(BASE + "/", { waitUntil: "networkidle" });
+  const header = page.locator("header").first();
+  expect(await header.getAttribute("data-scrolled") === "false", "header meldt scroll terwijl bovenaan");
+  await page.evaluate(() => window.scrollTo(0, 400));
+  await page.waitForFunction(() => document.querySelector("header")?.getAttribute("data-scrolled") === "true");
+});
+
+const mobile = await browser.newPage({ viewport: { width: 390, height: 844 } });
+
+await t("390px: compacte headerknop 'Adviesgesprek'", async () => {
+  await mobile.goto(BASE + "/", { waitUntil: "networkidle" });
+  const btn = mobile.locator("header a", { hasText: /^Adviesgesprek$/ });
+  expect(await btn.count() === 1 && await btn.isVisible(), "compacte headerknop niet zichtbaar");
+});
+
+await t("390px: vaste onderbalk verschijnt na scrollen op / en verdwijnt bij footer", async () => {
+  await mobile.goto(BASE + "/", { waitUntil: "networkidle" });
+  const bar = mobile.locator("[data-sticky-cta]");
+  expect(await bar.count() === 1, "onderbalk ontbreekt op /");
+  expect(!(await bar.isVisible()), "onderbalk zichtbaar vóór scrollen");
+  await mobile.evaluate(() => window.scrollTo(0, 1600));
+  await mobile.waitForFunction(() => document.querySelector("[data-sticky-cta]")?.getAttribute("data-visible") === "true");
+  expect(await bar.isVisible(), "onderbalk niet zichtbaar na scrollen");
+  const link = bar.locator("a");
+  expect((await link.innerText()).includes("Plan een gratis adviesgesprek"), "knoptekst onderbalk onjuist");
+  expect((await link.getAttribute("href")).includes("source=sticky-mobile"), "onderbalk zonder source=sticky-mobile");
+  expect((await bar.innerText()).includes("20 minuten · vrijblijvend"), "microregel ontbreekt in onderbalk");
+  await mobile.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  await mobile.waitForFunction(() => document.querySelector("[data-sticky-cta]")?.getAttribute("data-visible") === "false");
+});
+
+await t("390px: geen onderbalk op /adviesgesprek en /bedankt; niet op 1440", async () => {
+  for (const r of ["/adviesgesprek", "/bedankt", "/campagnes/aftersales"]) {
+    await mobile.goto(BASE + r, { waitUntil: "networkidle" });
+    await mobile.evaluate(() => window.scrollTo(0, 1600));
+    await mobile.waitForTimeout(150);
+    expect(await mobile.locator("[data-sticky-cta]").count() === 0, `${r}: onderbalk aanwezig`);
+  }
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(BASE + "/", { waitUntil: "networkidle" });
+  await page.evaluate(() => window.scrollTo(0, 1600));
+  await page.waitForTimeout(150);
+  expect(!(await page.locator("[data-sticky-cta]").isVisible()), "onderbalk zichtbaar op desktop");
+});
+
+await t("390px: demo-tablabels lopen niet over twee regels", async () => {
+  await mobile.goto(BASE + "/", { waitUntil: "networkidle" });
+  const heights = await mobile.locator("[role=tablist]").first().locator("[role=tab]").evaluateAll((els) => els.map((e) => {
+    const lh = parseFloat(getComputedStyle(e).lineHeight) || 20;
+    const pad = parseFloat(getComputedStyle(e).paddingTop) + parseFloat(getComputedStyle(e).paddingBottom);
+    return (e.getBoundingClientRect().height - pad) / lh;
+  }));
+  expect(heights.every((h) => h < 1.6), `tablabel loopt over meerdere regels: ${heights.map((h) => h.toFixed(2)).join(",")}`);
+  const overflow = await mobile.locator("[role=tablist]").first().evaluate((e) => e.scrollWidth - e.clientWidth);
+  expect(overflow <= 1, `tablist loopt over (${overflow}px)`);
+});
+
+await mobile.close();
+
 await browser.close();
 for (const [s, n] of results) console.log(`${s}  ${n}`);
 const failed = results.filter(([s]) => s === "FAIL").length;

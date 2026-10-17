@@ -9,7 +9,7 @@ import type { CategoryId } from "@/content/types";
 import { checkHref, demoHref, parseCheckContext } from "@/lib/cta";
 import {
   SiteLayout, Seo, Section, SectionHead, Reveal, CtaLink, DemoStepper, PricingCards, Faq, Eyebrow, SegmentPicker,
-  ExposureArt, CATEGORY_TONE, Pill, NumberedTabs, MediaCard, PartnerTrack,
+  ExposureArt, CATEGORY_TONE, Pill, NumberedTabs, MediaCard, PartnerTrack, ClosingCta,
 } from "@/components/site";
 
 export default function Home() {
@@ -61,7 +61,7 @@ export default function Home() {
       </section>
 
       {/* 2 — Herkenbaar */}
-      <Section story="herkenbaar" className="pb-20 pt-16 md:pb-24 md:pt-20">
+      <Section story="herkenbaar">
         <SectionHead story="herkenbaar" align="center" title={home.recognize.h2} />
         <ul className="mt-12 grid gap-3 md:grid-cols-3">
           {situations.map((s, i) => (
@@ -76,7 +76,7 @@ export default function Home() {
       </Section>
 
       {/* 3 — Wat we bouwen */}
-      <Section story="bouwen" className="py-20 md:py-24">
+      <Section story="bouwen">
         <SectionHead story="bouwen" align="center" title={buildH2For(c?.audience)} />
         <div className="mt-12">
           <NumberedTabs value={segment} onChange={setSegment} />
@@ -87,7 +87,7 @@ export default function Home() {
       </Section>
 
       {/* 4 — Voorbeelden */}
-      <Section story="voorbeelden" className="py-20 md:py-24">
+      <Section story="voorbeelden">
         <SectionHead story="voorbeelden" align="center" title={home.showcase.h2} intro={home.showcase.intro} />
         <ul className="mt-12 grid gap-3 md:grid-cols-2">
           {demos.map((d, i) => (
@@ -111,12 +111,12 @@ export default function Home() {
       </Section>
 
       {/* 5 — Samenwerken */}
-      <Section story="samenwerken" className="py-20 md:py-24">
+      <Section story="samenwerken">
         <PartnerTrack source="home-partner" />
       </Section>
 
       {/* 6 — Prijzen, met voor wie dit werkt */}
-      <Section story="prijzen" id="pakketten" className="py-20 md:py-24">
+      <Section story="prijzen" id="pakketten">
         <SectionHead story="prijzen" align="center" title={home.pricing.h2} />
         <div className="mt-12"><PricingCards source="home-packages" /></div>
         <div className="mt-8 flex justify-center">
@@ -141,34 +141,26 @@ export default function Home() {
       </Section>
 
       {/* 7 — Vragen */}
-      <Section story="vragen" className="py-20 md:py-24">
+      <Section story="vragen">
         <SectionHead story="vragen" align="center" title={home.faqTitle} />
         <div className="mx-auto mt-12 max-w-3xl"><Faq ids={home.faqIds} /></div>
       </Section>
 
       {/* Slot */}
-      <section className="px-4 pb-6 sm:px-6">
-        <p className="mx-auto mb-6 max-w-6xl text-center text-[14px] text-lv-muted">
+      <ClosingCta source="home-bottom" category={c?.id} process={c?.processKey}>
+        <p className="mt-10 text-[14px] text-white/60">
           {home.aboutLine.text}{" "}
-          <Link to="/over" className="whitespace-nowrap font-medium text-lv-ink underline underline-offset-4">{home.aboutLine.link}</Link>
+          <Link to="/over" className="whitespace-nowrap font-medium text-white underline underline-offset-4">{home.aboutLine.link}</Link>
         </p>
-        <ExposureArt tone="dusk" className="mx-auto max-w-6xl">
-          <div className="px-6 py-20 text-center text-white sm:px-10 md:py-28">
-            <h2 className="mx-auto max-w-3xl text-balance font-display text-[clamp(2rem,4.6vw,3.6rem)] font-normal leading-[1.04] tracking-[-0.015em]">{home.closing.h2}</h2>
-            <p className="mx-auto mt-5 max-w-lg text-[17px] leading-relaxed text-white/75">{home.closing.body}</p>
-            <CtaLink to={ctx("home-bottom")} ctaId="home-bottom" variant="lime" className="mt-9">{ctaLabels.primary}</CtaLink>
-            <p className="mt-4 text-[13px] text-white/60">{ctaLabels.micro}</p>
-            <p className="mt-10 text-[14px] text-white/70">
-              {home.closing.pickLabel}{" "}
-              {categories.map((x, i) => (
-                <span key={x.id}>
-                  <Link to={`/${x.id}`} className="underline underline-offset-4 hover:text-white">{x.heroNoun}</Link>{i < categories.length - 1 ? " · " : ""}
-                </span>
-              ))}
-            </p>
-          </div>
-        </ExposureArt>
-      </section>
+        <p className="mt-3 text-[14px] text-white/70">
+          {home.closing.pickLabel}{" "}
+          {categories.map((x, i) => (
+            <span key={x.id}>
+              <Link to={`/${x.id}`} className="underline underline-offset-4 hover:text-white">{x.heroNoun}</Link>{i < categories.length - 1 ? " · " : ""}
+            </span>
+          ))}
+        </p>
+      </ClosingCta>
     </SiteLayout>
   );
 }

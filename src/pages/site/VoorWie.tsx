@@ -1,10 +1,8 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, Check, X } from "lucide-react";
-import { ctaLabels } from "@/content/site";
 import { voorWie } from "@/content/pages";
 import { categories, GENERIC_NOT_FIT } from "@/content/categories";
-import { checkHref } from "@/lib/cta";
-import { SiteLayout, Seo, Section, SectionHead, Reveal, CtaLink, Eyebrow } from "@/components/site";
+import { SiteLayout, Seo, Section, SectionHead, Reveal, Eyebrow, ClosingCta } from "@/components/site";
 
 export default function VoorWie() {
   return (
@@ -45,9 +43,10 @@ export default function VoorWie() {
         <Reveal className="max-w-2xl">
           <h2 className="font-display text-[clamp(1.6rem,3vw,2.2rem)] font-normal tracking-[-0.015em]">{voorWie.otherTitle}</h2>
           <p className="mt-3 text-[16.5px] leading-relaxed text-lv-body">{voorWie.otherBody}</p>
-          <CtaLink to={checkHref({ source: "voor-wie" })} ctaId="voor-wie-check" className="mt-7">{ctaLabels.primary}</CtaLink>
         </Reveal>
       </Section>
+
+      <ClosingCta source="voor-wie" />
     </SiteLayout>
   );
 }

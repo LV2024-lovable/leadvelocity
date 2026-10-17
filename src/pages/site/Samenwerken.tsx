@@ -1,9 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, Check } from "lucide-react";
 import { home, partnership, samenwerken } from "@/content/pages";
-import { ctaLabels } from "@/content/site";
-import { checkHref } from "@/lib/cta";
-import { SiteLayout, Seo, Section, SectionHead, CtaLink, PartnerTrack, Faq } from "@/components/site";
+import { SiteLayout, Seo, Section, SectionHead, PartnerTrack, Faq, ClosingCta } from "@/components/site";
 
 const phaseTitleCls = "font-display text-[clamp(1.6rem,3vw,2.2rem)] font-normal tracking-[-0.015em]";
 
@@ -64,8 +62,9 @@ export default function Samenwerken() {
           <SectionHead story="vragen" title={home.faqTitle} />
           <Faq ids={samenwerken.faqIds} />
         </div>
-        <CtaLink to={checkHref({ source: "samenwerken" })} ctaId="samenwerken-check" className="mt-16">{ctaLabels.primary}</CtaLink>
       </Section>
+
+      <ClosingCta source="samenwerken" />
     </SiteLayout>
   );
 }

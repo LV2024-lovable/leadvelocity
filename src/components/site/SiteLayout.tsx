@@ -2,6 +2,7 @@ import React, { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { SiteHeader } from "./SiteHeader";
 import { SiteFooter } from "./SiteFooter";
+import { StickyMobileCta } from "./StickyMobileCta";
 import { captureUtm } from "@/lib/utm";
 
 export function useScrollTopAndUtm() {
@@ -21,6 +22,7 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
       <SiteHeader />
       <main id="main" tabIndex={-1} className="focus:outline-none">{children}</main>
       <SiteFooter />
+      <StickyMobileCta />
     </div>
   );
 }

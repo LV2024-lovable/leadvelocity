@@ -23,12 +23,12 @@ export function DemoStepper({ demo, source, compact = false }: { demo: Demo; sou
         <span className="inline-flex items-center gap-1.5 rounded-full bg-lv-paper px-2.5 py-1 font-mono text-[10.5px] text-lv-muted ring-1 ring-lv-line"><span aria-hidden className="h-1.5 w-1.5 rounded-full bg-lv-lime ring-1 ring-black/10" />{DEMO_LABEL}</span>
       </div>
 
-      <div role="tablist" aria-label={`${demo.title} in drie stappen`} className="flex gap-1 border-b border-lv-line-soft px-3 pt-3">
+      <div role="tablist" aria-label={`${demo.title} in drie stappen`} className="flex gap-0.5 border-b border-lv-line-soft px-2 pt-3 sm:gap-1 sm:px-3">
         {TABS.map((t, i) => (
           <button
             key={t} id={tabId(i)} role="tab" type="button" aria-selected={step === i} aria-controls={panelId}
             onClick={() => go(i)}
-            className={cn("-mb-px rounded-t-lg border-b-2 px-3 py-2 text-[13.5px] font-medium", step === i ? "border-lv-ink text-lv-ink" : "border-transparent text-lv-muted hover:text-lv-ink")}
+            className={cn("-mb-px whitespace-nowrap rounded-t-lg border-b-2 px-2 py-2 text-[13px] font-medium sm:px-3 sm:text-[13.5px]", step === i ? "border-lv-ink text-lv-ink" : "border-transparent text-lv-muted hover:text-lv-ink")}
           >
             <span className="mr-1.5 font-mono text-[11px] text-lv-faint">{i + 1}</span>{t}
           </button>

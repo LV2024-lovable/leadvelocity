@@ -5,7 +5,7 @@ import { demos } from "@/content/demos";
 import { categoryById } from "@/content/categories";
 import { audienceLink } from "@/content/pages";
 import type { DemoId } from "@/content/types";
-import { SiteLayout, Seo, Section, SectionHead, DemoStepper, Reveal } from "@/components/site";
+import { SiteLayout, Seo, Section, SectionHead, DemoStepper, Reveal, ClosingCta } from "@/components/site";
 import { track } from "@/lib/track";
 
 export default function Voorbeelden() {
@@ -40,6 +40,8 @@ export default function Voorbeelden() {
           ))}
         </div>
       </Section>
+
+      <ClosingCta source="voorbeelden-bottom" />
     </SiteLayout>
   );
 }

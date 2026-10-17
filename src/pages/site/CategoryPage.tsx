@@ -8,7 +8,7 @@ import { solutionProcessLink } from "@/content/site";
 import { checkHref, demoHref } from "@/lib/cta";
 import {
   SiteLayout, Seo, Section, SectionHead, Reveal, CtaLink, DemoStepper, PricingCards, Faq, Eyebrow,
-  ExposureArt, CATEGORY_TONE, Pill, PartnerTrack,
+  ExposureArt, CATEGORY_TONE, Pill, PartnerTrack, ClosingCta,
 } from "@/components/site";
 
 export default function CategoryPage({ id }: { id: CategoryId }) {
@@ -103,11 +103,9 @@ export default function CategoryPage({ id }: { id: CategoryId }) {
           <SectionHead story="vragen" title={categoryFaqTitle} />
           <Faq ids={c.faqIds} />
         </div>
-        <div className="mt-16 rounded-[28px] bg-lv-ink p-10 text-center text-white">
-          <h2 className="font-display text-[clamp(1.8rem,3.6vw,2.6rem)] font-normal tracking-[-0.015em]">{home.closing.h2}</h2>
-          <CtaLink to={checkHref({ ...checkCtx, source: `category-${c.id}-bottom` })} ctaId={`category-${c.id}-bottom`} variant="lime" className="mt-8">{c.primaryCta}</CtaLink>
-        </div>
       </Section>
+
+      <ClosingCta tone={CATEGORY_TONE[c.id]} source={`category-${c.id}-bottom`} category={c.id} process={c.processKey} label={c.primaryCta} />
     </SiteLayout>
   );
 }

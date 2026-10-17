@@ -84,9 +84,25 @@ function AudienceDropdown() {
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const closeMobile = () => setOpen(false);
+
+  // Haarlijn pas na het scrollen (D5).
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   return (
-    <header className="sticky top-0 z-40 bg-lv-paper/80 backdrop-blur">
+    <header
+      data-scrolled={scrolled}
+      className={cn(
+        "sticky top-0 z-40 border-b bg-lv-paper/90 backdrop-blur-xl backdrop-saturate-150 transition-colors",
+        scrolled || open ? "border-lv-line/70" : "border-transparent",
+      )}
+    >
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3.5 sm:px-6">
         <div className="lg:flex-1"><Logo /></div>
         <nav aria-label="Hoofdnavigatie" className="hidden text-[15px] text-lv-body lg:block">
@@ -102,6 +118,9 @@ export function SiteHeader() {
         <div className="flex items-center justify-end gap-2 lg:flex-1">
           <CtaLink to={checkHref({ source: "header" })} ctaId="header" className="hidden px-4 py-2 text-[14px] sm:inline-flex" arrow={false}>
             {ctaLabels.short}
+          </CtaLink>
+          <CtaLink to={checkHref({ source: "header" })} ctaId="header-compact" className="px-3 py-1.5 text-[13.5px] sm:hidden" arrow={false}>
+            {ctaLabels.compact}
           </CtaLink>
           <button type="button" className="rounded-lg p-2 lg:hidden" aria-expanded={open} aria-controls="mobile-nav" aria-label={open ? "Menu sluiten" : "Menu openen"} onClick={() => setOpen((o) => !o)}>
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}

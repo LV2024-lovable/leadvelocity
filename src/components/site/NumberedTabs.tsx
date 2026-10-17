@@ -13,12 +13,14 @@ export function NumberedTabs({ value, onChange }: { value?: CategoryId; onChange
     <div className="grid gap-3 lg:grid-cols-[0.95fr_1.25fr]">
       <div className="flex flex-col gap-2" role="group" aria-label="Kies een aanvraagstroom">
         {categories.map((c, i) => {
-          const on = selected && c.id === active.id;
+          // Zonder keuze toont tab 01 zichtbaar actief (D6); aria-pressed en de hero-H1 volgen alleen een echte keuze.
+          const on = c.id === active.id;
           return (
             <button
               key={c.id}
               type="button"
-              aria-pressed={on}
+              aria-pressed={selected && on}
+              data-active={on}
               onClick={() => onChange(c.id)}
               className={cn("rounded-[20px] px-6 py-5 text-left transition-colors", on ? "bg-lv-ink text-white" : "bg-lv-card text-lv-ink hover:bg-lv-card-hover")}
             >

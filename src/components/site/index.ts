@@ -20,3 +20,4 @@ export * from "./SegmentPicker";
 export * from "./NumberedTabs";
 export * from "./MediaCard";
 export * from "./PartnerTrack";
+export * from "./ClosingCta";

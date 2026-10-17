@@ -1,8 +1,7 @@
 import { Check } from "lucide-react";
 import { over } from "@/content/pages";
-import { contact, ctaLabels } from "@/content/site";
-import { checkHref } from "@/lib/cta";
-import { SiteLayout, Seo, Section, SectionHead, Reveal, CtaLink, Eyebrow } from "@/components/site";
+import { contact } from "@/content/site";
+import { SiteLayout, Seo, Section, SectionHead, Reveal, Eyebrow, ClosingCta } from "@/components/site";
 
 export default function Over() {
   return (
@@ -26,8 +25,9 @@ export default function Over() {
       </Section>
       <Section>
         <p className="text-[15.5px] text-lv-body">Contact: <a className="underline underline-offset-4" href={`mailto:${contact.email}`}>{contact.email}</a> · <a className="underline underline-offset-4" href={contact.phoneHref}>{contact.phone}</a> · <a className="underline underline-offset-4" href={contact.linkedin} rel="noopener noreferrer" target="_blank">LinkedIn</a></p>
-        <CtaLink to={checkHref({ source: "over" })} ctaId="over-check" className="mt-8">{ctaLabels.primary}</CtaLink>
       </Section>
+
+      <ClosingCta source="over" />
     </SiteLayout>
   );
 }

@@ -1,7 +1,7 @@
 import { Check } from "lucide-react";
 import { prijzenPage } from "@/content/pages";
 import { analysis, managementIncludes, costMicrocopy, scopeLine, extraWork, formatEuro } from "@/content/pricing";
-import { SiteLayout, Seo, Section, SectionHead, Reveal, PricingCards, ScopeTable, Faq, Eyebrow } from "@/components/site";
+import { SiteLayout, Seo, Section, SectionHead, Reveal, PricingCards, ScopeTable, Faq, Eyebrow, ClosingCta } from "@/components/site";
 
 export default function Prijzen() {
   return (
@@ -51,6 +51,8 @@ export default function Prijzen() {
           <Faq ids={prijzenPage.faqIds} />
         </div>
       </Section>
+
+      <ClosingCta source="prijzen-bottom" />
     </SiteLayout>
   );
 }
