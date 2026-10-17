@@ -32,7 +32,7 @@ export function SampleAnalysis({ headingAs: H = "h2" }: { headingAs?: "h2" | "h3
       <H className="font-display text-[24px] font-medium tracking-[-0.015em] md:text-[28px]">{S.heading}</H>
       <p className="mt-2 max-w-2xl text-[15.5px] leading-relaxed text-lv-body">{S.intro}</p>
 
-      <article data-sample-analysis aria-label={`${S.title} — ${S.label}`} className="mt-6 overflow-hidden rounded-[24px] bg-white ring-1 ring-lv-line shadow-[0_30px_80px_-50px_rgba(0,0,0,0.35)]">
+      <article data-sample-analysis aria-label={S.ariaLabel} className="mt-6 overflow-hidden rounded-[24px] bg-white ring-1 ring-lv-line shadow-[0_30px_80px_-50px_rgba(0,0,0,0.35)]">
         <header className="flex flex-wrap items-center justify-between gap-3 border-b border-lv-line-soft bg-lv-raised px-5 py-3 md:px-7">
           <p className="font-display text-[16px] font-medium">{S.title}</p>
           <SampleAnalysisLabel />

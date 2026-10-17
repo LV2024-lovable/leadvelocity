@@ -5,9 +5,9 @@ import { cn } from "@/lib/utils";
 import { SiteLayout, Seo, Section, SectionHead, PartnerTrack, Faq, ClosingCta, SampleAnalysis, Reveal } from "@/components/site";
 
 const groupTitleCls = "font-mono text-[12px] font-normal uppercase tracking-[0.14em] text-lv-muted";
-/** Stip op de tijdlijn; lime als klein accent. */
 /** Index van de fase "Analyse en inrichting" in partnership.phases. */
 const SAMPLE_PHASE = 1;
+/** Stip op de tijdlijn; lime als klein accent. */
 const dotCls = "absolute -left-[4.5px] top-[2.6rem] h-2 w-2 rounded-full bg-lv-lime ring-1 ring-black/10";
 
 export default function Samenwerken() {

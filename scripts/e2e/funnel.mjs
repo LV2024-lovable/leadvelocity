@@ -837,7 +837,7 @@ await t("/prijzen: voorbeeld direct na het analyseblok, analysetekst volgens M7"
   await page.goto(BASE + "/prijzen", { waitUntil: "networkidle" });
   expect(await page.locator("#voorbeeldanalyse [data-sample-analysis]").count() === 1, "voorbeeld niet onder #voorbeeldanalyse");
   const body = await page.locator("main").innerText();
-  expect(body.includes("In de analyse nemen we een steekproef van jullie eigen aanvragen."), "analysetekst (M7) ontbreekt");
+  expect(body.includes("meten we op een steekproef van jullie eigen aanvragen") && body.includes("De analyse blijft van jullie, ook als je niet verder gaat."), "analysetekst (M7) ontbreekt");
   const ok = await page.evaluate(() => {
     const block = [...document.querySelectorAll("p")].find((p) => p.textContent.includes("steekproef van jullie eigen aanvragen"));
     const sample = document.querySelector("[data-sample-analysis]");

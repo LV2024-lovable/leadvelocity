@@ -178,7 +178,7 @@ export const prijzenPage = {
   notATool: "Je betaalt niet voor een losse tool, maar voor een oplossing die getest is op jullie voorbeelden en daarna door ons wordt beheerd.",
   analysisTitle: "Betaalde analyse",
   /** M7: wat de analyse concreet oplevert, op eigen gegevens. */
-  analysisBody: "In de analyse nemen we een steekproef van jullie eigen aanvragen. Je krijgt: hoeveel er binnenkwamen, hoeveel daarvan niet compleet waren en wat er ontbrak, hoeveel tijd de voorbereiding nu kost, wat we wel en niet zouden automatiseren, en een vaste prijs. Loont het niet, dan zeggen we dat, en de analyse is van jullie.",
+  analysisBody: `In de analyse brengen we één proces in kaart en meten we op een steekproef van jullie eigen aanvragen. Je krijgt een proceskaart, een nulmeting, een input- en toegangscheck, een businesscase op jullie eigen cijfers en acceptatiecriteria, met daarna een vaste prijs en scope in het voorstel. Start de inrichting binnen ${analysis.creditDays} dagen, dan verrekenen we de analyse daarmee. Blijkt automatiseren niet te lonen, dan zeggen we dat. De analyse blijft van jullie, ook als je niet verder gaat.`,
   termsTitle: "Voorwaarden",
   terms: [
     "Prijzen zijn vanaf-prijzen, exclusief btw.",

@@ -260,7 +260,22 @@ for (const { pad, s } of sampleStrings) {
   check(!/bespa(ar|art|ren|ring)|rendement|\bROI\b|terugverdien|opbrengst|winst/i.test(s), `${pad}: uitkomstwoord in voorbeeldanalyse: "${s}"`);
   check(!/€|euro/i.test(s), `${pad}: bedrag in voorbeeldanalyse: "${s}"`);
 }
-check(prijzenPage.analysisBody === "In de analyse nemen we een steekproef van jullie eigen aanvragen. Je krijgt: hoeveel er binnenkwamen, hoeveel daarvan niet compleet waren en wat er ontbrak, hoeveel tijd de voorbereiding nu kost, wat we wel en niet zouden automatiseren, en een vaste prijs. Loont het niet, dan zeggen we dat, en de analyse is van jullie.", "prijzenPage.analysisBody wijkt af van M7");
+check(prijzenPage.analysisBody === `In de analyse brengen we één proces in kaart en meten we op een steekproef van jullie eigen aanvragen. Je krijgt een proceskaart, een nulmeting, een input- en toegangscheck, een businesscase op jullie eigen cijfers en acceptatiecriteria, met daarna een vaste prijs en scope in het voorstel. Start de inrichting binnen ${analysis.creditDays} dagen, dan verrekenen we de analyse daarmee. Blijkt automatiseren niet te lonen, dan zeggen we dat. De analyse blijft van jullie, ook als je niet verder gaat.`, "prijzenPage.analysisBody wijkt af van M7 (fix-ronde)");
+// Volgorde volgt analysis.includes; geen garantie- of terugbetaaltaal (CLAUDE.md §9).
+{
+  const b = prijzenPage.analysisBody.toLowerCase();
+  const pos = analysis.includes.map((x) => b.indexOf(x.toLowerCase()));
+  check(pos.every((p) => p >= 0) && pos.every((p, i) => i === 0 || p > pos[i - 1]), `analysisBody volgt analysis.includes niet: ${pos.join(",")}`);
+  check(!/geld terug|terugbetal|gratis/i.test(prijzenPage.analysisBody), "analysisBody bevat garantie- of terugbetaaltaal");
+  check(b.includes(`binnen ${analysis.creditDays} dagen`), "analysisBody noemt de verrekentermijn niet uit pricing.ts");
+  check(prijzenPage.analysisBody.endsWith("Blijkt automatiseren niet te lonen, dan zeggen we dat. De analyse blijft van jullie, ook als je niet verder gaat."), "analysisBody eindigt niet met de afgesproken slotzin");
+}
+// Fictieve getallen intern consistent: steekproef = aanvragen per week = noemer van "niet compleet".
+{
+  const rij = (k: string) => sampleAnalysis.baseline.rows.find(([m]) => m === k)?.[1] ?? "";
+  const perWeek = rij("Offerteaanvragen per week");
+  check(rij("Omvang van de steekproef").startsWith(`${perWeek} aanvragen`) && rij("Aanvragen die niet compleet binnenkomen").endsWith(`van de ${perWeek}`), "nulmeting: fictieve getallen niet consistent");
+}
 
 if (fouten.length) { console.error(`✗ ${fouten.length} fout(en):\n- ${fouten.join("\n- ")}`); process.exit(1); }
 console.log("✓ content klopt met de handover");

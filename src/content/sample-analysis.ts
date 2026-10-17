@@ -12,6 +12,8 @@ export interface SampleAnalysis {
   heading: string;
   intro: string;
   title: string;
+  /** Toegankelijke naam van het voorbeelddocument. */
+  ariaLabel: string;
   company: string;
   scope: string;
   process: { title: string; whoLabel: string; steps: { step: string; who: string }[] };
@@ -32,6 +34,7 @@ export const sampleAnalysis: SampleAnalysis = {
   heading: "Zo ziet een analyse eruit.",
   intro: "Een voorbeeld van wat je na de analyse in handen hebt, voor een fictieve groothandel. In een echte analyse staan hier jullie eigen aanvragen en cijfers.",
   title: "Analyse offerteaanvragen",
+  ariaLabel: `Analyse offerteaanvragen — ${SAMPLE_ANALYSIS_LABEL}`,
   company: "Voorbeeldbedrijf A · technische groothandel (fictief)",
   scope: "Proces: offerteaanvragen per e-mail, van binnenkomst tot verstuurde offerte.",
   process: {
@@ -49,13 +52,13 @@ export const sampleAnalysis: SampleAnalysis = {
     title: "Nulmeting",
     columns: ["Wat we meten", "Voorbeeldwaarde (fictief)"],
     rows: [
+      ["Omvang van de steekproef", "40 aanvragen uit één week"],
       ["Offerteaanvragen per week", "40"],
       ["Aanvragen die niet compleet binnenkomen", "10 van de 40"],
       ["Gegeven dat het vaakst ontbreekt", "Gewenste leverdatum"],
       ["Gemiddelde voorbereidingstijd per aanvraag", "20 minuten"],
-      ["Omvang van de steekproef", "50 aanvragen"],
     ],
-    note: "Ronde, fictieve waarden. In een echte analyse meten we op een steekproef van jullie eigen aanvragen.",
+    note: "Afgeronde, fictieve waarden. In een echte analyse meten we op een steekproef van jullie eigen aanvragen.",
   },
   inputCheck: {
     title: "Input- en toegangscheck",
@@ -85,7 +88,7 @@ export const sampleAnalysis: SampleAnalysis = {
   },
   businesscase: {
     title: "Businesscase",
-    body: "In een echte analyse rekenen we de businesscase door op jullie eigen aantallen en tijden. In dit voorbeeld laten we hem bewust leeg.",
+    body: "In dit voorbeeld laten we hem weg, omdat de cijfers fictief zijn. In de echte analyse rekenen we hem uit op jullie eigen cijfers.",
   },
   acceptance: {
     title: "Acceptatiecriteria",
