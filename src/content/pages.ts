@@ -215,10 +215,10 @@ export const checkPage = {
   /** Linkerkolom (C1, D9). Geen reactietermijn tot Bart die vastlegt. */
   nextTitle: "Zo gaat het verder",
   nextSteps: [
-    "Je ontvangt een bevestiging per mail.",
-    "We nemen contact op om een moment te plannen, per mail of telefoon, zoals je kiest.",
+    "We lezen je aanvraag en nemen contact op via je voorkeur, mail of telefoon, om een moment te plannen.",
     "In 20 minuten bespreken we één proces: wat binnenkomt, wat jullie software al doet en of automatiseren loont.",
-    "Daarna weet je of een analyse zinvol is. Zo niet, dan zeggen we dat. Geen vervolgverplichting.",
+    "Daarna weet je of een analyse zinvol is. Zo niet, dan zeggen we dat.",
+    "Geen vervolgverplichting: je beslist zelf of je verder gaat.",
   ] as [string, string, string, string],
   founderLine: "Je spreekt de oprichter van Lead Velocity, geen verkoper.",
   phoneLabel: "Liever direct bellen?",
@@ -240,6 +240,9 @@ export const checkPage = {
     more: "Meer context geven (optioneel)",
     frequency: "Hoe vaak komt het voor?",
     software: "Huidige software",
+    /** Eigen meldingen: het gedeelde schema geeft hier alleen Engelse standaardteksten. */
+    softwareError: "Houd het kort: maximaal 300 tekens.",
+    frequencyError: "Kies een van de opties.",
   },
   submit: "Vraag het adviesgesprek aan",
   submitting: "Bezig met versturen…",

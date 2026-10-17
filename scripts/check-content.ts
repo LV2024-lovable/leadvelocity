@@ -7,7 +7,7 @@ import { join } from "node:path";
 import {
   packages, analysis, formatEuro, categories, processes, demos, campaigns, faqs,
   demoById, processById, categoryById, DEMO_CLOSING, redirects, home,
-  storyLabels, STORY_ORDER, mainNav, partnership, samenwerken,
+  storyLabels, STORY_ORDER, mainNav, partnership, samenwerken, checkPage,
 } from "../src/content";
 import * as content from "../src/content";
 
@@ -182,6 +182,11 @@ check(partnership.phases[1].we.includes(formatEuro(analysis.price)), "analysebed
 check(samenwerken.phaseSteps.flat().sort((a, b) => a - b).join(",") === "0,1,2,3,4,5", "phaseSteps moet alle 6 stappen precies één keer verdelen");
 const koppen = strings.filter(({ pad }) => /(^|\.)(h1|h2|seoTitle)$/.test(pad));
 check(!koppen.some(({ s }) => /automatiser/i.test(s)), `'automatiser' in kop/seoTitle: ${koppen.filter(({ s }) => /automatiser/i.test(s)).map((k) => k.pad).join(", ")}`);
+
+// /adviesgesprek: de edge function mailt alleen info@, niet de aanvrager — geen bevestiging beloven (review ronde 3)
+check(checkPage.nextSteps.length === 4, "checkPage.nextSteps moet 4 stappen hebben");
+check(!checkPage.nextSteps.some((s) => /bevestiging/i.test(s)), "checkPage.nextSteps belooft een bevestiging die niet wordt verstuurd");
+check(!checkPage.nextSteps.some((s) => /werkdag|binnen \d/i.test(s)), "checkPage.nextSteps noemt een reactietermijn");
 
 if (fouten.length) { console.error(`✗ ${fouten.length} fout(en):\n- ${fouten.join("\n- ")}`); process.exit(1); }
 console.log("✓ content klopt met de handover");

@@ -561,7 +561,7 @@ await t("formulier: contactvoorkeur als segmentpillen, echte radio's met zichtba
   await page.goto(BASE + "/adviesgesprek?category=groothandels&process=offerte-intake", { waitUntil: "networkidle" });
   const radios = page.locator("input[type=radio][name=contact_preference]");
   expect(await radios.count() === 2, "verwacht 2 radio-inputs");
-  expect(await radios.first().evaluate((e) => getComputedStyle(e).accentColor !== "auto" || getComputedStyle(e).opacity === "0"), "native radio-stip nog zichtbaar");
+  expect(await radios.evaluateAll((els) => els.every((e) => getComputedStyle(e).opacity === "0" && e.nextElementSibling?.tagName === "SPAN")), "native radio-stip nog zichtbaar of pil ontbreekt");
   await page.locator("#work").focus();
   await page.keyboard.press("Tab");
   const focused = await page.evaluate(() => document.activeElement?.getAttribute("type"));
@@ -587,6 +587,34 @@ await t("formulier: verborgen categorie en proces worden toch meegestuurd (gestu
   await page.unroute("**/functions/v1/werkstroomcheck");
 });
 
+await t("formulier: fout in ingeklapte extra context opent <details> en is zichtbaar", async () => {
+  await page.goto(BASE + "/adviesgesprek?category=groothandels&process=offerte-intake", { waitUntil: "networkidle" });
+  await page.fill("#name", "Test Persoon"); await page.fill("#company", "Testbedrijf"); await page.fill("#email", "t@testbedrijf.nl"); await page.fill("#work", "Offertes overtypen");
+  await page.locator("form summary").click();
+  await page.fill("#software", "x".repeat(301));
+  await page.locator("form summary").click();
+  expect(!(await page.locator("form details").evaluate((d) => d.open)), "details had dicht moeten zijn voor de test");
+  await page.click("button[type=submit]");
+  await page.waitForSelector("#software-err", { state: "visible", timeout: 3000 });
+  expect(await page.locator("form details").evaluate((d) => d.open), "details opent niet bij een fout");
+  expect(await page.locator("#software").getAttribute("aria-invalid") === "true", "software niet als ongeldig gemarkeerd");
+  expect(new URL(page.url()).pathname === "/adviesgesprek", "navigeerde toch weg");
+});
+
+await t("formulier: telefoon wordt gewist als de voorkeur terug naar e-mail gaat", async () => {
+  let body = null;
+  await page.route("**/functions/v1/werkstroomcheck", async (r) => { body = r.request().postDataJSON(); await r.fulfill({ status: 200, contentType: "application/json", body: '{"ok":true}' }); });
+  await page.goto(BASE + "/adviesgesprek?category=groothandels&process=offerte-intake", { waitUntil: "networkidle" });
+  await page.fill("#name", "Test Persoon"); await page.fill("#company", "Testbedrijf"); await page.fill("#email", "t@testbedrijf.nl"); await page.fill("#work", "Offertes overtypen");
+  await page.check("input[value=bel]");
+  await page.fill("#phone", "9".repeat(60));
+  await page.check("input[value=email]");
+  await page.click("button[type=submit]");
+  await page.waitForURL("**/bedankt", { timeout: 5000 });
+  expect(!body?.phone, `oude telefoonwaarde toch verstuurd: ${body?.phone}`);
+  await page.unroute("**/functions/v1/werkstroomcheck");
+});
+
 await t("/adviesgesprek: vervolgstappen, oprichterregel, telefoon en geruststelling onder de knop", async () => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(BASE + "/adviesgesprek", { waitUntil: "networkidle" });
@@ -596,7 +624,7 @@ await t("/adviesgesprek: vervolgstappen, oprichterregel, telefoon en geruststell
   expect(await page.locator("main h2", { hasText: "Zo gaat het verder" }).count() === 1, "kop 'Zo gaat het verder' ontbreekt");
   expect(txt.includes("Je spreekt de oprichter van Lead Velocity, geen verkoper."), "oprichterregel ontbreekt");
   expect(await page.locator("main a[href='tel:+31625471528']").count() >= 1, "telefoonnummer ontbreekt");
-  for (const bad of ["werkdag", "Bart", "binnen 24"]) expect(!txt.includes(bad), `'${bad}' hoort niet op /adviesgesprek`);
+  for (const bad of ["werkdag", "Bart", "binnen 24", "bevestiging"]) expect(!txt.includes(bad), `'${bad}' hoort niet op /adviesgesprek`);
   const after = await page.locator("button[type=submit] + p, button[type=submit] ~ p").first().innerText();
   expect(after.includes("Geen vervolgverplichting. Je zit nergens aan vast tot je een voorstel tekent."), "geruststelling onder verzendknop ontbreekt");
   expect(await page.locator("[data-next-steps]").evaluate((e) => getComputedStyle(e.closest("[data-aside]")).position) === "sticky", "linkerkolom niet sticky op desktop");

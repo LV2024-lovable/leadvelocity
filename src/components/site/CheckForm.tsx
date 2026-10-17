@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -24,7 +24,7 @@ export function CheckForm({ ctx }: { ctx: CheckContext }) {
   const started = useRef(false);
   const [status, setStatus] = useState<"idle" | "submitting" | "error">("idle");
 
-  const { register, handleSubmit, watch, formState: { errors } } = useForm<Values>({
+  const { register, handleSubmit, watch, setValue, clearErrors, formState: { errors } } = useForm<Values>({
     resolver: zodResolver(schema),
     defaultValues: {
       request_id: requestId,
@@ -35,6 +35,18 @@ export function CheckForm({ ctx }: { ctx: CheckContext }) {
     },
   });
   const pref = watch("contact_preference");
+  const moreRef = useRef<HTMLDetailsElement>(null);
+
+  // Telefoon is alleen zichtbaar bij "Bel mij": wis een oude waarde, zodat die niet onzichtbaar kan blokkeren of meegaan.
+  useEffect(() => {
+    if (pref !== "bel") { setValue("phone", ""); clearErrors("phone"); }
+  }, [pref, setValue, clearErrors]);
+
+  // Een fout in de ingeklapte extra context mag niet onzichtbaar blijven: open dan de <details>.
+  const moreError = !!errors.software || !!errors.frequency;
+  useEffect(() => {
+    if (moreError && moreRef.current) moreRef.current.open = true;
+  }, [moreError, errors]);
 
   const onFirstInput = () => {
     if (!started.current) { started.current = true; track("form_start", { category: ctx.category, process: ctx.process, campaign_id: ctx.campaign, package_id: ctx.package }); }
@@ -76,16 +88,17 @@ export function CheckForm({ ctx }: { ctx: CheckContext }) {
     </div>
   );
   /** Keuzelijst met eigen chevron (D9). */
-  const select = (id: "category" | "process" | "frequency", title: string, options: readonly { value: string; label: string }[], opts?: { setValueAs: (x: string) => string | undefined }) => (
+  const select = (id: "category" | "process" | "frequency", title: string, options: readonly { value: string; label: string }[], opts?: { setValueAs: (x: string) => string | undefined }, error?: string) => (
     <div data-field>
       <label htmlFor={id} className={label}>{title} {optional}</label>
       <div className="relative">
-        <select id={id} className={cn(field, "appearance-none pr-10")} {...register(id, opts)}>
+        <select id={id} className={cn(field, "appearance-none pr-10", error && "border-red-600")} aria-invalid={!!error} aria-describedby={error ? `${id}-err` : undefined} {...register(id, opts)}>
           <option value="">{f.choose}</option>
           {options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
         </select>
         <ChevronDown aria-hidden className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-lv-muted" />
       </div>
+      {error && <p id={`${id}-err`} className="mt-1 text-[13px] text-red-700">{error}</p>}
     </div>
   );
   // Categorie en proces uit de link: verborgen, maar wel meegestuurd (C3).
@@ -146,16 +159,17 @@ export function CheckForm({ ctx }: { ctx: CheckContext }) {
         </div>
       )}
 
-      <details className="group rounded-xl border border-lv-line bg-lv-surface/60">
+      <details ref={moreRef} className="group rounded-xl border border-lv-line bg-lv-surface/60">
         <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-xl px-4 py-3 text-[14.5px] font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lv-ink [&::-webkit-details-marker]:hidden">
           {f.more}
           <ChevronDown aria-hidden className="h-4 w-4 text-lv-muted transition-transform group-open:rotate-180" />
         </summary>
         <div className="grid gap-5 px-4 pb-4 pt-1 sm:grid-cols-2">
-          {select("frequency", f.frequency, frequencyOptions, { setValueAs: (x) => x || undefined })}
+          {select("frequency", f.frequency, frequencyOptions, { setValueAs: (x) => x || undefined }, errors.frequency ? f.frequencyError : undefined)}
           <div data-field>
             <label htmlFor="software" className={label}>{f.software} {optional}</label>
-            <input id="software" className={field} {...register("software")} />
+            <input id="software" className={cn(field, errors.software && "border-red-600")} aria-invalid={!!errors.software} aria-describedby={errors.software ? "software-err" : undefined} {...register("software")} />
+            {errors.software && <p id="software-err" className="mt-1 text-[13px] text-red-700">{f.softwareError}</p>}
           </div>
         </div>
       </details>
