@@ -64,7 +64,7 @@ Een verwijzing als "D3" betekent item 3 uit de design-audit. Lees per ronde alle
 
 ---
 
-### Ronde 1 — Gedeelde basis
+### Task 1: Ronde 1 — Gedeelde basis
 
 **Items:** D3, D5, D7 (+ D12 aboutLine in het slotblok), D12 (footer en DemoStepper-tablabel), D6, C2
 
@@ -97,7 +97,7 @@ Een verwijzing als "D3" betekent item 3 uit de design-audit. Lees per ronde alle
   - De footer heeft ©.
   - Het eerste tabblad heeft `aria-pressed` of een active-state attribuut. Kies `data-active`.
 
-### Ronde 2 — Hero's en paginalayout
+### Task 2: Ronde 2 — Hero's en paginalayout
 
 **Items:** D1, D2, D4 (a, b, c en d), D8, D10, D11
 
@@ -129,7 +129,7 @@ Een verwijzing als "D3" betekent item 3 uit de design-audit. Lees per ronde alle
   - Op `/voorbeelden` staan 4 springlinks.
   - Bestaande volgordetests blijven groen.
 
-### Ronde 3 — Laatste meter: formulier en bedankpagina
+### Task 3: Ronde 3 — Laatste meter: formulier en bedankpagina
 
 **Items:** C1, C3, C4, C7, C10, C12, D9
 
@@ -161,7 +161,7 @@ Een verwijzing als "D3" betekent item 3 uit de design-audit. Lees per ronde alle
   - Bij `?category=` zijn de categorie- en procesvelden verborgen en worden ze toch verstuurd. Controleer dat in de gestubde request body.
   - `/bedankt` toont het voorbereidingsblok.
 
-### Ronde 4 — Boodschap en marktfit
+### Task 4: Ronde 4 — Boodschap en marktfit
 
 **Items:** M2, M3, M4, M5 (zonder importeurs), M6, C9, M10, M11, M12, M9, en M1/C6 alleen via eyebrow en sub
 
@@ -195,7 +195,7 @@ Een verwijzing als "D3" betekent item 3 uit de design-audit. Lees per ronde alle
 - **Checks:** `check-content` krijgt checks voor de nieuwe FAQ-ids en voor het eerstejaarsbedrag, dat uit `pricing.ts` moet komen.
 - **Tests:** homepagetests op de "Waarom niet gewoon"-sectie en op de 4 nieuwe FAQ-vragen.
 
-### Ronde 5 — Voorbeeldanalyse als tastbaar bewijs
+### Task 5: Ronde 5 — Voorbeeldanalyse als tastbaar bewijs
 
 **Items:** C8, M7
 
