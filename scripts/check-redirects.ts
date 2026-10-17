@@ -1,6 +1,6 @@
 // Run: npx tsx scripts/check-redirects.ts
 import { readFileSync } from "node:fs";
-import { redirects, indexableRoutes, processes } from "../src/content";
+import { redirects, indexableRoutes, archivedRoutes, processes } from "../src/content";
 
 const app = readFileSync("src/App.tsx", "utf8");
 const routePaths = new Set([...app.matchAll(/path="([^"]+)"/g)].map((m) => m[1]));
@@ -28,6 +28,11 @@ const sitemap = readFileSync("public/sitemap.xml", "utf8");
 const sitemapPaths = new Set([...sitemap.matchAll(/<loc>https?:\/\/[^/<]+([^<]*)<\/loc>/g)].map((m) => m[1] || "/"));
 for (const p of indexableRoutes) if (!sitemapPaths.has(p)) fouten.push(`sitemap.xml mist ${p} (draai npx tsx scripts/generate-sitemap.ts)`);
 for (const p of sitemapPaths) if (!indexableRoutes.includes(p)) fouten.push(`sitemap.xml bevat ${p}, maar dat is geen indexeerbare route`);
+// gearchiveerde pagina's (noindex) blijven bereikbaar, maar staan niet in de sitemap
+for (const p of archivedRoutes) {
+  if (!routePaths.has(p)) fouten.push(`gearchiveerde route ${p} bestaat niet in App.tsx`);
+  if (sitemapPaths.has(p)) fouten.push(`sitemap.xml bevat gearchiveerde route ${p}`);
+}
 if (sitemapPaths.has("/werkwijze")) fouten.push("sitemap.xml mag /werkwijze niet bevatten");
 
 if (fouten.length) { console.error(`✗ ${fouten.length}:\n- ${fouten.join("\n- ")}`); process.exit(1); }

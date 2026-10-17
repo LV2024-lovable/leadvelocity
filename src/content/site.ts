@@ -126,6 +126,14 @@ export const indexableRoutes = [
   "/inzichten",
   "/inzichten/ai-in-nederlandse-technische-groothandel-2026",
   "/inzichten/ai-pricing-voor-groothandel",
+];
+
+/**
+ * Archief (M9): content van vóór de positionering van 2026-10-09 (transport, maakindustrie, CSRD, OEE,
+ * vrachtwagenheffing) plus de whitepapers en promptpacks. Blijft bereikbaar, maar `noindex` en niet in de
+ * sitemap tot de claim-audit van fase 2. `Seo` zet de robots-tag op basis van deze lijst.
+ */
+export const archivedRoutes = [
   "/inzichten/ai-voor-nederlandse-maakindustrie-oee",
   "/inzichten/predictive-maintenance-machinebouw",
   "/inzichten/vrachtwagenheffing-2026-ai-compensatie",
