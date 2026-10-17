@@ -22,3 +22,4 @@ export * from "./MediaCard";
 export * from "./PartnerTrack";
 export * from "./ClosingCta";
 export * from "./SituationList";
+export * from "./SampleAnalysis";

@@ -563,7 +563,7 @@ await t("/voorbeelden: springbalk met 4 doelgroepen, elke demo in een eigen tint
 await t("/prijzen: lijsten in de tabel, badge op één regel, costMicrocopy één keer", async () => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(BASE + "/prijzen", { waitUntil: "networkidle" });
-  const table = page.locator("table");
+  const table = page.locator("table:not([data-sample-table])"); // pakkettabel, niet de voorbeeldanalyse (ronde 5)
   expect(await table.isVisible(), "tabel niet zichtbaar op desktop");
   expect(await table.locator("td ul li").count() >= 16, "'Wat erin zit' en 'Niet inbegrepen' zijn geen lijsten");
   expect(!(await table.innerText()).includes(" · "), "tabel bevat nog ·-opsommingen");
@@ -784,12 +784,102 @@ await t("390px: bovenkant van het home-beeld net boven de vouw", async () => {
 
 await t("390px: /prijzen toont kaarten in plaats van de tabel", async () => {
   await mobile.goto(BASE + "/prijzen", { waitUntil: "networkidle" });
-  expect(!(await mobile.locator("table").isVisible()), "tabel zichtbaar op mobiel");
+  // De voorbeeldanalyse (ronde 5) heeft een eigen tabel; deze test gaat over de pakkettabel.
+  expect(!(await mobile.locator("table:not([data-sample-table])").isVisible()), "tabel zichtbaar op mobiel");
   const cards = mobile.locator("[data-scope-card]");
   expect(await cards.count() === 4, `verwacht 4 pakketkaarten, kreeg ${await cards.count()}`);
   expect(await cards.first().isVisible(), "pakketkaarten niet zichtbaar");
   const clipped = await mobile.locator("[data-scope-card] span.rounded-full").evaluateAll((els) => els.some((e) => e.scrollWidth > e.clientWidth + 1 || e.getBoundingClientRect().height > 28));
   expect(!clipped, "badge breekt af of loopt over");
+});
+
+// ── Ronde 5: voorbeeldanalyse als tastbaar bewijs (C8, M7) ───────────────
+
+const SAMPLE_LABEL = "Voorbeeld van een analyse · fictieve gegevens";
+const OUTCOME = /bespaar|bespaart|besparing|rendement|\bROI\b|terugverdien/i;
+
+for (const [name, pg, w] of [["1440", page, 1440], ["390", mobile, 390]]) {
+  await t(`${name}px: voorbeeldanalyse op /prijzen en /samenwerken met zichtbaar label 'fictieve gegevens'`, async () => {
+    if (w === 1440) await pg.setViewportSize({ width: 1440, height: 900 });
+    for (const r of ["/prijzen", "/samenwerken"]) {
+      await pg.goto(BASE + r, { waitUntil: "networkidle" });
+      const sample = pg.locator("[data-sample-analysis]");
+      expect(await sample.count() === 1, `${r}: verwacht één voorbeeldanalyse, kreeg ${await sample.count()}`);
+      const label = sample.locator("[data-sample-label]");
+      await label.scrollIntoViewIfNeeded();
+      expect(await label.isVisible(), `${r}: label niet zichtbaar`);
+      expect((await label.innerText()).trim() === SAMPLE_LABEL, `${r}: labeltekst "${await label.innerText()}"`);
+      const box = await label.boundingBox();
+      expect(box && box.x >= 0 && box.x + box.width <= w + 1, `${r}: label valt buiten beeld`);
+      const head = await sample.locator("[data-sample-table] thead").textContent(); // textContent: koppen staan in uppercase
+      expect(head.includes("Wat we meten") && head.includes("Voorbeeldwaarde (fictief)"), `${r}: kolomkoppen nulmeting onjuist: ${head}`);
+      expect(await sample.locator("[data-sample-process] li").count() === 5, `${r}: proceskaart heeft geen 5 stappen`);
+      expect(!OUTCOME.test(await sample.innerText()), `${r}: uitkomstclaim in voorbeeld`);
+    }
+  });
+}
+
+await t("/samenwerken: voorbeeld staat onder de fase Analyse en inrichting, vóór Beheer", async () => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(BASE + "/samenwerken", { waitUntil: "networkidle" });
+  const order = await page.evaluate(() => {
+    const sample = document.querySelector("[data-sample-analysis]");
+    const steps = [...document.querySelectorAll("[data-step] h3")];
+    const acceptatie = steps.find((h) => h.textContent.trim() === "Acceptatie");
+    const beheer = steps.find((h) => h.textContent.trim() === "Beheer");
+    const follows = (a, b) => !!(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
+    return { afterAcceptatie: follows(acceptatie, sample), beforeBeheer: follows(sample, beheer) };
+  });
+  expect(order.afterAcceptatie && order.beforeBeheer, `volgorde onjuist: ${JSON.stringify(order)}`);
+});
+
+await t("/prijzen: voorbeeld direct na het analyseblok, analysetekst volgens M7", async () => {
+  await page.goto(BASE + "/prijzen", { waitUntil: "networkidle" });
+  expect(await page.locator("#voorbeeldanalyse [data-sample-analysis]").count() === 1, "voorbeeld niet onder #voorbeeldanalyse");
+  const body = await page.locator("main").innerText();
+  expect(body.includes("In de analyse nemen we een steekproef van jullie eigen aanvragen."), "analysetekst (M7) ontbreekt");
+  const ok = await page.evaluate(() => {
+    const block = [...document.querySelectorAll("p")].find((p) => p.textContent.includes("steekproef van jullie eigen aanvragen"));
+    const sample = document.querySelector("[data-sample-analysis]");
+    return block && block.closest("section") === sample.closest("section");
+  });
+  expect(ok, "voorbeeld staat niet in dezelfde sectie als het analyseblok");
+  // desktop: alles zichtbaar, geen uitklapknop
+  expect(!(await page.locator("[data-sample-toggle]").isVisible()), "uitklapknop zichtbaar op desktop");
+  expect(await page.locator("[data-sample-section='acceptance']").isVisible(), "acceptatiecriteria niet zichtbaar op desktop");
+});
+
+await t("390px: voorbeeld ingeklapt met zichtbaar label, uitklappen toont de rest", async () => {
+  await mobile.goto(BASE + "/prijzen", { waitUntil: "networkidle" });
+  const sample = mobile.locator("[data-sample-analysis]");
+  const toggle = sample.locator("[data-sample-toggle]");
+  await toggle.scrollIntoViewIfNeeded();
+  expect(await toggle.isVisible(), "uitklapknop ontbreekt op mobiel");
+  expect(await toggle.getAttribute("aria-expanded") === "false", "standaard niet ingeklapt");
+  expect(!(await sample.locator("[data-sample-section='acceptance']").isVisible()), "acceptatiecriteria zichtbaar terwijl ingeklapt");
+  expect(await sample.locator("[data-sample-label]").isVisible(), "label niet zichtbaar terwijl ingeklapt");
+  await toggle.click();
+  expect(await toggle.getAttribute("aria-expanded") === "true", "aria-expanded volgt klik niet");
+  expect(await sample.locator("[data-sample-section='acceptance']").isVisible(), "acceptatiecriteria niet zichtbaar na uitklappen");
+  expect(await sample.locator("[data-sample-label]").isVisible(), "label niet zichtbaar na uitklappen");
+});
+
+await t("/adviesgesprek: compacte link naar de voorbeeldanalyse, geen volledig document", async () => {
+  for (const pg of [page, mobile]) {
+    await pg.goto(BASE + "/adviesgesprek", { waitUntil: "networkidle" });
+    expect(await pg.locator("[data-sample-analysis]").count() === 0, "volledig voorbeeld hoort niet op /adviesgesprek");
+    const link = pg.locator("[data-sample-teaser] a");
+    expect(await link.count() === 1, "teaserlink ontbreekt");
+    expect(await link.getAttribute("href") === "/prijzen#voorbeeldanalyse", `href ${await link.getAttribute("href")}`);
+    expect((await pg.locator("[data-sample-teaser]").innerText()).includes("fictieve gegevens"), "teaser noemt geen fictieve gegevens");
+    expect(await link.isVisible(), "teaserlink niet zichtbaar");
+  }
+  await page.locator("[data-sample-teaser] a").click();
+  await page.waitForURL((u) => u.pathname === "/prijzen");
+  await page.waitForFunction(() => {
+    const r = document.querySelector("#voorbeeldanalyse")?.getBoundingClientRect();
+    return r && r.top < window.innerHeight && r.bottom > 0;
+  });
 });
 
 await mobile.close();

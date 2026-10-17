@@ -9,6 +9,7 @@ import {
   demoById, processById, categoryById, DEMO_CLOSING, redirects, home,
   storyLabels, STORY_ORDER, mainNav, partnership, samenwerken, checkPage,
   prijzenPage, firstYearFrom, firstYearLine, indexableRoutes, archivedRoutes,
+  sampleAnalysis, SAMPLE_ANALYSIS_LABEL,
 } from "../src/content";
 import * as content from "../src/content";
 
@@ -236,6 +237,30 @@ check(!processById("commerciele-voorbereiding")!.categoryIds.includes("maatwerk-
 const maatwerk = categoryById("maatwerk-montage")!;
 check(maatwerk.solutions.length === 4 && maatwerk.solutions[3].title === "Offerte na inmeting opvolgen", "maatwerk: 4e oplossing moet 'Offerte na inmeting opvolgen' zijn");
 check(!maatwerk.solutions.some((s) => s.processId === "commerciele-voorbereiding"), "maatwerk: geen oplossing uit commerciële voorbereiding");
+
+// --- Ronde 5: voorbeeldanalyse als tastbaar bewijs (C8, M7) ---
+check(SAMPLE_ANALYSIS_LABEL === "Voorbeeld van een analyse · fictieve gegevens", `label voorbeeldanalyse onjuist: "${SAMPLE_ANALYSIS_LABEL}"`);
+check(sampleAnalysis.label === SAMPLE_ANALYSIS_LABEL, "sampleAnalysis.label moet SAMPLE_ANALYSIS_LABEL zijn");
+check(/fictieve gegevens/.test(sampleAnalysis.teaser.link), "teaserlink noemt geen fictieve gegevens");
+check(/Voorbeeldbedrijf A/.test(sampleAnalysis.company) && /fictief/i.test(sampleAnalysis.company), "voorbeeld moet het fictieve Voorbeeldbedrijf A uit de demo's gebruiken en als fictief markeren");
+check(sampleAnalysis.process.steps.length === 5 && sampleAnalysis.process.steps.every((s) => s.step && s.who), "proceskaart: precies 5 stappen met wie wat doet");
+check(sampleAnalysis.baseline.columns.join("|") === "Wat we meten|Voorbeeldwaarde (fictief)", "nulmeting: kolommen moeten 'Wat we meten' en 'Voorbeeldwaarde (fictief)' zijn");
+check(sampleAnalysis.baseline.rows.length >= 3, "nulmeting: minstens 3 metingen");
+check(sampleAnalysis.automate.yes.items.length >= 2 && sampleAnalysis.automate.no.items.length >= 2, "wel/niet automatiseren onvolledig");
+check(sampleAnalysis.acceptance.items.length >= 2, "acceptatiecriteria onvolledig");
+check(/vaste prijs/i.test(sampleAnalysis.priceLine) && /voorstel/i.test(sampleAnalysis.priceLine), "regel 'vaste prijs volgt in het voorstel' ontbreekt");
+check(/eigen/i.test(sampleAnalysis.businesscase.body), "businesscase moet zeggen dat hij op eigen cijfers wordt berekend");
+// Elk onderdeel van analysis.includes komt als sectie terug (één bron voor wat de analyse oplevert).
+const sampleTitels = [sampleAnalysis.process.title, sampleAnalysis.baseline.title, sampleAnalysis.inputCheck.title, sampleAnalysis.businesscase.title, sampleAnalysis.acceptance.title];
+check(sampleTitels.join("|") === analysis.includes.join("|"), `secties voorbeeldanalyse wijken af van analysis.includes: ${sampleTitels.join("|")}`);
+// Geen uitkomstclaims en geen bedragen in het voorbeeld: alleen meetkolommen.
+const sampleStrings = strings.filter(({ pad }) => pad.startsWith("sampleAnalysis") || pad === "SAMPLE_ANALYSIS_LABEL");
+check(sampleStrings.length > 20, `voorbeeldanalyse niet gevonden in content-walk (${sampleStrings.length} strings)`);
+for (const { pad, s } of sampleStrings) {
+  check(!/bespa(ar|art|ren|ring)|rendement|\bROI\b|terugverdien|opbrengst|winst/i.test(s), `${pad}: uitkomstwoord in voorbeeldanalyse: "${s}"`);
+  check(!/€|euro/i.test(s), `${pad}: bedrag in voorbeeldanalyse: "${s}"`);
+}
+check(prijzenPage.analysisBody === "In de analyse nemen we een steekproef van jullie eigen aanvragen. Je krijgt: hoeveel er binnenkwamen, hoeveel daarvan niet compleet waren en wat er ontbrak, hoeveel tijd de voorbereiding nu kost, wat we wel en niet zouden automatiseren, en een vaste prijs. Loont het niet, dan zeggen we dat, en de analyse is van jullie.", "prijzenPage.analysisBody wijkt af van M7");
 
 if (fouten.length) { console.error(`✗ ${fouten.length} fout(en):\n- ${fouten.join("\n- ")}`); process.exit(1); }
 console.log("✓ content klopt met de handover");

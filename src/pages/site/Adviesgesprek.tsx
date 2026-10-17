@@ -1,7 +1,8 @@
-import { useLocation } from "react-router-dom";
-import { Phone } from "lucide-react";
+import { Link, useLocation } from "react-router-dom";
+import { ArrowRight, Phone } from "lucide-react";
 import { checkPage } from "@/content/pages";
 import { contact } from "@/content/site";
+import { sampleAnalysis } from "@/content/sample-analysis";
 import { parseCheckContext } from "@/lib/cta";
 import { SiteLayout, Seo, Section, SectionHead, CheckForm } from "@/components/site";
 
@@ -30,6 +31,13 @@ export default function Adviesgesprek() {
                 <a href={contact.phoneHref} className="inline-flex items-center gap-1.5 font-medium text-lv-ink underline underline-offset-4">
                   <Phone aria-hidden className="h-3.5 w-3.5" />{contact.phone}
                 </a>
+              </p>
+              {/* C8: compacte verwijzing naar de voorbeeldanalyse, geen volledig document. */}
+              <p data-sample-teaser className="mt-4 text-[14px] text-lv-body md:mt-5">
+                <span className="font-medium text-lv-ink">{sampleAnalysis.teaser.title}.</span>{" "}
+                <Link to={sampleAnalysis.teaser.href} className="inline-flex items-center gap-1 underline underline-offset-4 hover:text-lv-ink">
+                  {sampleAnalysis.teaser.link}<ArrowRight aria-hidden className="h-3.5 w-3.5" />
+                </Link>
               </p>
             </div>
             {contact.calendarUrl && (

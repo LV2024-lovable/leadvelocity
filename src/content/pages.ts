@@ -177,7 +177,8 @@ export const prijzenPage = {
   /** M10: waarom wij niet de goedkoopste losse tool zijn. */
   notATool: "Je betaalt niet voor een losse tool, maar voor een oplossing die getest is op jullie voorbeelden en daarna door ons wordt beheerd.",
   analysisTitle: "Betaalde analyse",
-  analysisBody: "Als het adviesgesprek voldoende aanleiding geeft, volgt een analyse. Die wordt verrekend bij een implementatie binnen de verrekentermijn.",
+  /** M7: wat de analyse concreet oplevert, op eigen gegevens. */
+  analysisBody: "In de analyse nemen we een steekproef van jullie eigen aanvragen. Je krijgt: hoeveel er binnenkwamen, hoeveel daarvan niet compleet waren en wat er ontbrak, hoeveel tijd de voorbereiding nu kost, wat we wel en niet zouden automatiseren, en een vaste prijs. Loont het niet, dan zeggen we dat, en de analyse is van jullie.",
   termsTitle: "Voorwaarden",
   terms: [
     "Prijzen zijn vanaf-prijzen, exclusief btw.",

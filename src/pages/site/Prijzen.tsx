@@ -1,7 +1,7 @@
 import { Check } from "lucide-react";
 import { prijzenPage } from "@/content/pages";
 import { analysis, managementIncludes, scopeLine, extraWork, formatEuro } from "@/content/pricing";
-import { SiteLayout, Seo, Section, SectionHead, Reveal, PricingCards, ScopeTable, Faq, Eyebrow, ClosingCta } from "@/components/site";
+import { SiteLayout, Seo, Section, SectionHead, Reveal, PricingCards, ScopeTable, Faq, Eyebrow, ClosingCta, SampleAnalysis } from "@/components/site";
 
 export default function Prijzen() {
   return (
@@ -38,6 +38,8 @@ export default function Prijzen() {
           </div>
           <ul className="space-y-1.5 text-[14.5px] text-white/85">{analysis.includes.map((x) => <li key={x} className="flex gap-2"><Check aria-hidden className="mt-0.5 h-4 w-4 shrink-0 text-lv-lime" />{x}</li>)}</ul>
         </div></Reveal>
+        {/* Voorbeeldanalyse (C8, M7) direct bij het analyseblok; doel van de link op /adviesgesprek. */}
+        <Reveal><div id="voorbeeldanalyse" className="mt-14 scroll-mt-24 md:mt-20"><SampleAnalysis /></div></Reveal>
       </Section>
 
       <Section tone="raised">
