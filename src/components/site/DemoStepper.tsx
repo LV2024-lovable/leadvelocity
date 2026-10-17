@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import { AlertCircle, CheckCircle2, FileText, Mail } from "lucide-react";
 import type { Demo } from "@/content/types";
 import { DEMO_LABEL, DEMO_CLOSING } from "@/content/demos";
@@ -13,11 +13,13 @@ const NEXT_LABELS = ["Bekijk de voorbereiding", "Bekijk de volgende stap"] as co
 export function DemoStepper({ demo, source, compact = false }: { demo: Demo; source: string; compact?: boolean }) {
   const [step, setStep] = useState(0);
   const go = (i: number) => { setStep(i); track("demo_step", { demo_id: demo.id, step: i + 1 }); };
-  const tabId = (i: number) => `${demo.id}-tab-${i}`;
-  const panelId = `${demo.id}-panel`;
+  // useId: dezelfde demo kan twee keer op een pagina staan (doelgroep-hero en demosectie).
+  const uid = useId();
+  const tabId = (i: number) => `${uid}-${demo.id}-tab-${i}`;
+  const panelId = `${uid}-${demo.id}-panel`;
 
   return (
-    <div className="overflow-hidden rounded-[24px] bg-white shadow-[0_30px_80px_-40px_rgba(0,0,0,0.45)]">
+    <div data-demo-stepper={demo.id} className="overflow-hidden rounded-[24px] bg-white shadow-[0_30px_80px_-40px_rgba(0,0,0,0.45)]">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-lv-line-soft bg-lv-raised px-5 py-3">
         <p className="font-display text-[15px] font-medium">{demo.title}</p>
         <span className="inline-flex items-center gap-1.5 rounded-full bg-lv-paper px-2.5 py-1 font-mono text-[10.5px] text-lv-muted ring-1 ring-lv-line"><span aria-hidden className="h-1.5 w-1.5 rounded-full bg-lv-lime ring-1 ring-black/10" />{DEMO_LABEL}</span>

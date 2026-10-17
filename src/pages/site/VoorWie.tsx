@@ -29,7 +29,7 @@ export default function VoorWie() {
       </Section>
       <Section tone="raised">
         <div className="grid gap-4 md:grid-cols-2">
-          <div className="rounded-[24px] bg-lv-card p-8">
+          <div className="rounded-[24px] bg-white p-8 ring-1 ring-lv-line">
             <Eyebrow>{voorWie.fitTitle}</Eyebrow>
             <ul className="space-y-3 text-[15.5px]">{voorWie.fit.map((x) => <li key={x} className="flex gap-3"><Check aria-hidden className="mt-1 h-4 w-4 shrink-0" />{x}</li>)}</ul>
           </div>

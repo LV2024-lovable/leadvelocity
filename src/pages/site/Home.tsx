@@ -9,7 +9,7 @@ import type { CategoryId } from "@/content/types";
 import { checkHref, demoHref, parseCheckContext } from "@/lib/cta";
 import {
   SiteLayout, Seo, Section, SectionHead, Reveal, CtaLink, DemoStepper, PricingCards, Faq, Eyebrow, SegmentPicker,
-  ExposureArt, CATEGORY_TONE, Pill, NumberedTabs, MediaCard, PartnerTrack, ClosingCta,
+  ExposureArt, CATEGORY_TONE, Pill, NumberedTabs, MediaCard, PartnerTrack, ClosingCta, SituationList,
 } from "@/components/site";
 
 export default function Home() {
@@ -27,32 +27,35 @@ export default function Home() {
     <SiteLayout>
       <Seo title={home.seoTitle} description={home.seoDescription} path="/" />
 
-      {/* 1 — Hero, gecentreerd */}
-      <section className="px-5 pt-14 sm:px-6 md:pt-20">
-        <div className="mx-auto max-w-4xl text-center">
+      {/* 1 — Hero, gecentreerd; compact zodat beeld en demokaart boven de vouw beginnen (D1) */}
+      <section className="px-5 pt-8 sm:px-6 md:pt-10">
+        <div className="mx-auto max-w-5xl text-center">
           <Pill>{home.hero.eyebrow}</Pill>
-          <h1 className="mt-6 break-words text-balance font-display text-[clamp(2.5rem,6.4vw,4.8rem)] font-normal leading-[1.02] tracking-[-0.015em]" aria-live="polite">{h1}</h1>
-          <p className="mx-auto mt-6 max-w-2xl text-[18px] leading-relaxed text-lv-body">{sub}</p>
-          {!c && <p className="mx-auto mt-3 max-w-2xl text-[14px] text-lv-muted">{home.hero.forWho}</p>}
-          <div className="mt-9 flex flex-wrap justify-center gap-3">
+          <h1 className="mt-5 break-words text-balance font-display text-[clamp(2.3rem,6.4vw,4.8rem)] font-normal leading-[1.02] tracking-[-0.015em]" aria-live="polite">{h1}</h1>
+          <p className="mx-auto mt-4 max-w-3xl text-[16.5px] leading-relaxed text-lv-body md:mt-5 md:text-[18px]">{sub}</p>
+          <div className="mt-6 flex flex-wrap justify-center gap-3 md:mt-7">
             <CtaLink to={ctx("home-hero")} ctaId="home-hero-check" trackParams={{ category: c?.id }}>{ctaLabels.primary}</CtaLink>
             <CtaLink to={demoHref(c?.demoId, "home-hero")} ctaId="home-hero-demo" variant="secondary">{home.hero.secondary}</CtaLink>
           </div>
-          <p className="mt-4 text-[13px] text-lv-muted">{home.hero.factsLine}</p>
-          <div className="mt-10">
-            <SegmentPicker value={segment} onChange={setSegment} label={home.hero.pickerLabel} align="center" />
-            {c && (
-              <Link to={`/${c.id}`} className="mt-4 inline-flex items-center gap-1.5 text-[14px] font-medium underline-offset-4 hover:underline">
-                {home.hero.moreAbout} {c.name.toLowerCase()} <ArrowRight aria-hidden className="h-3.5 w-3.5" />
-              </Link>
-            )}
+          <p className="mx-auto mt-4 max-w-3xl text-[13px] leading-relaxed text-lv-muted">
+            {!c && <span className="hidden sm:inline">{home.hero.forWho} </span>}
+            {home.hero.factsLine}
+          </p>
+          <div className="mt-6">
+            <SegmentPicker value={segment} onChange={setSegment} label={home.hero.pickerLabel} align="center" inline />
           </div>
         </div>
 
-        <ExposureArt tone="dusk" className="mx-auto mt-12 max-w-6xl md:mt-14">
-          <div className="flex flex-col gap-6 p-3 sm:p-6 md:p-8">
-            <div className="flex justify-start"><Pill tone="dark" dot>{home.hero.artTop}</Pill></div>
-            <div className="mx-auto w-full max-w-xl md:py-6">
+        <ExposureArt tone="dusk" className="mx-auto mt-8 max-w-6xl">
+          <div className="flex flex-col gap-4 p-3 sm:p-6 md:gap-6 md:p-8">
+            <div className="flex justify-start">
+              {c ? (
+                <Link to={`/${c.id}`} className="inline-flex items-center gap-1.5 rounded-full bg-black/45 px-3 py-1 text-[12.5px] font-medium text-white ring-1 ring-white/15 backdrop-blur hover:bg-black/60 focus-visible:ring-2 focus-visible:ring-white">
+                  {home.hero.moreAbout} {c.name.toLowerCase()} <ArrowRight aria-hidden className="h-3.5 w-3.5" />
+                </Link>
+              ) : <Pill tone="dark" dot>{home.hero.artTop}</Pill>}
+            </div>
+            <div className="mx-auto w-full max-w-xl">
               <DemoStepper key={demo.id} demo={demo} source="home-hero" compact />
             </div>
             <div className="flex justify-end"><Pill tone="dark">{home.hero.artBottom}</Pill></div>
@@ -63,15 +66,7 @@ export default function Home() {
       {/* 2 — Herkenbaar */}
       <Section story="herkenbaar">
         <SectionHead story="herkenbaar" align="center" title={home.recognize.h2} />
-        <ul className="mt-12 grid gap-3 md:grid-cols-3">
-          {situations.map((s, i) => (
-            <li key={s} className="h-full">
-              <Reveal delay={i * 0.05} className="h-full">
-                <div className="h-full rounded-[24px] bg-lv-card p-7 text-[16.5px] leading-relaxed">{s}</div>
-              </Reveal>
-            </li>
-          ))}
-        </ul>
+        <SituationList items={situations} className="mx-auto mt-10 max-w-4xl md:mt-12" />
         <p className="mx-auto mt-8 max-w-2xl text-center text-[15.5px] leading-relaxed text-lv-body">{home.recognize.costLine}</p>
       </Section>
 
@@ -125,11 +120,11 @@ export default function Home() {
 
         <h3 className="mt-20 text-balance text-center font-display text-[26px] font-normal leading-tight tracking-[-0.015em]">{home.qualifier.h2}</h3>
         <div className="mt-8 grid gap-3 md:grid-cols-2">
-          <div className="rounded-[24px] bg-lv-card p-8">
+          <div className="rounded-[24px] bg-white p-8 ring-1 ring-lv-line">
             <Eyebrow>{home.qualifier.fitTitle}</Eyebrow>
             <ul className="space-y-3 text-[15.5px]">{home.qualifier.fit.map((x) => <li key={x} className="flex gap-3"><Check aria-hidden className="mt-1 h-4 w-4 shrink-0" />{x}</li>)}</ul>
           </div>
-          <div className="rounded-[24px] bg-white p-8 ring-1 ring-lv-line">
+          <div className="rounded-[24px] border border-lv-line p-8">
             <Eyebrow>{home.qualifier.notFitTitle}</Eyebrow>
             <ul className="space-y-3 text-[15.5px] text-lv-body">{home.qualifier.notFit.map((x) => <li key={x} className="flex gap-3"><X aria-hidden className="mt-1 h-4 w-4 shrink-0" />{x}</li>)}</ul>
           </div>

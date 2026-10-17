@@ -93,6 +93,18 @@ export const managementIncludes = [
 export const costMicrocopy =
   "Prijzen vanaf, exclusief btw. Volume, koppelingen en verbruik leggen we vooraf vast. Bestaande softwarelicenties en bijzondere data- of berichtkosten kunnen aanvullend zijn.";
 
+/** Rij- en kolomlabels van de vergelijking op /prijzen (tabel vanaf md, kaarten op mobiel). */
+export const scopeTableLabels = {
+  region: "Pakketten vergeleken",
+  setup: "Inrichting vanaf",
+  monthly: "Beheer per maand vanaf",
+  changes: "Kleine wijzigingen per maand",
+  changesInProposal: "In het voorstel",
+  hours: "uur",
+  includes: "Wat erin zit",
+  notIncluded: "Niet inbegrepen",
+};
+
 export const scopeLine = "We leggen vooraf vast wat wordt opgeleverd en wanneer de maanddienst start.";
 
 export const extraWork = "Nieuwe processen en connectorontwikkeling zijn meerwerk.";

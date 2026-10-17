@@ -27,12 +27,13 @@ export function Eyebrow({ children, className }: { children: React.ReactNode; cl
   return <p className={cn("mb-3 text-[13px] font-medium text-lv-muted", className)}>{children}</p>;
 }
 
-export function SectionHead({ eyebrow, story, title, intro, className, as: As = "h2", align = "left" }: { eyebrow?: string; story?: StoryStep; title: React.ReactNode; intro?: string; className?: string; as?: "h1" | "h2"; align?: "left" | "center" }) {
+/** `compact`: kleinere H1 voor een hero met twee kolommen (D2). */
+export function SectionHead({ eyebrow, story, title, intro, className, as: As = "h2", align = "left", compact = false }: { eyebrow?: string; story?: StoryStep; title: React.ReactNode; intro?: string; className?: string; as?: "h1" | "h2"; align?: "left" | "center"; compact?: boolean }) {
   const label = eyebrow ?? (story ? storyLabels[story] : undefined);
   return (
     <Reveal className={cn(align === "center" ? "mx-auto max-w-3xl text-center" : "max-w-3xl", className)}>
       {label && <Pill className="mb-5">{label}</Pill>}
-      <As className={cn("break-words text-balance font-display font-normal tracking-[-0.015em]", As === "h1" ? "text-[clamp(2.4rem,6vw,4.4rem)] leading-[1.02]" : "text-[clamp(2rem,4.4vw,3.4rem)] leading-[1.04]")}>
+      <As className={cn("break-words text-balance font-display font-normal tracking-[-0.015em]", As === "h1" ? (compact ? "text-[clamp(2.3rem,4.6vw,3.8rem)] leading-[1.04]" : "text-[clamp(2.4rem,6vw,4.4rem)] leading-[1.02]") : "text-[clamp(2rem,4.4vw,3.4rem)] leading-[1.04]")}>
         {title}
       </As>
       {intro && <p className={cn("mt-5 text-[17px] leading-relaxed text-lv-body", align === "center" ? "mx-auto max-w-2xl" : "max-w-2xl")}>{intro}</p>}

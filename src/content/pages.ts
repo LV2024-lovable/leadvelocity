@@ -98,6 +98,16 @@ export const categoryPricingTitle = "Een passende start, met ruimte om uit te br
 export const audienceLink = (audience: string) => `Voor ${audience}`;
 export const categoryFaqTitle = "Wat je waarschijnlijk wilt weten.";
 
+export const voorbeeldenPage = {
+  seoTitle: "Voorbeelden | Lead Velocity",
+  seoDescription: "Vier gelabelde voorbeelden met fictieve gegevens: van binnengekomen informatie via voorbereiding naar een volgende actie.",
+  eyebrow: "Voorbeelden",
+  h1: "Bekijk wat een oplossing concreet oplevert.",
+  intro: "Vier illustratieve demo's met fictieve gegevens. Elk voorbeeld laat drie stappen zien: binnengekomen informatie, voorbereiding en de volgende actie.",
+  /** Toegankelijke naam van de springbalk naar de vier doelgroepen. */
+  jumpLabel: "Spring naar een doelgroep",
+};
+
 export const partnership = {
   h2: "We starten met één oplossing en bouwen samen verder.",
   weLabel: "Wat wij doen",

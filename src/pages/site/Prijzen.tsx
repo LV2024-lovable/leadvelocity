@@ -1,6 +1,6 @@
 import { Check } from "lucide-react";
 import { prijzenPage } from "@/content/pages";
-import { analysis, managementIncludes, costMicrocopy, scopeLine, extraWork, formatEuro } from "@/content/pricing";
+import { analysis, managementIncludes, scopeLine, extraWork, formatEuro } from "@/content/pricing";
 import { SiteLayout, Seo, Section, SectionHead, Reveal, PricingCards, ScopeTable, Faq, Eyebrow, ClosingCta } from "@/components/site";
 
 export default function Prijzen() {
@@ -20,14 +20,13 @@ export default function Prijzen() {
 
       <Section>
         <div className="grid gap-4 md:grid-cols-2">
-          <Reveal><div className="h-full rounded-[24px] bg-lv-card p-8">
+          <Reveal><div className="h-full rounded-[24px] bg-white p-8 ring-1 ring-lv-line">
             <Eyebrow>{prijzenPage.managementTitle}</Eyebrow>
             <ul className="space-y-3 text-[15.5px]">{managementIncludes.map((x) => <li key={x} className="flex gap-3"><Check aria-hidden className="mt-1 h-4 w-4 shrink-0" />{x}</li>)}</ul>
           </div></Reveal>
-          <Reveal delay={0.06}><div className="h-full rounded-3xl border border-lv-line p-8">
+          <Reveal delay={0.06}><div className="rounded-3xl border border-lv-line p-8">
             <Eyebrow>{prijzenPage.extraTitle}</Eyebrow>
             <p className="text-[15.5px] leading-relaxed text-lv-body">{extraWork}</p>
-            <p className="mt-4 text-[15.5px] leading-relaxed text-lv-body">{costMicrocopy}</p>
           </div></Reveal>
         </div>
         <Reveal><div className="mt-4 grid gap-6 rounded-3xl bg-lv-ink p-8 text-white md:grid-cols-[1fr_auto] md:items-center">

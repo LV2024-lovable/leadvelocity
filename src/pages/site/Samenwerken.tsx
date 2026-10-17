@@ -1,9 +1,12 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, Check } from "lucide-react";
 import { home, partnership, samenwerken } from "@/content/pages";
+import { cn } from "@/lib/utils";
 import { SiteLayout, Seo, Section, SectionHead, PartnerTrack, Faq, ClosingCta } from "@/components/site";
 
-const phaseTitleCls = "font-display text-[clamp(1.6rem,3vw,2.2rem)] font-normal tracking-[-0.015em]";
+const groupTitleCls = "font-mono text-[12px] font-normal uppercase tracking-[0.14em] text-lv-muted";
+/** Stip op de tijdlijn; lime als klein accent. */
+const dotCls = "absolute -left-[4.5px] top-[2.6rem] h-2 w-2 rounded-full bg-lv-lime ring-1 ring-black/10";
 
 export default function Samenwerken() {
   return (
@@ -13,44 +16,53 @@ export default function Samenwerken() {
         <SectionHead as="h1" story="samenwerken" title={samenwerken.h1} intro={samenwerken.intro} />
       </Section>
       <Section className="pt-0 md:pt-0">
-        <PartnerTrack source="samenwerken" showCta={false} showLabel={false} align="left" />
+        <PartnerTrack source="samenwerken" showCta={false} showLabel={false} hideHead align="left" />
       </Section>
+      {/* Tijdlijn van alle stappen (D4b): één rail met een stip per stap; een groepskop alleen bij fasen met meer dan één stap (D8). */}
       <Section tone="raised">
-        {partnership.phases.map((ph, pi) => samenwerken.phaseSteps[pi].length > 0 && (
-          <div key={ph.title} className="mt-12 first:mt-0">
-            <h2 className={phaseTitleCls}>{ph.title}</h2>
-            <ol className="mt-6 space-y-4">
-              {samenwerken.phaseSteps[pi].map((si) => {
-                const s = samenwerken.steps[si];
-                return (
-                  <li key={s.title} data-step className="grid gap-5 rounded-[24px] bg-lv-card p-7 md:grid-cols-[12rem_1fr_1fr_1fr]">
-                    <div>
-                      <span className="font-mono text-[12px] text-lv-muted">{String(si + 1).padStart(2, "0")}</span>
-                      <h3 className="mt-1 font-display text-[24px] font-medium tracking-[-0.015em]">{s.title}</h3>
-                    </div>
-                    {(["output", "client", "decision"] as const).map((k) => (
-                      <div key={k}>
-                        <p className="font-mono text-[10.5px] uppercase tracking-wider text-lv-muted">{samenwerken.stepLabels[k]}</p>
-                        <p className="mt-1.5 text-[15px] leading-relaxed text-lv-body">{s[k]}</p>
-                      </div>
-                    ))}
-                  </li>
-                );
-              })}
-            </ol>
+        <div data-timeline className="border-l border-lv-line">
+          {partnership.phases.map((ph, pi) => {
+            const steps = samenwerken.phaseSteps[pi];
+            if (steps.length === 0) return null;
+            return (
+              <div key={ph.title}>
+                {steps.length > 1 && <h2 className={cn(groupTitleCls, "pl-8 pt-10 md:pl-10")}>{ph.title}</h2>}
+                <ol>
+                  {steps.map((si) => {
+                    const s = samenwerken.steps[si];
+                    return (
+                      <li key={s.title} data-step className="relative grid gap-5 border-b border-lv-line py-8 pl-8 md:grid-cols-[12rem_1fr_1fr_1fr] md:pl-10">
+                        <span aria-hidden className={dotCls} />
+                        <div>
+                          <span className="font-mono text-[12px] text-lv-muted">{String(si + 1).padStart(2, "0")}</span>
+                          <h3 className="mt-1 font-display text-[24px] font-medium tracking-[-0.015em]">{s.title}</h3>
+                        </div>
+                        {(["output", "client", "decision"] as const).map((k) => (
+                          <div key={k}>
+                            <p className="font-mono text-[10.5px] uppercase tracking-wider text-lv-muted">{samenwerken.stepLabels[k]}</p>
+                            <p className="mt-1.5 text-[15px] leading-relaxed text-lv-body">{s[k]}</p>
+                          </div>
+                        ))}
+                      </li>
+                    );
+                  })}
+                </ol>
+              </div>
+            );
+          })}
+          <div className="relative pb-2 pl-8 pt-8 md:pl-10">
+            <span aria-hidden className={dotCls} />
+            <h2 className="font-display text-[24px] font-medium tracking-[-0.015em]">{samenwerken.expandTitle}</h2>
+            <p className="mt-3 max-w-2xl text-[16.5px] leading-relaxed text-lv-body">{samenwerken.expandBody}</p>
+            <Link to="/prijzen" className="mt-4 inline-flex items-center gap-1.5 text-[15px] font-medium underline-offset-4 hover:underline">
+              {home.pricing.link}
+              <ArrowRight aria-hidden className="h-4 w-4" />
+            </Link>
           </div>
-        ))}
-        <div className="mt-12">
-          <h2 className={phaseTitleCls}>{samenwerken.expandTitle}</h2>
-          <p className="mt-3 max-w-2xl text-[16.5px] leading-relaxed text-lv-body">{samenwerken.expandBody}</p>
-          <Link to="/prijzen" className="mt-4 inline-flex items-center gap-1.5 text-[15px] font-medium underline-offset-4 hover:underline">
-            {home.pricing.link}
-            <ArrowRight aria-hidden className="h-4 w-4" />
-          </Link>
         </div>
       </Section>
       <Section>
-        <div className="rounded-[24px] bg-lv-card p-8">
+        <div className="rounded-[24px] bg-white p-8 ring-1 ring-lv-line">
           <p className="font-display text-[22px] font-medium leading-tight">{samenwerken.needTitle}</p>
           <ul className="mt-5 space-y-3 text-[15.5px]">
             {samenwerken.need.map((n) => <li key={n} className="flex gap-3"><Check aria-hidden className="mt-1 h-4 w-4 shrink-0" />{n}</li>)}

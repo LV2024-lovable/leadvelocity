@@ -303,9 +303,11 @@ await t("/samenwerken: H1, 4 fasen, alle 6 stappen, uitbreiden", async () => {
   expect(await page.locator('h2:has-text("Uitbreiden")').count() >= 1, "blok Uitbreiden ontbreekt");
   const pills = await page.locator("main span.rounded-full, section span.rounded-full").evaluateAll((els) => els.filter((e) => e.textContent.trim() === "Samenwerken").length);
   expect(pills === 1, `verwacht één 'Samenwerken'-label, kreeg ${pills}`);
+  // Ronde 2 (D8): PartnerTrack zonder eigen H2 (hideHead); de kaarten volgen direct op de hero.
+  expect(await track.locator("h2").count() === 0, "PartnerTrack toont nog een eigen H2 onder de H1");
   const gap = await page.evaluate(() => {
     const h = document.querySelector("section > div").getBoundingClientRect().bottom;
-    const t = document.querySelector("[data-partner-track] h2").getBoundingClientRect().top;
+    const t = document.querySelector("[data-partner-track] [data-phase]").getBoundingClientRect().top;
     return t - h;
   });
   expect(gap >= 32 && gap <= 64, `ruimte tussen hero en PartnerTrack ${gap}px (verwacht ~48px)`);
@@ -412,6 +414,107 @@ await t("header: haarlijn pas na scrollen, op 1440", async () => {
   await page.waitForFunction(() => document.querySelector("header")?.getAttribute("data-scrolled") === "true");
 });
 
+// ── Ronde 2: hero's en paginalayout ─────────────────────────────────────
+
+await t("home-hero 1440×900: minstens 280px beeld en de demokaart boven de vouw", async () => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  for (const r of ["/", "/?category=importeurs-distributeurs"]) {
+    await page.goto(BASE + r, { waitUntil: "networkidle" });
+    const m = await page.evaluate(() => {
+      const hero = document.querySelector("main section");
+      const art = hero.querySelector("[data-demo-stepper]").closest(".isolate");
+      return { art: art.getBoundingClientRect().top, demo: hero.querySelector("[data-demo-stepper]").getBoundingClientRect().top };
+    });
+    expect(900 - m.art >= 280, `${r}: maar ${Math.round(900 - m.art)}px beeld zichtbaar`);
+    expect(m.demo < 900 - 40, `${r}: demokaart begint onder de vouw (${Math.round(m.demo)})`);
+  }
+  // keuzeknoppen staan onder de knoppen, niet in het beeld
+  expect(await page.locator(".isolate [data-segment-picker]").count() === 0, "keuzeknoppen staan in het beeld");
+});
+
+for (const cat of [["groothandels", "offerte-intake"], ["importeurs-distributeurs", "aftersales"], ["service-onderhoud", "service-intake"], ["maatwerk-montage", "project-intake"]]) {
+  const [c, demoId] = cat;
+  await t(`/${c}: hero met eigen DemoStepper, demosectie behouden, geen dubbele id's`, async () => {
+    await page.goto(BASE + "/" + c, { waitUntil: "networkidle" });
+    const hero = page.locator("main section").first();
+    expect(await hero.locator(`[data-demo-stepper='${demoId}']`).count() === 1, "geen DemoStepper van deze doelgroep in de hero");
+    expect(await hero.locator(".isolate [data-demo-stepper]").count() === 1, "hero-demo staat niet in het beeld");
+    expect(await page.locator(`#demo [data-demo-stepper='${demoId}']`).count() === 1, "demosectie mist de volledige DemoStepper");
+    const dupes = await page.evaluate(() => {
+      const ids = [...document.querySelectorAll("[id]")].map((e) => e.id);
+      return ids.filter((id, i) => ids.indexOf(id) !== i);
+    });
+    expect(dupes.length === 0, `dubbele id's: ${dupes.join(",")}`);
+    // de tabs van de hero-demo sturen alleen hun eigen paneel aan
+    await hero.locator("[role=tab]").nth(1).click();
+    expect(await hero.locator("[role=tab]").nth(1).getAttribute("aria-selected") === "true", "hero-demo wisselt niet van stap");
+    expect(await page.locator("#demo [role=tab]").nth(0).getAttribute("aria-selected") === "true", "demosectie wisselt mee met de hero");
+  });
+}
+
+await t("'Herken je dit?': redactionele lijst op home en doelgroeppagina's, met kostregel op home", async () => {
+  for (const r of ["/", "/groothandels", "/maatwerk-montage"]) {
+    await page.goto(BASE + r, { waitUntil: "networkidle" });
+    const sec = page.locator("[data-story='herkenbaar']");
+    expect(await sec.locator("[data-situations] > li").count() === 3, `${r}: verwacht 3 regels in de lijst`);
+    expect(await sec.locator("li.bg-lv-card, li .bg-lv-card").count() === 0, `${r}: nog grijze kaarten in 'Herken je dit?'`);
+  }
+  await page.goto(BASE + "/", { waitUntil: "networkidle" });
+  expect((await page.locator("[data-story='herkenbaar']").innerText()).includes("Tel eens hoeveel aanvragen"), "kostregel ontbreekt op home");
+});
+
+await t("/samenwerken: tijdlijn, groepskop alleen bij fasen met meer stappen", async () => {
+  await page.goto(BASE + "/samenwerken", { waitUntil: "networkidle" });
+  const tl = page.locator("[data-timeline]");
+  expect(await tl.count() === 1, "tijdlijn ontbreekt");
+  expect(await tl.locator("[data-step]").count() === 6, "verwacht 6 stappen op de tijdlijn");
+  expect(await tl.locator("[data-step].bg-lv-card").count() === 0, "stappen zijn nog grijze rijen");
+  expect(await tl.locator('h2:has-text("Analyse en inrichting")').count() === 1, "groepskop 'Analyse en inrichting' ontbreekt");
+  for (const single of ["Adviesgesprek", "Beheer"]) {
+    expect(await tl.locator(`h2:text-is("${single}")`).count() === 0, `groepskop '${single}' herhaalt de enige stap`);
+  }
+});
+
+await t("/voorbeelden: springbalk met 4 doelgroepen, elke demo in een eigen tint", async () => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(BASE + "/voorbeelden", { waitUntil: "networkidle" });
+  const links = page.locator("[data-jump-bar] a[href^='#']");
+  expect(await links.count() === 4, `verwacht 4 springlinks, kreeg ${await links.count()}`);
+  for (const href of await links.evaluateAll((as) => as.map((a) => a.getAttribute("href")))) {
+    expect(await page.locator(`[id='${href.slice(1)}'] .isolate [data-demo-stepper]`).count() === 1, `${href}: demo niet in ExposureArt`);
+  }
+  await links.nth(3).click();
+  await page.waitForTimeout(400);
+  const pos = await page.evaluate(() => ({
+    target: document.getElementById("project-intake").getBoundingClientRect().top,
+    bar: document.querySelector("[data-jump-bar]").getBoundingClientRect().bottom,
+  }));
+  expect(pos.target >= pos.bar - 1 && pos.target < 400, `springlink landt niet onder de balk (doel ${Math.round(pos.target)}, balk ${Math.round(pos.bar)})`);
+});
+
+await t("/prijzen: lijsten in de tabel, badge op één regel, costMicrocopy één keer", async () => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(BASE + "/prijzen", { waitUntil: "networkidle" });
+  const table = page.locator("table");
+  expect(await table.isVisible(), "tabel niet zichtbaar op desktop");
+  expect(await table.locator("td ul li").count() >= 16, "'Wat erin zit' en 'Niet inbegrepen' zijn geen lijsten");
+  expect(!(await table.innerText()).includes(" · "), "tabel bevat nog ·-opsommingen");
+  const ws = await table.locator("th span.rounded-full").first().evaluate((e) => getComputedStyle(e).whiteSpace);
+  expect(ws === "nowrap", `badge white-space ${ws}`);
+  const n = await page.locator("text=Volume, koppelingen en verbruik leggen we vooraf vast").count();
+  expect(n === 1, `costMicrocopy staat ${n}× op /prijzen`);
+});
+
+await t("slotblok heeft ruimte boven zich (/voor-wie)", async () => {
+  await page.goto(BASE + "/voor-wie", { waitUntil: "networkidle" });
+  const gap = await page.evaluate(() => {
+    const block = document.querySelector("[data-closing-cta]");
+    const prev = block.previousElementSibling.getBoundingClientRect().bottom;
+    return block.querySelector(".isolate").getBoundingClientRect().top - prev;
+  });
+  expect(gap >= 24, `slotblok plakt tegen de vorige band (${Math.round(gap)}px)`);
+});
+
 const mobile = await browser.newPage({ viewport: { width: 390, height: 844 } });
 
 await t("390px: compacte headerknop 'Adviesgesprek'", async () => {
@@ -460,6 +563,22 @@ await t("390px: demo-tablabels lopen niet over twee regels", async () => {
   expect(heights.every((h) => h < 1.6), `tablabel loopt over meerdere regels: ${heights.map((h) => h.toFixed(2)).join(",")}`);
   const overflow = await mobile.locator("[role=tablist]").first().evaluate((e) => e.scrollWidth - e.clientWidth);
   expect(overflow <= 1, `tablist loopt over (${overflow}px)`);
+});
+
+await t("390px: bovenkant van het home-beeld net boven de vouw", async () => {
+  await mobile.goto(BASE + "/", { waitUntil: "networkidle" });
+  const top = await mobile.evaluate(() => document.querySelector("main section [data-demo-stepper]").closest(".isolate").getBoundingClientRect().top);
+  expect(top < 844 - 40, `beeld begint op ${Math.round(top)}px`);
+});
+
+await t("390px: /prijzen toont kaarten in plaats van de tabel", async () => {
+  await mobile.goto(BASE + "/prijzen", { waitUntil: "networkidle" });
+  expect(!(await mobile.locator("table").isVisible()), "tabel zichtbaar op mobiel");
+  const cards = mobile.locator("[data-scope-card]");
+  expect(await cards.count() === 4, `verwacht 4 pakketkaarten, kreeg ${await cards.count()}`);
+  expect(await cards.first().isVisible(), "pakketkaarten niet zichtbaar");
+  const clipped = await mobile.locator("[data-scope-card] span.rounded-full").evaluateAll((els) => els.some((e) => e.scrollWidth > e.clientWidth + 1 || e.getBoundingClientRect().height > 28));
+  expect(!clipped, "badge breekt af of loopt over");
 });
 
 await mobile.close();

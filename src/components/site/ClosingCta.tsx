@@ -23,7 +23,7 @@ export function ClosingCta({ tone = "dusk", source, title = home.closing.h2, bod
 }) {
   const headingId = useId();
   return (
-    <section data-closing-cta aria-labelledby={headingId} className="px-4 pb-6 sm:px-6">
+    <section data-closing-cta aria-labelledby={headingId} className="px-4 pb-6 pt-6 sm:px-6 md:pt-8">
       <ExposureArt tone={tone} className="mx-auto max-w-6xl">
         <div className="px-6 py-20 text-center text-white sm:px-10 md:py-28">
           <h2 id={headingId} className="mx-auto max-w-3xl text-balance font-display text-[clamp(2rem,4.6vw,3.6rem)] font-normal leading-[1.04] tracking-[-0.015em]">{title}</h2>
