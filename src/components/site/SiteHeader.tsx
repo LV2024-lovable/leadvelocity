@@ -148,7 +148,7 @@ export function SiteHeader() {
               <li key={l.href}><Link to={l.href} className="block py-3" onClick={closeMobile}>{l.label}</Link></li>
             ))}
           </ul>
-          <CtaLink to={checkHref({ source: "header" })} ctaId="header-mobile" className="w-full">{ctaLabels.primary}</CtaLink>
+          {!onCheckPage && <CtaLink to={checkHref({ source: "header" })} ctaId="header-mobile" className="w-full">{ctaLabels.primary}</CtaLink>}
         </nav>
       )}
     </header>

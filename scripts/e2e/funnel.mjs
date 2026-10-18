@@ -63,6 +63,18 @@ await t("header: geen CTA naar de pagina zelf op /adviesgesprek (1440), wel elde
   expect(await page.locator("header a[href^='/adviesgesprek']:visible").count() >= 1, "header-CTA ontbreekt op /prijzen");
 });
 
+const ARCHIVED = ["/inzichten/ai-voor-nederlandse-maakindustrie-oee", "/inzichten/predictive-maintenance-machinebouw", "/inzichten/vrachtwagenheffing-2026-ai-compensatie",
+  "/inzichten/csrd-scope-3-automatisering-transport", "/inzichten/ai-pricing-voor-groothandel", "/whitepapers/ai-in-technische-groothandel-2026",
+  "/whitepapers/ai-voor-nederlandse-maakindustrie-2026", "/whitepapers/ai-voor-nederlandse-transport-2026", "/bronnen/prompts/groothandel-2026",
+  "/bronnen/prompts/maakindustrie-2026", "/bronnen/prompts/transport-2026"];
+
+await t("groothandelsartikel linkt geen gearchiveerde route (ook niet als gerelateerd)", async () => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(BASE + "/inzichten/ai-in-nederlandse-technische-groothandel-2026", { waitUntil: "networkidle" });
+  const hrefs = await page.locator("a[href]").evaluateAll((els) => els.map((e) => new URL(e.href).pathname.replace(/\/+$/, "")));
+  for (const r of ARCHIVED) expect(!hrefs.includes(r), `link naar gearchiveerde route ${r}`);
+});
+
 await t("noindex op campagnes en /bedankt, niet op categorieën", async () => {
   for (const [r, want] of [["/campagnes/aftersales", true], ["/bedankt", true], ["/groothandels", false],
     // Ronde 4 (M9): off-positioning archief blijft bereikbaar, maar noindex; groothandelsartikel blijft indexeerbaar
@@ -758,6 +770,14 @@ await t("doelgroeppagina: risico-omkering onder de knoppen", async () => {
 });
 
 const mobile = await browser.newPage({ viewport: { width: 390, height: 844 } });
+
+await t("390px /adviesgesprek: geen link naar de pagina zelf in het mobiele menu", async () => {
+  await mobile.goto(BASE + "/adviesgesprek", { waitUntil: "networkidle" });
+  await mobile.locator("button[aria-controls='mobile-nav']").click();
+  expect(await mobile.locator("#mobile-nav").isVisible(), "mobiel menu niet geopend");
+  expect(await mobile.locator("#mobile-nav a[href^='/adviesgesprek']").count() === 0, "CTA naar adviesgesprek in mobiel menu op /adviesgesprek");
+});
+
 
 await t("390px: compacte headerknop 'Adviesgesprek'", async () => {
   await mobile.goto(BASE + "/", { waitUntil: "networkidle" });

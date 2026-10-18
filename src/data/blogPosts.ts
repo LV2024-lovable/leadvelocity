@@ -1,6 +1,8 @@
 // Central index of all blog posts. Hub reads titles/categories here,
 // full content lives per-post in src/pages/inzichten/*.tsx.
 
+import { archivedRoutes } from '@/content/site';
+
 export type PostIndexEntry = {
   slug: string;
   title: string;
@@ -71,15 +73,18 @@ export const posts: PostIndexEntry[] = [
   },
 ];
 
-export const getFeaturedPosts = () => posts.filter((p) => p.featured);
+/** Gearchiveerde artikelen (archivedRoutes) mogen niet in zichtbare lijsten of links verschijnen. */
+const isVisible = (p: PostIndexEntry) => !archivedRoutes.includes(`/inzichten/${p.slug}`);
+
+export const getFeaturedPosts = () => posts.filter((p) => p.featured && isVisible(p));
 
 export const getPostsByCategory = (category: PostIndexEntry['category']) =>
-  posts.filter((p) => p.category === category);
+  posts.filter((p) => p.category === category && isVisible(p));
 
 export const getPost = (slug: string) => posts.find((p) => p.slug === slug);
 
 export const getRelated = (slug: string, count = 3) =>
   posts
-    .filter((p) => p.slug !== slug)
+    .filter((p) => p.slug !== slug && isVisible(p))
     .slice(0, count)
     .map((p) => ({ slug: p.slug, title: p.title, category: p.category }));

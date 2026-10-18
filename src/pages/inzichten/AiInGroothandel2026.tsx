@@ -202,7 +202,7 @@ const config: BlogPostConfig = {
 
   ctas: {
     heading: 'Waar zit de grootste AI-kans bij jullie groothandel?',
-    body: 'Kies zelf hoe ver je nu wilt gaan — van verdiepen tot direct starten met een concrete AI-toepassing.',
+    body: 'Kies zelf hoe ver je nu wilt gaan — van een voorbeeld bekijken tot direct starten met een concrete AI-toepassing.',
     hot: {
       href: checkHref({ source: 'inzichten-ai-in-nederlandse-technische-groothandel-2026' }),
       label: 'Plan een gratis adviesgesprek',
@@ -210,10 +210,6 @@ const config: BlogPostConfig = {
     warm: {
       href: demoHref(undefined, 'inzichten-ai-in-nederlandse-technische-groothandel-2026'),
       label: 'Bekijk een voorbeeld',
-    },
-    cold: {
-      href: '/whitepapers/ai-in-technische-groothandel-2026',
-      label: 'Download eerst de whitepaper',
     },
   },
 };
