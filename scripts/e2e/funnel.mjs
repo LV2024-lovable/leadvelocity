@@ -445,21 +445,38 @@ await t("home-hero 1440×900: minstens 280px beeld en de demokaart boven de vouw
 
 for (const cat of [["groothandels", "offerte-intake"], ["importeurs-distributeurs", "aftersales"], ["service-onderhoud", "service-intake"], ["maatwerk-montage", "project-intake"]]) {
   const [c, demoId] = cat;
-  await t(`/${c}: hero met eigen DemoStepper, demosectie behouden, geen dubbele id's`, async () => {
+  await t(`/${c}: hero-demo werkt van stap 1 tot knop; Voorbeelden toont strook en voorbeeldanalyse, geen tweede demo`, async () => {
     await page.goto(BASE + "/" + c, { waitUntil: "networkidle" });
     const hero = page.locator("main section").first();
     expect(await hero.locator(`[data-demo-stepper='${demoId}']`).count() === 1, "geen DemoStepper van deze doelgroep in de hero");
     expect(await hero.locator(".isolate [data-demo-stepper]").count() === 1, "hero-demo staat niet in het beeld");
-    expect(await page.locator(`#demo [data-demo-stepper='${demoId}']`).count() === 1, "demosectie mist de volledige DemoStepper");
+    // Eind-tot-eind: tabs en volgende-knop doorlopen tot de knop met context.
+    await hero.locator("[role=tab]").nth(1).click();
+    expect(await hero.locator("[role=tab]").nth(1).getAttribute("aria-selected") === "true", "hero-demo wisselt niet van stap");
+    await hero.locator("[data-demo-stepper] button:not([role=tab])").first().click();
+    expect(await hero.locator("[role=tab]").nth(2).getAttribute("aria-selected") === "true", "volgende-knop gaat niet naar stap 3");
+    const demoCta = hero.locator("[data-demo-stepper] a:has-text('Bekijk of dit bij jullie past')");
+    expect(await demoCta.count() === 1, "knop in de laatste demostap ontbreekt");
+    const dh = await demoCta.getAttribute("href");
+    expect(dh.includes(`demo=${demoId}`) && dh.includes(`process=${demoId}`), `href ${dh}`);
+    // Tweede knop in de hero: naar alle voorbeelden, met deze demo voorop.
+    const sec = hero.locator(`a[href^='/voorbeelden?demo=${demoId}']`);
+    expect(await sec.count() === 1 && (await sec.innerText()).trim() === "Bekijk alle voorbeelden", "tweede heroknop is niet 'Bekijk alle voorbeelden' naar /voorbeelden?demo=…");
+    // Sectie Voorbeelden: label en data-story blijven, met strook, teaser en link; geen tweede DemoStepper.
+    const ex = page.locator("#demo[data-story='voorbeelden']");
+    expect(await ex.count() === 1, "sectie Voorbeelden (#demo) ontbreekt");
+    expect((await ex.innerText()).includes("Voorbeelden"), "label Voorbeelden ontbreekt");
+    expect(await ex.locator("h2:has-text('Zo loopt het van aanvraag tot actie')").count() === 1, "kop van de strook ontbreekt");
+    expect(await ex.locator("[data-example-flow] li").count() === 6, "strook heeft geen 6 stappen");
+    expect(await ex.locator("[data-sample-teaser] a[href='/prijzen#voorbeeldanalyse']").count() === 1, "teaser naar de voorbeeldanalyse ontbreekt");
+    expect((await ex.locator("[data-sample-teaser]").innerText()).includes("fictieve gegevens"), "teaser noemt geen fictieve gegevens");
+    expect(await ex.locator("a[href^='/voorbeelden']").count() === 1, "link naar alle voorbeelden ontbreekt");
+    expect(await page.locator("[data-demo-stepper]").count() === 1, `verwacht één DemoStepper op de pagina, kreeg ${await page.locator("[data-demo-stepper]").count()}`);
     const dupes = await page.evaluate(() => {
       const ids = [...document.querySelectorAll("[id]")].map((e) => e.id);
       return ids.filter((id, i) => ids.indexOf(id) !== i);
     });
     expect(dupes.length === 0, `dubbele id's: ${dupes.join(",")}`);
-    // de tabs van de hero-demo sturen alleen hun eigen paneel aan
-    await hero.locator("[role=tab]").nth(1).click();
-    expect(await hero.locator("[role=tab]").nth(1).getAttribute("aria-selected") === "true", "hero-demo wisselt niet van stap");
-    expect(await page.locator("#demo [role=tab]").nth(0).getAttribute("aria-selected") === "true", "demosectie wisselt mee met de hero");
   });
 }
 
@@ -519,7 +536,7 @@ await t("/prijzen: eerste jaar vanaf (inrichting + 12 × beheer) en regel 'geen 
   const body = norm(await page.evaluate(() => document.body.innerText));
   // 2.950 + 12 × 595 = 10.090 · 4.950 + 12 × 1.250 = 19.950 · 7.950 + 12 × 1.950 = 31.350
   for (const b of ["€10.090", "€19.950", "€31.350"]) expect(body.includes(b), `eerstejaarsbedrag ${b} ontbreekt`);
-  expect(body.includes("bij 12 maanden beheer"), "'bij 12 maanden beheer' ontbreekt");
+  expect(body.includes("Inrichting + eerste 12 maanden beheer vanaf"), "'Inrichting + eerste 12 maanden beheer vanaf' ontbreekt");
   expect(body.includes("niet voor een losse tool"), "regel 'geen losse tool' ontbreekt");
   expect(!/templateproces|conceptactie/i.test(body), "jargon staat nog op /prijzen");
 });
@@ -868,18 +885,192 @@ await t("/adviesgesprek: compacte link naar de voorbeeldanalyse, geen volledig d
   for (const pg of [page, mobile]) {
     await pg.goto(BASE + "/adviesgesprek", { waitUntil: "networkidle" });
     expect(await pg.locator("[data-sample-analysis]").count() === 0, "volledig voorbeeld hoort niet op /adviesgesprek");
-    const link = pg.locator("[data-sample-teaser] a");
-    expect(await link.count() === 1, "teaserlink ontbreekt");
+    // Eén zichtbare teaser: op desktop in de linkerkolom, op mobiel onder het formulier.
+    const link = pg.locator("[data-sample-teaser]:visible a");
+    expect(await link.count() === 1, `verwacht één zichtbare teaserlink, kreeg ${await link.count()}`);
     expect(await link.getAttribute("href") === "/prijzen#voorbeeldanalyse", `href ${await link.getAttribute("href")}`);
-    expect((await pg.locator("[data-sample-teaser]").innerText()).includes("fictieve gegevens"), "teaser noemt geen fictieve gegevens");
+    expect((await pg.locator("[data-sample-teaser]:visible").innerText()).includes("fictieve gegevens"), "teaser noemt geen fictieve gegevens");
     expect(await link.isVisible(), "teaserlink niet zichtbaar");
   }
-  await page.locator("[data-sample-teaser] a").click();
+  await page.locator("[data-sample-teaser]:visible a").click();
   await page.waitForURL((u) => u.pathname === "/prijzen");
   await page.waitForFunction(() => {
     const r = document.querySelector("#voorbeeldanalyse")?.getBoundingClientRect();
     return r && r.top < window.innerHeight && r.bottom > 0;
   });
+});
+
+// ── Fix-ronde eindreview (2026-10-17) ───────────────────────────────────
+
+/**
+ * Contrast van tekst tegen de werkelijke achtergrond: maak de tekst transparant, fotografeer het element,
+ * lees de pixels in de browser en reken per pixel het contrast met de (alfa-)tekstkleur uit.
+ * Rapporteert het 5e percentiel (de slechtste plekken, zonder losse korrelpixels).
+ */
+const sampledContrast = async (pg, loc) => {
+  await loc.evaluate((el) => el.scrollIntoView({ block: "center" }));
+  await pg.waitForTimeout(120);
+  const color = await loc.evaluate((el) => getComputedStyle(el).color);
+  await loc.evaluate((el) => { for (const n of [el, ...el.querySelectorAll("*")]) { n.dataset.prevColor = n.style.color; n.style.color = "transparent"; n.style.textShadow = "none"; } });
+  const png = (await loc.screenshot({ animations: "disabled" })).toString("base64");
+  await loc.evaluate((el) => { for (const n of [el, ...el.querySelectorAll("*")]) { n.style.color = n.dataset.prevColor; n.style.textShadow = ""; delete n.dataset.prevColor; } });
+  return pg.evaluate(async ({ png, color }) => {
+    const img = new Image();
+    img.src = `data:image/png;base64,${png}`;
+    await img.decode();
+    const cv = document.createElement("canvas");
+    cv.width = img.width; cv.height = img.height;
+    const ctx = cv.getContext("2d");
+    ctx.drawImage(img, 0, 0);
+    const d = ctx.getImageData(0, 0, cv.width, cv.height).data;
+    const m = color.match(/[\d.]+/g).map(Number);
+    const [tr, tg, tb] = m; const ta = m.length > 3 ? m[3] : 1;
+    const lin = (c) => { c /= 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; };
+    const lum = (r, g, b) => 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+    const out = [];
+    for (let i = 0; i < d.length; i += 4 * 3) {
+      const [r, g, b] = [d[i], d[i + 1], d[i + 2]];
+      const fg = lum(tr * ta + r * (1 - ta), tg * ta + g * (1 - ta), tb * ta + b * (1 - ta));
+      const bg = lum(r, g, b);
+      out.push((Math.max(fg, bg) + 0.05) / (Math.min(fg, bg) + 0.05));
+    }
+    out.sort((a, b) => a - b);
+    return out[Math.floor(out.length * 0.05)];
+  }, { png, color });
+};
+
+await t("slotblok: scrim aanwezig en body/microregel ≥ 4.5:1 op de echte achtergrond (alle tinten)", async () => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  for (const r of ["/maatwerk-montage", "/groothandels", "/", "/importeurs-distributeurs", "/service-onderhoud"]) {
+    await page.goto(BASE + r, { waitUntil: "networkidle" });
+    const block = page.locator("[data-closing-cta]");
+    expect(await block.locator("[data-closing-scrim]").count() === 1, `${r}: scrim ontbreekt`);
+    const body = block.locator("h2 + p");
+    const micro = block.locator("p", { hasText: "20 minuten · vrijblijvend" });
+    for (const [name, loc, min] of [["h2", block.locator("h2"), 3], ["body", body, 4.5], ["micro", micro, 4.5]]) {
+      const alpha = await loc.evaluate((el) => { const m = getComputedStyle(el).color.match(/[\d.]+/g).map(Number); return m.length > 3 ? m[3] : 1; });
+      expect(name === "h2" || alpha >= 0.85, `${r}: ${name} heeft tekstalfa ${alpha} (< .85)`);
+      const c = await sampledContrast(page, loc);
+      expect(c >= min, `${r}: ${name} contrast ${c.toFixed(2)}:1 (< ${min})`);
+    }
+  }
+});
+
+await t("labels op lichte tinten (sand, ember): pil, oplossingen en 'Meer over' ≥ 4.5:1", async () => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  // Voorbeeldenkaarten op home: pil in elke tint
+  await page.goto(BASE + "/", { waitUntil: "networkidle" });
+  const pills = page.locator("[data-story='voorbeelden'] .isolate span.rounded-full");
+  expect(await pills.count() === 4, `verwacht 4 pillen, kreeg ${await pills.count()}`);
+  for (let i = 0; i < 4; i++) {
+    const c = await sampledContrast(page, pills.nth(i));
+    expect(c >= 4.5, `voorbeeldenpil ${i + 1}: ${c.toFixed(2)}:1`);
+  }
+  // Tabs 'Wat we bouwen' in de lichtste tinten
+  for (const cat of ["maatwerk-montage", "groothandels"]) {
+    await page.goto(BASE + "/?category=" + cat, { waitUntil: "networkidle" });
+    const art = page.locator("[data-story='bouwen'] .isolate");
+    const line = art.locator("[data-solution] a span span").nth(1);
+    const more = art.locator("a", { hasText: "Meer over" });
+    for (const [name, loc] of [["oplossingsregel", line], ["Meer over", more], ["pil", art.locator("span.rounded-full").first()]]) {
+      const c = await sampledContrast(page, loc);
+      expect(c >= 4.5, `${cat} ${name}: ${c.toFixed(2)}:1`);
+    }
+  }
+});
+
+await t("koppen: geen niveau overgeslagen op /, /prijzen, /samenwerken, /groothandels, /adviesgesprek", async () => {
+  for (const r of ["/", "/prijzen", "/samenwerken", "/groothandels", "/adviesgesprek"]) {
+    await page.goto(BASE + r, { waitUntil: "networkidle" });
+    const levels = await page.$$eval("h1, h2, h3, h4, h5, h6", (hs) => hs.map((h) => [Number(h.tagName[1]), h.textContent.trim().slice(0, 40)]));
+    expect(levels[0]?.[0] === 1, `${r}: eerste kop is geen h1 (${levels[0]})`);
+    for (let i = 1; i < levels.length; i++) {
+      expect(levels[i][0] <= levels[i - 1][0] + 1, `${r}: h${levels[i - 1][0]} → h${levels[i][0]} bij "${levels[i][1]}"`);
+    }
+  }
+});
+
+await t("home: UWV-regel alleen zonder doelgroep of bij groothandels, met de voorzichtige formulering", async () => {
+  for (const [q, want] of [["", true], ["?category=groothandels", true], ["?category=service-onderhoud", false], ["?category=importeurs-distributeurs", false]]) {
+    await page.goto(BASE + "/" + q, { waitUntil: "networkidle" });
+    expect((await page.locator("[data-why-now]").count() === 1) === want, `${q || "/"}: UWV-regel zichtbaar = ${!want}`);
+    if (want) expect((await page.locator("[data-why-now]").innerText()).includes("volgens UWV is de vraag naar personeel in de groothandel nog altijd groter dan het aanbod"), "UWV-formulering onjuist");
+  }
+  await page.goto(BASE + "/", { waitUntil: "networkidle" });
+  await page.locator("[data-segment-picker] button", { hasText: /garantieclaims/i }).click();
+  expect(await page.locator("[data-why-now]").count() === 0, "UWV-regel blijft staan na kiezen van importeurs");
+});
+
+await t("slotblok-H2 per doelgroep", async () => {
+  for (const [c, h] of [["importeurs-distributeurs", "Hoeveel claims waren gisteren niet compleet?"], ["service-onderhoud", "Hoeveel meldingen waren gisteren niet compleet?"], ["groothandels", "Hoeveel aanvragen waren gisteren niet compleet?"], ["maatwerk-montage", "Hoeveel aanvragen waren gisteren niet compleet?"]]) {
+    await page.goto(BASE + "/" + c, { waitUntil: "networkidle" });
+    expect((await page.locator("[data-closing-cta] h2").innerText()).trim() === h, `/${c}: slotblok-H2 "${await page.locator("[data-closing-cta] h2").innerText()}"`);
+  }
+});
+
+await t("doorlooptijd: 'ingepland' in FAQ en op /prijzen, nergens 'ingericht' bij 4–6 weken", async () => {
+  await page.goto(BASE + "/prijzen", { waitUntil: "networkidle" });
+  const body = await page.evaluate(() => document.body.innerText);
+  expect(body.includes("binnen 4–6 weken worden ingepland"), "/prijzen: 'binnen 4–6 weken worden ingepland' ontbreekt");
+  await page.goto(BASE + "/", { waitUntil: "networkidle" });
+  const faq = page.locator("[data-story='vragen'] button", { hasText: "Hoe lang duurt het voordat het werkt?" });
+  await faq.click();
+  const txt = await page.locator("[data-story='vragen']").innerText();
+  expect(txt.includes("voor de eerste klanten maken we een eigen planning"), "FAQ doorlooptijd mist de zin over de eerste klanten");
+  for (const r of ["/", "/prijzen", "/importeurs-distributeurs"]) {
+    await page.goto(BASE + r, { waitUntil: "networkidle" });
+    expect(!/4–6 weken worden ingericht/.test(await page.content()), `${r}: '4–6 weken worden ingericht' staat er nog`);
+  }
+});
+
+await t("/inzichten: geen gearchiveerde artikelen of whitepaper in de lijst, beschrijving zonder hype", async () => {
+  await page.goto(BASE + "/inzichten", { waitUntil: "networkidle" });
+  const hrefs = await page.$$eval("main a[href]", (as) => as.map((a) => a.getAttribute("href")));
+  for (const bad of ["/inzichten/ai-voor-nederlandse-maakindustrie-oee", "/inzichten/predictive-maintenance-machinebouw", "/inzichten/vrachtwagenheffing-2026-ai-compensatie", "/inzichten/csrd-scope-3-automatisering-transport", "/whitepapers/"]) {
+    expect(!hrefs.some((h) => h.startsWith(bad)), `gearchiveerde link in /inzichten: ${bad}`);
+  }
+  expect(hrefs.some((h) => h === "/inzichten/ai-in-nederlandse-technische-groothandel-2026"), "groothandelsartikel ontbreekt in de lijst");
+  const desc = await page.locator('meta[name="description"]').getAttribute("content");
+  for (const w of ["groothandels", "importeurs", "servicebedrijven", "maatwerkbedrijven"]) expect(desc.includes(w), `beschrijving noemt ${w} niet`);
+  // Kop en intro (de artikeltitels zelf blijven ongewijzigd).
+  const hero = (await page.locator("main section").first().innerText()).toLowerCase();
+  for (const bad of ["marge", "hype", "maakindustrie", "transport"]) expect(!hero.includes(bad), `/inzichten-intro bevat nog '${bad}'`);
+  expect(!(await page.locator("main").innerText()).toLowerCase().match(/maakindustrie|transport/), "/inzichten toont nog maakindustrie- of transportartikelen");
+});
+
+await t("390px /adviesgesprek: formulier binnen 2 schermen, springlink werkt, teaser onder het formulier, geen compacte headerknop", async () => {
+  await mobile.goto(BASE + "/adviesgesprek", { waitUntil: "networkidle" });
+  const m = await mobile.evaluate(() => ({
+    input: document.querySelector("form input:not([type=hidden])").getBoundingClientRect().top + window.scrollY,
+    teaser: [...document.querySelectorAll("[data-sample-teaser]")].find((e) => e.offsetParent)?.getBoundingClientRect().top + window.scrollY,
+    form: document.querySelector("form").getBoundingClientRect().bottom + window.scrollY,
+  }));
+  expect(m.input < 2 * 844, `eerste invoerveld op ${Math.round(m.input)}px (≥ 2 × 844)`);
+  expect(m.teaser > m.form, "teaser staat op mobiel niet onder het formulier");
+  const jump = mobile.locator("[data-to-form]");
+  expect(await jump.isVisible() && (await jump.innerText()).includes("Naar het formulier"), "springlink 'Naar het formulier' ontbreekt");
+  await jump.click();
+  await mobile.waitForFunction(() => { const r = document.querySelector("#aanvraag").getBoundingClientRect(); return r.top >= 0 && r.top < 200; }, null, { timeout: 3000 });
+  expect(await mobile.locator("header a", { hasText: /^Adviesgesprek$/ }).count() === 0, "compacte headerknop linkt op /adviesgesprek naar zichzelf");
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(BASE + "/adviesgesprek", { waitUntil: "networkidle" });
+  expect(!(await page.locator("[data-to-form]").isVisible()), "springlink zichtbaar op desktop");
+});
+
+await t("390px: onderbalk neemt gekozen doelgroep mee en zet scroll-padding-bottom zolang hij zichtbaar is", async () => {
+  await mobile.goto(BASE + "/", { waitUntil: "networkidle" });
+  expect(await mobile.evaluate(() => document.documentElement.style.scrollPaddingBottom) === "", "scroll-padding gezet terwijl de balk verborgen is");
+  await mobile.locator("[data-segment-picker] button", { hasText: /garantieclaims/i }).click();
+  expect(new URL(mobile.url()).searchParams.get("category") === "importeurs-distributeurs", `keuze staat niet in de URL: ${mobile.url()}`);
+  await mobile.evaluate(() => window.scrollTo(0, 1600));
+  await mobile.waitForFunction(() => document.querySelector("[data-sticky-cta]")?.getAttribute("data-visible") === "true");
+  const href = await mobile.locator("[data-sticky-cta] a").getAttribute("href");
+  expect(href.includes("category=importeurs-distributeurs") && href.includes("process=aftersales"), `onderbalk zonder doelgroep: ${href}`);
+  const pad = await mobile.evaluate(() => ({ pad: parseFloat(document.documentElement.style.scrollPaddingBottom), bar: document.querySelector("[data-sticky-cta]").offsetHeight }));
+  expect(pad.pad > 0 && Math.abs(pad.pad - pad.bar) <= 1, `scroll-padding-bottom ${pad.pad} ≠ balkhoogte ${pad.bar}`);
+  await mobile.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  await mobile.waitForFunction(() => document.querySelector("[data-sticky-cta]")?.getAttribute("data-visible") === "false");
+  expect(await mobile.evaluate(() => document.documentElement.style.scrollPaddingBottom) === "", "scroll-padding blijft staan nadat de balk verdwijnt");
 });
 
 await mobile.close();
