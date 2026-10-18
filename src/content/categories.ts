@@ -34,7 +34,7 @@ export const categories: Category[] = [
       "Een offerte gaat de deur uit, en daarna belt niemand na.",
     ],
     primaryCta: "Plan een gratis adviesgesprek",
-    secondaryCta: "Bekijk de offertedemo",
+    closingH2: "Hoeveel aanvragen waren gisteren niet compleet?",
     processKey: "offerte-intake",
     demoId: "offerte-intake",
     tasks: [
@@ -75,7 +75,7 @@ export const categories: Category[] = [
       "Dealers bellen om te vragen hoe het met hun claim staat.",
     ],
     primaryCta: "Plan een gratis adviesgesprek",
-    secondaryCta: "Bekijk de claimdemo",
+    closingH2: "Hoeveel claims waren gisteren niet compleet?",
     processKey: "aftersales",
     demoId: "aftersales",
     tasks: [
@@ -116,7 +116,7 @@ export const categories: Category[] = [
       "De historie van de machine staat verspreid over mail en systeem.",
     ],
     primaryCta: "Plan een gratis adviesgesprek",
-    secondaryCta: "Bekijk de servicedemo",
+    closingH2: "Hoeveel meldingen waren gisteren niet compleet?",
     processKey: "service-intake",
     demoId: "service-intake",
     tasks: [
@@ -157,7 +157,7 @@ export const categories: Category[] = [
       "Jullie meten in, en pas ter plekke blijkt dat er nog maten, foto's of wensen ontbraken.",
     ],
     primaryCta: "Plan een gratis adviesgesprek",
-    secondaryCta: "Bekijk de projectdemo",
+    closingH2: "Hoeveel aanvragen waren gisteren niet compleet?",
     processKey: "project-intake",
     demoId: "project-intake",
     tasks: [

@@ -20,7 +20,7 @@ export const faqs: FaqItem[] = [
   { id: "fouten", q: "Wat als het systeem iets verkeerd leest?", a: "Dan ziet je medewerker dat in het concept, want niets gaat zonder controle de deur uit, tenzij we dat samen hebben afgesproken en getest. Ontbrekende of onduidelijke gegevens worden gemarkeerd. In de acceptatie testen we op jullie eigen voorbeelden, en correcties tellen mee in de meting." },
   { id: "rommelig", q: "Onze aanvragen zijn rommelig. Werkt dit dan wel?", a: "Dat toetsen we eerst met jullie eigen voorbeelden, voordat er iets gebouwd wordt. Wat ontbreekt of onduidelijk is, wordt gemarkeerd voor jullie team. Is de variatie te groot, dan zeggen we dat in de analyse." },
   { id: "inzet", q: "Hoeveel tijd kost het ons?", a: "Eén persoon die beslist en meedenkt, voorbeelden van aanvragen, en doorgaans twee gerichte werksessies. Daarna testen met het team." },
-  { id: "doorlooptijd", q: "Hoe lang duurt het voordat het werkt?", a: "Een passende standaardoplossing kan doorgaans in 4–6 weken worden ingericht, na de analyse. De exacte planning staat in het voorstel." },
+  { id: "doorlooptijd", q: "Hoe lang duurt het voordat het werkt?", a: "Een passende standaardoplossing kan doorgaans binnen 4–6 weken worden ingepland, na de analyse. De exacte planning staat in het voorstel; voor de eerste klanten maken we een eigen planning." },
 ];
 
 export function faqById(id: FaqId): FaqItem {

@@ -48,13 +48,13 @@ export default function CampaignPage({ id }: { id: CampaignId }) {
 
         <Section id="demo">
           <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
-            <SectionHead eyebrow="Voorbeeld" title={demo.title} intro={demo.prepared.summary} />
+            <SectionHead eyebrow={campaignCopy.demoEyebrow} title={demo.title} intro={demo.prepared.summary} />
             <DemoStepper demo={demo} source={`campaign-${c.id}`} />
           </div>
         </Section>
 
         <Section tone="raised">
-          <HumanControl title="Wat we voorbereiden. Wat je team beslist." body={cat.teamDecides} prepared={c.tasks} decides={[cat.teamDecides, ...cat.limits].join(" ")} />
+          <HumanControl title={campaignCopy.humanTitle} body={cat.teamDecides} prepared={c.tasks} decides={[cat.teamDecides, ...cat.limits].join(" ")} />
         </Section>
 
         <Section>
@@ -75,14 +75,14 @@ export default function CampaignPage({ id }: { id: CampaignId }) {
         </Section>
 
         <Section tone="raised">
-          <SectionHead title="Prijsindicatie en scope" intro={scopeLine} />
-          <p className="mt-6 font-display text-[22px] font-medium tracking-[-0.015em]">Inrichting vanaf {formatEuro(from.setupFrom)}, beheer vanaf {formatEuro(from.monthlyFrom)} per maand.</p>
+          <SectionHead title={campaignCopy.priceTitle} intro={scopeLine} />
+          <p className="mt-6 font-display text-[22px] font-medium tracking-[-0.015em]">{campaignCopy.priceLine(formatEuro(from.setupFrom), formatEuro(from.monthlyFrom))}</p>
           <p className="mt-3 text-[14px] text-lv-muted">{costMicrocopy}</p>
         </Section>
 
         <Section>
           <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
-            <SectionHead eyebrow="Veelgestelde vragen" title="Wat je waarschijnlijk wilt weten." />
+            <SectionHead eyebrow={campaignCopy.faqEyebrow} title={campaignCopy.faqTitle} />
             <Faq ids={c.faqIds} />
           </div>
           <div className="mt-16 rounded-[28px] bg-lv-ink p-10 text-center text-white">

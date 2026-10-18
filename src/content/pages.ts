@@ -36,7 +36,7 @@ export const home = {
   },
   /** Waarom nu (M3). De enige bronclaim op de site: één plek, met link. */
   whyNow: {
-    text: "Extra mensen vinden is lastig: UWV meldt in de groothandel een tekort aan commercieel medewerkers binnendienst en medewerkers klantenservice. Daarom halen we het voorwerk weg bij de mensen die je al hebt.",
+    text: "Extra mensen vinden is lastig: volgens UWV is de vraag naar personeel in de groothandel nog altijd groter dan het aanbod, ook voor commercieel medewerkers binnendienst en klantenservice.",
     sourceLabel: "Bron: UWV, Personeelstekort groothandel blijft, aantal vacatures daalt",
     sourceUrl: "https://www.uwv.nl/nl/arbeidsmarktinformatie/sector/detail-groothandel/personeelstekort-blijft-aantal-vacatures-daalt",
   },
@@ -117,6 +117,22 @@ export const categoryPricingTitle = "Een passende start, met ruimte om uit te br
 export const audienceLink = (audience: string) => `Voor ${audience}`;
 export const categoryFaqTitle = "Wat je waarschijnlijk wilt weten.";
 
+/** Vaste labels op de doelgroeppagina's (CategoryPage). */
+export const categoryPage = {
+  /** Tweede knop in de hero: naar alle voorbeelden, met de demo van deze doelgroep voorop. */
+  allExamples: home.showcase.allLink,
+  subsegmentsLabel: "Bijvoorbeeld:",
+  decidesLabel: "Jullie team beslist:",
+  /** Sectie Voorbeelden (onder de hero staat de demo al): de stappen als strook en een verwijzing naar de voorbeeldanalyse. */
+  flowTitle: "Zo loopt het van aanvraag tot actie",
+  flowIntro: "De stappen uit de demo hierboven, op een rij. Jullie team doet de review; daarna staat de volgende stap klaar.",
+  flowLabel: "Stappen van aanvraag tot actie",
+  examplesLink: "Bekijk alle voorbeelden",
+  fitLabel: "Passend",
+  measuresLabel: "Wat we meten",
+  notFitLabel: "Niet passend",
+};
+
 export const voorbeeldenPage = {
   seoTitle: "Voorbeelden | Lead Velocity",
   seoDescription: "Vier gelabelde voorbeelden met fictieve gegevens: van binnengekomen informatie via voorbereiding naar een volgende actie.",
@@ -177,6 +193,12 @@ export const prijzenPage = {
   /** M10: waarom wij niet de goedkoopste losse tool zijn. */
   notATool: "Je betaalt niet voor een losse tool, maar voor een oplossing die getest is op jullie voorbeelden en daarna door ons wordt beheerd.",
   analysisTitle: "Betaalde analyse",
+  creditLine: (days: number) => `verrekenbaar binnen ${days} dagen`,
+  /** Kop boven de pakketkaarten (alleen voor schermlezers; de H1 staat er direct boven). */
+  packagesTitle: "Pakketten",
+  eyebrow: "Prijzen",
+  faqEyebrow: "Veelgestelde vragen",
+  faqTitle: "Over kosten en scope.",
   /** M7: wat de analyse concreet oplevert, op eigen gegevens. */
   analysisBody: `In de analyse brengen we één proces in kaart en meten we op een steekproef van jullie eigen aanvragen. Je krijgt een proceskaart, een nulmeting, een input- en toegangscheck, een businesscase op jullie eigen cijfers en acceptatiecriteria, met daarna een vaste prijs en scope in het voorstel. Start de inrichting binnen ${analysis.creditDays} dagen, dan verrekenen we de analyse daarmee. Blijkt automatiseren niet te lonen, dan zeggen we dat. De analyse blijft van jullie, ook als je niet verder gaat.`,
   termsTitle: "Voorwaarden",
@@ -184,7 +206,7 @@ export const prijzenPage = {
     "Prijzen zijn vanaf-prijzen, exclusief btw.",
     "De scope leggen we vooraf vast in het voorstel.",
     "De maandkosten starten na acceptatie.",
-    "Een passende standaardoplossing kan doorgaans in 4–6 weken worden ingericht, na de analyse.",
+    "Een passende standaardoplossing kan doorgaans binnen 4–6 weken worden ingepland, na de analyse.",
   ],
   faqIds: ["kosten", "maandelijks", "uitbreiden", "loont", "oplevert"] as const,
 };
@@ -202,6 +224,8 @@ export const samenwerken = {
     { title: "Acceptatie", output: "Test met het team aan de hand van de afgesproken acceptatiecriteria.", client: "Gebruik en feedback van het team.", decision: "Voldoet de oplossing aan de criteria?" },
     { title: "Beheer", output: "Monitoring, incidentafhandeling, bronupdates, rapportage en kleine wijzigingen.", client: "Melden van wijzigingen in proces of bronnen.", decision: "Uitbreiden naar aangrenzend werk?" },
   ],
+  /** Kop boven de vier fasen (alleen voor schermlezers; PartnerTrack zonder eigen kop, D8). */
+  phasesTitle: "De vier fasen van de samenwerking",
   stepLabels: { output: "Wat wij opleveren", client: "Wat we van jullie nodig hebben", decision: "Beslismoment" },
   phaseSteps: [[0], [1, 2, 3, 4], [5], []] as number[][],
   expandTitle: "Uitbreiden",
@@ -229,6 +253,24 @@ export const over = {
   ],
 };
 
+/** /inzichten (footer-only). Alleen artikelen die niet in het archief staan (archivedRoutes). */
+export const inzichtenPage = {
+  seoTitle: "Inzichten | Lead Velocity",
+  seoDescription: "Artikelen over aanvragen, klantcontact en opvolging in het MKB: voor technische groothandels, importeurs en distributeurs, servicebedrijven en maatwerkbedrijven.",
+  eyebrow: "Inzichten",
+  h1: "Inzichten over aanvragen, klantcontact en opvolging.",
+  intro: "Artikelen voor technische groothandels, importeurs en distributeurs, servicebedrijven en maatwerkbedrijven: wat er in de praktijk bij komt kijken, met bronnen waar een claim dat nodig heeft.",
+  allLabel: "Alles",
+  featuredLabel: "Uitgelicht",
+  allPostsLabel: "Alle artikelen",
+  categoryPostsLabel: (c: string) => `${c}-artikelen`,
+  readMore: "Lees verder",
+  minutes: "min",
+  empty: "Nog geen artikelen in deze categorie.",
+  newsletterTitle: "Nieuwe artikelen in je inbox.",
+  newsletterBody: "We mailen als er een nieuw artikel staat. Afmelden kan altijd.",
+};
+
 export const checkPage = {
   seoTitle: "Plan een gratis adviesgesprek | Lead Velocity",
   seoDescription: "In 20 minuten bekijken we welk werk bij jullie steeds terugkomt en of automatiseren loont. Gratis en vrijblijvend.",
@@ -244,6 +286,9 @@ export const checkPage = {
     "Geen vervolgverplichting: je beslist zelf of je verder gaat.",
   ] as [string, string, string, string],
   founderLine: "Je spreekt de oprichter van Lead Velocity, geen verkoper.",
+  /** Op mobiel: springlink van de intro naar het formulier (D9). */
+  toForm: "Naar het formulier",
+  formTitle: "Je aanvraag",
   phoneLabel: "Liever direct bellen?",
   form: {
     name: "Naam",

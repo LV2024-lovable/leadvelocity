@@ -3,6 +3,13 @@ import type { Campaign, CampaignId } from "./types";
 /** Gedeelde copy van de campagnepagina's. De primaire knop is overal `ctaLabels.primary` (C10). */
 export const campaignCopy = {
   demoLabel: "Bekijk het voorbeeld",
+  demoEyebrow: "Voorbeeld",
+  humanTitle: "Wat we voorbereiden. Wat je team beslist.",
+  priceTitle: "Prijsindicatie en scope",
+  /** Bedragen komen uit pricing.ts (standardPackages[0]). */
+  priceLine: (setup: string, monthly: string) => `Inrichting vanaf ${setup}, beheer vanaf ${monthly} per maand.`,
+  faqEyebrow: "Veelgestelde vragen",
+  faqTitle: "Wat je waarschijnlijk wilt weten.",
   howTitle: "Hoe het gratis adviesgesprek werkt",
   howIntro: "In 20 minuten bekijken we welk werk bij jullie steeds terugkomt, wat jullie huidige software al doet en of automatiseren loont. Gratis en vrijblijvend.",
   howSteps: [

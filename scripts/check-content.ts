@@ -216,7 +216,7 @@ for (const p of packages) {
   const som = p.setupFrom + 12 * p.monthlyFrom;
   check(firstYearFrom(p) === som, `${p.id}: firstYearFrom ${firstYearFrom(p)} ≠ ${som}`);
   const regel = firstYearLine(p);
-  check(regel.includes(formatEuro(som)) && /vanaf/.test(regel) && /bij 12 maanden beheer/.test(regel), `${p.id}: eerstejaarsregel onjuist: "${regel}"`);
+  check(regel.includes(formatEuro(som)) && /^Inrichting \+ eerste 12 maanden beheer vanaf €/.test(regel), `${p.id}: eerstejaarsregel onjuist: "${regel}"`);
 }
 check(firstYearFrom(packages.find((p) => p.id === "werkstroom")!) === 19950, "Compleet: eerste jaar moet €19.950 zijn (4.950 + 12 × 1.250)");
 // Geen jargon in de pakketten (M10).
@@ -275,6 +275,23 @@ check(prijzenPage.analysisBody === `In de analyse brengen we één proces in kaa
   const rij = (k: string) => sampleAnalysis.baseline.rows.find(([m]) => m === k)?.[1] ?? "";
   const perWeek = rij("Offerteaanvragen per week");
   check(rij("Omvang van de steekproef").startsWith(`${perWeek} aanvragen`) && rij("Aanvragen die niet compleet binnenkomen").endsWith(`van de ${perWeek}`), "nulmeting: fictieve getallen niet consistent");
+}
+
+// --- Fix-ronde eindreview (2026-10-17) ---
+// Doorlooptijd: "ingepland", niet "ingericht" — geen suggestie van een opleverhistorie.
+for (const { pad, s } of strings) check(!(/4[–-]6 weken/.test(s) && /worden ingericht/i.test(s)), `${pad}: "4–6 weken" met "worden ingericht" suggereert een opleverhistorie — gebruik "ingepland"`);
+check(strings.some(({ s }) => /binnen 4–6 weken worden ingepland/.test(s)), "doorlooptijd: 'binnen 4–6 weken worden ingepland' ontbreekt");
+// UWV (M3): precies de afgesproken, voorzichtige formulering.
+check(home.whyNow.text === "Extra mensen vinden is lastig: volgens UWV is de vraag naar personeel in de groothandel nog altijd groter dan het aanbod, ook voor commercieel medewerkers binnendienst en klantenservice.", "home.whyNow.text wijkt af van de afgesproken UWV-formulering");
+// Slotblok per doelgroep: eigen vraag in de taal van de doelgroep.
+for (const c of categories) check(/^Hoeveel \w+ waren gisteren niet compleet\?$/.test(c.closingH2 ?? ""), `categorie ${c.id}: closingH2 onjuist: "${c.closingH2}"`);
+// /inzichten: de vier doelgroepen, zonder hype.
+{
+  const { inzichtenPage } = content;
+  for (const s of [inzichtenPage.seoDescription, inzichtenPage.intro]) {
+    for (const w of ["groothandels", "importeurs", "servicebedrijven", "maatwerkbedrijven"]) check(s.includes(w), `inzichtenPage noemt "${w}" niet: "${s}"`);
+    check(!/marge|redden|hype|diepgaand|maakindustrie|transport/i.test(s), `inzichtenPage: hype of oude doelgroep in "${s}"`);
+  }
 }
 
 if (fouten.length) { console.error(`✗ ${fouten.length} fout(en):\n- ${fouten.join("\n- ")}`); process.exit(1); }

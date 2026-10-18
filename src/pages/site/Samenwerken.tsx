@@ -18,6 +18,8 @@ export default function Samenwerken() {
         <SectionHead as="h1" story="samenwerken" title={samenwerken.h1} intro={samenwerken.intro} />
       </Section>
       <Section className="pt-0 md:pt-0">
+        {/* Kopstructuur: H1 → (verborgen) H2 → H3 per fase; PartnerTrack zelf heeft hier geen kop (D8). */}
+        <h2 className="sr-only">{samenwerken.phasesTitle}</h2>
         <PartnerTrack source="samenwerken" showCta={false} showLabel={false} hideHead align="left" />
       </Section>
       {/* Tijdlijn van alle stappen (D4b): één rail met een stip per stap; een groepskop alleen bij fasen met meer dan één stap (D8). */}

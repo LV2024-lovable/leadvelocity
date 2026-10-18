@@ -41,7 +41,8 @@ export type Category = {
   sub: string;
   situations: [string, string, string];
   primaryCta: string;
-  secondaryCta: string;
+  /** H2 van het slotblok (ClosingCta) op de doelgroeppagina, in de taal van de doelgroep. */
+  closingH2: string;
   processKey: ProcessKey;
   demoId: DemoId;
   tasks: string[];

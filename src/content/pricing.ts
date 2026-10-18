@@ -95,9 +95,9 @@ export const costMicrocopy =
 
 /** Eerste jaar (M10): inrichting + 12 maanden beheer. Altijd berekend, nooit als letterlijk bedrag. */
 export const firstYearFrom = (p: Pick<Package, "setupFrom" | "monthlyFrom">) => p.setupFrom + 12 * p.monthlyFrom;
-/** "Eerste jaar vanaf €19.950, bij 12 maanden beheer". De maandkosten starten pas na acceptatie. */
+/** "Inrichting + eerste 12 maanden beheer vanaf €19.950". De maandkosten starten pas na acceptatie. */
 export const firstYearLine = (p: Pick<Package, "setupFrom" | "monthlyFrom">) =>
-  `Eerste jaar vanaf ${formatEuro(firstYearFrom(p))}, bij 12 maanden beheer`;
+  `Inrichting + eerste 12 maanden beheer vanaf ${formatEuro(firstYearFrom(p))}`;
 
 /** Rij- en kolomlabels van de vergelijking op /prijzen (tabel vanaf md, kaarten op mobiel). */
 export const scopeTableLabels = {
