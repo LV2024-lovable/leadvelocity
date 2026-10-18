@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { categories } from "@/content/categories";
+import { home } from "@/content/pages";
 import type { CategoryId } from "@/content/types";
 import { CATEGORY_TONE, ExposureArt } from "./ExposureArt";
 import { Pill } from "./Pill";
@@ -42,12 +43,12 @@ export function NumberedTabs({ value, onChange }: { value?: CategoryId; onChange
                 <li key={s.title} data-solution>
                   <Link
                     to={`/oplossingen/${s.processId}`}
-                    className="group flex items-start gap-3 rounded-[16px] bg-black/45 px-4 py-3 text-white ring-1 ring-white/15 backdrop-blur transition-colors hover:bg-black/60 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-0"
+                    className="group flex items-start gap-3 rounded-[16px] bg-black/60 px-4 py-3 text-white ring-1 ring-white/15 backdrop-blur transition-colors hover:bg-black/70 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-0"
                   >
                     <span aria-hidden className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-lv-lime" />
                     <span className="min-w-0 flex-1">
                       <span className="block text-[14px] font-medium leading-snug">{s.title}</span>
-                      <span className="mt-0.5 block text-[13px] leading-snug text-white/75">{s.line}</span>
+                      <span className="mt-0.5 block text-[13px] leading-snug text-white/85">{s.line}</span>
                     </span>
                     <ArrowRight aria-hidden className="mt-1 h-3.5 w-3.5 shrink-0 text-white/60 transition-transform group-hover:translate-x-0.5" />
                   </Link>
@@ -55,8 +56,8 @@ export function NumberedTabs({ value, onChange }: { value?: CategoryId; onChange
               ))}
             </ul>
             <div>
-              <Link to={`/${active.id}`} className="inline-flex items-center gap-1.5 rounded-[10px] bg-black/45 px-3 py-2 text-[13.5px] text-white ring-1 ring-white/15 backdrop-blur hover:bg-black/60 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-0">
-                Meer over {active.name.toLowerCase()} <ArrowRight aria-hidden className="h-3.5 w-3.5" />
+              <Link to={`/${active.id}`} className="inline-flex items-center gap-1.5 rounded-[10px] bg-black/60 px-3 py-2 text-[13.5px] text-white ring-1 ring-white/15 backdrop-blur hover:bg-black/70 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-0">
+                {home.hero.moreAbout} {active.name.toLowerCase()} <ArrowRight aria-hidden className="h-3.5 w-3.5" />
               </Link>
             </div>
           </div>

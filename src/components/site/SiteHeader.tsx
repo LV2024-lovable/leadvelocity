@@ -83,6 +83,9 @@ function AudienceDropdown() {
 }
 
 export function SiteHeader() {
+  const { pathname } = useLocation();
+  /** Op /adviesgesprek zou de compacte knop naar de pagina zelf linken. */
+  const onCheckPage = pathname === "/adviesgesprek";
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const closeMobile = () => setOpen(false);
@@ -119,9 +122,11 @@ export function SiteHeader() {
           <CtaLink to={checkHref({ source: "header" })} ctaId="header" className="hidden px-4 py-2 text-[14px] sm:inline-flex" arrow={false}>
             {ctaLabels.short}
           </CtaLink>
-          <CtaLink to={checkHref({ source: "header" })} ctaId="header-compact" className="px-3 py-1.5 text-[13.5px] sm:hidden" arrow={false}>
-            {ctaLabels.compact}
-          </CtaLink>
+          {!onCheckPage && (
+            <CtaLink to={checkHref({ source: "header" })} ctaId="header-compact" className="px-3 py-1.5 text-[13.5px] sm:hidden" arrow={false}>
+              {ctaLabels.compact}
+            </CtaLink>
+          )}
           <button type="button" className="rounded-lg p-2 lg:hidden" aria-expanded={open} aria-controls="mobile-nav" aria-label={open ? "Menu sluiten" : "Menu openen"} onClick={() => setOpen((o) => !o)}>
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>

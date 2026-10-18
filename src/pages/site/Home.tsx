@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useSearchParams } from "react-router-dom";
 import { ArrowRight, Check, X } from "lucide-react";
 import { home, buildH2For } from "@/content/pages";
 import { categories, categoryById } from "@/content/categories";
@@ -15,7 +15,17 @@ import {
 
 export default function Home() {
   const initial = parseCheckContext(useLocation().search).category;
-  const [segment, setSegment] = useState<CategoryId | undefined>(initial);
+  const [segment, setSegmentState] = useState<CategoryId | undefined>(initial);
+  const [, setSearchParams] = useSearchParams();
+  /** De keuze komt ook in de URL (?category=), zodat de vaste onderbalk op mobiel dezelfde context meestuurt. */
+  const setSegment = (id: CategoryId) => {
+    setSegmentState(id);
+    setSearchParams((prev) => {
+      const next = new URLSearchParams(prev);
+      next.set("category", id);
+      return next;
+    }, { replace: true, preventScrollReset: true });
+  };
   const c = segment ? categoryById(segment) : undefined;
 
   const h1 = `${home.hero.h1Prefix} ${c?.audience ?? home.hero.audienceGeneric}.`;
@@ -50,7 +60,7 @@ export default function Home() {
           <div className="flex flex-col gap-4 p-3 sm:p-6 md:gap-6 md:p-8">
             <div className="flex justify-start">
               {c ? (
-                <Link to={`/${c.id}`} className="inline-flex items-center gap-1.5 rounded-full bg-black/45 px-3 py-1 text-[12.5px] font-medium text-white ring-1 ring-white/15 backdrop-blur hover:bg-black/60 focus-visible:ring-2 focus-visible:ring-white">
+                <Link to={`/${c.id}`} className="inline-flex items-center gap-1.5 rounded-full bg-black/60 px-3 py-1 text-[12.5px] font-medium text-white ring-1 ring-white/15 backdrop-blur hover:bg-black/70 focus-visible:ring-2 focus-visible:ring-white">
                   {home.hero.moreAbout} {c.name.toLowerCase()} <ArrowRight aria-hidden className="h-3.5 w-3.5" />
                 </Link>
               ) : <Pill tone="dark" dot>{home.hero.artTop}</Pill>}
@@ -84,10 +94,13 @@ export default function Home() {
               </li>
             ))}
           </ul>
-          <p className="mx-auto mt-8 max-w-2xl text-center text-[14px] leading-relaxed text-lv-muted">
-            {home.whyNow.text}{" "}
-            <a href={home.whyNow.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-lv-ink">{home.whyNow.sourceLabel}</a>
-          </p>
+          {/* De UWV-bron gaat over de groothandel: alleen zonder gekozen doelgroep of bij groothandels. */}
+          {(!c || c.id === "groothandels") && (
+            <p data-why-now className="mx-auto mt-8 max-w-2xl text-center text-[14px] leading-relaxed text-lv-muted">
+              {home.whyNow.text}{" "}
+              <a href={home.whyNow.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-lv-ink">{home.whyNow.sourceLabel}</a>
+            </p>
+          )}
         </div>
       </Section>
 
@@ -164,11 +177,11 @@ export default function Home() {
 
       {/* Slot */}
       <ClosingCta source="home-bottom" category={c?.id} process={c?.processKey}>
-        <p className="mt-10 text-[14px] text-white/60">
+        <p className="mt-10 text-[14px] text-white/85">
           {home.aboutLine.text}{" "}
           <Link to="/over" className="whitespace-nowrap font-medium text-white underline underline-offset-4">{home.aboutLine.link}</Link>
         </p>
-        <p className="mt-3 text-[14px] text-white/70">
+        <p className="mt-3 text-[14px] text-white/85">
           {home.closing.pickLabel}{" "}
           {categories.map((x, i) => (
             <span key={x.id}>

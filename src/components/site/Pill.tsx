@@ -6,7 +6,7 @@ export function Pill({ children, tone = "light", dot = false, className }: { chi
     <span
       className={cn(
         "inline-flex items-center gap-2 rounded-full px-3 py-1 text-[12.5px] font-medium",
-        tone === "light" ? "bg-lv-card text-lv-body" : "bg-black/45 text-white ring-1 ring-white/15 backdrop-blur",
+        tone === "light" ? "bg-lv-card text-lv-body" : "bg-black/60 text-white ring-1 ring-white/15 backdrop-blur",
         className,
       )}
     >

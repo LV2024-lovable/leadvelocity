@@ -1,9 +1,9 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { ctaLabels } from "@/content/site";
 import { categoryById } from "@/content/categories";
 import type { CategoryId } from "@/content/types";
-import { checkHref } from "@/lib/cta";
+import { checkHref, parseCheckContext } from "@/lib/cta";
 import { CtaLink } from "./CtaLink";
 import { cn } from "@/lib/utils";
 
@@ -15,7 +15,8 @@ const HIDDEN_ON = ["/adviesgesprek", "/bedankt"];
  * of de footer in beeld is, zodat hij die knoppen en links niet afdekt.
  */
 export function StickyMobileCta() {
-  const { pathname } = useLocation();
+  const { pathname, search } = useLocation();
+  const barRef = useRef<HTMLDivElement>(null);
   const hiddenRoute = HIDDEN_ON.includes(pathname) || pathname.startsWith("/campagnes");
   const [pastHero, setPastHero] = useState(false);
   const [blocked, setBlocked] = useState(false);
@@ -43,13 +44,31 @@ export function StickyMobileCta() {
     };
   }, [hiddenRoute, pathname]);
 
+  const visible = !hiddenRoute && pastHero && !blocked;
+
+  // WCAG 2.4.11: zolang de balk zichtbaar is (onder md), houdt de pagina bij scrollen naar een anker of focus rekening met zijn hoogte.
+  useEffect(() => {
+    const root = document.documentElement;
+    const apply = () => {
+      const narrow = window.matchMedia("(max-width: 767.98px)").matches;
+      root.style.scrollPaddingBottom = visible && narrow && barRef.current ? `${barRef.current.offsetHeight}px` : "";
+    };
+    apply();
+    window.addEventListener("resize", apply);
+    return () => {
+      window.removeEventListener("resize", apply);
+      root.style.scrollPaddingBottom = "";
+    };
+  }, [visible]);
+
   if (hiddenRoute) return null;
 
-  const category = categoryById(pathname.slice(1) as CategoryId);
-  const visible = pastHero && !blocked;
+  // Doelgroeppagina's: de doelgroep uit het pad. Home: de gekozen doelgroep uit ?category=.
+  const category = categoryById(pathname.slice(1) as CategoryId) ?? (pathname === "/" ? categoryById(parseCheckContext(search).category!) : undefined);
 
   return (
     <div
+      ref={barRef}
       data-sticky-cta
       data-visible={visible}
       className={cn(
