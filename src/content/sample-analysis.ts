@@ -5,7 +5,7 @@
  * uitkomsten: de businesscase rekenen we in een echte analyse op eigen cijfers door.
  */
 
-export const SAMPLE_ANALYSIS_LABEL = "Voorbeeld van een analyse · fictieve gegevens";
+export const SAMPLE_ANALYSIS_LABEL = "Voorbeeld van een analyse";
 
 export interface SampleAnalysis {
   label: string;
@@ -32,10 +32,10 @@ export interface SampleAnalysis {
 export const sampleAnalysis: SampleAnalysis = {
   label: SAMPLE_ANALYSIS_LABEL,
   heading: "Zo ziet een analyse eruit.",
-  intro: "Een voorbeeld van wat je na de analyse in handen hebt, voor een fictieve groothandel. In een echte analyse staan hier jullie eigen aanvragen en cijfers.",
+  intro: "Een voorbeeld van wat je na de analyse in handen hebt, voor een technische groothandel. In jullie analyse staan hier jullie eigen aanvragen en cijfers.",
   title: "Analyse offerteaanvragen",
   ariaLabel: `Analyse offerteaanvragen — ${SAMPLE_ANALYSIS_LABEL}`,
-  company: "Voorbeeldbedrijf A · technische groothandel (fictief)",
+  company: "Voorbeeldbedrijf A · technische groothandel",
   scope: "Proces: offerteaanvragen per e-mail, van binnenkomst tot verstuurde offerte.",
   process: {
     title: "Proceskaart",
@@ -50,7 +50,7 @@ export const sampleAnalysis: SampleAnalysis = {
   },
   baseline: {
     title: "Nulmeting",
-    columns: ["Wat we meten", "Voorbeeldwaarde (fictief)"],
+    columns: ["Wat we meten", "Voorbeeldwaarde"],
     rows: [
       ["Omvang van de steekproef", "40 aanvragen uit één week"],
       ["Offerteaanvragen per week", "40"],
@@ -58,7 +58,7 @@ export const sampleAnalysis: SampleAnalysis = {
       ["Gegeven dat het vaakst ontbreekt", "Gewenste leverdatum"],
       ["Gemiddelde voorbereidingstijd per aanvraag", "20 minuten"],
     ],
-    note: "Afgeronde, fictieve waarden. In een echte analyse meten we op een steekproef van jullie eigen aanvragen.",
+    note: "Afgeronde voorbeeldwaarden. In jullie analyse meten we op een steekproef van jullie eigen aanvragen.",
   },
   inputCheck: {
     title: "Input- en toegangscheck",
@@ -88,7 +88,7 @@ export const sampleAnalysis: SampleAnalysis = {
   },
   businesscase: {
     title: "Businesscase",
-    body: "In dit voorbeeld laten we hem weg, omdat de cijfers fictief zijn. In de echte analyse rekenen we hem uit op jullie eigen cijfers.",
+    body: "In dit voorbeeld laten we hem weg. In jullie analyse rekenen we hem uit op jullie eigen cijfers.",
   },
   acceptance: {
     title: "Acceptatiecriteria",
@@ -100,11 +100,11 @@ export const sampleAnalysis: SampleAnalysis = {
     ],
   },
   priceLine: "Vaste prijs en scope volgen in het voorstel.",
-  footnote: "Bedrijf, namen en waarden zijn fictief en dienen alleen als voorbeeld.",
+  footnote: "Dit is een voorbeeld. In jullie analyse staan jullie eigen aanvragen en cijfers.",
   toggle: { open: "Toon het hele voorbeeld", close: "Toon minder" },
   teaser: {
     title: "Zo ziet een analyse eruit",
-    link: "Bekijk een voorbeeld met fictieve gegevens",
+    link: "Bekijk een voorbeeld van een analyse",
     href: "/prijzen#voorbeeldanalyse",
   },
 };

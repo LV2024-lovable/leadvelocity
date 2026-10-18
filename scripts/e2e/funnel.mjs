@@ -495,7 +495,7 @@ for (const cat of [["groothandels", "offerte-intake"], ["importeurs-distributeur
     expect(await ex.locator("h2:has-text('Zo loopt het van aanvraag tot actie')").count() === 1, "kop van de strook ontbreekt");
     expect(await ex.locator("[data-example-flow] li").count() === 6, "strook heeft geen 6 stappen");
     expect(await ex.locator("[data-sample-teaser] a[href='/prijzen#voorbeeldanalyse']").count() === 1, "teaser naar de voorbeeldanalyse ontbreekt");
-    expect((await ex.locator("[data-sample-teaser]").innerText()).includes("fictieve gegevens"), "teaser noemt geen fictieve gegevens");
+    expect((await ex.locator("[data-sample-teaser]").innerText()).includes("voorbeeld"), "teaser noemt geen voorbeeld");
     expect(await ex.locator("a[href^='/voorbeelden']").count() === 1, "link naar alle voorbeelden ontbreekt");
     expect(await page.locator("[data-demo-stepper]").count() === 1, `verwacht één DemoStepper op de pagina, kreeg ${await page.locator("[data-demo-stepper]").count()}`);
     const dupes = await page.evaluate(() => {
@@ -846,11 +846,11 @@ await t("390px: /prijzen toont kaarten in plaats van de tabel", async () => {
 
 // ── Ronde 5: voorbeeldanalyse als tastbaar bewijs (C8, M7) ───────────────
 
-const SAMPLE_LABEL = "Voorbeeld van een analyse · fictieve gegevens";
+const SAMPLE_LABEL = "Voorbeeld van een analyse";
 const OUTCOME = /bespaar|bespaart|besparing|rendement|\bROI\b|terugverdien/i;
 
 for (const [name, pg, w] of [["1440", page, 1440], ["390", mobile, 390]]) {
-  await t(`${name}px: voorbeeldanalyse op /prijzen en /samenwerken met zichtbaar label 'fictieve gegevens'`, async () => {
+  await t(`${name}px: voorbeeldanalyse op /prijzen en /samenwerken met zichtbaar label 'Voorbeeld van een analyse'`, async () => {
     if (w === 1440) await pg.setViewportSize({ width: 1440, height: 900 });
     for (const r of ["/prijzen", "/samenwerken"]) {
       await pg.goto(BASE + r, { waitUntil: "networkidle" });
@@ -863,7 +863,7 @@ for (const [name, pg, w] of [["1440", page, 1440], ["390", mobile, 390]]) {
       const box = await label.boundingBox();
       expect(box && box.x >= 0 && box.x + box.width <= w + 1, `${r}: label valt buiten beeld`);
       const head = await sample.locator("[data-sample-table] thead").textContent(); // textContent: koppen staan in uppercase
-      expect(head.includes("Wat we meten") && head.includes("Voorbeeldwaarde (fictief)"), `${r}: kolomkoppen nulmeting onjuist: ${head}`);
+      expect(head.includes("Wat we meten") && head.includes("Voorbeeldwaarde"), `${r}: kolomkoppen nulmeting onjuist: ${head}`);
       expect(await sample.locator("[data-sample-process] li").count() === 5, `${r}: proceskaart heeft geen 5 stappen`);
       expect(!OUTCOME.test(await sample.innerText()), `${r}: uitkomstclaim in voorbeeld`);
     }
@@ -923,7 +923,7 @@ await t("/adviesgesprek: compacte link naar de voorbeeldanalyse, geen volledig d
     const link = pg.locator("[data-sample-teaser]:visible a");
     expect(await link.count() === 1, `verwacht één zichtbare teaserlink, kreeg ${await link.count()}`);
     expect(await link.getAttribute("href") === "/prijzen#voorbeeldanalyse", `href ${await link.getAttribute("href")}`);
-    expect((await pg.locator("[data-sample-teaser]:visible").innerText()).includes("fictieve gegevens"), "teaser noemt geen fictieve gegevens");
+    expect((await pg.locator("[data-sample-teaser]:visible").innerText()).includes("voorbeeld"), "teaser noemt geen voorbeeld");
     expect(await link.isVisible(), "teaserlink niet zichtbaar");
   }
   await page.locator("[data-sample-teaser]:visible a").click();

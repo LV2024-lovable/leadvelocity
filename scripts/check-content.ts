@@ -239,12 +239,12 @@ check(maatwerk.solutions.length === 4 && maatwerk.solutions[3].title === "Offert
 check(!maatwerk.solutions.some((s) => s.processId === "commerciele-voorbereiding"), "maatwerk: geen oplossing uit commerciële voorbereiding");
 
 // --- Ronde 5: voorbeeldanalyse als tastbaar bewijs (C8, M7) ---
-check(SAMPLE_ANALYSIS_LABEL === "Voorbeeld van een analyse · fictieve gegevens", `label voorbeeldanalyse onjuist: "${SAMPLE_ANALYSIS_LABEL}"`);
+check(SAMPLE_ANALYSIS_LABEL === "Voorbeeld van een analyse", `label voorbeeldanalyse onjuist: "${SAMPLE_ANALYSIS_LABEL}"`);
 check(sampleAnalysis.label === SAMPLE_ANALYSIS_LABEL, "sampleAnalysis.label moet SAMPLE_ANALYSIS_LABEL zijn");
-check(/fictieve gegevens/.test(sampleAnalysis.teaser.link), "teaserlink noemt geen fictieve gegevens");
-check(/Voorbeeldbedrijf A/.test(sampleAnalysis.company) && /fictief/i.test(sampleAnalysis.company), "voorbeeld moet het fictieve Voorbeeldbedrijf A uit de demo's gebruiken en als fictief markeren");
+check(/voorbeeld/i.test(sampleAnalysis.teaser.link), "teaserlink noemt geen voorbeeld");
+check(/Voorbeeldbedrijf A/.test(sampleAnalysis.company), "voorbeeld moet Voorbeeldbedrijf A uit de demo's gebruiken");
 check(sampleAnalysis.process.steps.length === 5 && sampleAnalysis.process.steps.every((s) => s.step && s.who), "proceskaart: precies 5 stappen met wie wat doet");
-check(sampleAnalysis.baseline.columns.join("|") === "Wat we meten|Voorbeeldwaarde (fictief)", "nulmeting: kolommen moeten 'Wat we meten' en 'Voorbeeldwaarde (fictief)' zijn");
+check(sampleAnalysis.baseline.columns.join("|") === "Wat we meten|Voorbeeldwaarde", "nulmeting: kolommen moeten 'Wat we meten' en 'Voorbeeldwaarde' zijn");
 check(sampleAnalysis.baseline.rows.length >= 3, "nulmeting: minstens 3 metingen");
 check(sampleAnalysis.automate.yes.items.length >= 2 && sampleAnalysis.automate.no.items.length >= 2, "wel/niet automatiseren onvolledig");
 check(sampleAnalysis.acceptance.items.length >= 2, "acceptatiecriteria onvolledig");
