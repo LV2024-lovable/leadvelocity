@@ -260,7 +260,7 @@ export const inzichtenPage = {
   eyebrow: "Inzichten",
   h1: "Inzichten over aanvragen, klantcontact en opvolging.",
   intro: "Artikelen voor technische groothandels, importeurs en distributeurs, servicebedrijven en maatwerkbedrijven: wat er in de praktijk bij komt kijken, met bronnen waar een claim dat nodig heeft.",
-  allLabel: "Alles",
+  allLabel: "Alles" as const,
   featuredLabel: "Uitgelicht",
   allPostsLabel: "Alle artikelen",
   categoryPostsLabel: (c: string) => `${c}-artikelen`,

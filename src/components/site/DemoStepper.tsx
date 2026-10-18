@@ -1,14 +1,14 @@
 import { useId, useState } from "react";
 import { AlertCircle, CheckCircle2, FileText, Mail } from "lucide-react";
 import type { Demo } from "@/content/types";
-import { DEMO_LABEL, DEMO_CLOSING } from "@/content/demos";
+import { DEMO_LABEL, DEMO_CLOSING, demoLabels } from "@/content/demos";
 import { checkHref } from "@/lib/cta";
 import { track } from "@/lib/track";
 import { CtaLink } from "./CtaLink";
 import { cn } from "@/lib/utils";
 
-const TABS = ["Input", "Voorbereid", "Volgende stap"] as const;
-const NEXT_LABELS = ["Bekijk de voorbereiding", "Bekijk de volgende stap"] as const;
+const TABS = demoLabels.tabs;
+const NEXT_LABELS = demoLabels.next;
 
 export function DemoStepper({ demo, source, compact = false }: { demo: Demo; source: string; compact?: boolean }) {
   const [step, setStep] = useState(0);
@@ -25,7 +25,7 @@ export function DemoStepper({ demo, source, compact = false }: { demo: Demo; sou
         <span className="inline-flex items-center gap-1.5 rounded-full bg-lv-paper px-2.5 py-1 font-mono text-[10.5px] text-lv-muted ring-1 ring-lv-line"><span aria-hidden className="h-1.5 w-1.5 rounded-full bg-lv-lime ring-1 ring-black/10" />{DEMO_LABEL}</span>
       </div>
 
-      <div role="tablist" aria-label={`${demo.title} in drie stappen`} className="flex gap-0.5 border-b border-lv-line-soft px-2 pt-3 sm:gap-1 sm:px-3">
+      <div role="tablist" aria-label={`${demo.title} ${demoLabels.tablistSuffix}`} className="flex gap-0.5 border-b border-lv-line-soft px-2 pt-3 sm:gap-1 sm:px-3">
         {TABS.map((t, i) => (
           <button
             key={t} id={tabId(i)} role="tab" type="button" aria-selected={step === i} aria-controls={panelId}
@@ -50,7 +50,7 @@ export function DemoStepper({ demo, source, compact = false }: { demo: Demo; sou
               {demo.input.fields.map((f) => (
                 <div key={f.label} className={cn("rounded-xl border px-3 py-2", f.value ? "border-lv-line-soft" : "border-dashed border-[#C2410C]/50 bg-[#FFF7ED]")}>
                   <dt className="font-mono text-[10.5px] uppercase tracking-wider text-lv-muted">{f.label}</dt>
-                  <dd className={cn("text-[14px]", !f.value && "text-[#9A3412]")}>{f.value ?? "Ontbreekt"}</dd>
+                  <dd className={cn("text-[14px]", !f.value && "text-[#9A3412]")}>{f.value ?? demoLabels.missingValue}</dd>
                 </div>
               ))}
             </dl>
@@ -61,15 +61,15 @@ export function DemoStepper({ demo, source, compact = false }: { demo: Demo; sou
             <p className="flex items-start gap-2 text-[15px]"><FileText aria-hidden className="mt-0.5 h-4 w-4 shrink-0" />{demo.prepared.summary}</p>
             <div className="grid gap-3 sm:grid-cols-2">
               <div className="rounded-2xl bg-lv-lime-soft p-4">
-                <p className="font-mono text-[10.5px] uppercase tracking-wider text-lv-lime-ink">Aanwezig</p>
+                <p className="font-mono text-[10.5px] uppercase tracking-wider text-lv-lime-ink">{demoLabels.present}</p>
                 <ul className="mt-2 space-y-1.5 text-[14px]">{demo.prepared.present.map((x) => <li key={x} className="flex gap-2"><CheckCircle2 aria-hidden className="mt-0.5 h-4 w-4 shrink-0 text-lv-lime-ink" />{x}</li>)}</ul>
               </div>
               <div className="rounded-2xl bg-[#FFF7ED] p-4">
-                <p className="font-mono text-[10.5px] uppercase tracking-wider text-[#9A3412]">Ontbreekt</p>
+                <p className="font-mono text-[10.5px] uppercase tracking-wider text-[#9A3412]">{demoLabels.missing}</p>
                 <ul className="mt-2 space-y-1.5 text-[14px]">{demo.prepared.missing.map((x) => <li key={x} className="flex gap-2"><AlertCircle aria-hidden className="mt-0.5 h-4 w-4 shrink-0 text-[#C2410C]" />{x}</li>)}</ul>
               </div>
             </div>
-            {demo.prepared.source && <p className="font-mono text-[11.5px] text-lv-muted">Bron: {demo.prepared.source}</p>}
+            {demo.prepared.source && <p className="font-mono text-[11.5px] text-lv-muted">{demoLabels.source} {demo.prepared.source}</p>}
           </div>
         )}
         {step === 2 && (
@@ -77,9 +77,9 @@ export function DemoStepper({ demo, source, compact = false }: { demo: Demo; sou
             <div className="rounded-2xl border border-lv-line p-4">
               <p className="font-mono text-[10.5px] uppercase tracking-wider text-lv-muted">{demo.next.conceptTitle}</p>
               <p className="mt-2 text-[14.5px] leading-relaxed">{demo.next.concept}</p>
-              <p className="mt-3 inline-flex rounded-full bg-lv-paper px-2.5 py-1 font-mono text-[11px] text-lv-body ring-1 ring-lv-line">Status: {demo.next.status}</p>
+              <p className="mt-3 inline-flex rounded-full bg-lv-paper px-2.5 py-1 font-mono text-[11px] text-lv-body ring-1 ring-lv-line">{demoLabels.status} {demo.next.status}</p>
             </div>
-            <p className="text-[14px] text-lv-body"><span className="font-medium text-lv-ink">Je team beslist: </span>{demo.next.teamDecides}</p>
+            <p className="text-[14px] text-lv-body"><span className="font-medium text-lv-ink">{demoLabels.teamDecides}</span>{demo.next.teamDecides}</p>
           </div>
         )}
       </div>
@@ -90,7 +90,7 @@ export function DemoStepper({ demo, source, compact = false }: { demo: Demo; sou
           : <p className="max-w-md text-[13px] text-lv-muted">{DEMO_CLOSING}</p>}
         {step === 2 && (
           <CtaLink to={checkHref({ source, demo: demo.id, process: demo.id })} ctaId={`demo-${demo.id}`} trackParams={{ demo_id: demo.id }} variant="primary" className="shrink-0">
-            Bekijk of dit bij jullie past
+            {demoLabels.cta}
           </CtaLink>
         )}
       </div>

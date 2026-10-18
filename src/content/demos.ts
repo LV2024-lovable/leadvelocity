@@ -1,6 +1,20 @@
 import type { Demo, DemoId } from "./types";
 
 export const DEMO_LABEL = "Illustratieve demo";
+/** Zichtbare labels van de DemoStepper. */
+export const demoLabels = {
+  tabs: ["Input", "Voorbereid", "Volgende stap"],
+  next: ["Bekijk de voorbereiding", "Bekijk de volgende stap"],
+  tablistSuffix: "in drie stappen",
+  missingValue: "Ontbreekt",
+  present: "Aanwezig",
+  missing: "Ontbreekt",
+  source: "Bron:",
+  status: "Status:",
+  teamDecides: "Je team beslist: ",
+  cta: "Bekijk of dit bij jullie past",
+} as const;
+
 export const DEMO_CLOSING = "Dit voorbeeld laat de werkwijze zien. De inrichting en uitkomst hangen af van jullie proces en gegevens.";
 
 export const demos: Demo[] = [

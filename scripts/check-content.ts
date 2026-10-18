@@ -223,7 +223,7 @@ check(firstYearFrom(packages.find((p) => p.id === "werkstroom")!) === 19950, "Co
 for (const p of packages) for (const s of [p.promise, ...p.includes]) check(!/template|conceptactie/i.test(s), `${p.id}: jargon in "${s}"`);
 check(!prijzenPage.terms.some((s) => /template/i.test(s)), "prijzenPage.terms bevat nog 'template'");
 // Archief (M9): bereikbaar, maar noindex en niet in de sitemap.
-check(archivedRoutes.length === 10, `verwacht 10 gearchiveerde routes, kreeg ${archivedRoutes.length}`);
+check(archivedRoutes.length === 11, `verwacht 11 gearchiveerde routes, kreeg ${archivedRoutes.length}`);
 for (const r of archivedRoutes) check(!indexableRoutes.includes(r), `${r} is gearchiveerd maar staat nog in indexableRoutes`);
 // Fix-ronde: geen onbewezen of absolute claims, geen intern jargon, korte SEO-titels.
 for (const { pad, s } of strings) {

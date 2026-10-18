@@ -119,9 +119,11 @@ export function SiteHeader() {
           </ul>
         </nav>
         <div className="flex items-center justify-end gap-2 lg:flex-1">
-          <CtaLink to={checkHref({ source: "header" })} ctaId="header" className="hidden px-4 py-2 text-[14px] sm:inline-flex" arrow={false}>
-            {ctaLabels.short}
-          </CtaLink>
+          {!onCheckPage && (
+            <CtaLink to={checkHref({ source: "header" })} ctaId="header" className="hidden px-4 py-2 text-[14px] sm:inline-flex" arrow={false}>
+              {ctaLabels.short}
+            </CtaLink>
+          )}
           {!onCheckPage && (
             <CtaLink to={checkHref({ source: "header" })} ctaId="header-compact" className="px-3 py-1.5 text-[13.5px] sm:hidden" arrow={false}>
               {ctaLabels.compact}

@@ -125,7 +125,6 @@ export const indexableRoutes = [
   "/samenwerken", "/prijzen", "/voorbeelden", "/over", "/adviesgesprek", "/privacy",
   "/inzichten",
   "/inzichten/ai-in-nederlandse-technische-groothandel-2026",
-  "/inzichten/ai-pricing-voor-groothandel",
 ];
 
 /**
@@ -138,6 +137,7 @@ export const archivedRoutes = [
   "/inzichten/predictive-maintenance-machinebouw",
   "/inzichten/vrachtwagenheffing-2026-ai-compensatie",
   "/inzichten/csrd-scope-3-automatisering-transport",
+  "/inzichten/ai-pricing-voor-groothandel",
   "/whitepapers/ai-in-technische-groothandel-2026",
   "/whitepapers/ai-voor-nederlandse-maakindustrie-2026",
   "/whitepapers/ai-voor-nederlandse-transport-2026",

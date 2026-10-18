@@ -7,12 +7,12 @@ const config: BlogPostConfig = {
   slug: 'ai-in-nederlandse-technische-groothandel-2026',
   title: 'AI in de Nederlandse Technische Groothandel in 2026',
   subtitle:
-    'Waar de marge lekt, welke AI-toepassingen bewezen werken, en wat technische groothandels die vooruit willen nu moeten doen.',
+    'Waar de marge lekt, welke AI-toepassingen relevant zijn, en wat technische groothandels die vooruit willen nu moeten doen.',
   category: 'Groothandel',
   publishedAt: '20 april 2026',
   readingMinutes: 8,
   metaDescription:
-    'Uitgebreide analyse van AI-kansen voor Nederlandse technische groothandels. Inkoop, pricing, quote-automatisering en pipeline-scoring met bewezen ROI-cijfers.',
+    'Uitgebreide analyse van AI-kansen voor Nederlandse technische groothandels. Inkoop, pricing, quote-automatisering en pipeline-scoring.',
 
   intro: (
     <>

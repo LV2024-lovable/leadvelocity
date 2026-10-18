@@ -7,22 +7,23 @@ import { useReveal } from '../hooks/useReveal';
 import { posts as allPosts, PostIndexEntry } from '../data/blogPosts';
 import NewsletterSignup from '../components/NewsletterSignup';
 
-type Category = 'Alles' | PostIndexEntry['category'];
+const ALL = inzichtenPage.allLabel;
+type Category = typeof ALL | PostIndexEntry['category'];
 
 /** Gearchiveerde artikelen (M9) blijven bereikbaar via hun eigen URL, maar staan niet in de lijst. */
 const posts = allPosts.filter((p) => !archivedRoutes.includes(`/inzichten/${p.slug}`));
 const postCategories = [...new Set(posts.map((p) => p.category))];
-const categories: Category[] = ['Alles', ...postCategories];
+const categories: Category[] = [ALL, ...postCategories];
 
 const Inzichten = () => {
   const heroRef = useReveal();
   const featuredRef = useReveal();
-  const [activeCategory, setActiveCategory] = useState<Category>('Alles');
+  const [activeCategory, setActiveCategory] = useState<Category>(ALL);
 
-  const featured = posts.find((p) => p.featured && activeCategory === 'Alles') ||
+  const featured = posts.find((p) => p.featured && activeCategory === ALL) ||
     posts.filter((p) => p.featured && p.category === activeCategory)[0];
 
-  const filtered = activeCategory === 'Alles'
+  const filtered = activeCategory === ALL
     ? posts
     : posts.filter((p) => p.category === activeCategory);
 
@@ -128,7 +129,7 @@ const Inzichten = () => {
               <div className="flex items-center gap-3 mb-10">
                 <div className="h-px w-10 bg-lv-lime" />
                 <span className="font-body text-xs font-600 text-lv-lime-ink uppercase tracking-widest">
-                  {activeCategory === 'Alles' ? inzichtenPage.allPostsLabel : inzichtenPage.categoryPostsLabel(activeCategory)}
+                  {activeCategory === ALL ? inzichtenPage.allPostsLabel : inzichtenPage.categoryPostsLabel(activeCategory)}
                 </span>
               </div>
 

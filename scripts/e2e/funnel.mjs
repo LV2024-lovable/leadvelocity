@@ -49,11 +49,25 @@ await t("alle interne links wijzen naar bestaande pagina's", async () => {
   }
 });
 
+await t("/inzichten linkt het gearchiveerde prijsartikel niet", async () => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(BASE + "/inzichten", { waitUntil: "networkidle" });
+  expect(await page.locator("a[href*='ai-pricing-voor-groothandel']").count() === 0, "/inzichten linkt het gearchiveerde prijsartikel");
+});
+
+await t("header: geen CTA naar de pagina zelf op /adviesgesprek (1440), wel elders", async () => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(BASE + "/adviesgesprek", { waitUntil: "networkidle" });
+  expect(await page.locator("header a[href^='/adviesgesprek']").count() === 0, "header-CTA aanwezig op /adviesgesprek");
+  await page.goto(BASE + "/prijzen", { waitUntil: "networkidle" });
+  expect(await page.locator("header a[href^='/adviesgesprek']:visible").count() >= 1, "header-CTA ontbreekt op /prijzen");
+});
+
 await t("noindex op campagnes en /bedankt, niet op categorieën", async () => {
   for (const [r, want] of [["/campagnes/aftersales", true], ["/bedankt", true], ["/groothandels", false],
     // Ronde 4 (M9): off-positioning archief blijft bereikbaar, maar noindex; groothandelsartikel blijft indexeerbaar
     ["/inzichten/vrachtwagenheffing-2026-ai-compensatie", true], ["/whitepapers/ai-voor-nederlandse-transport-2026", true],
-    ["/bronnen/prompts/maakindustrie-2026", true], ["/inzichten/ai-in-nederlandse-technische-groothandel-2026", false]]) {
+    ["/bronnen/prompts/maakindustrie-2026", true], ["/inzichten/ai-pricing-voor-groothandel", true], ["/inzichten/ai-in-nederlandse-technische-groothandel-2026", false]]) {
     await page.goto(BASE + r, { waitUntil: "networkidle" });
     const has = await page.locator('meta[name="robots"][content*="noindex"]').count();
     expect(!!has === want, `${r}: noindex=${!!has}`);
