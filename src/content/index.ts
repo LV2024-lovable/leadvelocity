@@ -4,7 +4,6 @@ export * from "./site";
 export * from "./faq";
 export * from "./demos";
 export * from "./categories";
-export * from "./processes";
 export * from "./campaigns";
 export * from "./pages";
 export * from "./privacy";

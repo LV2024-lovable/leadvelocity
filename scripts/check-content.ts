@@ -6,8 +6,8 @@
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import {
-  packages, formatEuro, categories, processes, demos, nicheDemos, campaigns, faqs,
-  nicheDemoById, processById, categoryById, DEMO_CLOSING, DEMO_LABEL, redirects, home,
+  packages, formatEuro, categories, demos, nicheDemos, campaigns, faqs,
+  nicheDemoById, categoryById, DEMO_CLOSING, DEMO_LABEL, redirects, home,
   mainNav, ctaLabels, aanpakPage, checkPage,
   prijzenPage, indexableRoutes, archivedRoutes,
 } from "../src/content";
@@ -37,15 +37,11 @@ check(packages.filter((p) => p.badge).length === 1, "precies één pakket mag ee
 check(formatEuro(12500) === "€12.500" && formatEuro(595) === "€595", "formatEuro onjuist");
 
 // --- aantallen en verwijzingen ---
-check(categories.length === 4 && processes.length === 4 && nicheDemos.length === 4 && campaigns.length === 4, "verwacht 4×4 categorieën/processen/doelgroepdemo's/campagnes");
+check(categories.length === 4 && nicheDemos.length === 4 && campaigns.length === 4, "verwacht 4×3 categorieën/doelgroepdemo's/campagnes");
 for (const c of categories) {
   check(!!nicheDemoById(c.demoId), `categorie ${c.id}: demo ${c.demoId} bestaat niet`);
   check(c.tasks.length >= 4 && c.limits.length >= 1 && c.measures.length >= 2, `categorie ${c.id}: taken/grenzen/meet onvolledig`);
   check(c.seoTitle.endsWith("| Lead Velocity"), `categorie ${c.id}: seoTitle eindigt niet op '| Lead Velocity'`);
-}
-for (const p of processes) {
-  check(p.categoryIds.length >= 1 && p.categoryIds.length <= 2, `proces ${p.id}: verwacht 1–2 categorievoorbeelden`);
-  p.categoryIds.forEach((id) => check(!!categoryById(id), `proces ${p.id}: onbekende categorie ${id}`));
 }
 for (const c of campaigns) {
   check(c.noindex === true, `campagne ${c.id}: noindex moet true zijn`);
@@ -57,7 +53,6 @@ for (const d of [...demos, ...nicheDemos]) {
   check(d.input.fields.some((f) => f.value === null), `demo ${d.id}: moet een ontbrekend veld hebben`);
 }
 check(DEMO_CLOSING === "Dit voorbeeld laat de werkwijze zien. De inrichting en uitkomst hangen af van jullie proces en gegevens.", "DEMO_CLOSING wijkt af van §14");
-check(processById("commerciele-voorbereiding")?.ctaProcess === "sales", "commerciële voorbereiding moet ctaProcess 'sales' hebben");
 
 // --- tone (§3, §6) over ALLE strings in src/content ---
 const verboden = [
@@ -100,14 +95,12 @@ const ctaVerboden: [RegExp, string][] = [
   [/["'`]\/voor-wie\b/, "/voor-wie"],
   [/["'`]\/oplossingen\b/, "/oplossingen"],
 ];
-// Pagina's achter een redirect zonder route; ze worden in Task 6 verwijderd en tellen hier niet mee.
-const zonderRoute = ["src/pages/site/VoorWie.tsx", "src/pages/site/Oplossingen.tsx", "src/pages/site/ProcessPage.tsx", "src/components/site/ProcessCard.tsx"];
 for (const f of scan("src")) {
   const tekst = readFileSync(f, "utf8");
   const pad = f.replace(/\\/g, "/");
   const isRedirects = pad === "src/content/redirects.ts";
   for (const [re, label] of ctaVerboden) {
-    if ((isRedirects || zonderRoute.includes(pad)) && label.startsWith("/")) continue;
+    if (isRedirects && label.startsWith("/")) continue;
     check(!re.test(tekst), `${f}: verboden CTA-patroon ${label} — gebruik checkHref() uit src/lib/cta.ts`);
   }
 }
@@ -120,9 +113,6 @@ for (const f of scan("src")) {
   for (const re of toegestaanWsc) tekst = tekst.replace(re, "");
   check(!/werkstroomcheck/i.test(tekst), `${f}: bevat nog "werkstroomcheck" — gebruik ctaLabels`);
 }
-
-// --- heroNoun = label van de keuzeknop op de homepage ---
-for (const c of categories) check(/^[a-z]+$/.test(c.heroNoun ?? ""), `categorie ${c.id}: heroNoun ontbreekt of is niet één woord in kleine letters`);
 
 // --- messagingstrategie 2026-10-11: segment-H1's, situaties, taal ---
 for (const c of categories) {
@@ -230,7 +220,6 @@ for (const { pad, s } of strings) {
   check(!/keurt alles goed/i.test(s), `${pad}: absolute claim "keurt alles goed"`);
 }
 for (const c of categories) check(c.seoTitle.length <= 65, `categorie ${c.id}: seoTitle ${c.seoTitle.length} tekens (max 65)`);
-check(!processById("commerciele-voorbereiding")!.categoryIds.includes("maatwerk-montage" as never), "commerciële voorbereiding mag maatwerk-montage niet als voorbeeld noemen");
 // --- Fix-ronde eindreview (2026-10-17) ---
 // Doorlooptijd: "ingepland", niet "ingericht" — geen suggestie van een opleverhistorie.
 for (const { pad, s } of strings) check(!(/4[–-]6 weken/.test(s) && /worden ingericht/i.test(s)), `${pad}: "4–6 weken" met "worden ingericht" suggereert een opleverhistorie — gebruik "ingepland"`);

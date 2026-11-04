@@ -130,29 +130,6 @@ export const humanControl = {
   decidesLabel: "Je team beslist",
 };
 
-export const voorWie = {
-  seoTitle: "Voor wie | Lead Velocity",
-  seoDescription: "Vier herkenbare ingangen: technische groothandels, importeurs en distributeurs, service en onderhoud, maatwerk en montage.",
-  h1: "Jouw AI-partner, ingericht op jouw branche.",
-  intro: "We bouwen oplossingen voor vier soorten bedrijven. Wat ze gemeen hebben: aanvragen en vragen komen digitaal binnen, er is genoeg herhaling, en er is een team dat het werk uitvoert.",
-  fitTitle: "Goede fit",
-  fit: ["Informatie komt binnen via e-mail, pdf, Excel of formulieren", "Terugkerende informatievereisten", "Bestaande bronnen om uit te putten", "Een duidelijke eigenaar van het proces", "Genoeg behandeltijd en bereidheid om gecontroleerd te testen"],
-  notFitTitle: "Geen standaardfit",
-  otherTitle: "Ander bedrijfstype?",
-  otherBody: "Ook buiten deze categorieën kan dezelfde oplossing passen. We bekijken eerst de herhaling, gegevens en uitvoerbaarheid.",
-  audienceLink: "Bekijk wat we voor je bouwen",
-};
-
-export const oplossingenIndex = {
-  seoTitle: "Per proces | Lead Velocity",
-  seoDescription: "Bouwblokken die informatie verzamelen, werk voorbereiden en opvolging zichtbaar maken. We beginnen bij één proces.",
-  eyebrow: "Per proces",
-  h1: "Per proces bekeken: wat we bouwen en waar het stopt.",
-  intro: "We beginnen bij één proces. Deze bouwblokken helpen informatie te verzamelen, werk voor te bereiden en opvolging zichtbaar te maken.",
-  baseTitle: "Eén basis, meerdere toepassingen",
-  baseSteps: ["Input ontvangen", "Identiteit herkennen", "Informatie structureren", "Compleetheid beoordelen", "Bronnen ophalen", "Actie voorbereiden", "Medewerkerreview", "Status registreren", "Opvolgen", "Afsluiten en meten"],
-};
-
 export const prijzenPage = {
   seoTitle: "Prijzen | Lead Velocity",
   seoDescription: "Drie pakketten plus maatwerk, met een eenmalige inrichting en een maandelijks bedrag voor beheer. Prijzen vanaf, exclusief btw.",

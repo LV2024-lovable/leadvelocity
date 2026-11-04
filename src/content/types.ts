@@ -1,6 +1,5 @@
 export type CategoryId = "groothandels" | "importeurs-distributeurs" | "service-onderhoud" | "maatwerk-montage";
 export type ProcessKey = "offerte-intake" | "aftersales" | "service-intake" | "project-intake";
-export type ProcessFamilyId = "aanvragen-dossiers" | "communicatie-opvolging" | "data-inzicht" | "commerciele-voorbereiding";
 export type CtaProcess = ProcessKey | "intake" | "opvolging" | "data" | "sales";
 export type PackageId = "voorbereiden" | "werkstroom" | "opschalen" | "custom";
 /** Voorbeelden op /voorbeelden (breed MKB); ook de ankers `/voorbeelden#<id>`. */
@@ -30,14 +29,10 @@ export type Package = {
 export type Category = {
   id: CategoryId;
   name: string;
-  /** Label van de keuzeknop op de homepage, bv. "offerteaanvragen". */
-  heroNoun: string;
   /** Doelgroep in de homepage-kop "Jouw AI-partner voor …". */
   audience: string;
   /** 3–4 oplossingen die we voor deze doelgroep bouwen. */
-  solutions: { title: string; line: string; decides: string; processId: ProcessFamilyId }[];
-  cardLine: string;
-  cardCta: string;
+  solutions: { title: string; line: string; decides: string }[];
   seoTitle: string;
   seoDescription: string;
   h1: string;
@@ -56,28 +51,6 @@ export type Category = {
   fit: string[];
   measures: string[];
   faqIds: FaqId[];
-};
-
-export type ProcessFamily = {
-  id: ProcessFamilyId;
-  name: string;
-  cardLine: string;
-  seoTitle: string;
-  seoDescription: string;
-  h1: string;
-  situation: string;
-  input: string;
-  output: string;
-  modules: string[];
-  result: string;
-  humanLimit: string;
-  neededInput: string[];
-  /** 1–2 voorbeeldcategorieën. */
-  categoryIds: [CategoryId] | [CategoryId, CategoryId];
-  ctaProcess: CtaProcess;
-  ctaLabel: string;
-  demoId?: NicheDemoId;
-  extraBlock?: { title: string; body: string };
 };
 
 export type DemoField = { label: string; value: string | null };
