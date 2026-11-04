@@ -63,7 +63,7 @@ export function StickyMobileCta() {
 
   if (hiddenRoute) return null;
 
-  // Doelgroeppagina's: de doelgroep uit het pad. Home: de gekozen doelgroep uit ?category=.
+  // Doelgroeppagina's: de doelgroep uit het pad. Home: de doelgroep uit ?category= (oude links via een redirect).
   const category = categoryById(pathname.slice(1) as CategoryId) ?? (pathname === "/" ? categoryById(parseCheckContext(search).category!) : undefined);
 
   return (

@@ -81,7 +81,7 @@ const TransportWhitepaper2026 = () => {
                   <p className="font-body text-lg md:text-xl text-lv-body leading-relaxed mb-8">
                     25 pagina&apos;s diepgaande analyse: wat de vrachtwagenheffing doet met je marge, welke AI-use-cases dat compenseren, en hoe je CSRD scope-3 rapportage automatiseert vóór je topklant erom vraagt.
                   </p>
-                  <div className="flex flex-wrap items-center gap-5 text-sm text-lv-faint mb-8">
+                  <div className="flex flex-wrap items-center gap-5 text-sm text-lv-muted mb-8">
                     <div className="flex items-center gap-2">
                       <BookOpen className="w-4 h-4" />
                       <span>25 pagina&apos;s</span>
@@ -109,7 +109,7 @@ const TransportWhitepaper2026 = () => {
                       {whitepaperSections.map((s) => (
                         <li key={s.section} className="flex items-baseline justify-between gap-4 text-sm">
                           <span className="font-body text-lv-ink leading-snug">{s.section}</span>
-                          <span className="font-body text-xs text-lv-faint whitespace-nowrap">{s.length}</span>
+                          <span className="font-body text-xs text-lv-muted whitespace-nowrap">{s.length}</span>
                         </li>
                       ))}
                     </ul>

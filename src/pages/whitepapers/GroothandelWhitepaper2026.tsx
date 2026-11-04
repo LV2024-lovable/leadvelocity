@@ -76,7 +76,7 @@ const GroothandelWhitepaper2026 = () => {
                     25 pagina's diepgaande analyse, 15 gedocumenteerde AI-use-cases, en een concreet 12-maanden-implementatieplan voor technische groothandels die marge willen beschermen en operatie willen moderniseren.
                   </p>
 
-                  <div className="flex flex-wrap items-center gap-5 text-sm text-lv-faint mb-8">
+                  <div className="flex flex-wrap items-center gap-5 text-sm text-lv-muted mb-8">
                     <div className="flex items-center gap-2">
                       <BookOpen className="w-4 h-4" />
                       <span>25 pagina's</span>
@@ -110,7 +110,7 @@ const GroothandelWhitepaper2026 = () => {
                       {whitepaperSections.map((s) => (
                         <li key={s.section} className="flex items-baseline justify-between gap-4 text-sm">
                           <span className="font-body text-lv-ink leading-snug">{s.section}</span>
-                          <span className="font-body text-xs text-lv-faint whitespace-nowrap">{s.length}</span>
+                          <span className="font-body text-xs text-lv-muted whitespace-nowrap">{s.length}</span>
                         </li>
                       ))}
                     </ul>
@@ -197,7 +197,7 @@ const GroothandelWhitepaper2026 = () => {
                 ))}
               </ul>
 
-              <p className="font-body text-sm text-lv-faint mt-8 italic">
+              <p className="font-body text-sm text-lv-muted mt-8 italic">
                 De whitepaper gaat 10x dieper op elk van deze punten, met bronnen, rekenvoorbeelden en implementatie-adviezen.
               </p>
             </div>

@@ -1108,6 +1108,93 @@ await t("ObjectSlot: kapotte afbeelding valt terug", async () => {
   }
 });
 
+const contrastAudit = (pg) => pg.evaluate(() => {
+  const parse = (c) => { const m = (c.match(/[\d.]+/g) || []).map(Number); return m.length >= 3 ? [m[0], m[1], m[2], m[3] ?? 1] : [0, 0, 0, 0]; };
+  const over = (fg, bg) => [0, 1, 2].map((i) => fg[i] * fg[3] + bg[i] * (1 - fg[3]));
+  const lin = (c) => { c /= 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; };
+  const lum = ([r, g, b]) => 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+  const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+  /** Effectieve achtergrond; null bij een achtergrondafbeelding of verloop (niet te meten uit CSS). */
+  const bgOf = (el) => {
+    const layers = [];
+    for (let n = el; n; n = n.parentElement) {
+      const s = getComputedStyle(n);
+      if (s.backgroundImage !== "none") return null;
+      const c = parse(s.backgroundColor);
+      if (c[3] > 0) layers.push(c);
+      if (c[3] === 1) break;
+    }
+    return layers.reverse().reduce((b, c) => over(c, b), [255, 255, 255]);
+  };
+  const shown = (el) => {
+    const r = el.getBoundingClientRect(); const s = getComputedStyle(el);
+    if (r.width <= 1 || r.height <= 1 || s.visibility === "hidden" || s.clipPath !== "none" || s.clip !== "auto") return false;
+    return !el.closest("[aria-hidden='true']");
+  };
+  const bad = []; let measured = 0;
+  const measure = (el, color, label) => {
+    const bg = bgOf(el);
+    if (!bg) return;
+    const c = ratio(over(parse(color), bg), bg);
+    measured++;
+    if (c < 4.5) bad.push(`${label} "${(el.textContent || el.placeholder || "").trim().slice(0, 40)}" ${c.toFixed(2)}:1`);
+  };
+  for (const el of document.querySelectorAll("body *")) {
+    if (["SCRIPT", "STYLE", "NOSCRIPT", "OPTION"].includes(el.tagName) || !shown(el)) continue;
+    if ([...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())) measure(el, getComputedStyle(el).color, "tekst");
+    if (el.placeholder) measure(el, getComputedStyle(el, "::placeholder").color, "placeholder");
+  }
+  return { measured, bad };
+});
+
+await t("contrast: tekst en placeholders ≥ 4.5:1 op alle hoofdroutes, archief en nichepagina's (1440 en 390)", async () => {
+  const routes = [...ROUTES, "/inzichten/ai-in-nederlandse-technische-groothandel-2026", "/groothandels", "/campagnes/aftersales", "/whitepapers/ai-in-technische-groothandel-2026", "/bronnen/prompts/groothandel-2026"];
+  const opts = [{ width: 1440, height: 900 }, { width: 390, height: 844 }];
+  for (const viewport of opts) {
+    const p = await browser.newPage({ viewport });
+    await p.addInitScript(() => addEventListener("DOMContentLoaded", () => {
+      const s = document.createElement("style");
+      s.textContent = ".reveal{opacity:1!important;transform:none!important}*{transition:none!important;animation:none!important}";
+      document.head.append(s);
+    }));
+    try {
+      for (const r of routes) {
+        await p.goto(BASE + r, { waitUntil: "networkidle" });
+        const { measured, bad } = await contrastAudit(p);
+        expect(measured > 5, `${r}: test meet niets (${measured})`);
+        expect(bad.length === 0, `${r} (${viewport.width}px): ${bad.slice(0, 4).join("; ")}`);
+      }
+      // De test moet kunnen falen: een lichtgrijze regel wordt gevonden, aria-hidden niet.
+      await p.evaluate(() => { const m = document.querySelector("main"); m.insertAdjacentHTML("beforeend", '<p data-neg style="color:#bbb;background:#fff">te licht</p><p data-neg aria-hidden="true" style="color:#bbb;background:#fff">decoratief</p>'); });
+      const neg = await contrastAudit(p);
+      expect(neg.bad.filter((b) => b.includes("te licht")).length === 1 && !neg.bad.some((b) => b.includes("decoratief")), `negatieve controle: ${neg.bad.join("; ")}`);
+    } finally { await p.close(); }
+  }
+});
+
+await t("390px: Escape sluit het mobiele menu en zet de focus terug op de menuknop", async () => {
+  const p = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  try {
+    await p.goto(BASE + "/", { waitUntil: "networkidle" });
+    const btn = p.locator("button[aria-controls='mobile-nav']");
+    await btn.click();
+    await p.locator("#mobile-nav a").first().focus();
+    await p.keyboard.press("Escape");
+    expect(await p.locator("#mobile-nav").count() === 0, "menu blijft open");
+    expect(await btn.getAttribute("aria-expanded") === "false", "aria-expanded niet bijgewerkt");
+    expect(await btn.evaluate((e) => e === document.activeElement), "focus staat niet op de menuknop");
+  } finally { await p.close(); }
+});
+
+await t("redirect /voor-wie?category=groothandels: knoppen op de homepage houden de context", async () => {
+  await page.goto(BASE + "/voor-wie?category=groothandels&process=offerte-intake", { waitUntil: "networkidle" });
+  expect(new URL(page.url()).pathname === "/", `kwam op ${page.url()}`);
+  for (const q of ["[data-section=hero] a[href*='source=home-hero']", "a[href*='source=home-build']", "[data-closing-cta] a[href*='source=home-closing']"]) {
+    const href = await page.locator(q).first().getAttribute("href");
+    expect(href.includes("category=groothandels") && href.includes("process=offerte-intake"), `${q}: ${href}`);
+  }
+});
+
 await t("linkpreview: ruwe index.html en Seo-tags kloppen, og-image 1200×630", async () => {
   const raw = await (await fetch(BASE + "/")).text();
   const meta = (attr) => raw.match(new RegExp(`<meta[^>]*${attr}[^>]*content="([^"]*)"`))?.[1];

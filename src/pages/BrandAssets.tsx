@@ -82,7 +82,7 @@ const BrandAssets = () => {
                       >
                         <Download className="w-4 h-4 text-lv-lime-ink" />
                         Download {file.label}
-                        <span className="font-mono text-xs uppercase tracking-wider text-lv-faint">
+                        <span className="font-mono text-xs uppercase tracking-wider text-lv-muted">
                           .{file.format}
                         </span>
                       </a>
@@ -94,7 +94,7 @@ const BrandAssets = () => {
 
             {/* Usage note */}
             <div className="mt-12 p-6 md:p-7 rounded-xl border border-lv-line-soft bg-lv-paper/40">
-              <div className="font-mono text-xs uppercase tracking-widest text-lv-faint mb-3">
+              <div className="font-mono text-xs uppercase tracking-widest text-lv-muted mb-3">
                 Gebruik
               </div>
               <p className="font-body text-base text-lv-body leading-relaxed">

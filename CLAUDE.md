@@ -128,7 +128,7 @@ Vraag jezelf voor elk blok af:
 
 - `src/content/*` — alle copy, prijzen, demo's, campagnes (getypeerd)
 - `src/components/site/*` — SiteHeader, SiteFooter, ObjectSlot (3D-objecten: CSS/SVG-fallback plus optionele afbeelding per slot, `src/content/objects.ts`), SamplePlan, DemoStepper, PricingCards, CheckForm, …
-- `src/pages/site/*` — paginasjablonen (Home, Aanpak, Voorbeelden, Prijzen, Strategiegesprek, CategoryPage, ProcessPage, CampaignPage, …)
+- `src/pages/site/*` — paginasjablonen (Home, Aanpak, Voorbeelden, Prijzen, Strategiegesprek, CategoryPage, CampaignPage, …)
 - `supabase/functions/werkstroomcheck` — aanvraag opslaan + mail via Resend
 
 ### Formulier-integratie
@@ -186,7 +186,7 @@ Gebruik deze voor nieuwe copy, use-cases, blog-content. Elke sector heeft TL;DR 
 - **Geen verzonnen bewijs:** demo's zijn gelabeld "Illustratieve demo"; cases en logo's alleen met goedgekeurde gegevens.
 - **Huisstijl (besluit Bart 2026-11-04):** licht en tastbaar (OrbAI-richting): wit en zeer lichtgrijs, ink `#111414`, lime `#C8FF00` als enig kleuraccent (vlak achter ink-tekst, nooit als tekst op wit), zachte diepe schaduwen, zwevende kaarten, één schreefloze letter (Inter Tight), font-weight nooit 800. De Orrin-look van 2026-10-12 (serif, ExposureArt) is vervangen.
 - Geen nep-bewijs (logo's, sterren, cijfers, cases) — de spec van 2026-10-12.
-- **Rode draad (vervangen 2026-11-04):** de vaste verhaallabels (`storyLabels`) zijn vervallen; elke pagina volgt zijn eigen ritme uit de spec. "Oplossing" = wat we bouwen; procesfamilies heten "Per proces" en staan alleen in de footer-archieflaag. Geen "automatisering" in koppen of SEO-titels.
+- **Rode draad (vervangen 2026-11-04):** de vaste verhaallabels (`storyLabels`) zijn vervallen; elke pagina volgt zijn eigen ritme uit de spec. "Oplossing" = wat we bouwen. Geen "automatisering" in koppen of SEO-titels.
 - **Nieuwe positionering en aanbod (besluit Bart 2026-11-04):** AI-implementatiepartner voor het brede MKB; gratis strategiegesprek en kort plan; geen analyse van €750; pakketten en prijzen ongewijzigd; formulier op `/strategiegesprek`. Zie de spec in `docs/superpowers/specs/2026-11-04-ai-implementatiepartner-design.md`.
 - **Path C** — hybride 12-maanden lean, beslisdatum juni 2027.
 

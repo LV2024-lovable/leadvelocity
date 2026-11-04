@@ -113,7 +113,7 @@ const PromptPackPage: React.FC<Props> = ({ pack }) => {
                 {pack.subtitle}
               </p>
 
-              <div className="flex flex-wrap items-center gap-5 text-sm text-lv-faint">
+              <div className="flex flex-wrap items-center gap-5 text-sm text-lv-muted">
                 <div className="flex items-center gap-2">
                   <Zap className="w-4 h-4" />
                   <span>{pack.prompts.length} AI-prompts</span>
@@ -151,7 +151,7 @@ const PromptPackPage: React.FC<Props> = ({ pack }) => {
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         placeholder="Naam"
-                        className="w-full px-4 py-3 rounded-lg border bg-lv-paper border-lv-line text-lv-ink placeholder:text-lv-faint font-body text-base focus:outline-none focus:border-lv-lime-ink/50"
+                        className="w-full px-4 py-3 rounded-lg border bg-lv-paper border-lv-line text-lv-ink placeholder:text-lv-muted font-body text-base focus:outline-none focus:border-lv-lime-ink/50"
                       />
                       <input
                         type="email"
@@ -159,7 +159,7 @@ const PromptPackPage: React.FC<Props> = ({ pack }) => {
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="naam@bedrijf.nl"
-                        className="w-full px-4 py-3 rounded-lg border bg-lv-paper border-lv-line text-lv-ink placeholder:text-lv-faint font-body text-base focus:outline-none focus:border-lv-lime-ink/50"
+                        className="w-full px-4 py-3 rounded-lg border bg-lv-paper border-lv-line text-lv-ink placeholder:text-lv-muted font-body text-base focus:outline-none focus:border-lv-lime-ink/50"
                       />
                     </div>
                     <button
@@ -170,7 +170,7 @@ const PromptPackPage: React.FC<Props> = ({ pack }) => {
                       {submitting ? 'Bezig...' : 'Ontgrendel pack'}
                       {!submitting && <ArrowUpRight className="w-5 h-5" />}
                     </button>
-                    <p className="font-body text-xs text-lv-faint mt-2">
+                    <p className="font-body text-xs text-lv-muted mt-2">
                       Geen spam. Je kan je ook aanmelden voor onze maandelijkse nieuwsbrief.
                     </p>
                   </form>
@@ -178,7 +178,7 @@ const PromptPackPage: React.FC<Props> = ({ pack }) => {
 
                 {/* Preview — first prompt teaser when locked */}
                 <div className="mt-10 p-6 rounded-xl bg-lv-paper border border-lv-line-soft">
-                  <div className="font-body text-xs font-600 text-lv-faint uppercase tracking-widest mb-3">
+                  <div className="font-body text-xs font-600 text-lv-muted uppercase tracking-widest mb-3">
                     Voorproefje · 1e prompt
                   </div>
                   <h3 className="font-display text-base font-700 text-lv-ink mb-2">
@@ -251,7 +251,7 @@ const PromptPackPage: React.FC<Props> = ({ pack }) => {
                             )}
                           </button>
                         </div>
-                        <p className="font-body text-sm text-lv-faint italic mb-4">
+                        <p className="font-body text-sm text-lv-muted italic mb-4">
                           Use-case: {prompt.useCase}
                         </p>
                         <div className="p-4 rounded-lg bg-lv-paper border border-lv-line-soft">
@@ -302,7 +302,7 @@ const PromptPackPage: React.FC<Props> = ({ pack }) => {
                     ))}
                   </div>
 
-                  <p className="font-body text-xs text-lv-faint mt-8 italic">
+                  <p className="font-body text-xs text-lv-muted mt-8 italic">
                     Templates worden binnen 15 minuten verzonden naar {email}. Check ook je spam-folder.
                   </p>
                 </div>

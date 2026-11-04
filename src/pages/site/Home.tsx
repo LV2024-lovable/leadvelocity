@@ -1,8 +1,8 @@
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { ArrowRight, Check, FileSpreadsheet, Keyboard, MessagesSquare, PhoneCall } from "lucide-react";
 import { home, type BuildTileId, type RecognizeIcon } from "@/content/pages";
 import { ctaLabels } from "@/content/site";
-import { checkHref } from "@/lib/cta";
+import { checkHref, parseCheckContext } from "@/lib/cta";
 import { cn } from "@/lib/utils";
 import {
   SiteLayout, Seo, Section, SectionHead, Reveal, CtaLink, Card, ObjectSlot, SamplePlan, PricingCards, Faq, ClosingCta,
@@ -21,6 +21,8 @@ const BENTO_LAYOUT: Record<BuildTileId, { tile: string; wide: boolean }> = {
 };
 
 export default function Home() {
+  // Oude links (bijv. /voor-wie?category=…) komen hier via een redirect binnen; de context gaat mee naar het formulier.
+  const { category, process } = parseCheckContext(useLocation().search);
   return (
     <SiteLayout>
       <Seo title={home.seoTitle} description={home.seoDescription} path="/" />
@@ -32,7 +34,7 @@ export default function Home() {
             <h1 className="text-balance text-[clamp(2.45rem,5.4vw,4.5rem)] font-medium leading-[1.02] tracking-[-0.035em]">{home.hero.h1}</h1>
             <p className="mt-5 max-w-xl text-[17px] leading-relaxed text-lv-body sm:text-[18px]">{home.hero.sub}</p>
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-              <CtaLink to={checkHref({ source: "home-hero" })} ctaId="home-hero">{ctaLabels.primary}</CtaLink>
+              <CtaLink to={checkHref({ source: "home-hero", category, process })} ctaId="home-hero">{ctaLabels.primary}</CtaLink>
               <CtaLink to="#werkwijze" ctaId="home-hero-steps" variant="text" arrow={false}>{home.hero.secondary}</CtaLink>
             </div>
             <p className="mt-4 text-[13.5px] text-lv-muted">{ctaLabels.micro}</p>
@@ -138,7 +140,7 @@ export default function Home() {
                 <h3 className="text-[21px] font-semibold tracking-[-0.025em]">{home.build.otherTitle}</h3>
                 <p className="mt-2 text-[15px] leading-relaxed text-white/75">{home.build.otherBody}</p>
               </div>
-              <CtaLink to={checkHref({ source: "home-build" })} ctaId="home-build" variant="lime" className="self-start">{ctaLabels.primary}</CtaLink>
+              <CtaLink to={checkHref({ source: "home-build", category, process })} ctaId="home-build" variant="lime" className="self-start">{ctaLabels.primary}</CtaLink>
             </div>
           </Reveal>
         </div>
@@ -177,7 +179,7 @@ export default function Home() {
             </p>
           </Reveal>
         </div>
-        <Reveal className="mt-10"><PricingCards source="home-pricing" /></Reveal>
+        <Reveal className="mt-10"><PricingCards source="home-pricing" category={category} /></Reveal>
         <Reveal className="mt-6">
           <CtaLink to="/prijzen" ctaId="home-pricing-all" variant="text">{home.pricing.link}</CtaLink>
         </Reveal>
@@ -191,7 +193,7 @@ export default function Home() {
         </div>
       </Section>
 
-      <ClosingCta source="home-closing" />
+      <ClosingCta source="home-closing" category={category} process={process} />
     </SiteLayout>
   );
 }

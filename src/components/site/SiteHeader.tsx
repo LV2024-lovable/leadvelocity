@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { mainNav, brand, ctaLabels } from "@/content/site";
@@ -23,6 +23,19 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const closeMobile = () => setOpen(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
+
+  // Escape sluit het mobiele menu en zet de focus terug op de menuknop.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      menuButton.current?.focus();
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open]);
 
   // Haarlijn pas na het scrollen.
   useEffect(() => {
@@ -59,7 +72,7 @@ export function SiteHeader() {
                 {ctaLabels.short}
               </CtaLink>
             )}
-            <button type="button" className="rounded-button p-2 lg:hidden" aria-expanded={open} aria-controls="mobile-nav" aria-label={open ? "Menu sluiten" : "Menu openen"} onClick={() => setOpen((o) => !o)}>
+            <button ref={menuButton} type="button" className="rounded-button p-2 lg:hidden" aria-expanded={open} aria-controls="mobile-nav" aria-label={open ? "Menu sluiten" : "Menu openen"} onClick={() => setOpen((o) => !o)}>
               {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
           </div>

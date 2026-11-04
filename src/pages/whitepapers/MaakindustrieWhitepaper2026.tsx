@@ -82,7 +82,7 @@ const MaakindustrieWhitepaper2026 = () => {
                   <p className="font-body text-lg md:text-xl text-lv-body leading-relaxed mb-8">
                     25 pagina&apos;s diepgaande analyse van AI-kansen voor MKB-maakbedrijven. Van predictive maintenance tot shop-floor copilot, met concrete ROI-ranges en een OEE-roadmap van 60% naar 78%.
                   </p>
-                  <div className="flex flex-wrap items-center gap-5 text-sm text-lv-faint mb-8">
+                  <div className="flex flex-wrap items-center gap-5 text-sm text-lv-muted mb-8">
                     <div className="flex items-center gap-2">
                       <BookOpen className="w-4 h-4" />
                       <span>25 pagina&apos;s</span>
@@ -110,7 +110,7 @@ const MaakindustrieWhitepaper2026 = () => {
                       {whitepaperSections.map((s) => (
                         <li key={s.section} className="flex items-baseline justify-between gap-4 text-sm">
                           <span className="font-body text-lv-ink leading-snug">{s.section}</span>
-                          <span className="font-body text-xs text-lv-faint whitespace-nowrap">{s.length}</span>
+                          <span className="font-body text-xs text-lv-muted whitespace-nowrap">{s.length}</span>
                         </li>
                       ))}
                     </ul>

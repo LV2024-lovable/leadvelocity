@@ -29,7 +29,7 @@ export type Package = {
 export type Category = {
   id: CategoryId;
   name: string;
-  /** Doelgroep in de homepage-kop "Jouw AI-partner voor …". */
+  /** Doelgroep in de kop "Wat we voor … bouwen." op de doelgroeppagina. */
   audience: string;
   /** 3–4 oplossingen die we voor deze doelgroep bouwen. */
   solutions: { title: string; line: string; decides: string }[];

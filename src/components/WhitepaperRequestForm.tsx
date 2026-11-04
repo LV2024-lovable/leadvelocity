@@ -112,7 +112,7 @@ const WhitepaperRequestForm: React.FC<Props> = ({ whitepaperTitle, whitepaperSlu
         <p className="font-body text-base text-lv-body leading-relaxed max-w-md mx-auto mb-5">
           Binnen enkele minuten vind je de whitepaper in je inbox ({data.email}).
         </p>
-        <p className="font-body text-sm text-lv-faint leading-relaxed max-w-md mx-auto">
+        <p className="font-body text-sm text-lv-muted leading-relaxed max-w-md mx-auto">
           Niets ontvangen? Check je spam-folder, of mail{' '}
           <a href="mailto:info@leadvelocity.nl" className="text-lv-lime-ink hover:underline">
             info@leadvelocity.nl
@@ -124,13 +124,13 @@ const WhitepaperRequestForm: React.FC<Props> = ({ whitepaperTitle, whitepaperSlu
   }
 
   const inputBase =
-    'w-full px-4 py-3 rounded-lg border bg-lv-paper border-lv-line text-lv-ink placeholder:text-lv-faint font-body text-base focus:outline-none focus:border-lv-lime-ink/50 focus:ring-1 focus:ring-lv-lime-ink/20 transition-colors';
+    'w-full px-4 py-3 rounded-lg border bg-lv-paper border-lv-line text-lv-ink placeholder:text-lv-muted font-body text-base focus:outline-none focus:border-lv-lime-ink/50 focus:ring-1 focus:ring-lv-lime-ink/20 transition-colors';
 
   return (
     <form onSubmit={handleSubmit}>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label htmlFor="wp-name" className="block font-body text-xs font-600 text-lv-faint uppercase tracking-wider mb-2">
+          <label htmlFor="wp-name" className="block font-body text-xs font-600 text-lv-muted uppercase tracking-wider mb-2">
             Naam *
           </label>
           <input
@@ -145,7 +145,7 @@ const WhitepaperRequestForm: React.FC<Props> = ({ whitepaperTitle, whitepaperSlu
           />
         </div>
         <div>
-          <label htmlFor="wp-email" className="block font-body text-xs font-600 text-lv-faint uppercase tracking-wider mb-2">
+          <label htmlFor="wp-email" className="block font-body text-xs font-600 text-lv-muted uppercase tracking-wider mb-2">
             E-mail *
           </label>
           <input
@@ -163,7 +163,7 @@ const WhitepaperRequestForm: React.FC<Props> = ({ whitepaperTitle, whitepaperSlu
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
         <div>
-          <label htmlFor="wp-company" className="block font-body text-xs font-600 text-lv-faint uppercase tracking-wider mb-2">
+          <label htmlFor="wp-company" className="block font-body text-xs font-600 text-lv-muted uppercase tracking-wider mb-2">
             Bedrijf
           </label>
           <input
@@ -177,7 +177,7 @@ const WhitepaperRequestForm: React.FC<Props> = ({ whitepaperTitle, whitepaperSlu
           />
         </div>
         <div>
-          <label htmlFor="wp-role" className="block font-body text-xs font-600 text-lv-faint uppercase tracking-wider mb-2">
+          <label htmlFor="wp-role" className="block font-body text-xs font-600 text-lv-muted uppercase tracking-wider mb-2">
             Functie
           </label>
           <input
@@ -211,7 +211,7 @@ const WhitepaperRequestForm: React.FC<Props> = ({ whitepaperTitle, whitepaperSlu
         )}
       </button>
 
-      <p className="font-body text-xs text-lv-faint mt-4 leading-relaxed">
+      <p className="font-body text-xs text-lv-muted mt-4 leading-relaxed">
         Geen spam, geen verkoop-trechter. We sturen je de whitepaper en houden contact op een menselijk tempo.
       </p>
     </form>
