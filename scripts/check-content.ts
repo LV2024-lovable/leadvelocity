@@ -141,7 +141,6 @@ const walkHome = (v: unknown, pad: string) => {
 walkHome(home, "home");
 categories.forEach((c) => { walkHome(c.h1, `${c.id}.h1`); walkHome(c.sub, `${c.id}.sub`); walkHome(c.situations, `${c.id}.situations`); });
 for (const { pad, s } of heroTeksten) for (const re of vaag) check(!re.test(s), `${pad}: vaag woord ${re} — gebruik concrete taal (strategie §8)`);
-// "geen AI in home.hero h1/sub" vervallen — besluit Bart 2026-10-12: H1 wordt "Jouw AI-partner voor [doelgroep]".
 check(faqs.some((f) => f.id === "ai") && faqs.some((f) => f.id === "mensen"), "FAQ mist ai of mensen");
 
 // --- "werkstroom" verdwijnt uit alle zichtbare copy (besluit Bart 2026-10-12) ---
@@ -268,6 +267,9 @@ check(home.steps.items.map((s) => s.title).join("|") === "Gesprek|Plan|Bouwen|Be
 check(home.steps.items.map((s) => s.free).join(",") === "true,true,false,false", "home.steps: alleen gesprek en plan zijn gratis");
 check(home.build.tiles.map((t) => t.id).join(",") === "offerte,klantvraag,opvolging,rapportage,planning", `home.build.tiles onjuist: ${home.build.tiles.map((t) => t.id).join(",")}`);
 check(home.why.points.length === 4, "home.why: verwacht 4 punten (spec §5.6)");
+check(home.why.h2 === "Waarom wij?", `home.why.h2 onjuist: "${home.why.h2}"`);
+// Geen "fictief"-taal (besluit Bart 2026-10-18): alleen het label "Voorbeeld".
+for (const { pad, s } of strings) if (/^(home|samplePlan)\./.test(pad)) check(!/fictie/i.test(s), `${pad}: "fictief" — gebruik alleen het label "Voorbeeld"`);
 check(home.pricing.freeLine === "Het strategiegesprek en het plan zijn gratis.", `home.pricing.freeLine onjuist: "${home.pricing.freeLine}"`);
 check([...home.faqIds].join(",") === "kosten,maandelijks,software,ai,fouten,inzet,loont", `home.faqIds onjuist: ${home.faqIds.join(",")}`);
 for (const s of [home.closing.h2, home.closing.body]) check(!/automatiser|loont/i.test(s), `home.closing hoort bij het nieuwe verhaal: "${s}"`);

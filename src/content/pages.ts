@@ -1,7 +1,12 @@
+import type { ObjectSlotId } from "./objects";
 /**
  * Homepage (spec 2026-11-04 §5): herhalend werk → gratis gesprek + kort plan → bouwen → beheer.
  * Sectievolgorde: hero, herken, werkwijze, plan, bouwen, waarom, prijzen, vragen, slotblok.
  */
+export type RecognizeIcon = "typen" | "bellen" | "excel" | "vragen";
+/** Oplossingen in de bento: een deel van de objectslots. */
+export type BuildTileId = Extract<ObjectSlotId, "offerte" | "klantvraag" | "opvolging" | "rapportage" | "planning">;
+
 export const home = {
   seoTitle: "Lead Velocity — AI voor het MKB, met een plan vooraf",
   seoDescription: "Wij zoeken samen uit waar AI jullie team echt tijd scheelt, maken er een kort plan van en zetten het daarna voor jullie neer. Het strategiegesprek en het plan zijn gratis.",
@@ -13,12 +18,13 @@ export const home = {
   recognize: {
     h2: "Herken je dit?",
     intro: "Werk dat elke dag terugkomt, steeds op dezelfde manier. Precies daar begint het plan.",
+    /** `icon`: sleutel voor het icoon in Home.tsx. */
     items: [
-      "Aanvragen uit de mail overtypen in jullie systeem",
-      "Klanten en leveranciers nabellen over hetzelfde",
-      "Een Excel bijhouden die nooit helemaal klopt",
-      "Steeds dezelfde vragen beantwoorden",
-    ] as [string, string, string, string],
+      { icon: "typen", text: "Aanvragen uit de mail overtypen in jullie systeem" },
+      { icon: "bellen", text: "Klanten en leveranciers nabellen over hetzelfde" },
+      { icon: "excel", text: "Een Excel bijhouden die nooit helemaal klopt" },
+      { icon: "vragen", text: "Steeds dezelfde vragen beantwoorden" },
+    ] as { icon: RecognizeIcon; text: string }[],
   },
   steps: {
     h2: "Zo werkt het.",
@@ -33,7 +39,7 @@ export const home = {
   },
   plan: {
     h2: "Na het gesprek: een kort plan.",
-    intro: "Op één pagina: welk werk we eerst aanpakken, hoe we dat doen en wat de volgende stap is. Zonder beloofde percentages, wel concreet.",
+    intro: "Op één pagina: welk werk we eerst aanpakken, hoe we dat doen en wat de volgende stap is. Concreet, en zonder beloofde percentages.",
     points: [
       "Gebaseerd op het werk dat jullie zelf noemen",
       "Eerst het werk dat het vaakst terugkomt",
@@ -45,17 +51,17 @@ export const home = {
     intro: "Voorbeelden van oplossingen die we voor het MKB inrichten. Elk voorbeeld laat zien wat binnenkomt, wat we voorbereiden en wat jullie team beslist.",
     tileLink: "Bekijk het voorbeeld",
     tiles: [
-      { id: "offerte", title: "Offertes en aanvragen", body: "Aanvragen uit mail en bijlagen uitgelezen en als concept klaargezet, zodat jullie alleen nog controleren." },
+      { id: "offerte", title: "Offertes en aanvragen", body: "Aanvragen uit mail en bijlagen uitgelezen en als concept klaargezet, zodat jullie team alleen controleert en aanvult." },
       { id: "klantvraag", title: "Klantvragen", body: "Vragen die steeds terugkomen krijgen een conceptantwoord uit jullie eigen informatie; jullie medewerker keurt het goed." },
       { id: "opvolging", title: "Opvolging", body: "Offertes en acties die blijven liggen, komen op tijd terug op de lijst." },
-      { id: "rapportage", title: "Rapportages en overzicht", body: "Cijfers uit mailbox, Excel en ERP in één overzicht, zonder knippen en plakken." },
+      { id: "rapportage", title: "Rapportages en overzicht", body: "Cijfers uit mailbox, Excel en ERP (via koppeling of export) in één overzicht, zonder knippen en plakken." },
       { id: "planning", title: "Planning", body: "Afspraken en inzet voorbereid op basis van wat er binnenkomt; jullie planner beslist." },
-    ] as { id: "offerte" | "klantvraag" | "opvolging" | "rapportage" | "planning"; title: string; body: string }[],
+    ] as { id: BuildTileId; title: string; body: string }[],
     otherTitle: "Staat jullie werk er niet tussen?",
-    otherBody: "Vaak lijkt het erop. In het gesprek kijken we naar jullie eigen werk.",
+    otherBody: "Vaak lijkt het op een van deze voorbeelden. In het gesprek kijken we naar jullie eigen werk.",
   },
   why: {
-    h2: "Waarom met ons.",
+    h2: "Waarom wij?",
     points: [
       { title: "Jullie team houdt de controle", body: "Wat de deur uitgaat, keurt jullie medewerker goed, tenzij we samen iets anders afspreken en testen." },
       { title: "Het past in wat jullie al gebruiken", body: "Mailbox, Excel of ERP: we koppelen waar dat kan, en anders werken we via een export. Dat staat in het plan." },

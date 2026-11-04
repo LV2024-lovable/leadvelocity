@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, Check, FileSpreadsheet, Keyboard, MessagesSquare, PhoneCall } from "lucide-react";
-import { home } from "@/content/pages";
+import { home, type BuildTileId, type RecognizeIcon } from "@/content/pages";
 import { ctaLabels } from "@/content/site";
 import { checkHref } from "@/lib/cta";
 import { cn } from "@/lib/utils";
@@ -8,11 +8,11 @@ import {
   SiteLayout, Seo, Section, SectionHead, Reveal, CtaLink, Card, ObjectSlot, SamplePlan, PricingCards, Faq, ClosingCta,
 } from "@/components/site";
 
-/** Iconen bij de vier herkenbare taken, in dezelfde volgorde als `home.recognize.items`. */
-const RECOGNIZE_ICONS = [Keyboard, PhoneCall, FileSpreadsheet, MessagesSquare];
+/** Iconen bij de herkenbare taken (`home.recognize.items[].icon`). */
+const RECOGNIZE_ICONS: Record<RecognizeIcon, typeof Keyboard> = { typen: Keyboard, bellen: PhoneCall, excel: FileSpreadsheet, vragen: MessagesSquare };
 
 /** Bento (lg: 3 kolommen): breed – hoog – klein – klein – breed – slotkaart. */
-const BENTO_LAYOUT: Record<(typeof home.build.tiles)[number]["id"], { tile: string; wide: boolean }> = {
+const BENTO_LAYOUT: Record<BuildTileId, { tile: string; wide: boolean }> = {
   offerte: { tile: "md:col-span-2", wide: true },
   klantvraag: { tile: "lg:row-span-2", wide: false },
   opvolging: { tile: "", wide: false },
@@ -47,15 +47,15 @@ export default function Home() {
           <SectionHead title={home.recognize.h2} intro={home.recognize.intro} className="lg:sticky lg:top-28 lg:self-start" />
           <ul className="grid gap-4 sm:grid-cols-2 sm:gap-5">
             {home.recognize.items.map((item, i) => {
-              const Icon = RECOGNIZE_ICONS[i];
+              const Icon = RECOGNIZE_ICONS[item.icon];
               return (
-                <li key={item} className={cn(i % 2 === 1 && "sm:translate-y-8")}>
+                <li key={item.text} className={cn(i % 2 === 1 && "sm:translate-y-8")}>
                   <Reveal delay={i * 0.06}>
                     <Card className="flex h-full items-start gap-4 p-5 sm:flex-col sm:p-6">
                       <span aria-hidden className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-lv-surface shadow-[inset_0_1px_2px_rgba(17,20,20,0.08)]">
                         <Icon className="h-5 w-5 text-lv-ink" strokeWidth={1.75} />
                       </span>
-                      <p className="text-[17px] font-medium leading-snug tracking-[-0.015em] sm:text-[19px]">{item}</p>
+                      <p className="text-[17px] font-medium leading-snug tracking-[-0.015em] sm:text-[19px]">{item.text}</p>
                     </Card>
                   </Reveal>
                 </li>
@@ -172,8 +172,7 @@ export default function Home() {
         <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
           <SectionHead title={home.pricing.h2} />
           <Reveal>
-            <p data-free-line className="inline-flex items-center gap-2.5 rounded-full bg-white px-4 py-2 text-[15px] font-medium text-lv-ink shadow-button-light ring-1 ring-black/[0.05]">
-              <span aria-hidden className="h-2 w-2 rounded-full bg-lv-lime ring-1 ring-black/10" />
+            <p data-free-line className="inline-flex items-center rounded-full bg-white px-4 py-2 text-[15px] font-medium text-lv-ink shadow-button-light ring-1 ring-black/[0.05]">
               {home.pricing.freeLine}
             </p>
           </Reveal>

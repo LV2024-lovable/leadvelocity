@@ -1,6 +1,6 @@
 /**
  * Voorbeeld van het korte AI-plan (spec 2026-11-04 §3, §5.4). Vervangt de voorbeeldanalyse.
- * Fictief bedrijf, altijd gelabeld als "Voorbeeld". Kwalitatief: geen percentages, geen beloofde besparing.
+ * Voorbeeldbedrijf, altijd gelabeld als "Voorbeeld" (geen "fictief"-taal, besluit Bart 2026-10-18). Kwalitatief: geen percentages, geen beloofde besparing.
  */
 
 export interface SamplePlanItem {
@@ -34,7 +34,7 @@ export const samplePlan: SamplePlan = {
   items: [
     {
       werk: "Offerteaanvragen uit de mail overtypen in het ERP",
-      aanpak: "Aanvraag en bijlage uitlezen en als concept klaarzetten. De binnendienst controleert en verstuurt, en typt niet meer over.",
+      aanpak: "Aanvraag en bijlage uitlezen en als concept klaarzetten. De binnendienst controleert en verstuurt, en hoeft niet meer over te typen.",
       eerst: true,
     },
     {
@@ -50,5 +50,5 @@ export const samplePlan: SamplePlan = {
   ],
   nextStepLabel: "Volgende stap",
   nextStep: "De offerte-intake inrichten met een vaste scope en prijs. Als die goed loopt, volgt het nabellen.",
-  footnote: "Fictief voorbeeld. In jullie plan staat jullie eigen werk.",
+  footnote: "In jullie plan staat jullie eigen werk.",
 };
