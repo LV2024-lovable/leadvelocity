@@ -255,5 +255,23 @@ for (const c of categories) check(/^Hoeveel \w+ waren gisteren niet compleet\?$/
   }
 }
 
+// --- 3D-objecten (Task 2, spec §4 en §8b): elk slot heeft een alt en een CSS/SVG-fallback ---
+{
+  const { objectSlots, objectSlotIds, objectFallbackKinds } = content;
+  check(!!objectSlots && !!objectSlotIds && !!objectFallbackKinds, "src/content/objects.ts ontbreekt (objectSlots, objectSlotIds, objectFallbackKinds)");
+  if (objectSlots && objectSlotIds && objectFallbackKinds) {
+    const verwachtSlots = "hero,plan,inbox,clock,check,offerte,klantvraag,opvolging,rapportage,planning";
+    check(objectSlotIds.join(",") === verwachtSlots, `objectSlotIds onjuist: ${objectSlotIds.join(",")}`);
+    check(Object.keys(objectSlots).sort().join(",") === [...objectSlotIds].sort().join(","), "objectSlots heeft niet precies één entry per ObjectSlotId");
+    for (const id of objectSlotIds) {
+      const o = objectSlots[id];
+      check(!!o && typeof o.alt === "string" && o.alt.trim().length >= 10, `object ${id}: beschrijvende alt ontbreekt`);
+      check(!!o && (objectFallbackKinds as readonly string[]).includes(o.fallback), `object ${id}: fallback "${o?.fallback}" is geen bekend CSS/SVG-object`);
+      check(!!o && o.width > 0 && o.height > 0, `object ${id}: vaste width/height ontbreken`);
+      check(!!o && (o.image === null || /^\/objects\/[a-z0-9-]+\.(webp|png|avif|jpg)$/.test(o.image)), `object ${id}: image moet null zijn of een pad onder /objects/`);
+    }
+  }
+}
+
 if (fouten.length) { console.error(`✗ ${fouten.length} fout(en):\n- ${fouten.join("\n- ")}`); process.exit(1); }
 console.log("✓ content klopt met de spec");

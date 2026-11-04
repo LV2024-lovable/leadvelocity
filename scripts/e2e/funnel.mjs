@@ -634,6 +634,35 @@ await t(`390px ${FORM}: formulier binnen 2 schermen, springlink werkt, stappen b
   expect(!(await page.locator("[data-to-form]").isVisible()), "springlink zichtbaar op desktop");
 });
 
+// ── 3D-objecten (Task 2, Review Focus 3) ─────────────────────────────────
+// Testpagina /_objects bestaat alleen in DEV (verwijderd in Task 6).
+const OBJ = "/_objects";
+const heroSlot = () => page.locator("[data-object-slot=hero]");
+const slotHeight = () => heroSlot().evaluate((el) => el.getBoundingClientRect().height);
+let heroHoogte = 0;
+
+await t("ObjectSlot: fallback zichtbaar zonder afbeelding", async () => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(BASE + OBJ, { waitUntil: "networkidle" });
+  expect(await heroSlot().count() === 1, "[data-object-slot=hero] ontbreekt");
+  heroHoogte = await slotHeight();
+  expect(heroHoogte > 200, `slothoogte ${heroHoogte}px (≤ 200)`);
+  expect(await heroSlot().locator("img").count() === 0, "img aanwezig terwijl objects.ts geen afbeelding heeft");
+  expect(await heroSlot().locator("[data-object-fallback]").isVisible(), "CSS/SVG-fallback niet zichtbaar");
+});
+
+await t("ObjectSlot: kapotte afbeelding valt terug", async () => {
+  let gevraagd = false;
+  await page.route("**/objects/hero.webp", (route) => { gevraagd = true; return route.fulfill({ status: 404, body: "" }); });
+  await page.goto(BASE + OBJ + "?objtest=broken", { waitUntil: "networkidle" });
+  expect(gevraagd, "?objtest=broken vroeg /objects/hero.webp niet op");
+  await heroSlot().locator("[data-object-fallback]").waitFor({ state: "visible", timeout: 3000 });
+  expect(await heroSlot().locator("img").count() === 0, "kapotte img blijft staan");
+  const h = await slotHeight();
+  expect(Math.abs(h - heroHoogte) <= 1, `slothoogte verspringt: ${heroHoogte}px → ${h}px`);
+  await page.unroute("**/objects/hero.webp");
+});
+
 await mobile.close();
 
 await browser.close();

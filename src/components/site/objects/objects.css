@@ -1,0 +1,95 @@
+/*
+ * 3D-objecten in kleistijl (spec 2026-11-04 §4): wit en lichtgrijs, zachte binnen- en buitenschaduwen,
+ * ink voor contrast en lime alleen als klein accent. Maten in cqw, zodat elk object meeschaalt met zijn slot.
+ */
+.obj {
+  position: absolute;
+  inset: 0;
+  container-type: inline-size;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Opstaande klei: licht van linksboven, zachte diepe schaduw eronder */
+.obj-clay {
+  background: linear-gradient(155deg, #ffffff 0%, #f7f8f8 50%, #e9eceb 100%);
+  box-shadow:
+    inset 0 0.35cqw 0.35cqw rgba(255, 255, 255, 1),
+    inset 0 -0.7cqw 1.4cqw rgba(17, 20, 20, 0.06),
+    0 0.25cqw 0.5cqw rgba(17, 20, 20, 0.06),
+    0 1.6cqw 2.8cqw -1cqw rgba(17, 20, 20, 0.16),
+    0 4cqw 7cqw -3cqw rgba(17, 20, 20, 0.22);
+}
+/* Kleiner opstaand detail (knopjes, staven) */
+.obj-clay-sm {
+  background: linear-gradient(155deg, #ffffff 0%, #f4f5f5 60%, #e6e9e8 100%);
+  box-shadow:
+    inset 0 0.25cqw 0.25cqw rgba(255, 255, 255, 1),
+    inset 0 -0.4cqw 0.8cqw rgba(17, 20, 20, 0.06),
+    0 0.2cqw 0.4cqw rgba(17, 20, 20, 0.08),
+    0 1.2cqw 2cqw -0.8cqw rgba(17, 20, 20, 0.22);
+}
+/* Ingedrukte kuil */
+.obj-well {
+  background: #eceeed;
+  box-shadow:
+    inset 0.3cqw 0.45cqw 0.9cqw rgba(17, 20, 20, 0.13),
+    inset -0.25cqw -0.3cqw 0.6cqw rgba(255, 255, 255, 0.95);
+}
+/* Tekstregel als ingedrukte groef */
+.obj-line {
+  border-radius: 999px;
+  background: #e4e7e6;
+  box-shadow: inset 0.15cqw 0.2cqw 0.35cqw rgba(17, 20, 20, 0.1), inset -0.1cqw -0.1cqw 0.2cqw rgba(255, 255, 255, 0.9);
+}
+.obj-line-dark {
+  border-radius: 999px;
+  background: #c9cecd;
+  box-shadow: inset 0.15cqw 0.2cqw 0.35cqw rgba(17, 20, 20, 0.14);
+}
+/* Glanzend ink */
+.obj-ink {
+  background: radial-gradient(120% 120% at 30% 22%, #545a5a 0%, #222727 42%, #0b0d0d 100%);
+  box-shadow:
+    inset 0 0.3cqw 0.4cqw rgba(255, 255, 255, 0.22),
+    inset 0 -0.4cqw 0.8cqw rgba(0, 0, 0, 0.4),
+    0 0.3cqw 0.6cqw rgba(17, 20, 20, 0.2),
+    0 1.4cqw 2.4cqw -0.8cqw rgba(17, 20, 20, 0.45);
+}
+/* Lime accent: klein houden */
+.obj-lime {
+  background: radial-gradient(120% 120% at 30% 22%, #efffad 0%, #c8ff00 48%, #a3d400 100%);
+  box-shadow:
+    inset 0 0.25cqw 0.3cqw rgba(255, 255, 255, 0.7),
+    inset 0 -0.3cqw 0.6cqw rgba(70, 95, 0, 0.25),
+    0 0.6cqw 1.4cqw -0.4cqw rgba(90, 120, 0, 0.45);
+}
+/* Contactschaduw op de ondergrond */
+.obj-ground {
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(17, 20, 20, 0.2), rgba(17, 20, 20, 0.08) 55%, rgba(17, 20, 20, 0));
+}
+
+/* Hero: rommelige stapel → geordende lijst. Alleen transform en opacity. */
+@keyframes obj-sort {
+  0%, 16% { transform: translate(var(--dx), var(--dy)) rotate(var(--r)); }
+  58%, 100% { transform: translate(0, 0) rotate(0deg); }
+}
+@keyframes obj-done {
+  0%, 52% { opacity: 0; transform: scale(0.6); }
+  72%, 100% { opacity: 1; transform: scale(1); }
+}
+.obj-sort {
+  transform: translate(var(--dx), var(--dy)) rotate(var(--r));
+  animation: obj-sort 7s cubic-bezier(0.65, 0, 0.35, 1) var(--delay, 0s) infinite alternate both;
+  will-change: transform;
+}
+.obj-done {
+  opacity: 0;
+  animation: obj-done 7s cubic-bezier(0.65, 0, 0.35, 1) var(--delay, 0s) infinite alternate both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .obj-sort, .obj-done { animation: none; }
+  .obj-sort { transform: none; }
+  .obj-done { opacity: 1; transform: none; }
+}
