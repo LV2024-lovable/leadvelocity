@@ -13,7 +13,7 @@ export const branches: Branch[] = [
   {
     id: "technische-groothandel",
     name: "Technische groothandel",
-    indexable: false,
+    indexable: true,
     categoryId: "groothandels",
     process: "offerte-intake",
     relatedDemo: "offerte",
@@ -154,7 +154,7 @@ export const branches: Branch[] = [
   {
     id: "transport-logistiek",
     name: "Transport en logistiek",
-    indexable: false,
+    indexable: true,
     process: "opvolging",
     relatedDemo: "klantvraag",
     seoTitle: "AI voor transport en logistiek | Lead Velocity",
@@ -297,7 +297,7 @@ export const branches: Branch[] = [
   {
     id: "import-distributie",
     name: "Import en distributie",
-    indexable: false,
+    indexable: true,
     categoryId: "importeurs-distributeurs",
     process: "aftersales",
     relatedDemo: "klantvraag",
@@ -436,7 +436,7 @@ export const branches: Branch[] = [
   {
     id: "service-onderhoud",
     name: "Service en onderhoud",
-    indexable: false,
+    indexable: true,
     categoryId: "service-onderhoud",
     process: "service-intake",
     relatedDemo: "planning",
@@ -577,7 +577,7 @@ export const branches: Branch[] = [
   {
     id: "maatwerk-montage",
     name: "Maatwerk en montage",
-    indexable: false,
+    indexable: true,
     categoryId: "maatwerk-montage",
     process: "project-intake",
     relatedDemo: "offerte",
@@ -716,7 +716,7 @@ export const branches: Branch[] = [
   {
     id: "productie-maakindustrie",
     name: "Productie en maakindustrie",
-    indexable: false,
+    indexable: true,
     process: "intake",
     relatedDemo: "rapportage",
     seoTitle: "AI voor productie en maakindustrie | Lead Velocity",
@@ -1135,8 +1135,8 @@ export const branches: Branch[] = [
 
 export const branchPath = (id: BranchId) => `/voorbeelden/${id}`;
 
-/** Voor de prerender (src/entry-server.tsx); `indexable` bepaalt of de pagina noindex krijgt. */
-export const branchRoutes = branches.map((b) => branchPath(b.id));
+/** Voor de prerender (src/entry-server.tsx): de noindex-branches; de andere staan al in `indexableRoutes`. */
+export const branchRoutes = branches.filter((b) => !b.indexable).map((b) => branchPath(b.id));
 
 export function branchById(id: BranchId): Branch | undefined {
   return branches.find((b) => b.id === id);

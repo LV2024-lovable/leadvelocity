@@ -102,6 +102,7 @@ export const hubArticleRoute = "/inzichten/ai-in-nederlandse-technische-groothan
 /** Voor de sitemap — alleen publiceerbare, indexeerbare pagina's. */
 export const indexableRoutes = [
   "/", "/aanpak", "/voorbeelden", "/prijzen", "/over", "/strategiegesprek", "/privacy",
+  "/voorbeelden/technische-groothandel", "/voorbeelden/transport-logistiek", "/voorbeelden/import-distributie", "/voorbeelden/service-onderhoud", "/voorbeelden/maatwerk-montage", "/voorbeelden/productie-maakindustrie",
 ];
 
 /**

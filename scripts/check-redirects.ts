@@ -8,6 +8,8 @@ const nicheRoutes: string[] = (content as { nicheRoutes?: string[] }).nicheRoute
 
 const app = readFileSync("src/App.tsx", "utf8");
 const routePaths = new Set([...app.matchAll(/path="([^"]+)"/g)].map((m) => m[1]));
+// Branchepagina's staan niet letterlijk in App.tsx: die rendert ze uit `branches`.
+if (app.includes("branches.map")) for (const b of content.branches) routePaths.add(content.branchPath(b.id));
 const fouten: string[] = [];
 
 /** Matcht een redirect-bron (mag eindigen op "/*") met een pad. */

@@ -38,7 +38,7 @@
 
 ## Live zetten
 
-De pagina's zijn `noindex` tot Bart de copy heeft goedgekeurd. Daarna per branche `indexable: true`, de route in `indexableRoutes`, en `npx tsx scripts/generate-sitemap.ts`.
+Besluit Bart 2026-11-04: branches 1 t/m 6 zijn indexeerbaar. Werving en selectie en Zakelijke dienstverlening blijven `noindex`: daar is geen sectoronderzoek voor, en de passage over de AI-verordening is nog niet juridisch nagekeken. Later per branche `indexable: true`, de route in `indexableRoutes`, en `npx tsx scripts/generate-sitemap.ts`.
 
 ## Open
 
