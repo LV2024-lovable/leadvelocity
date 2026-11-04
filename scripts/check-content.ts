@@ -134,7 +134,7 @@ check(faqs.some((f) => f.id === "ai") && faqs.some((f) => f.id === "mensen"), "F
 
 // --- "werkstroom" verdwijnt uit alle zichtbare copy (besluit Bart 2026-10-12) ---
 // Overgeslagen: interne sleutels (id, faqIds, processKey, ctaProcess) en redirect-bronnen (from).
-const nietZichtbaar = /\.(id|faqIds|processKey|ctaProcess|from)(\[\d+\])?$/;
+const nietZichtbaar = /\.(id|faqIds|processKey|ctaProcess|from|packageId|packageIds)(\[\d+\])?$/;
 for (const { pad, s } of strings) {
   if (nietZichtbaar.test(pad)) continue;
   check(!/werkstro(om|men)/i.test(s), `${pad}: bevat "werkstroom" — gebruik "oplossing" of "proces" (besluit 2026-10-12)`);
@@ -386,6 +386,18 @@ check(!/of automatiseren loont/i.test(JSON.stringify(content.campaignCopy)), "ca
   check(!/Minder uitzoekwerk/.test(html), "index.html bevat nog de oude tagline als titel");
   const og = statSync("public/og-image.jpg");
   check(og.size <= 200 * 1024, `og-image.jpg is ${Math.round(og.size / 1024)} kB (max 200)`);
+}
+
+// --- Branchepagina's (spec 2026-11-04-branchepaginas): elk dossier is even diep, en niet-goedgekeurde pagina's blijven noindex ---
+for (const b of content.branches) {
+  check(b.seoTitle.endsWith("| Lead Velocity") && b.seoTitle.length <= 65, `branche ${b.id}: seoTitle onjuist`);
+  check(b.pains.length >= 4 && b.solutions.length >= 4 && b.practices.length >= 4, `branche ${b.id}: minstens 4 pijnpunten, oplossingen en aandachtspunten`);
+  check(b.example.steps.some((s) => s.actor === "team"), `branche ${b.id}: het voorbeeld moet laten zien wat het team beslist`);
+  check(b.build.layers.length === 4 && b.build.phases.length === 4, `branche ${b.id}: 4 lagen en 4 fasen`);
+  check(b.notDoing.length >= 2 && b.faqs.length >= 3, `branche ${b.id}: grenzen en vragen onvolledig`);
+  check(new Set(b.solutions.map((s) => s.id)).size === b.solutions.length, `branche ${b.id}: dubbele oplossing-id`);
+  check(b.solutions.every((s) => s.decides && s.measures.length >= 1 && s.sources.length >= 1 && s.packageIds.length >= 1), `branche ${b.id}: oplossing mist beslisser, meting, bron of pakket`);
+  check(b.indexable === indexableRoutes.includes(content.branchPath(b.id)), `branche ${b.id}: indexable en indexableRoutes lopen niet gelijk`);
 }
 
 if (fouten.length) { console.error(`✗ ${fouten.length} fout(en):\n- ${fouten.join("\n- ")}`); process.exit(1); }

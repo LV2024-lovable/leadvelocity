@@ -13,6 +13,8 @@ import { RedirectWithQuery } from "./components/site/RedirectWithQuery";
 import Bedankt from "./pages/site/Bedankt";
 import Privacy from "./pages/site/Privacy";
 import CampaignPage from "./pages/site/CampaignPage";
+import BranchPage from "./pages/site/BranchPage";
+import { branches, branchPath } from "./content/branches";
 import NotFound from "./pages/NotFound";
 
 const Inzichten = lazy(() => import("./pages/Inzichten"));
@@ -48,6 +50,7 @@ const App = () => (
             <Route path="/aanpak" element={<Aanpak />} />
             <Route path="/prijzen" element={<Prijzen />} />
             <Route path="/voorbeelden" element={<Voorbeelden />} />
+            {branches.map((b) => <Route key={b.id} path={branchPath(b.id)} element={<BranchPage key={b.id} id={b.id} />} />)}
             <Route path="/over" element={<Over />} />
             <Route path="/strategiegesprek" element={<Strategiegesprek />} />
             <Route path="/bedankt" element={<Bedankt />} />

@@ -84,3 +84,43 @@ export type Campaign = {
 };
 
 export type FaqItem = { id: FaqId; q: string; a: string };
+
+export type BranchId =
+  | "technische-groothandel" | "transport-logistiek" | "import-distributie" | "service-onderhoud"
+  | "maatwerk-montage" | "productie-maakindustrie" | "werving-selectie" | "zakelijke-dienstverlening";
+
+/** Dossier van één branche op /voorbeelden/<id>; de volgorde van de velden volgt de pagina. */
+export type Branch = {
+  id: BranchId;
+  name: string;
+  /** Pas true na akkoord op de copy; dan ook de route in `indexableRoutes`. */
+  indexable: boolean;
+  /** Context voor het formulier; alleen als er een passende bestaande waarde is. */
+  categoryId?: CategoryId;
+  process?: CtaProcess;
+  relatedDemo?: DemoId;
+  seoTitle: string;
+  seoDescription: string;
+  h1: string;
+  sub: string;
+  /** Regel op de kaart in het overzicht op /voorbeelden. */
+  card: string;
+  subsegments: string[];
+  context: { title: string; body: string };
+  pains: { title: string; body: string }[];
+  solutions: { id: string; /** Eerste indicatie, de scope ligt vast in het voorstel. */ packageIds: PackageId[]; title: string; problem: string; build: string; sources: string[]; decides: string; measures: string[] }[];
+  example: { title: string; intro: string; steps: { actor: "system" | "team"; title: string; body: string }[] };
+  build: {
+    layers: { title: string; body: string }[];
+    systems: { title: string; items: string[]; note: string };
+    phases: { title: string; body: string }[];
+  };
+  practices: { title: string; body: string }[];
+  notDoing: string[];
+  firstStep: { title: string; body: string; packageId: PackageId };
+  /** Vragen van deze branche; `faqIds` zijn algemene vragen die erachteraan komen. */
+  faqs: { q: string; a: string }[];
+  faqIds: FaqId[];
+  sources: { label: string; url: string }[];
+  closingH2: string;
+};

@@ -1,5 +1,7 @@
 import { Fragment, useEffect } from "react";
-import { useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
+import { branches, branchPage, branchPath } from "@/content/branches";
 import { demos, nicheDemoToExample } from "@/content/demos";
 import { home, voorbeeldenPage as V } from "@/content/pages";
 import { ctaLabels } from "@/content/site";
@@ -7,7 +9,7 @@ import type { DemoId, NicheDemoId } from "@/content/types";
 import { checkHref } from "@/lib/cta";
 import { track } from "@/lib/track";
 import { cn } from "@/lib/utils";
-import { SiteLayout, Seo, Section, SectionHead, DemoStepper, Reveal, ClosingCta, ObjectSlot, CtaLink } from "@/components/site";
+import { SiteLayout, Seo, Section, SectionHead, DemoStepper, Reveal, ClosingCta, ObjectSlot, CtaLink, Card } from "@/components/site";
 
 /** Titel en uitleg per voorbeeld: dezelfde als de bento-tegels op de homepage, die hierheen linken. */
 const tileById = (id: DemoId) => home.build.tiles.find((t) => t.id === id)!;
@@ -35,6 +37,24 @@ export default function Voorbeelden() {
       <Seo title={V.seoTitle} description={V.seoDescription} path="/voorbeelden" />
       <Section tone="surface" className="pb-10 pt-14 md:pb-12 md:pt-20">
         <SectionHead as="h1" eyebrow={V.eyebrow} title={V.h1} intro={V.intro} />
+        {/* Branches: de verdieping per sector, elk op een eigen pagina. */}
+        <div data-branches className="mt-12 border-t border-lv-line pt-10">
+          <h2 className="text-[clamp(1.4rem,2.4vw,1.8rem)] font-medium leading-tight tracking-[-0.03em]">{branchPage.overview.title}</h2>
+          <p className="mt-2 max-w-2xl text-[16px] leading-relaxed text-lv-body">{branchPage.overview.intro}</p>
+          <ul className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+            {branches.map((b) => (
+              <li key={b.id} className="h-full">
+                <Link to={branchPath(b.id)} className="group block h-full">
+                  <Card className="flex h-full flex-col p-6 sm:p-7">
+                    <h3 className="text-[21px] font-semibold tracking-[-0.025em]">{b.name}</h3>
+                    <p className="mt-2 flex-1 text-[15.5px] leading-relaxed text-lv-body">{b.card}</p>
+                    <span className="mt-5 inline-flex items-center gap-1.5 text-[14.5px] font-medium">{branchPage.overview.link} <ArrowRight aria-hidden className="h-4 w-4 transition-transform group-hover:translate-x-0.5" /></span>
+                  </Card>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
       </Section>
 
       {/* Springbalk: plakt onder de header zolang de voorbeelden in beeld zijn. Vaste volgorde, gelijk aan de bento. */}
