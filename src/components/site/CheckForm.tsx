@@ -6,7 +6,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { ChevronDown } from "lucide-react";
 import { makeSchema } from "../../../supabase/functions/werkstroomcheck/schema";
 import { checkPage } from "@/content/pages";
-import { categoryOptions, processOptions, frequencyOptions, contact } from "@/content/site";
+import { categoryOptions, frequencyOptions, contact } from "@/content/site";
 import { packages } from "@/content/pricing";
 import type { CheckContext } from "@/lib/cta";
 import { readUtm } from "@/lib/utm";
@@ -89,7 +89,7 @@ export function CheckForm({ ctx }: { ctx: CheckContext }) {
     </div>
   );
   /** Keuzelijst met eigen chevron (D9). */
-  const select = (id: "category" | "process" | "frequency", title: string, options: readonly { value: string; label: string }[], opts?: { setValueAs: (x: string) => string | undefined }, error?: string) => (
+  const select = (id: "category" | "frequency", title: string, options: readonly { value: string; label: string }[], opts?: { setValueAs: (x: string) => string | undefined }, error?: string) => (
     <div data-field>
       <label htmlFor={id} className={label}>{title} {optional}</label>
       <div className="relative">
@@ -102,9 +102,8 @@ export function CheckForm({ ctx }: { ctx: CheckContext }) {
       {error && <p id={`${id}-err`} className="mt-1 text-[13px] text-red-700">{error}</p>}
     </div>
   );
-  // Categorie en proces uit de link: verborgen, maar wel meegestuurd (C3).
+  // Categorie uit de link: verborgen, maar wel meegestuurd (C3). Proces bestaat alleen als het uit de link komt: dan als verborgen veld.
   const showCategory = !ctx.category;
-  const showProcess = !ctx.process;
   // Pakket uit de link (bijv. een pakketknop op /prijzen): zichtbaar als keuze, meegestuurd in de context.
   const chosenPackage = ctx.package ? packages.find((p) => p.id === ctx.package) : undefined;
 
@@ -116,7 +115,7 @@ export function CheckForm({ ctx }: { ctx: CheckContext }) {
         <input id="website" tabIndex={-1} autoComplete="off" {...register("website")} />
       </div>
       {!showCategory && <input type="hidden" id="category" {...register("category")} />}
-      {!showProcess && <input type="hidden" id="process" {...register("process")} />}
+      {ctx.process && <input type="hidden" id="process" {...register("process")} />}
 
       {chosenPackage && (
         <p data-chosen-package className="inline-flex items-center gap-2 rounded-full bg-lv-surface px-3.5 py-1.5 text-[14px] text-lv-body ring-1 ring-lv-line">
@@ -132,16 +131,11 @@ export function CheckForm({ ctx }: { ctx: CheckContext }) {
 
       {textField("email", "email", "email")}
 
-      {(showCategory || showProcess) && (
-        <div className="grid gap-5 sm:grid-cols-2">
-          {showCategory && select("category", f.category, categoryOptions)}
-          {showProcess && select("process", f.process, processOptions)}
-        </div>
-      )}
+      {showCategory && select("category", f.category, categoryOptions)}
 
       <div data-field>
         <label htmlFor="work" className={label}>{f.work}</label>
-        <textarea id="work" rows={4} placeholder={f.workPlaceholder} className={cn(field, "placeholder:text-lv-muted/80", err("work") && "border-red-600")} aria-invalid={!!err("work")} aria-describedby={cn("work-help", err("work") && "work-err")} {...register("work")} />
+        <textarea id="work" rows={4} placeholder={f.workPlaceholder} className={cn(field, "placeholder:text-lv-muted", err("work") && "border-red-600")} aria-invalid={!!err("work")} aria-describedby={cn("work-help", err("work") && "work-err")} {...register("work")} />
         <p id="work-help" className="mt-1.5 text-[13px] text-lv-muted">{f.workHelp}</p>
         {err("work") && <p id="work-err" className="mt-1 text-[13px] text-red-700">{err("work")}</p>}
       </div>

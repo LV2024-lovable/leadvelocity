@@ -315,7 +315,6 @@ export const checkPage = {
     category: "Soort bedrijf",
     /** Bij ?package= in de link (bijv. een pakketknop op /prijzen). */
     packageChosen: "Gekozen pakket:",
-    process: "Proces",
     optional: "(optioneel)",
     choose: "Kies…",
     work: "Welk werk komt steeds terug?",

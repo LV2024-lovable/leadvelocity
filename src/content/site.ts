@@ -61,14 +61,22 @@ export const footerLegal = {
   linkedin: "LinkedIn",
 };
 
-export const categoryOptions: { value: CategoryId | "anders"; label: string }[] = [
-  { value: "groothandels", label: "Technische groothandel" },
+/**
+ * "Soort bedrijf" op het formulier: algemeen MKB (spec §9). De vier bestaande waarden zijn ook de doelgroep-id's,
+ * dus links met ?category= blijven werken; de andere waarden komen alleen uit deze keuzelijst.
+ */
+export const categoryOptions: { value: CategoryId | "productie" | "transport-logistiek" | "zakelijke-dienstverlening" | "anders"; label: string }[] = [
+  { value: "groothandels", label: "Groothandel" },
   { value: "importeurs-distributeurs", label: "Importeur of distributeur" },
+  { value: "productie", label: "Productie of maakbedrijf" },
   { value: "service-onderhoud", label: "Service en onderhoud" },
   { value: "maatwerk-montage", label: "Maatwerk en montage" },
+  { value: "transport-logistiek", label: "Transport en logistiek" },
+  { value: "zakelijke-dienstverlening", label: "Zakelijke dienstverlening" },
   { value: "anders", label: "Anders" },
 ];
 
+/** Bekende waarden voor ?process= in links (src/lib/cta.ts). Er is geen zichtbare keuzelijst meer op het formulier. */
 export const processOptions: { value: CtaProcess | "anders"; label: string }[] = [
   { value: "offerte-intake", label: "Offerteaanvragen voorbereiden" },
   { value: "aftersales", label: "Garantie- en aftersalesclaims" },

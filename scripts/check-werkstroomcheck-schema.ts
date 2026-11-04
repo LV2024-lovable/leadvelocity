@@ -1,6 +1,7 @@
 // Run: npx tsx scripts/check-werkstroomcheck-schema.ts
 import { z } from "zod";
 import { makeSchema } from "../supabase/functions/werkstroomcheck/schema";
+import { categoryOptions } from "../src/content/site";
 
 const schema = makeSchema(z);
 const fouten: string[] = [];
@@ -25,6 +26,8 @@ bad({ ...base, work: "" }, "work", "leeg werkveld");
 bad({ ...base, request_id: "abc" }, "request_id", "request_id geen uuid");
 bad({ ...base, frequency: "elk uur" }, "frequency", "onbekende frequentie");
 ok({ ...base, phone: "", software: "" }, "lege optionele velden zijn toegestaan");
+// Elke optie van "Soort bedrijf" past in het ongewijzigde schema.
+for (const o of categoryOptions) ok({ ...base, category: o.value }, `categorie ${o.value}`);
 {
   const r = schema.safeParse({ ...base, phone: "", software: "" });
   if (!r.success || r.data.phone !== undefined || r.data.software !== undefined) fouten.push("lege optionele velden moeten undefined worden");

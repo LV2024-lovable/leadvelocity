@@ -510,12 +510,12 @@ await t("prefill vanuit categorie, proces en pakket; onbekende waarden genegeerd
   expect(await page.locator("[data-chosen-package]").count() === 0, "onbekend pakket toch getoond");
 });
 
-await t("formulier: 'Soort bedrijf' is optioneel, met de bestaande opties plus 'Anders'", async () => {
+await t("formulier: 'Soort bedrijf' is optioneel, met algemene MKB-opties", async () => {
   await page.goto(BASE + FORM, { waitUntil: "networkidle" });
   const label = norm(await page.locator("label[for=category]").innerText());
   expect(label.includes("Soort bedrijf") && label.includes("(optioneel)"), `label: ${label}`);
   const opts = await page.locator("select#category option").allInnerTexts();
-  for (const o of ["Technische groothandel", "Importeur of distributeur", "Service en onderhoud", "Maatwerk en montage", "Anders"]) expect(opts.includes(o), `optie ${o} ontbreekt (${opts.join("|")})`);
+  expect(opts.slice(1).join("|") === "Groothandel|Importeur of distributeur|Productie of maakbedrijf|Service en onderhoud|Maatwerk en montage|Transport en logistiek|Zakelijke dienstverlening|Anders", `opties: ${opts.join("|")}`);
 });
 
 await t("formulier: copy 'gratis strategiegesprek + kort plan', geen termijn of bevestiging", async () => {
@@ -555,7 +555,9 @@ await t("formulier: 5 velden met context, telefoon pas na 'Bel mij', extra conte
   expect(await page.locator("#frequency").isVisible() && await page.locator("#software").isVisible(), "<details> opent niet");
   expect((await page.locator("#work").getAttribute("aria-describedby") ?? "").includes("work-help"), "hulptekst niet gekoppeld");
   await page.goto(BASE + FORM, { waitUntil: "networkidle" });
-  expect(await visibleFields() === 7, `zonder context verwacht 7 velden, kreeg ${await visibleFields()}`);
+  expect(await visibleFields() === 6, `zonder context verwacht 6 velden, kreeg ${await visibleFields()}`);
+  expect(await page.locator("#process").count() === 0, "'Proces' staat op het formulier zonder prefill");
+  expect(!/\bProces\b/.test(await page.locator("form").innerText()), "label 'Proces' zichtbaar zonder prefill");
   expect(await page.locator("select#category").evaluate((e) => getComputedStyle(e).appearance) === "none", "select heeft nog de native chevron");
 });
 
@@ -611,6 +613,25 @@ await t("formulier: fout in ingeklapte extra context opent <details> en is zicht
   await page.waitForSelector("#software-err", { state: "visible", timeout: 3000 });
   expect(await page.locator("form details").evaluate((d) => d.open), "details opent niet bij een fout");
   expect(new URL(page.url()).pathname === FORM, "navigeerde toch weg");
+});
+
+await t("formulier: proces uit de link gaat mee, nieuwe optie 'Soort bedrijf' ook; zonder link geen proces (gestubde body)", async () => {
+  const bodies = [];
+  await page.route("**/functions/v1/werkstroomcheck", async (r) => { bodies.push(r.request().postDataJSON()); await r.fulfill({ status: 200, contentType: "application/json", body: '{"ok":true}' }); });
+  try {
+    await fill("?process=aftersales");
+    expect(await page.locator("#process").getAttribute("type") === "hidden", "proces uit de link is niet verborgen");
+    expect(await page.locator("select#category").isVisible(), "'Soort bedrijf' verdwijnt als alleen het proces uit de link komt");
+    await page.click("button[type=submit]");
+    await page.waitForURL("**/bedankt");
+    expect(bodies[0]?.process === "aftersales", `process ${bodies[0]?.process}`);
+    await fill("?source=e2e");
+    await page.selectOption("select#category", "zakelijke-dienstverlening");
+    await page.click("button[type=submit]");
+    await page.waitForURL("**/bedankt");
+    expect(bodies[1]?.category === "zakelijke-dienstverlening", `category ${bodies[1]?.category}`);
+    expect(!bodies[1]?.process, `process ${bodies[1]?.process}`);
+  } finally { await page.unroute("**/functions/v1/werkstroomcheck"); }
 });
 
 await t("formulier: telefoon wordt gewist als de voorkeur terug naar e-mail gaat", async () => {
