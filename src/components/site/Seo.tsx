@@ -1,5 +1,5 @@
 import { Helmet } from "react-helmet-async";
-import { SITE_URL, archivedRoutes, nicheRoutes } from "@/content/site";
+import { OG_IMAGE_URL, SITE_URL, archivedRoutes, nicheRoutes } from "@/content/site";
 
 export function Seo({ title, description, path, noindex = false }: { title: string; description?: string; path: string; noindex?: boolean }) {
   const url = `${SITE_URL}${path === "/" ? "" : path}`;
@@ -15,8 +15,10 @@ export function Seo({ title, description, path, noindex = false }: { title: stri
       <meta property="og:title" content={title} />
       {description && <meta property="og:description" content={description} />}
       <meta property="og:url" content={url} />
+      <meta property="og:image" content={OG_IMAGE_URL} />
       <meta name="twitter:title" content={title} />
       {description && <meta name="twitter:description" content={description} />}
+      <meta name="twitter:image" content={OG_IMAGE_URL} />
     </Helmet>
   );
 }

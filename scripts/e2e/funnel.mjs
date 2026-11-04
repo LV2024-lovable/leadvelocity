@@ -1087,6 +1087,27 @@ await t("ObjectSlot: kapotte afbeelding valt terug", async () => {
   }
 });
 
+await t("linkpreview: ruwe index.html en Seo-tags kloppen, og-image 1200×630", async () => {
+  const raw = await (await fetch(BASE + "/")).text();
+  const meta = (attr) => raw.match(new RegExp(`<meta[^>]*${attr}[^>]*content="([^"]*)"`))?.[1];
+  const title = "Lead Velocity — AI voor het MKB, met een plan vooraf";
+  expect(raw.includes(`<title>${title}</title>`), "ruwe <title> onjuist");
+  expect(meta('property="og:title"') === title && meta('name="twitter:title"') === title, "og/twitter-titel onjuist in de ruwe html");
+  expect(/^Wij zoeken samen uit/.test(meta('property="og:description"') ?? ""), "og:description onjuist in de ruwe html");
+  expect(meta('property="og:image"') === "https://www.leadvelocity.nl/og-image.jpg" && meta('name="twitter:image"') === "https://www.leadvelocity.nl/og-image.jpg", "og/twitter-image ontbreekt in de ruwe html");
+  expect(meta('property="og:url"') === "https://www.leadvelocity.nl/", "og:url ontbreekt in de ruwe html");
+  await page.goto(BASE + "/aanpak", { waitUntil: "networkidle" });
+  for (const q of ['meta[property="og:image"]', 'meta[name="twitter:image"]', 'meta[property="og:url"]', 'meta[property="og:title"]']) {
+    expect(await page.locator(q).count() === 1, `${q}: ${await page.locator(q).count()}× op /aanpak`);
+  }
+  expect((await page.locator('meta[property="og:url"]').getAttribute("content")) === "https://www.leadvelocity.nl/aanpak", "og:url volgt de pagina niet");
+  expect((await page.locator('meta[property="og:image"]').getAttribute("content")).endsWith("/og-image.jpg"), "og:image op /aanpak onjuist");
+  const size = await page.evaluate(async () => { const i = new Image(); i.src = "/og-image.jpg"; await i.decode(); return [i.naturalWidth, i.naturalHeight]; });
+  expect(size.join("x") === "1200x630", `og-image ${size.join("x")}`);
+  const bytes = (await (await fetch(BASE + "/og-image.jpg")).arrayBuffer()).byteLength;
+  expect(bytes <= 200 * 1024, `og-image ${Math.round(bytes / 1024)} kB`);
+});
+
 await t("3D-beelden: transparant aan de rand, dekkend object, geen mix-blend", async () => {
   await page.goto(BASE + "/", { waitUntil: "networkidle" });
   const blend = await page.locator("[data-object-slot=hero] img").evaluate((e) => getComputedStyle(e).mixBlendMode);

@@ -387,5 +387,17 @@ check(content.nicheRoutes?.length === 8, `verwacht 8 nicheRoutes, kreeg ${conten
 for (const r of content.nicheRoutes ?? []) check(!indexableRoutes.includes(r), `${r} is een nichepagina maar staat in indexableRoutes`);
 check(!/of automatiseren loont/i.test(JSON.stringify(content.campaignCopy)), "campaignCopy: 'of automatiseren loont' past niet bij het nieuwe verhaal");
 
+// --- Linkpreview (eindreview): index.html vertelt hetzelfde verhaal als de homepage, met een vast beeld ---
+{
+  const html = readFileSync("index.html", "utf8");
+  check(html.includes(`<title>${home.seoTitle}</title>`), "index.html: <title> wijkt af van home.seoTitle");
+  for (const [naam, waarde] of [["name=\"description\"", home.seoDescription], ["property=\"og:title\"", home.seoTitle], ["property=\"og:description\"", home.seoDescription], ["name=\"twitter:title\"", home.seoTitle], ["name=\"twitter:description\"", home.seoDescription], ["property=\"og:url\"", `${content.SITE_URL}/`], ["property=\"og:image\"", content.OG_IMAGE_URL], ["name=\"twitter:image\"", content.OG_IMAGE_URL]] as const) {
+    check(html.includes(`${naam} content="${waarde}"`), `index.html: ${naam} wijkt af of ontbreekt`);
+  }
+  check(!/Minder uitzoekwerk/.test(html), "index.html bevat nog de oude tagline als titel");
+  const og = statSync("public/og-image.jpg");
+  check(og.size <= 200 * 1024, `og-image.jpg is ${Math.round(og.size / 1024)} kB (max 200)`);
+}
+
 if (fouten.length) { console.error(`✗ ${fouten.length} fout(en):\n- ${fouten.join("\n- ")}`); process.exit(1); }
 console.log("✓ content klopt met de spec");

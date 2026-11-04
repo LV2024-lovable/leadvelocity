@@ -2,6 +2,9 @@ import type { CategoryId, CtaProcess } from "./types";
 
 export const SITE_URL = "https://www.leadvelocity.nl";
 
+/** Vaste linkpreview (1200×630), gebaseerd op het hero-beeld; staat ook in index.html. */
+export const OG_IMAGE_URL = `${SITE_URL}/og-image.jpg`;
+
 export const brand = {
   name: "Lead Velocity",
   tagline: "Minder uitzoekwerk. Meer werk gedaan.",
