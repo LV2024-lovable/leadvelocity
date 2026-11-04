@@ -18,6 +18,7 @@ import Contact from "./pages/site/Contact";
 import CampaignPage from "./pages/site/CampaignPage";
 import BranchPage from "./pages/site/BranchPage";
 import CasePage from "./pages/site/CasePage";
+import Cases from "./pages/site/Cases";
 import { branches, branchPath } from "./content/branches";
 import NotFound from "./pages/NotFound";
 
@@ -59,6 +60,7 @@ export const AppShell = () => (
             <Route path="/strategiegesprek" element={<Strategiegesprek />} />
             <Route path="/bedankt" element={<Bedankt />} />
             {cases.map((c) => <Route key={c.slug} path={casePath(c.slug)} element={<CasePage key={c.slug} slug={c.slug} />} />)}
+            <Route path="/cases" element={<Cases />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/veiligheid" element={<Veiligheid />} />
             <Route path="/privacy" element={<Privacy />} />

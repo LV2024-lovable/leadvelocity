@@ -1,5 +1,5 @@
 import { useId, useState } from "react";
-import { AlertCircle, Check, FileText, Inbox } from "lucide-react";
+import { AlertCircle, Check, Inbox } from "lucide-react";
 import type { Demo, NicheDemo } from "@/content/types";
 import { DEMO_LABEL, DEMO_CLOSING, demoLabels } from "@/content/demos";
 import { checkHref } from "@/lib/cta";
@@ -56,15 +56,14 @@ export function DemoStepper({ demo, source, compact = false }: { demo: Demo | Ni
           <div className="space-y-4">
             <div className="rounded-2xl bg-lv-surface p-4 ring-1 ring-black/[0.03]">
               <p className="flex items-center gap-2 text-[12.5px] text-lv-muted"><Inbox aria-hidden className="h-3.5 w-3.5" />{demo.input.channel}</p>
-              <p className="mt-2 text-[14px] font-semibold">{demo.input.from}</p>
-              <p className="text-[14px] text-lv-muted">{demo.input.subject}</p>
-              <p className="mt-2 text-[15px] leading-relaxed text-lv-body">{demo.input.body}</p>
+              <p className="mt-2 text-[16px] font-semibold tracking-[-0.01em]">{demo.input.subject}</p>
+              <p className="mt-1.5 text-[15px] leading-relaxed text-lv-body">{demo.input.body}</p>
             </div>
             <dl className="grid gap-2 sm:grid-cols-2">
               {demo.input.fields.map((f) => (
-                <div key={f.label} className={cn("rounded-xl px-3 py-2", f.value ? "bg-white ring-1 ring-lv-line" : "border border-dashed border-lv-ink/35 bg-white")}>
-                  <dt className="text-[12.5px] font-medium text-lv-muted">{f.label}</dt>
-                  <dd className={cn("text-[14px]", !f.value && "flex items-center gap-1.5 font-medium text-lv-ink")}>
+                <div key={f.label} className={cn("rounded-xl px-3 py-2", f.value ? "bg-white ring-1 ring-lv-line" : "bg-lv-lime text-lv-ink")}>
+                  <dt className={cn("text-[12.5px] font-medium", !f.value ? "text-lv-ink" : "text-lv-muted")}>{f.label}</dt>
+                  <dd className={cn("text-[14px]", !f.value && "flex items-center gap-1.5 font-semibold")}>
                     {!f.value && <AlertCircle aria-hidden className="h-3.5 w-3.5" />}
                     {f.value ?? demoLabels.missingValue}
                   </dd>
@@ -74,39 +73,33 @@ export function DemoStepper({ demo, source, compact = false }: { demo: Demo | Ni
           </div>
         )}
         {step === 1 && (
-          <div className="space-y-4">
-            <p className="flex items-start gap-2.5 text-[15.5px] leading-relaxed"><FileText aria-hidden className="mt-1 h-4 w-4 shrink-0" />{demo.prepared.summary}</p>
-            <div className="grid gap-3 sm:grid-cols-2">
-              <div className="rounded-2xl bg-lv-surface p-4">
-                <p className="text-[12.5px] font-medium text-lv-muted">{demoLabels.present}</p>
-                <ul className="mt-2 space-y-2 text-[14px]">
-                  {demo.prepared.present.map((x) => (
-                    <li key={x} className="flex gap-2">
-                      <span aria-hidden className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-lv-ink"><Check className="h-2.5 w-2.5 text-white" strokeWidth={3} /></span>{x}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div className="rounded-2xl border border-dashed border-lv-ink/35 p-4">
-                <p className="text-[12.5px] font-medium text-lv-muted">{demoLabels.missing}</p>
-                <ul className="mt-2 space-y-2 text-[14px]">
-                  {demo.prepared.missing.map((x) => <li key={x} className="flex gap-2"><AlertCircle aria-hidden className="mt-0.5 h-4 w-4 shrink-0" />{x}</li>)}
-                </ul>
-              </div>
-            </div>
-            {demo.prepared.source && <p className="text-[12.5px] text-lv-muted">{demoLabels.source} {demo.prepared.source}</p>}
+          <div className="flex min-h-[240px] flex-col gap-4">
+            <ul className="space-y-3 text-[15.5px] leading-snug">
+              {demo.prepared.present.map((x) => (
+                <li key={x} className="flex gap-3">
+                  <span aria-hidden className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-lv-ink"><Check className="h-3 w-3 text-white" strokeWidth={3} /></span>
+                  {x}
+                </li>
+              ))}
+            </ul>
+            <ul className="mt-auto space-y-2">
+              {demo.prepared.missing.map((x) => (
+                <li key={x} className="flex gap-2.5 rounded-xl bg-lv-lime px-4 py-3 text-[15px] leading-snug text-lv-ink">
+                  <AlertCircle aria-hidden className="mt-0.5 h-4 w-4 shrink-0" />
+                  <span><span className="font-semibold">{demoLabels.missing}:</span> {x}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         )}
         {step === 2 && (
-          <div className="space-y-4">
-            <div className="rounded-2xl bg-white p-4 shadow-float ring-1 ring-black/[0.04]">
-              <p className="text-[12.5px] font-medium text-lv-muted">{demo.next.conceptTitle}</p>
-              <p className="mt-2 text-[15px] leading-relaxed">{demo.next.concept}</p>
-              <p className="mt-3 inline-flex items-center gap-2 rounded-full bg-lv-surface px-3 py-1 text-[12.5px] text-lv-body ring-1 ring-lv-line">
-                <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-lv-ink" />{demoLabels.status} {demo.next.status}
-              </p>
+          <div className="rounded-2xl bg-lv-ink p-5 text-white sm:p-6">
+            <p className="text-[13px] font-medium text-white/70">{demoLabels.teamDecides}</p>
+            <p className="mt-1.5 text-[17px] font-medium leading-snug tracking-[-0.01em]">{demo.next.teamDecides}</p>
+            <div className="mt-5 rounded-xl bg-white/10 p-4">
+              <p className="text-[13px] text-white/70">{demo.next.conceptTitle}</p>
+              <p className="mt-1 text-[15px] leading-relaxed text-white/90">{demo.next.concept}</p>
             </div>
-            <p className="text-[14.5px] leading-relaxed text-lv-body"><span className="font-medium text-lv-ink">{demoLabels.teamDecides}</span>{demo.next.teamDecides}</p>
           </div>
         )}
       </div>

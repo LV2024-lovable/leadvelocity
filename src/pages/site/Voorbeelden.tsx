@@ -3,17 +3,18 @@ import { Link, useSearchParams } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { branches, branchPage, branchPath } from "@/content/branches";
 import { casePage, casePath, publishedCases } from "@/content/cases";
-import { DEMO_CLOSING, demos, nicheDemoToExample } from "@/content/demos";
+import { demos, nicheDemoToExample } from "@/content/demos";
 import { home, voorbeeldenPage as V } from "@/content/pages";
 import type { DemoId, NicheDemoId } from "@/content/types";
 import { track } from "@/lib/track";
-import { SiteLayout, Seo, Section, SectionHead, DemoFlow, Reveal, ClosingCta, ObjectSlot, Card } from "@/components/site";
+import { cn } from "@/lib/utils";
+import { SiteLayout, Seo, Section, SectionHead, DemoStepper, Reveal, ClosingCta, ObjectSlot, Card } from "@/components/site";
 
 /** Titel en uitleg per voorbeeld: dezelfde als de bento-tegels op de homepage, die hierheen linken. */
 const tileById = (id: DemoId) => home.build.tiles.find((t) => t.id === id)!;
 
 /**
- * Vijf voorbeelden (spec 2026-11-04 §5): een springbalk en per voorbeeld de drie stappen naast elkaar (DemoFlow),
+ * Vijf voorbeelden (spec 2026-11-04 §5): een springbalk en per voorbeeld uitleg met kleiobject naast de DemoStepper (afwisselend links en rechts),
  * daarna de branches. `?demo=<id>` (bijv. vanaf /bedankt, ook een oud proces-id) scrollt naar dat voorbeeld; `#<id>` werkt via SiteLayout.
  */
 export default function Voorbeelden() {
@@ -36,7 +37,7 @@ export default function Voorbeelden() {
         <SectionHead as="h1" title={V.h1} intro={V.intro} />
       </Section>
 
-      <div className="bg-lv-surface">
+      <div>
         {/* Springbalk: plakt onder de header zolang de voorbeelden in beeld zijn. Vaste volgorde, gelijk aan de bento. */}
         <nav data-jump-bar aria-label={V.jumpLabel} className="sticky top-[61px] z-30 border-y border-lv-line bg-white/85 px-5 py-3 backdrop-blur-xl sm:px-6">
           <div className="relative mx-auto max-w-6xl">
@@ -54,33 +55,32 @@ export default function Voorbeelden() {
           </div>
         </nav>
 
-        <div className="px-5 py-12 sm:px-6 md:py-16">
-        <div className="mx-auto max-w-6xl space-y-14 md:space-y-20">
-          {demos.map((d) => {
-            const tile = tileById(d.id);
-            return (
-              <article key={d.id} id={d.id} data-example className="scroll-mt-36">
-                <div className="mb-6 flex items-center gap-4 md:gap-5">
-                  <ObjectSlot id={d.id} className="w-14 shrink-0 md:w-[72px]" />
-                  <div className="min-w-0">
-                    <h2 className="text-[clamp(1.5rem,2.6vw,2rem)] font-medium leading-[1.1] tracking-[-0.03em]">{tile.title}</h2>
-                    <p className="mt-1.5 max-w-3xl text-[15.5px] leading-relaxed text-lv-body">{tile.body}</p>
-                  </div>
+        {demos.map((d, i) => {
+          const tile = tileById(d.id);
+          const flip = i % 2 === 1;
+          return (
+            <Section key={d.id} tone={i % 2 === 0 ? "bg" : "surface"} className="py-14 md:py-20">
+              <div id={d.id} data-example className={cn("grid scroll-mt-36 items-start gap-8 lg:gap-14", flip ? "lg:grid-cols-[1.2fr_0.8fr]" : "lg:grid-cols-[0.8fr_1.2fr]")}>
+                <div className={cn("min-w-0 lg:sticky lg:top-40", flip && "lg:order-2")}>
+                  <ObjectSlot id={d.id} className="max-w-[112px] sm:max-w-[140px]" />
+                  <p className="mt-5 text-[14px] font-medium text-lv-muted">{String(i + 1).padStart(2, "0")} / {String(demos.length).padStart(2, "0")}</p>
+                  <h2 className="mt-1 text-[clamp(1.7rem,3vw,2.3rem)] font-medium leading-[1.08] tracking-[-0.03em]">{tile.title}</h2>
+                  <p className="mt-3 max-w-md text-[16px] leading-relaxed text-lv-body">{tile.body}</p>
                 </div>
-                <Reveal><DemoFlow demo={d} source="voorbeelden" /></Reveal>
-              </article>
-            );
-          })}
-          <p className="max-w-2xl text-[13.5px] text-lv-muted">{DEMO_CLOSING}</p>
-        </div>
-        </div>
+                <Reveal className={cn("min-w-0", flip && "lg:order-1")}>
+                  <DemoStepper demo={d} source="voorbeelden" />
+                </Reveal>
+              </div>
+            </Section>
+          );
+        })}
       </div>
 
       {/* Echte cases, los van de gelabelde voorbeelden hierboven. */}
       <Section name="cases" className="pb-0 md:pb-0">
         <SectionHead title={casePage.overviewTitle} />
         <ul className="mt-8 grid gap-4">
-          {publishedCases.map((c) => (
+          {publishedCases.filter((c) => c.metrics.length > 0).map((c) => (
             <li key={c.slug}>
               <Link to={casePath(c.slug)} className="group block">
                 <Card className="grid gap-6 p-6 sm:p-8 lg:grid-cols-[1.4fr_1fr] lg:items-center">
@@ -109,7 +109,7 @@ export default function Voorbeelden() {
         <div data-branches>
           <SectionHead title={branchPage.overview.title} intro={branchPage.overview.intro} />
           <ul className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-            {branches.map((b) => (
+            {[...branches].sort((a, b) => Number(b.id === "werving-selectie") - Number(a.id === "werving-selectie")).map((b) => (
               <li key={b.id} className="h-full">
                 <Link to={branchPath(b.id)} className="group block h-full">
                   <Card className="flex h-full flex-col p-6 sm:p-7">

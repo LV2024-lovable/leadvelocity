@@ -13,8 +13,12 @@ export const home = {
   seoDescription: "Wij zoeken samen uit waar AI jullie team echt tijd scheelt, maken er een kort plan van en zetten het daarna voor jullie neer. Het strategiegesprek en het plan zijn gratis.",
   hero: {
     h1: "Jullie team doet te veel werk dat slimmer kan.",
-    sub: "Wij zoeken samen uit waar AI jullie echt tijd scheelt, maken er een kort plan van en zetten het daarna voor jullie neer. Jullie team houdt de controle.",
+    sub: "Wij bouwen AI-oplossingen voor het MKB, met veel ervaring in werving en sales. We zoeken samen uit waar het jullie echt tijd scheelt, maken er een kort plan van en zetten het daarna neer. Jullie team houdt de controle.",
     secondary: "Zo werkt het",
+  },
+  work: {
+    h2: "Wat we bouwden.",
+    intro: "Voor klanten en voor onszelf.",
   },
   recognize: {
     h2: "Herken je dit?",

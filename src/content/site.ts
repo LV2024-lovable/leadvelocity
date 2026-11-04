@@ -33,6 +33,7 @@ export const ctaLabels = {
 export const mainNav = [
   { label: "Home", href: "/" },
   { label: "Aanpak", href: "/aanpak" },
+  { label: "Cases", href: "/cases" },
   { label: "Industrieën", href: "/voorbeelden#branches" },
   { label: "Prijzen", href: "/prijzen" },
   { label: "Over ons", href: "/over" },
@@ -45,9 +46,10 @@ export const footerNav = [
     title: "Lead Velocity",
     links: [
       { label: "Aanpak", href: "/aanpak" },
+      { label: "Cases", href: "/cases" },
       { label: "Voorbeelden", href: "/voorbeelden" },
       { label: "Prijzen", href: "/prijzen" },
-      { label: "Over", href: "/over" },
+      { label: "Over ons", href: "/over" },
       { label: "Veiligheid en data", href: "/veiligheid" },
       { label: "Contact", href: "/contact" },
     ],
@@ -106,7 +108,7 @@ export const hubArticleRoute = "/inzichten/ai-in-nederlandse-technische-groothan
 
 /** Voor de sitemap — alleen publiceerbare, indexeerbare pagina's. */
 export const indexableRoutes = [
-  "/", "/aanpak", "/voorbeelden", "/prijzen", "/over", "/contact", "/veiligheid", "/cases/dome-auctions", "/strategiegesprek", "/privacy",
+  "/", "/aanpak", "/voorbeelden", "/prijzen", "/over", "/contact", "/veiligheid", "/cases", "/cases/dome-auctions", "/cases/upply-jobs", "/cases/de-fotomeiden", "/cases/oozy", "/cases/hey-nilo", "/cases/tourdex", "/strategiegesprek", "/privacy",
   "/voorbeelden/technische-groothandel", "/voorbeelden/transport-logistiek", "/voorbeelden/import-distributie", "/voorbeelden/service-onderhoud", "/voorbeelden/maatwerk-montage", "/voorbeelden/productie-maakindustrie",
 ];
 

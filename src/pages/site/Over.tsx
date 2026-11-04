@@ -1,7 +1,8 @@
 import { Check, Linkedin, Mail, Phone } from "lucide-react";
+import { casePage } from "@/content/cases";
 import { over } from "@/content/pages";
 import { contact } from "@/content/site";
-import { SiteLayout, Seo, Section, SectionHead, Reveal, Card, ClosingCta } from "@/components/site";
+import { SiteLayout, Seo, Section, SectionHead, Reveal, Card, ClosingCta, CaseList } from "@/components/site";
 
 /** /over: bestaande teksten in de nieuwe stijl. Ritme: wit (kop) → ink (missie) → lichtgrijs (kaarten) → slotblok. */
 export default function Over() {
@@ -46,6 +47,11 @@ export default function Over() {
             </Reveal>
           ))}
         </div>
+      </Section>
+
+      <Section name="werk">
+        <SectionHead title={casePage.h1} intro={casePage.intro} />
+        <CaseList className="mt-8" />
       </Section>
 
       <ClosingCta source="over" />

@@ -11,7 +11,7 @@ export const packages: Package[] = [
     name: "Start",
     setupFrom: 2950,
     monthlyFrom: 595,
-    promise: "Relevante informatie en concepten voor de volgende stap klaarzetten voor je team.",
+    promise: "Past als jullie team vooral tijd verliest aan uitzoeken. Wij zetten de informatie en een concept klaar; jullie team maakt het af.",
     includes: [
       "Eén bestaande standaardoplossing",
       "Eén invoerkanaal en één team",
@@ -28,7 +28,7 @@ export const packages: Package[] = [
     name: "Compleet",
     setupFrom: 4950,
     monthlyFrom: 1250,
-    promise: "Eén proces van intake tot afgesproken opvolging inrichten en beheren.",
+    promise: "Past als één proces van begin tot eind moet lopen, van binnenkomst tot afgesproken opvolging.",
     includes: [
       "Eén proces en één team",
       "Intake en compleetheid",
@@ -46,7 +46,7 @@ export const packages: Package[] = [
     name: "Opschalen",
     setupFrom: 7950,
     monthlyFrom: 1950,
-    promise: "Een bewezen oplossing uitbreiden naar meer volume, kanalen of teams.",
+    promise: "Past als een oplossing al werkt en naar meer volume, kanalen of teams moet.",
     includes: [
       "Dezelfde bewezen oplossing met extra capaciteit",
       "Twee afgesproken kanalen of teams",
@@ -61,7 +61,7 @@ export const packages: Package[] = [
     name: "Maatwerk",
     setupFrom: 12500,
     monthlyFrom: 2500,
-    promise: "Meerdere processen of bijzondere koppelingen op een afgestemd ontwerp.",
+    promise: "Past als het om meerdere processen, bijzondere koppelingen of een eigen platform gaat.",
     includes: [
       "Betaald ontwerp",
       "Meerdere processen",

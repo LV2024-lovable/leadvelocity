@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { Check } from "lucide-react";
 import { casePage as L, cases } from "@/content/cases";
 import NotFound from "@/pages/NotFound";
@@ -13,15 +14,16 @@ export default function CasePage({ slug }: { slug: string }) {
       <Seo title={c.seoTitle} description={c.seoDescription} path={`/cases/${c.slug}`} />
 
       <Section tone="surface" className="pb-12 pt-14 md:pb-16 md:pt-20">
-        <SectionHead as="h1" eyebrow={`${L.eyebrow} · ${c.client} · ${c.sector}`} title={c.title} intro={c.intro} />
-        <dl className="mt-10 grid max-w-2xl gap-4 sm:grid-cols-2">
+        <Link to="/cases" className="text-[14px] font-medium text-lv-muted underline-offset-4 hover:underline">{L.backLink}</Link>
+        <SectionHead as="h1" className="mt-6" eyebrow={`${c.kind} · ${c.client} · ${c.sector}`} title={c.title} intro={c.intro} />
+        {c.metrics.length > 0 && <dl className="mt-10 grid max-w-2xl gap-4 sm:grid-cols-2">
           {c.metrics.map((m) => (
             <Card key={m.label} float={false} className="flex flex-col-reverse p-6 shadow-float">
               <dt className="mt-2 text-[15px] text-lv-body">{m.label}</dt>
               <dd className="text-[clamp(2.2rem,4vw,3rem)] font-medium leading-none tracking-[-0.03em]">{m.value ?? "[X]"}</dd>
             </Card>
           ))}
-        </dl>
+        </dl>}
         {c.period && <p className="mt-4 text-[14px] text-lv-muted">{L.periodLabel} {c.period}</p>}
       </Section>
 
@@ -30,8 +32,12 @@ export default function CasePage({ slug }: { slug: string }) {
           <Reveal>
             <h2 className="text-[26px] font-semibold tracking-[-0.03em]">{L.challengeTitle}</h2>
             <p className="mt-3 text-[16.5px] leading-relaxed text-lv-body">{c.challenge}</p>
-            <h2 className="mt-10 text-[26px] font-semibold tracking-[-0.03em]">{L.decidesTitle}</h2>
-            <p className="mt-3 text-[16.5px] leading-relaxed text-lv-body">{c.teamDecides}</p>
+            {c.teamDecides && (
+              <>
+                <h2 className="mt-10 text-[26px] font-semibold tracking-[-0.03em]">{L.decidesTitle}</h2>
+                <p className="mt-3 text-[16.5px] leading-relaxed text-lv-body">{c.teamDecides}</p>
+              </>
+            )}
           </Reveal>
           <Reveal delay={0.04}>
             <Card float={false} className="p-6 shadow-float sm:p-8">

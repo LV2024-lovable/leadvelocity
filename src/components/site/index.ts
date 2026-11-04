@@ -13,7 +13,7 @@ export * from "./HumanControl";
 export * from "./PricingCards";
 export * from "./ScopeTable";
 export * from "./DemoStepper";
-export * from "./DemoFlow";
+export * from "./CaseList";
 export * from "./CheckForm";
 export * from "./ClosingCta";
 export * from "./ObjectSlot";

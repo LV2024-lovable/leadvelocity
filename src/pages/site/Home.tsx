@@ -6,9 +6,9 @@ import { ctaLabels } from "@/content/site";
 import { checkHref, parseCheckContext } from "@/lib/cta";
 import { cn } from "@/lib/utils";
 import {
-  SiteLayout, Seo, Section, SectionHead, Reveal, CtaLink, Card, ObjectSlot, PointerFloat, SamplePlan, PricingCards, Faq, ClosingCta,
-} from "@/components/site";
+  SiteLayout, Seo, Section, SectionHead, Reveal, CtaLink, Card, ObjectSlot, PointerFloat, SamplePlan, PricingCards, Faq, ClosingCta, CaseList } from "@/components/site";
 import { useScrollSteps } from "@/hooks/useScrollSteps";
+import { casePage } from "@/content/cases";
 
 /** Iconen bij de herkenbare taken (`home.recognize.items[].icon`). */
 const RECOGNIZE_ICONS: Record<RecognizeIcon, typeof Keyboard> = { typen: Keyboard, bellen: PhoneCall, excel: FileSpreadsheet, vragen: MessagesSquare };
@@ -50,6 +50,15 @@ export default function Home() {
           </PointerFloat>
         </div>
       </section>
+
+      {/* Echt werk direct onder de hero: eerst bewijzen, dan uitleggen. */}
+      <Section name="werk">
+        <SectionHead title={home.work.h2} intro={home.work.intro} />
+        <CaseList className="mt-8" />
+        <Reveal className="mt-6">
+          <CtaLink to="/cases" ctaId="home-cases" variant="text">{casePage.allLink}</CtaLink>
+        </Reveal>
+      </Section>
 
       {/* 2 — Herken je dit?: kop links, vier zwevende kaartjes verspringend rechts */}
       <Section name="herken">

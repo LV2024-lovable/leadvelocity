@@ -28,7 +28,6 @@ export const redirects: { from: string; to: string }[] = [
   { from: "/voor-wie", to: "/" },
   { from: "/oplossingen", to: "/" },
   { from: "/oplossingen/*", to: "/" },
-  { from: "/cases", to: "/voorbeelden" },
   { from: "/bronnen", to: "/inzichten" },
   { from: "/bronnen/tips-en-tricks", to: "/inzichten" },
   { from: "/nieuwsbrief", to: "/inzichten" },

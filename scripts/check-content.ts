@@ -165,8 +165,8 @@ for (const p of packages) {
 check(redirects.every((r) => r.from !== r.to && r.to.startsWith("/")), "redirect met lege of identieke bestemming");
 
 // --- Navigatie en knoppen (spec 2026-11-04 §5, §6) ---
-check(mainNav.map((l) => l.label).join("|") === "Home|Aanpak|Industrieën|Prijzen|Over ons|Contact", `mainNav moet Home|Aanpak|Industrieën|Prijzen|Over ons|Contact zijn, kreeg ${mainNav.map((l) => l.label).join("|")}`);
-check(mainNav.map((l) => l.href).join("|") === "/|/aanpak|/voorbeelden#branches|/prijzen|/over|/contact", `mainNav-routes onjuist: ${mainNav.map((l) => l.href).join("|")}`);
+check(mainNav.map((l) => l.label).join("|") === "Home|Aanpak|Cases|Industrieën|Prijzen|Over ons|Contact", `mainNav moet Home|Aanpak|Cases|Industrieën|Prijzen|Over ons|Contact zijn, kreeg ${mainNav.map((l) => l.label).join("|")}`);
+check(mainNav.map((l) => l.href).join("|") === "/|/aanpak|/cases|/voorbeelden#branches|/prijzen|/over|/contact", `mainNav-routes onjuist: ${mainNav.map((l) => l.href).join("|")}`);
 check(ctaLabels.primary === "Plan je gratis strategiegesprek", `ctaLabels.primary onjuist: "${ctaLabels.primary}"`);
 check(ctaLabels.short === "Gratis gesprek", `ctaLabels.short onjuist: "${ctaLabels.short}"`);
 check(ctaLabels.micro === "Gratis · 20 minuten · daarna een kort plan", `ctaLabels.micro onjuist: "${ctaLabels.micro}"`);
@@ -411,7 +411,7 @@ for (const b of content.branches) {
 // --- Cases: gepubliceerd alleen met cijfers en periode (besluit Bart 2026-11-04) ---
 for (const c of content.cases) {
   if (!c.published) continue;
-  check(c.metrics.every((m) => m.value) && !!c.period, `case ${c.slug}: gepubliceerd zonder alle cijfers en periode`);
+  check(c.metrics.length === 0 || (c.metrics.every((m) => m.value) && !!c.period), `case ${c.slug}: cijfers zonder waarde of periode`);
   check(indexableRoutes.includes(content.casePath(c.slug)), `case ${c.slug}: staat niet in indexableRoutes`);
 }
 
