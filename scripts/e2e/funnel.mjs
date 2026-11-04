@@ -879,6 +879,51 @@ await t("geen 'fictief' op voorbeelden, aanpak, prijzen, strategiegesprek en hom
   }
 });
 
+// Task 4, fixronde 1
+for (const [q, id] of [["klantvraag", "klantvraag"], ["aftersales", "klantvraag"], ["offerte-intake", "offerte"], ["service-intake", "planning"], ["project-intake", "offerte"]]) {
+  await t(`/voorbeelden?demo=${q} komt uit bij #${id}`, async () => {
+    await page.goto(BASE + "/", { waitUntil: "networkidle" });
+    await page.goto(BASE + `/voorbeelden?demo=${q}`, { waitUntil: "networkidle" });
+    await page.waitForFunction((x) => { const el = document.getElementById(x); if (!el) return false; const r = el.getBoundingClientRect(); return r.top >= -2 && r.top < window.innerHeight / 2; }, id, { timeout: 3000 });
+  });
+}
+
+await t("formulier vanuit een voorbeeld (klantvraag): demo gaat mee in de gestubde body", async () => {
+  let body = null;
+  await page.route("**/functions/v1/werkstroomcheck", async (r) => { body = r.request().postDataJSON(); await r.fulfill({ status: 200, contentType: "application/json", body: '{"ok":true}' }); });
+  try {
+    await page.goto(BASE + "/voorbeelden#klantvraag", { waitUntil: "networkidle" });
+    const stepper = page.locator("[data-demo-stepper=klantvraag]");
+    await stepper.locator("[role=tab]").nth(2).click();
+    await stepper.locator(`a[href^='${FORM}']`).click();
+    await page.waitForURL(`**${FORM}?**`);
+    await page.fill("#name", "Test Persoon"); await page.fill("#company", "Testbedrijf"); await page.fill("#email", "t@testbedrijf.nl"); await page.fill("#work", "Klantvragen beantwoorden");
+    await page.click("button[type=submit]");
+    await page.waitForURL("**/bedankt");
+    expect(body?.context?.demo === "klantvraag" && body?.context?.source === "voorbeelden", `context onjuist: ${JSON.stringify(body?.context)}`);
+    await page.locator("main a[href^='/voorbeelden?demo=klantvraag']").click();
+    await page.waitForFunction(() => { const el = document.getElementById("klantvraag"); if (!el) return false; const r = el.getBoundingClientRect(); return r.top >= -2 && r.top < window.innerHeight / 2; }, null, { timeout: 3000 });
+  } finally {
+    await page.unroute("**/functions/v1/werkstroomcheck");
+  }
+});
+
+await t("390px /voorbeelden: springbalk laat zien dat hij scrolt (fade rechts)", async () => {
+  const m = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  await m.goto(BASE + "/voorbeelden", { waitUntil: "networkidle" });
+  const fade = m.locator("[data-jump-bar] [data-jump-fade]");
+  expect(await fade.count() === 1 && await fade.isVisible(), "fade aan de rechterkant ontbreekt op mobiel");
+  await m.close();
+  await page.goto(BASE + "/voorbeelden", { waitUntil: "networkidle" });
+  expect(!(await page.locator("[data-jump-bar] [data-jump-fade]").isVisible()), "fade zichtbaar op desktop");
+});
+
+await t("/aanpak: 'De maandkosten starten pas na acceptatie.' precies één keer", async () => {
+  await page.goto(BASE + "/aanpak", { waitUntil: "networkidle" });
+  const n = (await page.locator("main").innerText()).split("De maandkosten starten pas na acceptatie.").length - 1;
+  expect(n === 1, `staat er ${n}×`);
+});
+
 // ── 3D-objecten (Task 2, Review Focus 3) ─────────────────────────────────
 // Testpagina /_objects bestaat alleen in DEV (verwijderd in Task 6).
 const OBJ = "/_objects";

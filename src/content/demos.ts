@@ -53,29 +53,29 @@ export const demos: Demo[] = [
   },
   {
     id: "klantvraag",
-    title: "Vraag die steeds terugkomt",
+    title: "Klantvraag over een verkeerde levering",
     input: {
-      channel: "Contactformulier op de website",
-      from: "klant@voorbeeldbedrijf-b.nl",
-      subject: "Levertijd en retour",
-      body: "Wanneer wordt mijn bestelling geleverd? En hoe stuur ik een artikel terug dat niet past?",
+      channel: "E-mail van een zakelijke klant",
+      from: "inkoop@voorbeeldbedrijf-b.nl",
+      subject: "Verkeerd artikel geleverd",
+      body: "Vandaag is er een verkeerd artikel bij ons afgeleverd. Hoe gaat het omruilen, en moeten we het zelf terugsturen?",
       fields: [
         { label: "Klant", value: "Voorbeeldbedrijf B" },
-        { label: "Onderwerp", value: "Levertijd en retour" },
-        { label: "Ordernummer", value: null },
+        { label: "Onderwerp", value: "Verkeerd artikel geleverd" },
+        { label: "Ordernummer of pakbon", value: null },
       ],
     },
     prepared: {
-      summary: "Twee vragen die vaker binnenkomen. Het antwoord over retour komt uit jullie eigen retourvoorwaarden.",
-      present: ["Klant herkend", "Retourvoorwaarden gevonden"],
-      missing: ["Ordernummer, nodig om de levertijd op te zoeken"],
-      source: "Retourvoorwaarden op jullie website",
+      summary: "Een vraag die vaker binnenkomt: wat er gebeurt bij een verkeerde levering. Het antwoord komt uit jullie eigen leveringsvoorwaarden.",
+      present: ["Klant herkend", "Werkwijze bij verkeerde leveringen gevonden"],
+      missing: ["Ordernummer of pakbonnummer"],
+      source: "Leveringsvoorwaarden van jullie bedrijf",
     },
     next: {
       conceptTitle: "Conceptantwoord",
-      concept: "Bedankt voor je bericht. Terugsturen kan via het retourformulier op onze website; daar staan ook de voorwaarden. Wil je je ordernummer sturen? Dan zoeken we de levertijd voor je op.",
-      status: "Wacht op goedkeuring door de klantenservice",
-      teamDecides: "Uitzonderingen, coulance en het contact met de klant blijven bij jullie klantenservice.",
+      concept: "Vervelend dat er een verkeerd artikel is geleverd. Wil je het ordernummer of pakbonnummer sturen? Dan regelen we de omruiling en plannen we de levering van het juiste artikel. Terugsturen hoeft niet zelf: we nemen het mee bij de nieuwe levering.",
+      status: "Wacht op goedkeuring door de binnendienst",
+      teamDecides: "Omruilen of crediteren, en het contact met de klant, beslist jullie binnendienst.",
     },
     evidence: "illustrative",
   },
@@ -167,6 +167,14 @@ export const demos: Demo[] = [
 export function demoById(id: DemoId): Demo | undefined {
   return demos.find((d) => d.id === id);
 }
+
+/** Oude demo-id's (doelgroep- en campagnepagina's, `?demo=` in oude links) → het best passende voorbeeld op /voorbeelden. */
+export const nicheDemoToExample: Record<NicheDemoId, DemoId> = {
+  "offerte-intake": "offerte",
+  aftersales: "klantvraag",
+  "service-intake": "planning",
+  "project-intake": "offerte",
+};
 
 /** Demo's op de oude doelgroep- en campagnepagina's (buiten het menu, noindex). */
 export const nicheDemos: NicheDemo[] = [

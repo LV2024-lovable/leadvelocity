@@ -320,6 +320,16 @@ check(aanpakPage.phases.every((p) => p.we.length > 0 && p.you.length > 0), "aanp
 check(aanpakPage.phases.map((p) => !!p.free).join(",") === "true,true,false,false", "aanpakPage: alleen gesprek en plan zijn gratis");
 check(aanpakPage.weLabel === "Wat wij doen" && aanpakPage.youLabel === "Wat jullie doen", "aanpakPage: labels 'Wat wij doen'/'Wat jullie doen'");
 check(aanpakPage.planTitle === "Wat staat er in het plan", `aanpakPage.planTitle onjuist: "${aanpakPage.planTitle}"`);
+// Geen eigendoms- of lock-in-claim (review Task 4): de oplossing is niet "van ons".
+for (const { pad, s } of strings) if (/^aanpakPage\./.test(pad)) check(!/van ons\b/i.test(s), `${pad}: "van ons" klinkt als eigendom of lock-in: "${s}"`);
+check(!/één pagina/i.test(aanpakPage.planIntro), "aanpakPage.planIntro legt het formaat vast ('één pagina')");
+// "Wat wij doen" als handeling: begint met "We" of "In".
+for (const p of aanpakPage.phases) check(/^(We|In) /.test(p.we), `aanpakPage ${p.title}: 'Wat wij doen' begint niet met een handeling: "${p.we}"`);
+// Oude demo-id's van doelgroep- en campagnepagina's verwijzen naar een passend voorbeeld.
+{
+  const { nicheDemoToExample } = content;
+  check(!!nicheDemoToExample && nicheDemos.every((d) => demos.some((x) => x.id === nicheDemoToExample[d.id])), "nicheDemoToExample mist een geldig voorbeeld per oude demo");
+}
 // /prijzen: gratis-kaart bovenaan.
 check(prijzenPage.freeCard.title === "Gratis: strategiegesprek + kort plan", `prijzenPage.freeCard.title onjuist: "${prijzenPage.freeCard.title}"`);
 // /strategiegesprek: vier stappen zoals in het plan, met link naar het voorbeeldplan.

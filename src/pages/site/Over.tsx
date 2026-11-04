@@ -14,7 +14,7 @@ export default function Over() {
           <ul className="mt-8 flex flex-wrap gap-3 text-[15px]">
             <li><a className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 font-medium shadow-button-light ring-1 ring-black/[0.05] hover:bg-lv-surface" href={`mailto:${contact.email}`}><Mail aria-hidden className="h-4 w-4" />{contact.email}</a></li>
             <li><a className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 font-medium shadow-button-light ring-1 ring-black/[0.05] hover:bg-lv-surface" href={contact.phoneHref}><Phone aria-hidden className="h-4 w-4" />{contact.phone}</a></li>
-            <li><a className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 font-medium shadow-button-light ring-1 ring-black/[0.05] hover:bg-lv-surface" href={contact.linkedin} rel="noopener noreferrer" target="_blank"><Linkedin aria-hidden className="h-4 w-4" />LinkedIn</a></li>
+            <li><a className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 font-medium shadow-button-light ring-1 ring-black/[0.05] hover:bg-lv-surface" href={contact.linkedin} rel="noopener noreferrer" target="_blank"><Linkedin aria-hidden className="h-4 w-4" />{over.linkedinLabel}</a></li>
           </ul>
         </Reveal>
       </Section>

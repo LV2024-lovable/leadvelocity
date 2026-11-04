@@ -1,9 +1,9 @@
 import { Fragment, useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
-import { demos } from "@/content/demos";
+import { demos, nicheDemoToExample } from "@/content/demos";
 import { home, voorbeeldenPage as V } from "@/content/pages";
 import { ctaLabels } from "@/content/site";
-import type { DemoId } from "@/content/types";
+import type { DemoId, NicheDemoId } from "@/content/types";
 import { checkHref } from "@/lib/cta";
 import { track } from "@/lib/track";
 import { cn } from "@/lib/utils";
@@ -15,12 +15,14 @@ const tileById = (id: DemoId) => home.build.tiles.find((t) => t.id === id)!;
 /**
  * Vijf voorbeelden (spec 2026-11-04 §5): een springbalk, per voorbeeld uitleg met kleiobject naast de DemoStepper
  * (afwisselend links en rechts, op afwisselend wit en lichtgrijs), en halverwege een ink-paneel als rustpunt.
- * `?demo=<id>` (bijv. vanaf /bedankt) scrollt naar dat voorbeeld; `#<id>` werkt via SiteLayout.
+ * `?demo=<id>` (bijv. vanaf /bedankt, ook een oud proces-id) scrollt naar dat voorbeeld; `#<id>` werkt via SiteLayout.
  */
 export default function Voorbeelden() {
   const [params] = useSearchParams();
   const requested = params.get("demo");
-  const match = demos.find((d) => d.id === requested);
+  // Oude links (doelgroep-, campagnepagina's, /bedankt) gebruiken een proces-id: die wijzen naar het passende voorbeeld.
+  const target = requested && requested in nicheDemoToExample ? nicheDemoToExample[requested as NicheDemoId] : requested;
+  const match = demos.find((d) => d.id === target);
 
   useEffect(() => {
     if (!match) return;
@@ -38,15 +40,19 @@ export default function Voorbeelden() {
       {/* Springbalk: plakt onder de header zolang de voorbeelden in beeld zijn. Vaste volgorde, gelijk aan de bento. */}
       <div>
         <nav data-jump-bar aria-label={V.jumpLabel} className="sticky top-[61px] z-30 border-b border-lv-line bg-white/85 px-5 py-3 backdrop-blur-xl sm:px-6">
-          <ul className="mx-auto flex max-w-6xl gap-2 overflow-x-auto [scrollbar-width:none]">
-            {demos.map((d) => (
-              <li key={d.id} className="shrink-0">
-                <a href={`#${d.id}`} className="inline-flex items-center rounded-full bg-white px-3.5 py-1.5 text-[14px] font-medium text-lv-ink shadow-button-light ring-1 ring-black/[0.05] transition-colors hover:bg-lv-surface">
-                  {V.jumpNames[d.id]}
-                </a>
-              </li>
-            ))}
-          </ul>
+          <div className="relative mx-auto max-w-6xl">
+            <ul className="flex gap-2 overflow-x-auto pr-10 [scrollbar-width:none] sm:pr-0">
+              {demos.map((d) => (
+                <li key={d.id} className="shrink-0">
+                  <a href={`#${d.id}`} className="inline-flex items-center rounded-full bg-white px-3.5 py-1.5 text-[14px] font-medium text-lv-ink shadow-button-light ring-1 ring-black/[0.05] transition-colors hover:bg-lv-surface">
+                    {V.jumpNames[d.id]}
+                  </a>
+                </li>
+              ))}
+            </ul>
+            {/* Mobiel: zachte fade rechts, zodat zichtbaar is dat de balk scrolt. */}
+            <span data-jump-fade aria-hidden className="pointer-events-none absolute inset-y-0 right-0 w-12 bg-gradient-to-l from-white to-white/0 sm:hidden" />
+          </div>
         </nav>
 
         {demos.map((d, i) => {
