@@ -4,6 +4,13 @@ import { ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { track, type TrackParams } from "@/lib/track";
 
+/**
+ * Knoppen met diepte (spec 2026-11-04 §4):
+ * - `primary`: zwart met zachte schaduw;
+ * - `secondary`: licht, zwevend;
+ * - `lime`: lime vlak met ink-tekst — alleen op een donkere ondergrond of als enige highlight;
+ * - `text`: tekstlink.
+ */
 type Variant = "primary" | "secondary" | "lime" | "text";
 
 export function CtaLink({ to, children, variant = "primary", ctaId, trackParams, className, arrow = variant !== "secondary" }: {
@@ -11,10 +18,11 @@ export function CtaLink({ to, children, variant = "primary", ctaId, trackParams,
 }) {
   const isHash = to.startsWith("#");
   const cls = cn(
-    "group inline-flex items-center justify-center gap-2 rounded-[10px] text-[15px] font-medium transition-colors",
-    variant === "primary" && "bg-lv-ink px-5 py-3 text-white hover:bg-black",
-    variant === "secondary" && "bg-lv-card px-5 py-3 text-lv-ink hover:bg-lv-card-hover",
-    variant === "lime" && "bg-white px-5 py-3 text-lv-ink hover:bg-lv-card",
+    "group inline-flex items-center justify-center gap-2 text-[15px] font-medium transition-[transform,background-color,box-shadow] duration-200 motion-reduce:transition-none",
+    variant !== "text" && "rounded-button px-5 py-3 hover:-translate-y-px active:translate-y-0 motion-reduce:hover:translate-y-0",
+    variant === "primary" && "bg-lv-ink text-white shadow-button hover:bg-black",
+    variant === "secondary" && "bg-white text-lv-ink shadow-button-light ring-1 ring-black/[0.06] hover:bg-lv-surface",
+    variant === "lime" && "bg-lv-lime text-lv-ink shadow-button hover:brightness-[0.97]",
     variant === "text" && "text-lv-ink underline-offset-4 hover:underline",
     className,
   );

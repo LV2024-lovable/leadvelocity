@@ -21,7 +21,7 @@ const rows: { label: string; cell: (p: Package) => React.ReactNode }[] = [
 ];
 
 function Badge({ children }: { children: React.ReactNode }) {
-  return <span className="whitespace-nowrap rounded-full bg-lv-lime px-2 py-0.5 font-mono text-[10px] font-normal text-lv-ink">{children}</span>;
+  return <span className="whitespace-nowrap rounded-full bg-lv-lime px-2 py-0.5 text-[10px] font-normal text-lv-ink">{children}</span>;
 }
 
 /** Vergelijking van de pakketten (D11): tabel vanaf md, gestapelde kaarten op mobiel. */
@@ -56,13 +56,13 @@ export function ScopeTable() {
         {packages.map((p) => (
           <li key={p.id} data-scope-card className={cn("rounded-[24px] p-6", p.badge ? "bg-white ring-1 ring-lv-ink" : "bg-lv-card")}>
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-              <h3 className="font-display text-[20px] font-medium tracking-[-0.015em]">{p.name}</h3>
+              <h3 className="font-display text-[20px] font-medium tracking-[-0.03em]">{p.name}</h3>
               {p.badge && <Badge>{p.badge}</Badge>}
             </div>
             <dl className="mt-4 space-y-4 text-[14.5px]">
               {rows.map((r) => (
                 <div key={r.label}>
-                  <dt className="font-mono text-[10.5px] uppercase tracking-wider text-lv-muted">{r.label}</dt>
+                  <dt className="text-[12.5px] font-medium text-lv-muted">{r.label}</dt>
                   <dd className="mt-1 text-lv-body">{r.cell(p)}</dd>
                 </div>
               ))}

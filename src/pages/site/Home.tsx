@@ -42,7 +42,7 @@ export default function Home() {
       <section className="px-5 pt-8 sm:px-6 md:pt-10">
         <div className="mx-auto max-w-5xl text-center">
           <Pill>{home.hero.eyebrow}</Pill>
-          <h1 className="mt-5 break-words text-balance font-display text-[clamp(2.3rem,6.4vw,4.8rem)] font-normal leading-[1.02] tracking-[-0.015em]" aria-live="polite">{h1}</h1>
+          <h1 className="mt-5 break-words text-balance font-display text-[clamp(2.3rem,6.4vw,4.8rem)] font-normal leading-[1.02] tracking-[-0.03em]" aria-live="polite">{h1}</h1>
           <p className="mx-auto mt-4 max-w-3xl text-[16.5px] leading-relaxed text-lv-body md:mt-5 md:text-[18px]">{sub}</p>
           <div className="mt-6 flex flex-wrap justify-center gap-3 md:mt-7">
             <CtaLink to={ctx("home-hero")} ctaId="home-hero-check" trackParams={{ category: c?.id }}>{ctaLabels.primary}</CtaLink>
@@ -82,13 +82,13 @@ export default function Home() {
         {/* Status quo (M2) en waarom nu (M3): binnen Herkenbaar, geen eigen verhaalstap */}
         <div data-alternatives className="mx-auto mt-16 max-w-5xl md:mt-20">
           <Reveal>
-            <h3 className="text-balance text-center font-display text-[26px] font-normal leading-tight tracking-[-0.015em]">{home.alternatives.title}</h3>
+            <h3 className="text-balance text-center font-display text-[26px] font-normal leading-tight tracking-[-0.03em]">{home.alternatives.title}</h3>
           </Reveal>
           <ul className="mt-8 grid gap-3 md:grid-cols-3">
             {home.alternatives.items.map((x, i) => (
               <li key={x.faqId} className="h-full">
                 <Reveal delay={i * 0.05} className="h-full rounded-[24px] bg-white p-7 ring-1 ring-lv-line">
-                  <h4 className="font-display text-[19px] font-medium leading-snug tracking-[-0.015em]">{x.lead}</h4>
+                  <h4 className="font-display text-[19px] font-medium leading-snug tracking-[-0.03em]">{x.lead}</h4>
                   <p className="mt-3 text-[15px] leading-relaxed text-lv-body">{faqById(x.faqId).a}</p>
                 </Reveal>
               </li>
@@ -152,7 +152,7 @@ export default function Home() {
           <Link to="/prijzen" className="inline-flex items-center gap-1.5 text-[15px] font-medium underline-offset-4 hover:underline">{home.pricing.link}<ArrowRight aria-hidden className="h-4 w-4" /></Link>
         </div>
 
-        <h3 className="mt-20 text-balance text-center font-display text-[26px] font-normal leading-tight tracking-[-0.015em]">{home.qualifier.h2}</h3>
+        <h3 className="mt-20 text-balance text-center font-display text-[26px] font-normal leading-tight tracking-[-0.03em]">{home.qualifier.h2}</h3>
         <div className="mt-8 grid gap-3 md:grid-cols-2">
           <div className="rounded-[24px] bg-white p-8 ring-1 ring-lv-line">
             <Eyebrow>{home.qualifier.fitTitle}</Eyebrow>

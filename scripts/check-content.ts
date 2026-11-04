@@ -1,15 +1,15 @@
 /**
  * Content-check — draait als test. Run: npx tsx scripts/check-content.ts
- * Bron: docs/strategy/2026-10-09-website-gtm-handover.md (§6, §11, §14, §16, §18)
+ * Bron: docs/superpowers/specs/2026-11-04-ai-implementatiepartner-design.md (§3, §5, §6, §8);
+ * tone-regels uit CLAUDE.md §6.
  */
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import {
-  packages, analysis, formatEuro, categories, processes, demos, campaigns, faqs,
+  packages, formatEuro, categories, processes, demos, campaigns, faqs,
   demoById, processById, categoryById, DEMO_CLOSING, redirects, home,
-  storyLabels, STORY_ORDER, mainNav, partnership, samenwerken, checkPage,
-  prijzenPage, firstYearFrom, firstYearLine, indexableRoutes, archivedRoutes,
-  sampleAnalysis, SAMPLE_ANALYSIS_LABEL,
+  mainNav, ctaLabels, samenwerken, checkPage,
+  prijzenPage, indexableRoutes, archivedRoutes,
 } from "../src/content";
 import * as content from "../src/content";
 
@@ -34,7 +34,6 @@ check(packages.find((p) => p.id === "werkstroom")?.badge === "Aanbevolen start",
 // Pakketnamen (besluit Bart 2026-10-12); id's blijven ongewijzigd voor bestaande ?package=-links.
 check(packages.map((p) => p.name).join(",") === "Start,Compleet,Opschalen,Maatwerk", `pakketnamen onjuist: ${packages.map((p) => p.name).join(",")}`);
 check(packages.filter((p) => p.badge).length === 1, "precies één pakket mag een badge hebben");
-check(analysis.price === 750 && analysis.creditDays === 60, "analyse moet €750 / 60 dagen zijn");
 check(formatEuro(12500) === "€12.500" && formatEuro(595) === "€595", "formatEuro onjuist");
 
 // --- aantallen en verwijzingen ---
@@ -96,23 +95,31 @@ const ctaVerboden: [RegExp, string][] = [
   [/href:\s*['"]\/#contact['"]/, "href: '/#contact'"],
   [/\/ai-ops-audit/, "/ai-ops-audit"],
   [/AI Ops Audit/, "AI Ops Audit"],
+  // Oude routes (spec 2026-11-04 §5): alleen nog als redirect-bron.
+  [/["'`]\/adviesgesprek\b/, "/adviesgesprek"],
+  [/["'`]\/samenwerken\b/, "/samenwerken"],
+  [/["'`]\/voor-wie\b/, "/voor-wie"],
+  [/["'`]\/oplossingen\b/, "/oplossingen"],
 ];
+// Pagina's achter een redirect zonder route; ze worden in Task 6 verwijderd en tellen hier niet mee.
+const zonderRoute = ["src/pages/site/VoorWie.tsx", "src/pages/site/Oplossingen.tsx", "src/pages/site/ProcessPage.tsx", "src/components/site/ProcessCard.tsx"];
 for (const f of scan("src")) {
   const tekst = readFileSync(f, "utf8");
-  const isRedirects = f.replace(/\\/g, "/") === "src/content/redirects.ts";
+  const pad = f.replace(/\\/g, "/");
+  const isRedirects = pad === "src/content/redirects.ts";
   for (const [re, label] of ctaVerboden) {
-    if (isRedirects && label === "/ai-ops-audit") continue;
+    if ((isRedirects || zonderRoute.includes(pad)) && label.startsWith("/")) continue;
     check(!re.test(tekst), `${f}: verboden CTA-patroon ${label} — gebruik checkHref() uit src/lib/cta.ts`);
   }
 }
 
-// --- "werkstroomcheck" is vervangen door "gratis adviesgesprek" (besluit Bart, 2026-10-11) ---
+// --- "werkstroomcheck" komt niet meer voor in copy (besluit Bart, 2026-10-11; nu "gratis strategiegesprek") ---
 // Toegestaan: de Supabase-functienaam en de redirect-bron van de oude URL.
 const toegestaanWsc = [/functions\.invoke\(["']werkstroomcheck["']/g, /supabase\/functions\/werkstroomcheck/g, /from: "\/werkstroomcheck"/g];
 for (const f of scan("src")) {
   let tekst = readFileSync(f, "utf8");
   for (const re of toegestaanWsc) tekst = tekst.replace(re, "");
-  check(!/werkstroomcheck/i.test(tekst), `${f}: bevat nog "werkstroomcheck" — gebruik "gratis adviesgesprek" / ctaLabels`);
+  check(!/werkstroomcheck/i.test(tekst), `${f}: bevat nog "werkstroomcheck" — gebruik ctaLabels`);
 }
 
 // --- heroNoun = label van de keuzeknop op de homepage ---
@@ -137,18 +144,6 @@ for (const { pad, s } of heroTeksten) for (const re of vaag) check(!re.test(s), 
 // "geen AI in home.hero h1/sub" vervallen — besluit Bart 2026-10-12: H1 wordt "Jouw AI-partner voor [doelgroep]".
 check(faqs.some((f) => f.id === "ai") && faqs.some((f) => f.id === "mensen"), "FAQ mist ai of mensen");
 
-// --- AI-partner per doelgroep (besluit Bart 2026-10-12) ---
-check(home.hero.h1Prefix === "Jouw AI-partner voor" && home.hero.audienceGeneric === "het MKB", "home.hero: h1Prefix/audienceGeneric onjuist");
-const procesIds = new Set(processes.map((p) => p.id));
-for (const c of categories) {
-  check(typeof c.audience === "string" && c.audience.trim().length > 0, `categorie ${c.id}: audience ontbreekt`);
-  check(Array.isArray(c.solutions) && c.solutions.length >= 3 && c.solutions.length <= 4, `categorie ${c.id}: verwacht 3–4 solutions`);
-  for (const s of c.solutions ?? []) {
-    check(!!s.title && !!s.line && !!s.decides, `categorie ${c.id}: oplossing "${s.title}" onvolledig`);
-    check(procesIds.has(s.processId), `categorie ${c.id}: oplossing "${s.title}" verwijst naar onbekend proces ${s.processId}`);
-  }
-}
-
 // --- "werkstroom" verdwijnt uit alle zichtbare copy (besluit Bart 2026-10-12) ---
 // Overgeslagen: interne sleutels (id, faqIds, processKey, ctaProcess) en redirect-bronnen (from).
 const nietZichtbaar = /\.(id|faqIds|processKey|ctaProcess|from)(\[\d+\])?$/;
@@ -172,16 +167,34 @@ for (const p of packages) {
 
 // --- redirects ---
 check(redirects.every((r) => r.from !== r.to && r.to.startsWith("/")), "redirect met lege of identieke bestemming");
-check(!redirects.some((r) => r.to === "/"), "geen blinde redirect naar /");
 
-// Rode draad (spec 2026-10-13)
-check(STORY_ORDER.join(",") === "herkenbaar,bouwen,voorbeelden,samenwerken,prijzen,vragen", "STORY_ORDER onjuist");
-check(STORY_ORDER.map((k) => storyLabels[k]).join("|") === "Herkenbaar|Wat we bouwen|Voorbeelden|Samenwerken|Prijzen|Vragen", "storyLabels onjuist");
-check(mainNav.map((l) => l.label).join("|") === "Voor wie|Samenwerken|Voorbeelden|Prijzen", "mainNav moet Voor wie|Samenwerken|Voorbeelden|Prijzen zijn");
-check(!mainNav.some((l) => /oplossing|werkwijze/i.test(l.label)), "mainNav bevat nog Oplossingen/Werkwijze");
-check(partnership.phases.map((p) => p.title).join("|") === "Adviesgesprek|Analyse en inrichting|Beheer|Uitbreiden", "partnership-fasen onjuist");
-check(partnership.phases[1].we.includes(formatEuro(analysis.price)), "analysebedrag in partnership komt niet uit pricing.ts");
-check(samenwerken.phaseSteps.flat().sort((a, b) => a - b).join(",") === "0,1,2,3,4,5", "phaseSteps moet alle 6 stappen precies één keer verdelen");
+// --- Navigatie en knoppen (spec 2026-11-04 §5, §6) ---
+check(mainNav.map((l) => l.label).join("|") === "Aanpak|Voorbeelden|Prijzen|Over", `mainNav moet Aanpak|Voorbeelden|Prijzen|Over zijn, kreeg ${mainNav.map((l) => l.label).join("|")}`);
+check(mainNav.map((l) => l.href).join("|") === "/aanpak|/voorbeelden|/prijzen|/over", `mainNav-routes onjuist: ${mainNav.map((l) => l.href).join("|")}`);
+check(ctaLabels.primary === "Plan je gratis strategiegesprek", `ctaLabels.primary onjuist: "${ctaLabels.primary}"`);
+check(ctaLabels.short === "Gratis gesprek", `ctaLabels.short onjuist: "${ctaLabels.short}"`);
+check(ctaLabels.micro === "Gratis · 20 minuten · daarna een kort plan", `ctaLabels.micro onjuist: "${ctaLabels.micro}"`);
+
+// --- Geen analyse van €750, verrekening of eerstejaarsregel (spec §3) ---
+// Zichtbare content = alle strings uit src/content (de archiefpagina's hebben hun tekst in src/pages, niet hier).
+// "data-analyse" (een vaardigheid op /over) is iets anders dan de betaalde analyse.
+for (const { pad, s } of strings) {
+  if (nietZichtbaar.test(pad)) continue;
+  check(!/\b750\b/.test(s), `${pad}: bevat "750" — de analyse van €750 is van de site (spec §3)`);
+  check(!/(?<!data-)analyse/i.test(s), `${pad}: bevat "analyse" — het plan is gratis, er is geen betaalde analyse meer (spec §3)`);
+  check(!/verreken/i.test(s), `${pad}: bevat "verreken…" — geen verrekening meer (spec §3)`);
+  check(!/eerste (jaar|12 maanden)/i.test(s), `${pad}: eerstejaarsregel (spec §3)`);
+}
+for (const k of ["analysis", "firstYearFrom", "firstYearLine", "sampleAnalysis"]) check(!(k in content), `src/content exporteert nog "${k}"`);
+// De voorbeeldanalyse staat niet meer in de UI; component en content worden in Task 6 opgeruimd.
+for (const dir of ["src/pages/site", "src/components/site"]) {
+  for (const f of scan(dir)) {
+    if (/SampleAnalysis\.tsx$/.test(f)) continue;
+    check(!/sample-analysis|SampleAnalysis/.test(readFileSync(f, "utf8")), `${f}: gebruikt nog de voorbeeldanalyse`);
+  }
+}
+check(/gratis/i.test(prijzenPage.freeLine) && /strategiegesprek/i.test(prijzenPage.freeLine) && /plan/i.test(prijzenPage.freeLine), `prijzenPage.freeLine moet zeggen dat gesprek en plan gratis zijn: "${prijzenPage.freeLine}"`);
+
 const koppen = strings.filter(({ pad }) => /(^|\.)(h1|h2|seoTitle)$/.test(pad));
 check(!koppen.some(({ s }) => /automatiser/i.test(s)), `'automatiser' in kop/seoTitle: ${koppen.filter(({ s }) => /automatiser/i.test(s)).map((k) => k.pad).join(", ")}`);
 
@@ -211,14 +224,6 @@ check(home.alternatives.items.map((i) => i.faqId).join(",") === "aannemen,chatgp
 const uwv = strings.filter(({ s }) => /uwv/i.test(s));
 check(uwv.filter(({ s }) => /^https:\/\/www\.uwv\.nl\//.test(s)).length === 1, `UWV-link moet precies één keer in content staan (${uwv.map((u) => u.pad).join(", ")})`);
 check(/^https:\/\/www\.uwv\.nl\//.test(home.whyNow.sourceUrl), "home.whyNow.sourceUrl moet naar uwv.nl wijzen");
-// Eerste jaar = inrichting + 12 × beheer, berekend uit pricing.ts (geen letterlijk bedrag).
-for (const p of packages) {
-  const som = p.setupFrom + 12 * p.monthlyFrom;
-  check(firstYearFrom(p) === som, `${p.id}: firstYearFrom ${firstYearFrom(p)} ≠ ${som}`);
-  const regel = firstYearLine(p);
-  check(regel.includes(formatEuro(som)) && /^Inrichting \+ eerste 12 maanden beheer vanaf €/.test(regel), `${p.id}: eerstejaarsregel onjuist: "${regel}"`);
-}
-check(firstYearFrom(packages.find((p) => p.id === "werkstroom")!) === 19950, "Compleet: eerste jaar moet €19.950 zijn (4.950 + 12 × 1.250)");
 // Geen jargon in de pakketten (M10).
 for (const p of packages) for (const s of [p.promise, ...p.includes]) check(!/template|conceptactie/i.test(s), `${p.id}: jargon in "${s}"`);
 check(!prijzenPage.terms.some((s) => /template/i.test(s)), "prijzenPage.terms bevat nog 'template'");
@@ -233,50 +238,6 @@ for (const { pad, s } of strings) {
 }
 for (const c of categories) check(c.seoTitle.length <= 65, `categorie ${c.id}: seoTitle ${c.seoTitle.length} tekens (max 65)`);
 check(!processById("commerciele-voorbereiding")!.categoryIds.includes("maatwerk-montage" as never), "commerciële voorbereiding mag maatwerk-montage niet als voorbeeld noemen");
-// Maatwerk (M12): geen commerciële voorbereiding meer als oplossing.
-const maatwerk = categoryById("maatwerk-montage")!;
-check(maatwerk.solutions.length === 4 && maatwerk.solutions[3].title === "Offerte na inmeting opvolgen", "maatwerk: 4e oplossing moet 'Offerte na inmeting opvolgen' zijn");
-check(!maatwerk.solutions.some((s) => s.processId === "commerciele-voorbereiding"), "maatwerk: geen oplossing uit commerciële voorbereiding");
-
-// --- Ronde 5: voorbeeldanalyse als tastbaar bewijs (C8, M7) ---
-check(SAMPLE_ANALYSIS_LABEL === "Voorbeeld van een analyse", `label voorbeeldanalyse onjuist: "${SAMPLE_ANALYSIS_LABEL}"`);
-check(sampleAnalysis.label === SAMPLE_ANALYSIS_LABEL, "sampleAnalysis.label moet SAMPLE_ANALYSIS_LABEL zijn");
-check(/voorbeeld/i.test(sampleAnalysis.teaser.link), "teaserlink noemt geen voorbeeld");
-check(/Voorbeeldbedrijf A/.test(sampleAnalysis.company), "voorbeeld moet Voorbeeldbedrijf A uit de demo's gebruiken");
-check(sampleAnalysis.process.steps.length === 5 && sampleAnalysis.process.steps.every((s) => s.step && s.who), "proceskaart: precies 5 stappen met wie wat doet");
-check(sampleAnalysis.baseline.columns.join("|") === "Wat we meten|Voorbeeldwaarde", "nulmeting: kolommen moeten 'Wat we meten' en 'Voorbeeldwaarde' zijn");
-check(sampleAnalysis.baseline.rows.length >= 3, "nulmeting: minstens 3 metingen");
-check(sampleAnalysis.automate.yes.items.length >= 2 && sampleAnalysis.automate.no.items.length >= 2, "wel/niet automatiseren onvolledig");
-check(sampleAnalysis.acceptance.items.length >= 2, "acceptatiecriteria onvolledig");
-check(/vaste prijs/i.test(sampleAnalysis.priceLine) && /voorstel/i.test(sampleAnalysis.priceLine), "regel 'vaste prijs volgt in het voorstel' ontbreekt");
-check(/eigen/i.test(sampleAnalysis.businesscase.body), "businesscase moet zeggen dat hij op eigen cijfers wordt berekend");
-// Elk onderdeel van analysis.includes komt als sectie terug (één bron voor wat de analyse oplevert).
-const sampleTitels = [sampleAnalysis.process.title, sampleAnalysis.baseline.title, sampleAnalysis.inputCheck.title, sampleAnalysis.businesscase.title, sampleAnalysis.acceptance.title];
-check(sampleTitels.join("|") === analysis.includes.join("|"), `secties voorbeeldanalyse wijken af van analysis.includes: ${sampleTitels.join("|")}`);
-// Geen uitkomstclaims en geen bedragen in het voorbeeld: alleen meetkolommen.
-const sampleStrings = strings.filter(({ pad }) => pad.startsWith("sampleAnalysis") || pad === "SAMPLE_ANALYSIS_LABEL");
-check(sampleStrings.length > 20, `voorbeeldanalyse niet gevonden in content-walk (${sampleStrings.length} strings)`);
-for (const { pad, s } of sampleStrings) {
-  check(!/bespa(ar|art|ren|ring)|rendement|\bROI\b|terugverdien|opbrengst|winst/i.test(s), `${pad}: uitkomstwoord in voorbeeldanalyse: "${s}"`);
-  check(!/€|euro/i.test(s), `${pad}: bedrag in voorbeeldanalyse: "${s}"`);
-}
-check(prijzenPage.analysisBody === `In de analyse brengen we één proces in kaart en meten we op een steekproef van jullie eigen aanvragen. Je krijgt een proceskaart, een nulmeting, een input- en toegangscheck, een businesscase op jullie eigen cijfers en acceptatiecriteria, met daarna een vaste prijs en scope in het voorstel. Start de inrichting binnen ${analysis.creditDays} dagen, dan verrekenen we de analyse daarmee. Blijkt automatiseren niet te lonen, dan zeggen we dat. De analyse blijft van jullie, ook als je niet verder gaat.`, "prijzenPage.analysisBody wijkt af van M7 (fix-ronde)");
-// Volgorde volgt analysis.includes; geen garantie- of terugbetaaltaal (CLAUDE.md §9).
-{
-  const b = prijzenPage.analysisBody.toLowerCase();
-  const pos = analysis.includes.map((x) => b.indexOf(x.toLowerCase()));
-  check(pos.every((p) => p >= 0) && pos.every((p, i) => i === 0 || p > pos[i - 1]), `analysisBody volgt analysis.includes niet: ${pos.join(",")}`);
-  check(!/geld terug|terugbetal|gratis/i.test(prijzenPage.analysisBody), "analysisBody bevat garantie- of terugbetaaltaal");
-  check(b.includes(`binnen ${analysis.creditDays} dagen`), "analysisBody noemt de verrekentermijn niet uit pricing.ts");
-  check(prijzenPage.analysisBody.endsWith("Blijkt automatiseren niet te lonen, dan zeggen we dat. De analyse blijft van jullie, ook als je niet verder gaat."), "analysisBody eindigt niet met de afgesproken slotzin");
-}
-// Fictieve getallen intern consistent: steekproef = aanvragen per week = noemer van "niet compleet".
-{
-  const rij = (k: string) => sampleAnalysis.baseline.rows.find(([m]) => m === k)?.[1] ?? "";
-  const perWeek = rij("Offerteaanvragen per week");
-  check(rij("Omvang van de steekproef").startsWith(`${perWeek} aanvragen`) && rij("Aanvragen die niet compleet binnenkomen").endsWith(`van de ${perWeek}`), "nulmeting: fictieve getallen niet consistent");
-}
-
 // --- Fix-ronde eindreview (2026-10-17) ---
 // Doorlooptijd: "ingepland", niet "ingericht" — geen suggestie van een opleverhistorie.
 for (const { pad, s } of strings) check(!(/4[–-]6 weken/.test(s) && /worden ingericht/i.test(s)), `${pad}: "4–6 weken" met "worden ingericht" suggereert een opleverhistorie — gebruik "ingepland"`);
@@ -295,4 +256,4 @@ for (const c of categories) check(/^Hoeveel \w+ waren gisteren niet compleet\?$/
 }
 
 if (fouten.length) { console.error(`✗ ${fouten.length} fout(en):\n- ${fouten.join("\n- ")}`); process.exit(1); }
-console.log("✓ content klopt met de handover");
+console.log("✓ content klopt met de spec");

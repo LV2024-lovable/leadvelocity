@@ -3,15 +3,12 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import React, { lazy, Suspense } from "react";
 import { redirects } from "./content/redirects";
 import Home from "./pages/site/Home";
-import VoorWie from "./pages/site/VoorWie";
 import CategoryPage from "./pages/site/CategoryPage";
-import Oplossingen from "./pages/site/Oplossingen";
-import ProcessPage from "./pages/site/ProcessPage";
-import Samenwerken from "./pages/site/Samenwerken";
+import Aanpak from "./pages/site/Aanpak";
 import Prijzen from "./pages/site/Prijzen";
 import Voorbeelden from "./pages/site/Voorbeelden";
 import Over from "./pages/site/Over";
-import Adviesgesprek from "./pages/site/Adviesgesprek";
+import Strategiegesprek from "./pages/site/Strategiegesprek";
 import { RedirectWithQuery } from "./components/site/RedirectWithQuery";
 import Bedankt from "./pages/site/Bedankt";
 import Privacy from "./pages/site/Privacy";
@@ -39,22 +36,20 @@ const App = () => (
           {/* Inzichten, whitepapers, promptpacks en brand laden pas bij bezoek — houdt de hoofdbundel klein */}
           <Suspense fallback={null}>
           <Routes>
-            {/* Oude URL's → inhoudelijk passende nieuwe route (client-side; 301 op hosting = livegang-punt) */}
+            {/* Oude URL's → nieuwe structuur, met querystring (client-side; 301 op hosting = livegang-punt) */}
             {redirects.map((r) => <Route key={r.from} path={r.from} element={<RedirectWithQuery to={r.to} />} />)}
 
             <Route path="/" element={<Home />} />
-            <Route path="/voor-wie" element={<VoorWie />} />
+            {/* Doelgroeppagina's: buiten het menu, bereikbaar via hun URL (spec §5) */}
             <Route path="/groothandels" element={<CategoryPage key="groothandels" id="groothandels" />} />
             <Route path="/importeurs-distributeurs" element={<CategoryPage key="importeurs-distributeurs" id="importeurs-distributeurs" />} />
             <Route path="/service-onderhoud" element={<CategoryPage key="service-onderhoud" id="service-onderhoud" />} />
             <Route path="/maatwerk-montage" element={<CategoryPage key="maatwerk-montage" id="maatwerk-montage" />} />
-            <Route path="/oplossingen" element={<Oplossingen />} />
-            <Route path="/oplossingen/:id" element={<ProcessPage />} />
-            <Route path="/samenwerken" element={<Samenwerken />} />
+            <Route path="/aanpak" element={<Aanpak />} />
             <Route path="/prijzen" element={<Prijzen />} />
             <Route path="/voorbeelden" element={<Voorbeelden />} />
             <Route path="/over" element={<Over />} />
-            <Route path="/adviesgesprek" element={<Adviesgesprek />} />
+            <Route path="/strategiegesprek" element={<Strategiegesprek />} />
             <Route path="/bedankt" element={<Bedankt />} />
             <Route path="/privacy" element={<Privacy />} />
             <Route path="/campagnes/offerte-intake" element={<CampaignPage key="offerte-intake" id="offerte-intake" />} />

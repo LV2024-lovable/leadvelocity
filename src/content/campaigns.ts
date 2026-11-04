@@ -10,12 +10,12 @@ export const campaignCopy = {
   priceLine: (setup: string, monthly: string) => `Inrichting vanaf ${setup}, beheer vanaf ${monthly} per maand.`,
   faqEyebrow: "Veelgestelde vragen",
   faqTitle: "Wat je waarschijnlijk wilt weten.",
-  howTitle: "Hoe het gratis adviesgesprek werkt",
+  howTitle: "Hoe het gratis strategiegesprek werkt",
   howIntro: "In 20 minuten bekijken we welk werk bij jullie steeds terugkomt, wat jullie huidige software al doet en of automatiseren loont. Gratis en vrijblijvend.",
   howSteps: [
     "Je vraagt het gesprek aan met een kort formulier. We nemen contact op om een moment te plannen.",
     "In 20 minuten bespreken we één proces: wat binnenkomt, wat jullie software al doet en of automatiseren loont.",
-    "Daarna weet je of een analyse zinvol is. Zo niet, dan zeggen we dat. Geen vervolgverplichting.",
+    "Daarna krijg je een kort plan: wat we eerst aanpakken en wat de volgende stap is. Past het niet, dan zeggen we dat. Geen vervolgverplichting.",
   ] as [string, string, string],
 };
 

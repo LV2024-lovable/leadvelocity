@@ -4,15 +4,12 @@ import { ctaLabels } from "@/content/site";
 import type { CategoryId, CtaProcess } from "@/content/types";
 import { checkHref } from "@/lib/cta";
 import { CtaLink } from "./CtaLink";
-import { ExposureArt, type ExposureTone } from "./ExposureArt";
 
 /**
- * Vast slotblok onderaan de hoofdpagina's (D7): ExposureArt, H2, body, knop en microregel.
- * Geen `data-story`: het slot is geen stap in de rode draad. `children` komt onder de microregel
- * (op Home: de about-regel en de keuzeregel).
+ * Groot afsluitend blok onderaan de hoofdpagina's: een zwevend ink-vlak met H2, body, de lime knop
+ * (het highlight van dit scherm) en de microregel. `children` komt onder de microregel.
  */
-export function ClosingCta({ tone = "dusk", source, title = home.closing.h2, body = home.closing.body, label = ctaLabels.primary, category, process, children }: {
-  tone?: ExposureTone;
+export function ClosingCta({ source, title = home.closing.h2, body = home.closing.body, label = ctaLabels.primary, category, process, children }: {
   source: string;
   title?: string;
   body?: string;
@@ -23,23 +20,18 @@ export function ClosingCta({ tone = "dusk", source, title = home.closing.h2, bod
 }) {
   const headingId = useId();
   return (
-    <section data-closing-cta aria-labelledby={headingId} className="px-4 pb-6 pt-6 sm:px-6 md:pt-8">
-      <ExposureArt tone={tone} className="mx-auto max-w-6xl">
-        {/* Scrim (WCAG AA): dempt de lichte kleurbanen (sand, ember) achter de tekst, zodat body en microregel ≥ 4.5:1 halen. */}
-        <div
-          aria-hidden
-          data-closing-scrim
-          className="pointer-events-none absolute inset-0"
-          style={{ background: "radial-gradient(75% 70% at 50% 50%, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.42) 60%, rgba(0,0,0,0.25) 100%)" }}
-        />
-        <div className="relative px-6 py-20 text-center text-white sm:px-10 md:py-28">
-          <h2 id={headingId} className="mx-auto max-w-3xl text-balance font-display text-[clamp(2rem,4.6vw,3.6rem)] font-normal leading-[1.04] tracking-[-0.015em]">{title}</h2>
-          {body && <p className="mx-auto mt-5 max-w-lg text-[17px] leading-relaxed text-white/90">{body}</p>}
+    <section data-closing-cta aria-labelledby={headingId} className="px-4 pb-10 pt-6 sm:px-6 md:pb-16 md:pt-8">
+      <div className="relative isolate mx-auto max-w-6xl overflow-hidden rounded-[32px] bg-lv-ink shadow-float-lg">
+        {/* Zachte, neutrale lichtval: geen kleur, geen gradient-lijnen. */}
+        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10" style={{ background: "radial-gradient(60% 80% at 50% 0%, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0) 70%)" }} />
+        <div className="px-6 py-20 text-center text-white sm:px-10 md:py-28">
+          <h2 id={headingId} className="mx-auto max-w-3xl text-balance font-display text-[clamp(2rem,4.6vw,3.6rem)] font-medium leading-[1.04] tracking-[-0.035em]">{title}</h2>
+          {body && <p className="mx-auto mt-5 max-w-lg text-[17px] leading-relaxed text-white/80">{body}</p>}
           <CtaLink to={checkHref({ source, category, process })} ctaId={source} trackParams={category ? { category, process } : undefined} variant="lime" className="mt-9">{label}</CtaLink>
-          <p className="mt-4 text-[13px] text-white/85">{ctaLabels.micro}</p>
+          <p className="mt-4 text-[13px] text-white/70">{ctaLabels.micro}</p>
           {children}
         </div>
-      </ExposureArt>
+      </div>
     </section>
   );
 }

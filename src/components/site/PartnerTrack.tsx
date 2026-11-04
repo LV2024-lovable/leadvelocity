@@ -20,11 +20,11 @@ export function PartnerTrack({ source, showCta = true, showLabel = true, hideHea
           <li key={p.title} data-phase className="h-full">
             <Reveal delay={i * 0.05} className="h-full">
               <div className="flex h-full flex-col rounded-[24px] bg-white p-7 ring-1 ring-lv-line">
-                <span className="font-mono text-[12px] text-lv-muted">{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="mt-2 font-display text-[22px] font-medium leading-tight tracking-[-0.015em]">{p.title}</h3>
-                <p className="mt-5 font-mono text-[10.5px] uppercase tracking-wider text-lv-muted">{partnership.weLabel}</p>
+                <span className="text-[12px] text-lv-muted">{String(i + 1).padStart(2, "0")}</span>
+                <h3 className="mt-2 font-display text-[22px] font-medium leading-tight tracking-[-0.03em]">{p.title}</h3>
+                <p className="mt-5 text-[12.5px] font-medium text-lv-muted">{partnership.weLabel}</p>
                 <p className="mt-1.5 text-[15px] leading-relaxed text-lv-body">{p.we}</p>
-                <p className="mt-4 font-mono text-[10.5px] uppercase tracking-wider text-lv-muted">{partnership.youLabel}</p>
+                <p className="mt-4 text-[12.5px] font-medium text-lv-muted">{partnership.youLabel}</p>
                 <p className="mt-1.5 text-[15px] leading-relaxed text-lv-body">{p.you}</p>
               </div>
             </Reveal>

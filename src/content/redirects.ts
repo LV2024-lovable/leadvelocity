@@ -1,25 +1,33 @@
+/**
+ * Oude URL's → nieuwe structuur (spec 2026-11-04 §5). RedirectWithQuery neemt de querystring mee,
+ * zodat outreach-links met ?category=/?package= het formulier nog vooraf invullen. Geen ketens.
+ * Een bron die op "/*" eindigt, vangt alle onderliggende paden.
+ */
 export const redirects: { from: string; to: string }[] = [
   { from: "/groothandel", to: "/groothandels" },
   { from: "/maakindustrie", to: "/maatwerk-montage" },
   { from: "/transport", to: "/service-onderhoud" },
   { from: "/over-ons", to: "/over" },
-  { from: "/onze-aanpak", to: "/samenwerken" },
   { from: "/faq", to: "/prijzen#faq" },
   { from: "/veelgestelde-vragen", to: "/prijzen#faq" },
-  { from: "/ai-ops-audit", to: "/samenwerken" },
-  { from: "/werkwijze", to: "/samenwerken" },
-  { from: "/werkstroomcheck", to: "/adviesgesprek" },
-  { from: "/ai-kansenscan", to: "/adviesgesprek" },
-  { from: "/ai-kansenscan/resultaat", to: "/adviesgesprek" },
-  { from: "/ai-readiness-assessment", to: "/adviesgesprek" },
-  { from: "/ai-readiness-assessment/resultaat", to: "/adviesgesprek" },
-  { from: "/lp/assessment", to: "/adviesgesprek" },
-  { from: "/bronnen/ai-readiness-assessment", to: "/adviesgesprek" },
-  { from: "/oplossingen/workflows", to: "/oplossingen/aanvragen-dossiers" },
-  { from: "/oplossingen/chatbots", to: "/oplossingen/communicatie-opvolging" },
-  { from: "/oplossingen/voice-agents", to: "/oplossingen/communicatie-opvolging" },
-  { from: "/oplossingen/dashboards", to: "/oplossingen/data-inzicht" },
-  { from: "/oplossingen/ai-agenten", to: "/oplossingen" },
+  // Samenwerken en werkwijze heten nu Aanpak
+  { from: "/samenwerken", to: "/aanpak" },
+  { from: "/werkwijze", to: "/aanpak" },
+  { from: "/onze-aanpak", to: "/aanpak" },
+  { from: "/ai-ops-audit", to: "/aanpak" },
+  // Het formulier staat op /strategiegesprek
+  { from: "/adviesgesprek", to: "/strategiegesprek" },
+  { from: "/werkstroomcheck", to: "/strategiegesprek" },
+  { from: "/ai-kansenscan", to: "/strategiegesprek" },
+  { from: "/ai-kansenscan/resultaat", to: "/strategiegesprek" },
+  { from: "/ai-readiness-assessment", to: "/strategiegesprek" },
+  { from: "/ai-readiness-assessment/resultaat", to: "/strategiegesprek" },
+  { from: "/lp/assessment", to: "/strategiegesprek" },
+  { from: "/bronnen/ai-readiness-assessment", to: "/strategiegesprek" },
+  // Doelgroep-overzicht en procesfamilies vervallen; het verhaal staat op de homepage
+  { from: "/voor-wie", to: "/" },
+  { from: "/oplossingen", to: "/" },
+  { from: "/oplossingen/*", to: "/" },
   { from: "/cases", to: "/voorbeelden" },
   { from: "/bronnen", to: "/inzichten" },
   { from: "/bronnen/tips-en-tricks", to: "/inzichten" },

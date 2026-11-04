@@ -3,12 +3,12 @@ import { useLocation } from "react-router-dom";
 import { ctaLabels } from "@/content/site";
 import { categoryById } from "@/content/categories";
 import type { CategoryId } from "@/content/types";
-import { checkHref, parseCheckContext } from "@/lib/cta";
+import { checkHref, parseCheckContext, STRATEGY_PATH } from "@/lib/cta";
 import { CtaLink } from "./CtaLink";
 import { cn } from "@/lib/utils";
 
 const SCROLL_THRESHOLD = 600;
-const HIDDEN_ON = ["/adviesgesprek", "/bedankt"];
+const HIDDEN_ON = [STRATEGY_PATH, "/bedankt"];
 
 /**
  * Vaste onderbalk op mobiel (C2): alleen onder `md`, na de hero, en weg zodra het slotblok
@@ -72,7 +72,7 @@ export function StickyMobileCta() {
       data-sticky-cta
       data-visible={visible}
       className={cn(
-        "fixed inset-x-0 bottom-0 z-30 border-t border-lv-line/70 bg-lv-paper/95 px-4 pt-3 backdrop-blur-xl md:hidden",
+        "fixed inset-x-0 bottom-0 z-30 border-t border-lv-line/80 bg-white/90 px-4 pt-3 shadow-[0_-12px_32px_-20px_rgba(17,20,20,0.25)] backdrop-blur-xl md:hidden",
         "pb-[calc(0.75rem+env(safe-area-inset-bottom))] transition-[transform,visibility] duration-300 motion-reduce:transition-none",
         visible ? "visible translate-y-0" : "invisible translate-y-full",
       )}

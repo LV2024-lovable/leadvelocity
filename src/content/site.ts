@@ -16,15 +16,14 @@ export const contact = {
   calendarUrl: null as string | null,
 };
 
-/** Hoofd-CTA overal op de site (besluit Bart 2026-10-11, vervangt de oude term uit de handover). */
+/** Hoofd-CTA overal op de site (spec 2026-11-04 §3, §6): één conversie, het gratis strategiegesprek. */
 export const ctaLabels = {
-  primary: "Plan een gratis adviesgesprek",
-  short: "Gratis adviesgesprek",
-  micro: "20 minuten · vrijblijvend",
+  primary: "Plan je gratis strategiegesprek",
+  /** Headerknop (desktop en mobiel). */
+  short: "Gratis gesprek",
+  micro: "Gratis · 20 minuten · daarna een kort plan",
   /** Risico-omkering onder de primaire knoppen in hero's (C7). Geen garantie, geen termijn. */
   reassure: "20 minuten, gratis. Past het niet, dan zeggen we dat, en stopt het daar.",
-  /** Compacte headerknop op mobiel. */
-  compact: "Adviesgesprek",
 };
 
 export type StoryStep = "herkenbaar" | "bouwen" | "voorbeelden" | "samenwerken" | "prijzen" | "vragen";
@@ -40,46 +39,28 @@ export const storyLabels: Record<StoryStep, string> = {
 };
 
 export const mainNav = [
-  { label: "Voor wie", href: "/voor-wie" },
-  { label: "Samenwerken", href: "/samenwerken" },
+  { label: "Aanpak", href: "/aanpak" },
   { label: "Voorbeelden", href: "/voorbeelden" },
   { label: "Prijzen", href: "/prijzen" },
+  { label: "Over", href: "/over" },
 ];
-/** Linktekst op een oplossingskaart van een doelgroeppagina, naar de procespagina. */
-export const solutionProcessLink = "Hoe dit proces werkt";
-/** Laatste link in de dropdown "Voor wie" (naar /voor-wie). */
-export const navAllAudiences = "Alle doelgroepen";
-/** Extra link in het mobiele menu. */
-export const navAbout = { label: "Over", href: "/over" };
 
+/** De doelgroeppagina's staan niet meer in menu of footer (spec §5); ze blijven bereikbaar via hun URL. */
 export const footerNav = [
-  {
-    title: "Voor wie",
-    links: [
-      { label: "Technische groothandels", href: "/groothandels" },
-      { label: "Importeurs en distributeurs", href: "/importeurs-distributeurs" },
-      { label: "Service en onderhoud", href: "/service-onderhoud" },
-      { label: "Maatwerk en montage", href: "/maatwerk-montage" },
-      { label: navAllAudiences, href: "/voor-wie" },
-    ],
-  },
-  {
-    title: "Per proces",
-    links: [
-      { label: "Aanvragen en dossiers", href: "/oplossingen/aanvragen-dossiers" },
-      { label: "Communicatie en opvolging", href: "/oplossingen/communicatie-opvolging" },
-      { label: "Data en inzicht", href: "/oplossingen/data-inzicht" },
-      { label: "Commerciële voorbereiding", href: "/oplossingen/commerciele-voorbereiding" },
-    ],
-  },
   {
     title: "Lead Velocity",
     links: [
-      { label: "Samenwerken", href: "/samenwerken" },
-      { label: "Prijzen", href: "/prijzen" },
+      { label: "Aanpak", href: "/aanpak" },
       { label: "Voorbeelden", href: "/voorbeelden" },
-      { label: "Inzichten", href: "/inzichten" },
+      { label: "Prijzen", href: "/prijzen" },
       { label: "Over", href: "/over" },
+      { label: "Inzichten", href: "/inzichten" },
+    ],
+  },
+  {
+    title: "Begin hier",
+    links: [
+      { label: "Gratis strategiegesprek", href: "/strategiegesprek" },
     ],
   },
 ];
@@ -95,7 +76,7 @@ export const categoryOptions: { value: CategoryId | "anders"; label: string }[] 
   { value: "importeurs-distributeurs", label: "Importeur of distributeur" },
   { value: "service-onderhoud", label: "Service en onderhoud" },
   { value: "maatwerk-montage", label: "Maatwerk en montage" },
-  { value: "anders", label: "Ander bedrijfstype" },
+  { value: "anders", label: "Anders" },
 ];
 
 export const processOptions: { value: CtaProcess | "anders"; label: string }[] = [
@@ -119,10 +100,8 @@ export const frequencyOptions = [
 
 /** Voor de sitemap — alleen publiceerbare, indexeerbare pagina's. */
 export const indexableRoutes = [
-  "/", "/voor-wie", "/groothandels", "/importeurs-distributeurs", "/service-onderhoud", "/maatwerk-montage",
-  "/oplossingen", "/oplossingen/aanvragen-dossiers", "/oplossingen/communicatie-opvolging",
-  "/oplossingen/data-inzicht", "/oplossingen/commerciele-voorbereiding",
-  "/samenwerken", "/prijzen", "/voorbeelden", "/over", "/adviesgesprek", "/privacy",
+  "/", "/aanpak", "/voorbeelden", "/prijzen", "/over", "/strategiegesprek", "/privacy",
+  "/groothandels", "/importeurs-distributeurs", "/service-onderhoud", "/maatwerk-montage",
   "/inzichten",
   "/inzichten/ai-in-nederlandse-technische-groothandel-2026",
 ];

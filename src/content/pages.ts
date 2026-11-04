@@ -1,4 +1,3 @@
-import { analysis, formatEuro } from "./pricing";
 import type { FaqId } from "./types";
 export const home = {
   seoTitle: "Lead Velocity — Jouw AI-partner voor het MKB",
@@ -46,7 +45,7 @@ export const home = {
     points: [
       "Werkt vanuit jullie mailbox, bijvoorbeeld Outlook of Gmail.",
       "Leest Excel-lijsten, pdf's en foto's die klanten nu al sturen.",
-      "Met jullie pakket, zoals Exact, AFAS, Business Central of SAP Business One, koppelen we waar dat kan. Anders werken we via export of Excel; dat zien jullie terug in de analyse.",
+      "Met jullie pakket, zoals Exact, AFAS, Business Central of SAP Business One, koppelen we waar dat kan. Anders werken we via export of Excel; dat zien jullie terug in het plan.",
       "Jullie medewerker houdt de laatste stap: controleren en versturen.",
     ],
     needTitle: "Wat we nodig hebben om te starten",
@@ -123,7 +122,7 @@ export const categoryPage = {
   allExamples: home.showcase.allLink,
   subsegmentsLabel: "Bijvoorbeeld:",
   decidesLabel: "Jullie team beslist:",
-  /** Sectie Voorbeelden (onder de hero staat de demo al): de stappen als strook en een verwijzing naar de voorbeeldanalyse. */
+  /** Sectie Voorbeelden (onder de hero staat de demo al): de stappen als strook. */
   flowTitle: "Zo loopt het van aanvraag tot actie",
   flowIntro: "De stappen uit de demo hierboven, op een rij. Jullie team doet de review; daarna staat de volgende stap klaar.",
   flowLabel: "Stappen van aanvraag tot actie",
@@ -148,10 +147,10 @@ export const partnership = {
   weLabel: "Wat wij doen",
   youLabel: "Wat jullie doen",
   phases: [
-    { title: "Adviesgesprek", we: "In 20 minuten kijken we welk werk steeds terugkomt en of een analyse zinvol is.", you: "Vertellen welk werk bij jullie steeds terugkomt." },
-    { title: "Analyse en inrichting", we: `Analyse (${formatEuro(analysis.price)}, verrekenbaar binnen ${analysis.creditDays} dagen) met proceskaart, nulmeting en een vaste scope met prijs. Daarna richten we de oplossing in op jullie bronnen en testen we op de afgesproken criteria.`, you: "Voorbeelden en toegang aanleveren, twee gerichte werksessies, testen en accepteren." },
+    { title: "Gratis strategiegesprek", we: "In 20 minuten kijken we welk herhalend werk bij jullie tijd kost en waar AI kan helpen.", you: "Vertellen welk werk bij jullie steeds terugkomt." },
+    { title: "Kort plan", we: "Een kort plan: welk werk we eerst aanpakken, wat dat oplevert en wat de volgende stap is. Ook gratis.", you: "Het plan lezen en beslissen of je verder wilt." },
+    { title: "Bouwen", we: "Een vaste scope en prijs vooraf. Daarna richten we de oplossing in op jullie bronnen en testen we op de afgesproken criteria.", you: "Voorbeelden en toegang aanleveren, twee gerichte werksessies, testen en accepteren." },
     { title: "Beheer", we: "Monitoring, incidentafhandeling, bronupdates, rapportage en kleine wijzigingen.", you: "Wijzigingen in proces of bronnen melden. De maandkosten starten pas na acceptatie." },
-    { title: "Uitbreiden", we: "Een bewezen oplossing uitbreiden of de volgende oplossing erbij bouwen.", you: "Kiezen welk aangrenzend werk als volgende aan de beurt is." },
   ],
   assurancesTitle: "Waar je op kunt rekenen",
   assurances: home.assurances.points,
@@ -192,33 +191,32 @@ export const prijzenPage = {
   extraTitle: "Wat niet inbegrepen is",
   /** M10: waarom wij niet de goedkoopste losse tool zijn. */
   notATool: "Je betaalt niet voor een losse tool, maar voor een oplossing die getest is op jullie voorbeelden en daarna door ons wordt beheerd.",
-  analysisTitle: "Betaalde analyse",
-  creditLine: (days: number) => `verrekenbaar binnen ${days} dagen`,
+  /** Bovenaan /prijzen (spec §3, §5): het gesprek en het plan kosten niets. */
+  freeLine: "Het strategiegesprek en het plan zijn gratis. Betalen begint pas bij het bouwen.",
   /** Kop boven de pakketkaarten (alleen voor schermlezers; de H1 staat er direct boven). */
   packagesTitle: "Pakketten",
   eyebrow: "Prijzen",
   faqEyebrow: "Veelgestelde vragen",
   faqTitle: "Over kosten en scope.",
-  /** M7: wat de analyse concreet oplevert, op eigen gegevens. */
-  analysisBody: `In de analyse brengen we één proces in kaart en meten we op een steekproef van jullie eigen aanvragen. Je krijgt een proceskaart, een nulmeting, een input- en toegangscheck, een businesscase op jullie eigen cijfers en acceptatiecriteria, met daarna een vaste prijs en scope in het voorstel. Start de inrichting binnen ${analysis.creditDays} dagen, dan verrekenen we de analyse daarmee. Blijkt automatiseren niet te lonen, dan zeggen we dat. De analyse blijft van jullie, ook als je niet verder gaat.`,
   termsTitle: "Voorwaarden",
   terms: [
     "Prijzen zijn vanaf-prijzen, exclusief btw.",
     "De scope leggen we vooraf vast in het voorstel.",
     "De maandkosten starten na acceptatie.",
-    "Een passende standaardoplossing kan doorgaans binnen 4–6 weken worden ingepland, na de analyse.",
+    "Een passende standaardoplossing kan doorgaans binnen 4–6 weken worden ingepland, na akkoord op het voorstel.",
   ],
   faqIds: ["kosten", "maandelijks", "uitbreiden", "loont", "oplevert"] as const,
 };
 
 export const samenwerken = {
-  seoTitle: "Samenwerken | Lead Velocity",
-  seoDescription: "Van gratis adviesgesprek via analyse en inrichting naar beheer en uitbreiden: zo werken we samen.",
+  seoTitle: "Aanpak | Lead Velocity",
+  seoDescription: "Van gratis strategiegesprek en kort plan naar bouwen, beheer en uitbreiden: zo werken we samen.",
+  eyebrow: "Aanpak",
   h1: "Wij bouwen het, wij beheren het, samen breiden we uit.",
   intro: "Een gebruikelijke start heeft één proceseigenaar en twee gerichte werksessies. Dat is een uitgangspunt, geen absoluut maximum voor elk project.",
   steps: [
-    { title: "Adviesgesprek", output: "Een eerste beeld of er een haalbare eerste stap is.", client: "Een gesprek van 20 minuten over het werk dat terugkomt.", decision: "Is een analyse zinvol?" },
-    { title: "Analyse", output: "Proceskaart, nulmeting, input- en toegangscheck, businesscase en acceptatiecriteria.", client: "Voorbeelden van het werk en toegang tot de relevante informatie.", decision: "Loont het om dit in te richten?" },
+    { title: "Strategiegesprek", output: "Een eerste beeld van het herhalende werk en waar AI tijd kan schelen.", client: "Een gesprek van 20 minuten over het werk dat terugkomt.", decision: "Is een plan zinvol?" },
+    { title: "Plan", output: "Een kort plan: welk werk eerst, wat het oplevert en wat de volgende stap is.", client: "Eventueel een paar voorbeelden van het werk.", decision: "Willen we dit laten bouwen?" },
     { title: "Voorstel", output: "Vaste scope en prijs, met wat er wordt opgeleverd en wanneer de maanddienst start.", client: "Een eigenaar die het voorstel beoordeelt.", decision: "Akkoord op scope en prijs." },
     { title: "Inrichting", output: "De oplossing, ingericht op jullie bronnen en werkwijze.", client: "Twee gerichte werksessies en representatieve voorbeelden.", decision: "Is het prototype bruikbaar?" },
     { title: "Acceptatie", output: "Test met het team aan de hand van de afgesproken acceptatiecriteria.", client: "Gebruik en feedback van het team.", decision: "Voldoet de oplossing aan de criteria?" },
@@ -227,7 +225,8 @@ export const samenwerken = {
   /** Kop boven de vier fasen (alleen voor schermlezers; PartnerTrack zonder eigen kop, D8). */
   phasesTitle: "De vier fasen van de samenwerking",
   stepLabels: { output: "Wat wij opleveren", client: "Wat we van jullie nodig hebben", decision: "Beslismoment" },
-  phaseSteps: [[0], [1, 2, 3, 4], [5], []] as number[][],
+  /** Stappen per fase in partnership.phases (gesprek, plan, bouwen, beheer). */
+  phaseSteps: [[0], [1], [2, 3, 4], [5]] as number[][],
   expandTitle: "Uitbreiden",
   expandBody: "Werkt de eerste oplossing, dan breiden we die uit of bouwen we de volgende erbij. Dat is het pakket Opschalen.",
   needTitle: home.fits.needTitle,
@@ -272,18 +271,18 @@ export const inzichtenPage = {
 };
 
 export const checkPage = {
-  seoTitle: "Plan een gratis adviesgesprek | Lead Velocity",
-  seoDescription: "In 20 minuten bekijken we welk werk bij jullie steeds terugkomt en of automatiseren loont. Gratis en vrijblijvend.",
-  eyebrow: "Gratis adviesgesprek",
-  h1: "Plan een gratis adviesgesprek.",
-  intro: "In 20 minuten bekijken we welk werk bij jullie steeds terugkomt, wat jullie huidige software al doet en of automatiseren loont. Gratis en vrijblijvend.",
+  seoTitle: "Plan je gratis strategiegesprek | Lead Velocity",
+  seoDescription: "In 20 minuten bekijken we welk herhalend werk bij jullie tijd kost en waar AI helpt. Daarna krijg je een kort plan. Gratis en vrijblijvend.",
+  eyebrow: "Gratis strategiegesprek + kort plan",
+  h1: "Plan je gratis strategiegesprek.",
+  intro: "In 20 minuten bekijken we welk werk bij jullie steeds terugkomt en waar AI tijd kan schelen. Daarna krijg je een kort plan: wat we eerst aanpakken, wat het oplevert en wat de volgende stap is. Gratis en vrijblijvend.",
   /** Linkerkolom (C1, D9). Geen reactietermijn tot Bart die vastlegt. */
   nextTitle: "Zo gaat het verder",
   nextSteps: [
     "We lezen je aanvraag en nemen contact op via je voorkeur, mail of telefoon, om een moment te plannen.",
-    "In 20 minuten bespreken we één proces: wat binnenkomt, wat jullie software al doet en of automatiseren loont.",
-    "Daarna weet je of een analyse zinvol is. Zo niet, dan zeggen we dat.",
-    "Geen vervolgverplichting: je beslist zelf of je verder gaat.",
+    "In 20 minuten bespreken we welk werk steeds terugkomt, wat jullie software al doet en waar AI helpt.",
+    "Daarna krijg je een kort plan: welk werk we eerst aanpakken, wat dat oplevert en wat de volgende stap is.",
+    "Het gesprek en het plan zijn gratis. Je beslist zelf of je verder gaat.",
   ] as [string, string, string, string],
   founderLine: "Je spreekt de oprichter van Lead Velocity, geen verkoper.",
   /** Op mobiel: springlink van de intro naar het formulier (D9). */
@@ -294,7 +293,9 @@ export const checkPage = {
     name: "Naam",
     company: "Bedrijf",
     email: "Zakelijk e-mailadres",
-    category: "Categorie",
+    category: "Soort bedrijf",
+    /** Bij ?package= in de link (bijv. een pakketknop op /prijzen). */
+    packageChosen: "Gekozen pakket:",
     process: "Proces",
     optional: "(optioneel)",
     choose: "Kies…",
@@ -312,7 +313,7 @@ export const checkPage = {
     softwareError: "Houd het kort: maximaal 300 tekens.",
     frequencyError: "Kies een van de opties.",
   },
-  submit: "Vraag het adviesgesprek aan",
+  submit: "Vraag het gratis strategiegesprek aan",
   submitting: "Bezig met versturen…",
   /** Onder de verzendknop (C7). */
   submitReassure: "Geen vervolgverplichting. Je zit nergens aan vast tot je een voorstel tekent.",

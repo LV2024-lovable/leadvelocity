@@ -5,7 +5,7 @@
 @layer base {
   :root {
     /* shadcn/ui-variabelen — licht, afgeleid van het lv-palet */
-    --background: 150 8% 96%;
+    --background: 0 0% 100%;
     --foreground: 60 8% 5%;
     --card: 0 0% 100%;
     --card-foreground: 60 8% 5%;
@@ -21,8 +21,8 @@
     --accent-foreground: 60 8% 5%;
     --destructive: 0 72% 42%;
     --destructive-foreground: 0 0% 100%;
-    --border: 46 13% 87%;
-    --input: 46 13% 87%;
+    --border: 160 5% 89%;
+    --input: 160 5% 89%;
     --ring: 60 8% 5%;
     --radius: 0.75rem;
   }
@@ -36,13 +36,14 @@
   }
 
   body {
-    @apply bg-lv-paper font-body text-lv-ink antialiased;
+    @apply bg-lv-bg font-sans text-lv-ink antialiased;
     font-feature-settings: "rlig" 1, "calt" 1;
   }
 
+  /* Koppen: dezelfde schreefloze letter, groot en strak gespatieerd (spec §4). Nooit 800. */
   h1, h2, h3, h4, h5, h6 {
-    @apply font-display font-normal;
-    letter-spacing: -0.015em;
+    @apply font-display font-medium;
+    letter-spacing: -0.03em;
     line-height: 1.06;
   }
 
@@ -51,7 +52,7 @@
   }
 
   :focus-visible {
-    @apply outline-none ring-2 ring-lv-ink ring-offset-2 ring-offset-lv-paper;
+    @apply outline-none ring-2 ring-lv-ink ring-offset-2 ring-offset-white;
   }
 }
 
@@ -65,12 +66,15 @@
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
   }
 
-  /* Hover lift */
+  /* Hover lift: kaarten tillen iets op (spec §4); uit bij prefers-reduced-motion */
   .hover-lift {
     transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
   }
   .hover-lift:hover {
     transform: translateY(-4px);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hover-lift, .hover-lift:hover { transition: none; transform: none; }
   }
 
   

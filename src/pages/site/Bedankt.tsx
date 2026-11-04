@@ -15,7 +15,7 @@ export default function Bedankt() {
         <SectionHead as="h1" title={bedanktPage.h1} intro={bedanktPage.body} />
         {/* C12: voorbereiding tegen no-shows, plus het telefoonnummer. Geen termijn en geen agenda. */}
         <div data-prepare className="mt-10 max-w-2xl rounded-[20px] bg-lv-card p-6 sm:p-8">
-          <h2 className="font-display text-[24px] font-normal tracking-[-0.015em]">{bedanktPage.prepareTitle}</h2>
+          <h2 className="font-display text-[24px] font-normal tracking-[-0.03em]">{bedanktPage.prepareTitle}</h2>
           <ul className="mt-4 space-y-2.5 text-[15.5px] text-lv-body">
             {bedanktPage.prepare.map((x) => <li key={x} className="flex gap-3"><Check aria-hidden className="mt-1 h-4 w-4 shrink-0" />{x}</li>)}
           </ul>

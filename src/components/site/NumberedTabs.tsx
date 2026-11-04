@@ -26,7 +26,7 @@ export function NumberedTabs({ value, onChange }: { value?: CategoryId; onChange
               className={cn("rounded-[20px] px-6 py-5 text-left transition-colors", on ? "bg-lv-ink text-white" : "bg-lv-card text-lv-ink hover:bg-lv-card-hover")}
             >
               <span className="flex items-baseline gap-4">
-                <span className={cn("font-mono text-[12px]", on ? "text-white/60" : "text-lv-muted")}>{String(i + 1).padStart(2, "0")}</span>
+                <span className={cn("text-[12px]", on ? "text-white/60" : "text-lv-muted")}>{String(i + 1).padStart(2, "0")}</span>
                 <span className="font-display text-[clamp(1.35rem,2.4vw,1.75rem)] font-normal capitalize leading-tight">{c.heroNoun}</span>
               </span>
               {on && <span className="mt-2 block pl-9 text-[14.5px] leading-relaxed text-white/75">{c.sub}</span>}
@@ -42,7 +42,7 @@ export function NumberedTabs({ value, onChange }: { value?: CategoryId; onChange
               {active.solutions.map((s) => (
                 <li key={s.title} data-solution>
                   <Link
-                    to={`/oplossingen/${s.processId}`}
+                    to={`/${active.id}`}
                     className="group flex items-start gap-3 rounded-[16px] bg-black/60 px-4 py-3 text-white ring-1 ring-white/15 backdrop-blur transition-colors hover:bg-black/70 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-0"
                   >
                     <span aria-hidden className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-lv-lime" />

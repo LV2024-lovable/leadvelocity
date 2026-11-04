@@ -8,8 +8,8 @@ export function SituationList({ items, className }: { items: readonly string[]; 
       {items.map((s, i) => (
         <li key={s}>
           <Reveal delay={i * 0.05} className="grid gap-2 py-6 md:grid-cols-[80px_1fr] md:gap-0 md:py-7">
-            <span aria-hidden className="pt-1.5 font-mono text-[12px] text-lv-muted md:pt-3">{String(i + 1).padStart(2, "0")}</span>
-            <p className="text-balance font-display text-[24px] font-normal leading-[1.2] tracking-[-0.015em] md:text-[28px]">{s}</p>
+            <span aria-hidden className="pt-1.5 text-[12px] text-lv-muted md:pt-3">{String(i + 1).padStart(2, "0")}</span>
+            <p className="text-balance font-display text-[24px] font-normal leading-[1.2] tracking-[-0.03em] md:text-[28px]">{s}</p>
           </Reveal>
         </li>
       ))}

@@ -21,8 +21,12 @@ function build(path: string, params: [string, string | undefined][]): string {
   return q ? `${path}?${q}` : path;
 }
 
+/** Route van het formulier (gratis strategiegesprek). */
+export const STRATEGY_PATH = "/strategiegesprek";
+
+/** Link naar het formulier; de context gaat mee als querystring (zelfde parameters als voorheen). */
 export function checkHref(ctx: CheckContext): string {
-  return build("/adviesgesprek", ORDER.map((k) => [k, ctx[k]]));
+  return build(STRATEGY_PATH, ORDER.map((k) => [k, ctx[k]]));
 }
 
 export function demoHref(demo?: DemoId, source?: string): string {

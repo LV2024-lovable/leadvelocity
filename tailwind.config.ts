@@ -19,9 +19,11 @@ export default {
 		},
 		extend: {
 			fontFamily: {
-				display: ['Newsreader', 'Georgia', 'serif'],
-				body: ['"Hanken Grotesk"', 'system-ui', 'sans-serif'],
-				mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+				// Eén schreefloze letter voor koppen en tekst (spec 2026-11-04 §4). `body` blijft als alias voor oude pagina's.
+				sans: ['"Inter Tight"', 'system-ui', '-apple-system', '"Segoe UI"', 'sans-serif'],
+				display: ['"Inter Tight"', 'system-ui', '-apple-system', '"Segoe UI"', 'sans-serif'],
+				body: ['"Inter Tight"', 'system-ui', '-apple-system', '"Segoe UI"', 'sans-serif'],
+				mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
 			},
 			colors: {
 				border: 'hsl(var(--border))',
@@ -57,25 +59,38 @@ export default {
 					DEFAULT: 'hsl(var(--card))',
 					foreground: 'hsl(var(--card-foreground))'
 				},
-				// Lead Velocity — licht palet (handover §17). Lime alleen als vlak; tekst-accent = lime-ink.
+				// Lead Velocity — OrbAI-richting (spec 2026-11-04 §4): wit en lichtgrijs, ink voor contrast,
+				// lime alleen als vlak achter ink-tekst of als accent op ink, nooit als tekst op wit.
 				lv: {
-					paper: '#F6F7F6',
-					surface: '#FFFFFF',
-					raised: '#F1F3F2',
-					card: '#EDF0EF',
-					'card-hover': '#E3E7E5',
+					bg: '#FFFFFF',
+					surface: '#F4F5F5',
 					ink: '#111414',
-					body: '#46504E',
-					muted: '#5A6462',
-					faint: '#8A9290',
-					line: '#E1E5E3',
-					'line-soft': '#EAEDEC',
 					lime: '#C8FF00',
+					muted: '#5B6362',
+					line: '#E3E6E5',
+					// Afgeleid; blijven bestaan voor bestaande pagina's
+					paper: '#F4F5F5',
+					raised: '#F4F5F5',
+					card: '#EEF0EF',
+					'card-hover': '#E6E9E8',
+					body: '#3E4645',
+					faint: '#8A9290',
+					'line-soft': '#ECEEED',
 					'lime-soft': '#F1FFC2',
 					'lime-ink': '#4D6B00',
 				},
 			},
+			boxShadow: {
+				// Zwevende kaart: zacht en diep
+				float: '0 1px 2px rgba(17,20,20,0.04), 0 10px 24px -12px rgba(17,20,20,0.14), 0 36px 72px -36px rgba(17,20,20,0.22)',
+				'float-lg': '0 2px 4px rgba(17,20,20,0.05), 0 16px 32px -14px rgba(17,20,20,0.18), 0 48px 88px -40px rgba(17,20,20,0.28)',
+				// Primaire knop met diepte
+				button: 'inset 0 1px 0 rgba(255,255,255,0.14), 0 1px 2px rgba(17,20,20,0.20), 0 8px 18px -6px rgba(17,20,20,0.45)',
+				'button-light': '0 1px 2px rgba(17,20,20,0.06), 0 6px 14px -6px rgba(17,20,20,0.20)',
+			},
 			borderRadius: {
+				card: '24px',
+				button: '12px',
 				lg: 'var(--radius)',
 				md: 'calc(var(--radius) - 2px)',
 				sm: 'calc(var(--radius) - 4px)'

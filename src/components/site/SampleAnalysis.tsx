@@ -3,7 +3,7 @@ import { Check, ChevronDown, Minus } from "lucide-react";
 import { sampleAnalysis as S } from "@/content/sample-analysis";
 import { cn } from "@/lib/utils";
 
-const sectionLabelCls = "font-mono text-[10.5px] uppercase tracking-wider text-lv-muted";
+const sectionLabelCls = "text-[10.5px] uppercase tracking-wider text-lv-muted";
 
 function SectionLabel({ n, children }: { n: number; children: ReactNode }) {
   return <p className={sectionLabelCls}><span className="text-lv-faint">{String(n).padStart(2, "0")} · </span>{children}</p>;
@@ -12,7 +12,7 @@ function SectionLabel({ n, children }: { n: number; children: ReactNode }) {
 /** Het label staat in de kop en blijft altijd zichtbaar, ook ingeklapt en op mobiel. Zelfde stijl als het demolabel. */
 export function SampleAnalysisLabel() {
   return (
-    <span data-sample-label className="inline-flex items-center gap-1.5 rounded-full bg-lv-paper px-2.5 py-1 font-mono text-[10.5px] text-lv-muted ring-1 ring-lv-line">
+    <span data-sample-label className="inline-flex items-center gap-1.5 rounded-full bg-lv-paper px-2.5 py-1 text-[10.5px] text-lv-muted ring-1 ring-lv-line">
       <span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-full bg-lv-lime ring-1 ring-black/10" />{S.label}
     </span>
   );
@@ -29,7 +29,7 @@ export function SampleAnalysis({ headingAs: H = "h2" }: { headingAs?: "h2" | "h3
 
   return (
     <div>
-      <H className="font-display text-[24px] font-medium tracking-[-0.015em] md:text-[28px]">{S.heading}</H>
+      <H className="font-display text-[24px] font-medium tracking-[-0.03em] md:text-[28px]">{S.heading}</H>
       <p className="mt-2 max-w-2xl text-[15.5px] leading-relaxed text-lv-body">{S.intro}</p>
 
       <article data-sample-analysis aria-label={S.ariaLabel} className="mt-6 overflow-hidden rounded-[24px] bg-white ring-1 ring-lv-line shadow-[0_30px_80px_-50px_rgba(0,0,0,0.35)]">
@@ -40,7 +40,7 @@ export function SampleAnalysis({ headingAs: H = "h2" }: { headingAs?: "h2" | "h3
 
         <div className="px-5 py-6 md:px-7 md:py-7">
           <div className="flex flex-col gap-1 border-b border-lv-line-soft pb-5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
-            <p className="font-mono text-[11.5px] text-lv-muted">{S.company}</p>
+            <p className="text-[11.5px] text-lv-muted">{S.company}</p>
             <p className="text-[14px] text-lv-body">{S.scope}</p>
           </div>
 
@@ -50,9 +50,9 @@ export function SampleAnalysis({ headingAs: H = "h2" }: { headingAs?: "h2" | "h3
               <ol data-sample-process className="mt-3 divide-y divide-lv-line-soft border-y border-lv-line-soft">
                 {S.process.steps.map((s, i) => (
                   <li key={s.step} className="grid grid-cols-[1.75rem_1fr] gap-x-2 py-2.5 text-[14px] leading-snug sm:grid-cols-[1.75rem_1fr_auto] sm:items-baseline">
-                    <span className="font-mono text-[11px] text-lv-faint">{i + 1}</span>
+                    <span className="text-[11px] text-lv-faint">{i + 1}</span>
                     <span>{s.step}</span>
-                    <span className="col-start-2 mt-1 w-fit rounded-full bg-lv-paper px-2 py-0.5 font-mono text-[10.5px] text-lv-body ring-1 ring-lv-line sm:col-start-3 sm:mt-0">
+                    <span className="col-start-2 mt-1 w-fit rounded-full bg-lv-paper px-2 py-0.5 text-[10.5px] text-lv-body ring-1 ring-lv-line sm:col-start-3 sm:mt-0">
                       <span className="sr-only">{S.process.whoLabel}: </span>{s.who}
                     </span>
                   </li>
@@ -66,7 +66,7 @@ export function SampleAnalysis({ headingAs: H = "h2" }: { headingAs?: "h2" | "h3
                 <thead>
                   <tr className="border-b border-lv-line-soft">
                     {S.baseline.columns.map((c, i) => (
-                      <th key={c} scope="col" className={cn("py-2 font-mono text-[10.5px] font-normal uppercase tracking-wider text-lv-muted", i === 1 && "text-right")}>{c}</th>
+                      <th key={c} scope="col" className={cn("py-2 text-[10.5px] font-normal uppercase tracking-wider text-lv-muted", i === 1 && "text-right")}>{c}</th>
                     ))}
                   </tr>
                 </thead>
@@ -74,7 +74,7 @@ export function SampleAnalysis({ headingAs: H = "h2" }: { headingAs?: "h2" | "h3
                   {S.baseline.rows.map(([k, v]) => (
                     <tr key={k}>
                       <th scope="row" className="py-2.5 pr-4 font-normal leading-snug">{k}</th>
-                      <td className="py-2.5 text-right font-mono text-[13px] text-lv-ink">{v}</td>
+                      <td className="py-2.5 text-right text-[13px] text-lv-ink">{v}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -107,13 +107,13 @@ export function SampleAnalysis({ headingAs: H = "h2" }: { headingAs?: "h2" | "h3
 
             <section data-sample-section="automate" className="grid gap-3 sm:grid-cols-2">
               <div className="rounded-2xl bg-lv-lime-soft p-4">
-                <p className="font-mono text-[10.5px] uppercase tracking-wider text-lv-lime-ink">{S.automate.yes.title}</p>
+                <p className="text-[10.5px] uppercase tracking-wider text-lv-lime-ink">{S.automate.yes.title}</p>
                 <ul className="mt-2 space-y-1.5 text-[14px]">
                   {S.automate.yes.items.map((x) => <li key={x} className="flex gap-2"><Check aria-hidden className="mt-0.5 h-4 w-4 shrink-0 text-lv-lime-ink" />{x}</li>)}
                 </ul>
               </div>
               <div className="rounded-2xl bg-lv-paper p-4 ring-1 ring-lv-line-soft">
-                <p className="font-mono text-[10.5px] uppercase tracking-wider text-lv-muted">{S.automate.no.title}</p>
+                <p className="text-[10.5px] uppercase tracking-wider text-lv-muted">{S.automate.no.title}</p>
                 <ul className="mt-2 space-y-1.5 text-[14px]">
                   {S.automate.no.items.map((x) => <li key={x} className="flex gap-2"><Minus aria-hidden className="mt-0.5 h-4 w-4 shrink-0 text-lv-muted" />{x}</li>)}
                 </ul>
@@ -125,7 +125,7 @@ export function SampleAnalysis({ headingAs: H = "h2" }: { headingAs?: "h2" | "h3
               <ol className="mt-3 grid gap-2 text-[14px] sm:grid-cols-2">
                 {S.acceptance.items.map((x, i) => (
                   <li key={x} className="flex gap-2.5 rounded-xl border border-lv-line-soft px-3 py-2.5 leading-snug">
-                    <span className="font-mono text-[11px] leading-[1.6] text-lv-faint">{String.fromCharCode(65 + i)}</span>{x}
+                    <span className="text-[11px] leading-[1.6] text-lv-faint">{String.fromCharCode(65 + i)}</span>{x}
                   </li>
                 ))}
               </ol>

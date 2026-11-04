@@ -14,7 +14,7 @@ export default function VoorWie() {
           {categories.map((c, i) => (
             <Reveal key={c.id} delay={i * 0.05} className="h-full">
               <article data-audience-card className="flex h-full flex-col rounded-[24px] bg-lv-card p-8">
-                <h2 className="font-display text-[24px] font-normal leading-tight tracking-[-0.015em]">{c.name}</h2>
+                <h2 className="font-display text-[24px] font-normal leading-tight tracking-[-0.03em]">{c.name}</h2>
                 <p className="mt-3 text-[15.5px] leading-relaxed text-lv-body">{c.sub}</p>
                 <ul className="mt-6 space-y-2.5 text-[15px]">
                   {c.solutions.map((s) => <li key={s.title} className="flex gap-3"><Check aria-hidden className="mt-1 h-4 w-4 shrink-0" />{s.title}</li>)}
@@ -27,7 +27,7 @@ export default function VoorWie() {
           ))}
         </div>
       </Section>
-      <Section tone="raised">
+      <Section tone="surface">
         <div className="grid gap-4 md:grid-cols-2">
           <div className="rounded-[24px] bg-white p-8 ring-1 ring-lv-line">
             <Eyebrow>{voorWie.fitTitle}</Eyebrow>
@@ -39,9 +39,9 @@ export default function VoorWie() {
           </div>
         </div>
       </Section>
-      <Section tone="raised">
+      <Section tone="surface">
         <Reveal className="max-w-2xl">
-          <h2 className="font-display text-[clamp(1.6rem,3vw,2.2rem)] font-normal tracking-[-0.015em]">{voorWie.otherTitle}</h2>
+          <h2 className="font-display text-[clamp(1.6rem,3vw,2.2rem)] font-normal tracking-[-0.03em]">{voorWie.otherTitle}</h2>
           <p className="mt-3 text-[16.5px] leading-relaxed text-lv-body">{voorWie.otherBody}</p>
         </Reveal>
       </Section>

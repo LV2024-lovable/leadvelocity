@@ -20,7 +20,7 @@ export default function CampaignPage({ id }: { id: CampaignId }) {
   const from = standardPackages[0];
 
   return (
-    <div className="min-h-screen bg-lv-paper text-lv-ink">
+    <div className="min-h-screen bg-lv-bg text-lv-ink">
       <Seo title={c.seoTitle} description={c.seoDescription} path={`/campagnes/${c.id}`} noindex />
       <CampaignHeader ctaHref={href(`campaign-${c.id}-header`)} ctaLabel={ctaLabels.short} ctaId={`campaign-${c.id}-header`} />
       <main id="main">
@@ -39,7 +39,7 @@ export default function CampaignPage({ id }: { id: CampaignId }) {
         </ExposureArt>
         </Section>
 
-        <Section tone="raised">
+        <Section tone="surface">
           <SectionHead title={c.message} />
           <ul className="mt-10 grid gap-3 md:grid-cols-3">
             {c.tasks.map((t) => <li key={t} className="flex gap-3 rounded-[20px] bg-lv-card p-5 text-[15.5px]"><Check aria-hidden className="mt-1 h-4 w-4 shrink-0" />{t}</li>)}
@@ -53,7 +53,7 @@ export default function CampaignPage({ id }: { id: CampaignId }) {
           </div>
         </Section>
 
-        <Section tone="raised">
+        <Section tone="surface">
           <HumanControl title={campaignCopy.humanTitle} body={cat.teamDecides} prepared={c.tasks} decides={[cat.teamDecides, ...cat.limits].join(" ")} />
         </Section>
 
@@ -64,7 +64,7 @@ export default function CampaignPage({ id }: { id: CampaignId }) {
               <ol data-campaign-steps className="divide-y divide-lv-line border-y border-lv-line">
                 {campaignCopy.howSteps.map((s, i) => (
                   <li key={s} className="flex gap-5 py-5 text-[15.5px] leading-relaxed text-lv-body">
-                    <span className="font-mono text-[12px] leading-[1.9] text-lv-muted">{String(i + 1).padStart(2, "0")}</span>{s}
+                    <span className="text-[12px] leading-[1.9] text-lv-muted">{String(i + 1).padStart(2, "0")}</span>{s}
                   </li>
                 ))}
               </ol>
@@ -74,9 +74,9 @@ export default function CampaignPage({ id }: { id: CampaignId }) {
           </div>
         </Section>
 
-        <Section tone="raised">
+        <Section tone="surface">
           <SectionHead title={campaignCopy.priceTitle} intro={scopeLine} />
-          <p className="mt-6 font-display text-[22px] font-medium tracking-[-0.015em]">{campaignCopy.priceLine(formatEuro(from.setupFrom), formatEuro(from.monthlyFrom))}</p>
+          <p className="mt-6 font-display text-[22px] font-medium tracking-[-0.03em]">{campaignCopy.priceLine(formatEuro(from.setupFrom), formatEuro(from.monthlyFrom))}</p>
           <p className="mt-3 text-[14px] text-lv-muted">{costMicrocopy}</p>
         </Section>
 
@@ -86,7 +86,7 @@ export default function CampaignPage({ id }: { id: CampaignId }) {
             <Faq ids={c.faqIds} />
           </div>
           <div className="mt-16 rounded-[28px] bg-lv-ink p-10 text-center text-white">
-            <h2 className="font-display text-[clamp(1.8rem,3.6vw,2.6rem)] font-normal tracking-[-0.015em]">{c.h1}</h2>
+            <h2 className="font-display text-[clamp(1.8rem,3.6vw,2.6rem)] font-normal tracking-[-0.03em]">{c.h1}</h2>
             <CtaLink to={href(`campaign-${c.id}-bottom`)} ctaId={`campaign-${c.id}-bottom`} variant="lime" className="mt-8">{ctaLabels.primary}</CtaLink>
           </div>
         </Section>

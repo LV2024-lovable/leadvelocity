@@ -23,11 +23,11 @@ export default function ProcessPage() {
         <CtaLink to={checkHref({ source: `process-${p.id}`, process: p.ctaProcess })} ctaId={`process-${p.id}-check`} trackParams={{ process: p.ctaProcess }} className="mt-8">{p.ctaLabel}</CtaLink>
       </Section>
 
-      <Section tone="raised">
+      <Section tone="surface">
         <div className="grid items-center gap-4 md:grid-cols-[1fr_auto_1fr]">
-          <Reveal><div className="rounded-[24px] bg-lv-card p-7"><Eyebrow>Input</Eyebrow><p className="font-display text-[22px] font-medium tracking-[-0.015em]">{p.input}</p></div></Reveal>
+          <Reveal><div className="rounded-[24px] bg-lv-card p-7"><Eyebrow>Input</Eyebrow><p className="font-display text-[22px] font-medium tracking-[-0.03em]">{p.input}</p></div></Reveal>
           <ArrowRight aria-hidden className="mx-auto h-6 w-6 rotate-90 text-lv-faint md:rotate-0" />
-          <Reveal delay={0.06}><div className="rounded-3xl bg-lv-ink p-7 text-white"><Eyebrow className="text-white/50">Output</Eyebrow><p className="font-display text-[22px] font-medium tracking-[-0.015em]">{p.output}</p></div></Reveal>
+          <Reveal delay={0.06}><div className="rounded-3xl bg-lv-ink p-7 text-white"><Eyebrow className="text-white/50">Output</Eyebrow><p className="font-display text-[22px] font-medium tracking-[-0.03em]">{p.output}</p></div></Reveal>
         </div>
         <p className="mt-6 text-[15px] text-lv-body"><span className="font-medium text-lv-ink">Bouwblokken: </span>{p.modules.join(" · ")}. <span className="font-medium text-lv-ink">Resultaat: </span>{p.result}.</p>
       </Section>
@@ -41,7 +41,7 @@ export default function ProcessPage() {
         </Section>
       )}
 
-      <Section tone={demo ? "raised" : "paper"}>
+      <Section tone={demo ? "surface" : "bg"}>
         <HumanControl title="Waar het systeem stopt" body={p.humanLimit} />
         <div className="mt-8 rounded-[24px] bg-lv-card p-8">
           <Eyebrow>Wat we van jullie nodig hebben</Eyebrow>
@@ -49,7 +49,7 @@ export default function ProcessPage() {
         </div>
         {p.extraBlock && (
           <div className="mt-8 rounded-3xl border border-lv-line bg-lv-lime-soft p-8">
-            <h2 className="font-display text-[22px] font-medium tracking-[-0.015em]">{p.extraBlock.title}</h2>
+            <h2 className="font-display text-[22px] font-medium tracking-[-0.03em]">{p.extraBlock.title}</h2>
             <p className="mt-2 text-[15.5px] leading-relaxed text-lv-body">{p.extraBlock.body}</p>
           </div>
         )}

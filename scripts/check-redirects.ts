@@ -1,39 +1,64 @@
 // Run: npx tsx scripts/check-redirects.ts
+// Oude routes → nieuwe structuur (spec 2026-11-04 §5). Querystrings gaan mee via RedirectWithQuery.
 import { readFileSync } from "node:fs";
-import { redirects, indexableRoutes, archivedRoutes, processes } from "../src/content";
+import { redirects, indexableRoutes, archivedRoutes } from "../src/content";
 
 const app = readFileSync("src/App.tsx", "utf8");
 const routePaths = new Set([...app.matchAll(/path="([^"]+)"/g)].map((m) => m[1]));
-// /oplossingen/:id rendert alleen de vier bekende procesfamilies
-if (routePaths.has("/oplossingen/:id")) processes.forEach((p) => routePaths.add(`/oplossingen/${p.id}`));
 const fouten: string[] = [];
+
+/** Matcht een redirect-bron (mag eindigen op "/*") met een pad. */
+const matches = (from: string, path: string) =>
+  from.endsWith("/*") ? path.startsWith(from.slice(0, -1)) : from === path;
+
+// Verplichte bestemmingen (Task 1, spec §5).
+const verplicht: Record<string, string> = {
+  "/adviesgesprek": "/strategiegesprek",
+  "/werkstroomcheck": "/strategiegesprek",
+  "/ai-kansenscan": "/strategiegesprek",
+  "/ai-kansenscan/resultaat": "/strategiegesprek",
+  "/lp/assessment": "/strategiegesprek",
+  "/samenwerken": "/aanpak",
+  "/werkwijze": "/aanpak",
+  "/onze-aanpak": "/aanpak",
+  "/ai-ops-audit": "/aanpak",
+  "/voor-wie": "/",
+  "/oplossingen": "/",
+  "/oplossingen/*": "/",
+};
+for (const [from, to] of Object.entries(verplicht)) {
+  const r = redirects.find((x) => x.from === from);
+  if (!r) fouten.push(`redirect ${from} ontbreekt`);
+  else if (r.to !== to) fouten.push(`redirect ${from} → ${r.to}, verwacht ${to}`);
+}
+// Elke oude kansenscan-URL gaat naar het strategiegesprek.
+for (const r of redirects) if (r.from.startsWith("/ai-kansenscan") && r.to !== "/strategiegesprek") fouten.push(`${r.from} moet naar /strategiegesprek`);
 
 for (const r of redirects) {
   const target = r.to.split("#")[0];
   if (!routePaths.has(target)) fouten.push(`redirect ${r.from} → ${r.to}: doel ${target} is geen route`);
-  if (redirects.some((x) => x.from === target)) fouten.push(`redirect-keten: ${r.from} → ${target} → …`);
+  // Geen ketens: het doel mag zelf geen redirect-bron zijn (ook niet via een wildcard).
+  if (redirects.some((x) => matches(x.from, target))) fouten.push(`redirect-keten: ${r.from} → ${target} → …`);
   if (routePaths.has(r.from)) fouten.push(`redirect ${r.from} botst met een gewone route`);
+  if (r.from === r.to) fouten.push(`redirect ${r.from} wijst naar zichzelf`);
 }
+if (new Set(redirects.map((r) => r.from)).size !== redirects.length) fouten.push("dubbele redirect-bron");
 for (const p of indexableRoutes) if (!routePaths.has(p)) fouten.push(`indexeerbare route ${p} bestaat niet in App.tsx`);
+for (const p of ["/strategiegesprek", "/aanpak"]) if (!routePaths.has(p)) fouten.push(`route ${p} ontbreekt in App.tsx`);
+for (const p of ["/adviesgesprek", "/samenwerken", "/voor-wie", "/oplossingen", "/oplossingen/:id"]) if (routePaths.has(p)) fouten.push(`${p} is nog een gewone route; hoort een redirect te zijn`);
 if (!app.includes("redirects.map")) fouten.push("App.tsx moet redirects uit src/content/redirects.ts renderen");
-const idxRedirectsMap = app.indexOf("redirects.map");
-const idxProcessParam = app.indexOf('path="/oplossingen/:id"');
-if (idxRedirectsMap === -1 || idxProcessParam === -1 || idxRedirectsMap > idxProcessParam) fouten.push("redirects moeten vóór /oplossingen/:id staan (oude slugs)");
 
-const wk = redirects.find((r) => r.from === "/werkwijze");
-if (!wk || wk.to !== "/samenwerken") fouten.push("/werkwijze moet naar /samenwerken verwijzen");
-
-// sitemap mag niet uit de pas lopen met indexableRoutes (genereer met scripts/generate-sitemap.ts)
+// Sitemap = indexableRoutes (genereer met scripts/generate-sitemap.ts).
 const sitemap = readFileSync("public/sitemap.xml", "utf8");
 const sitemapPaths = new Set([...sitemap.matchAll(/<loc>https?:\/\/[^/<]+([^<]*)<\/loc>/g)].map((m) => m[1] || "/"));
 for (const p of indexableRoutes) if (!sitemapPaths.has(p)) fouten.push(`sitemap.xml mist ${p} (draai npx tsx scripts/generate-sitemap.ts)`);
 for (const p of sitemapPaths) if (!indexableRoutes.includes(p)) fouten.push(`sitemap.xml bevat ${p}, maar dat is geen indexeerbare route`);
-// gearchiveerde pagina's (noindex) blijven bereikbaar, maar staan niet in de sitemap
+for (const r of redirects) if (indexableRoutes.some((p) => matches(r.from, p))) fouten.push(`indexeerbare route valt onder redirect ${r.from}`);
+// Gearchiveerde pagina's (noindex) blijven bereikbaar, maar staan niet in de sitemap.
 for (const p of archivedRoutes) {
   if (!routePaths.has(p)) fouten.push(`gearchiveerde route ${p} bestaat niet in App.tsx`);
   if (sitemapPaths.has(p)) fouten.push(`sitemap.xml bevat gearchiveerde route ${p}`);
 }
-if (sitemapPaths.has("/werkwijze")) fouten.push("sitemap.xml mag /werkwijze niet bevatten");
 
 if (fouten.length) { console.error(`✗ ${fouten.length}:\n- ${fouten.join("\n- ")}`); process.exit(1); }
 console.log("✓ redirects en routes kloppen");

@@ -7,6 +7,7 @@ import { ChevronDown } from "lucide-react";
 import { makeSchema } from "../../../supabase/functions/werkstroomcheck/schema";
 import { checkPage } from "@/content/pages";
 import { categoryOptions, processOptions, frequencyOptions, contact } from "@/content/site";
+import { packages } from "@/content/pricing";
 import type { CheckContext } from "@/lib/cta";
 import { readUtm } from "@/lib/utm";
 import { track } from "@/lib/track";
@@ -15,7 +16,7 @@ import { cn } from "@/lib/utils";
 const schema = makeSchema(z);
 type Values = z.input<typeof schema>;
 
-const field = "w-full rounded-xl border border-lv-line bg-lv-surface px-4 py-3 text-[15.5px] outline-none focus:border-lv-ink";
+const field = "w-full rounded-xl border border-lv-line bg-white px-4 py-3 text-[15.5px] shadow-[0_1px_2px_rgba(17,20,20,0.04)] outline-none transition-colors focus:border-lv-ink";
 const label = "mb-1.5 block text-[14px] font-medium";
 
 export function CheckForm({ ctx }: { ctx: CheckContext }) {
@@ -104,6 +105,8 @@ export function CheckForm({ ctx }: { ctx: CheckContext }) {
   // Categorie en proces uit de link: verborgen, maar wel meegestuurd (C3).
   const showCategory = !ctx.category;
   const showProcess = !ctx.process;
+  // Pakket uit de link (bijv. een pakketknop op /prijzen): zichtbaar als keuze, meegestuurd in de context.
+  const chosenPackage = ctx.package ? packages.find((p) => p.id === ctx.package) : undefined;
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} onInput={onFirstInput} noValidate className="space-y-5" aria-describedby={status === "error" ? "form-error" : undefined}>
@@ -114,6 +117,13 @@ export function CheckForm({ ctx }: { ctx: CheckContext }) {
       </div>
       {!showCategory && <input type="hidden" id="category" {...register("category")} />}
       {!showProcess && <input type="hidden" id="process" {...register("process")} />}
+
+      {chosenPackage && (
+        <p data-chosen-package className="inline-flex items-center gap-2 rounded-full bg-lv-surface px-3.5 py-1.5 text-[14px] text-lv-body ring-1 ring-lv-line">
+          <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-lv-ink" />
+          {f.packageChosen} <span className="font-medium text-lv-ink">{chosenPackage.name}</span>
+        </p>
+      )}
 
       <div className="grid gap-5 sm:grid-cols-2">
         {textField("name", "name")}
@@ -139,7 +149,7 @@ export function CheckForm({ ctx }: { ctx: CheckContext }) {
       {/* Segmentpillen (D9): echte radio's over de pil heen, onzichtbaar; focus en keuze via peer-klassen. */}
       <fieldset data-field>
         <legend className={label}>{f.preference}</legend>
-        <div className="inline-flex gap-1 rounded-[12px] bg-lv-surface p-1 ring-1 ring-lv-line">
+        <div className="inline-flex gap-1 rounded-button bg-lv-surface p-1 ring-1 ring-lv-line">
           {(["email", "bel"] as const).map((p) => (
             <label key={p} className="relative cursor-pointer">
               <input type="radio" value={p} className="peer absolute inset-0 h-full w-full cursor-pointer opacity-0" {...register("contact_preference")} />
@@ -159,7 +169,7 @@ export function CheckForm({ ctx }: { ctx: CheckContext }) {
         </div>
       )}
 
-      <details ref={moreRef} className="group rounded-xl border border-lv-line bg-lv-surface/60">
+      <details ref={moreRef} className="group rounded-xl border border-lv-line bg-lv-surface">
         <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-xl px-4 py-3 text-[14.5px] font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lv-ink [&::-webkit-details-marker]:hidden">
           {f.more}
           <ChevronDown aria-hidden className="h-4 w-4 text-lv-muted transition-transform group-open:rotate-180" />
@@ -182,7 +192,7 @@ export function CheckForm({ ctx }: { ctx: CheckContext }) {
         </p>
       )}
 
-      <button type="submit" disabled={status === "submitting"} className="inline-flex w-full items-center justify-center rounded-[10px] bg-lv-ink px-6 py-3.5 text-[15.5px] font-medium text-white disabled:opacity-60 sm:w-auto">
+      <button type="submit" disabled={status === "submitting"} className="inline-flex w-full items-center justify-center rounded-button bg-lv-ink px-6 py-3.5 text-[15.5px] font-medium text-white shadow-button transition-[transform,background-color] hover:-translate-y-px hover:bg-black disabled:opacity-60 motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:w-auto">
         {status === "submitting" ? checkPage.submitting : checkPage.submit}
       </button>
       <p className="text-[13.5px] text-lv-muted">{checkPage.submitReassure}</p>

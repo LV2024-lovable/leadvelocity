@@ -9,9 +9,9 @@ export default function Over() {
       <Seo title={over.seoTitle} description={over.seoDescription} path="/over" />
       <Section className="pt-14 md:pt-20">
         <SectionHead as="h1" eyebrow="Over Lead Velocity" title={over.h1} intro={over.founder} />
-        <Reveal><blockquote className="mt-12 max-w-3xl border-l-2 border-lv-ink pl-6 font-display text-[clamp(1.3rem,2.4vw,1.7rem)] leading-snug tracking-[-0.015em]">{over.mission}</blockquote></Reveal>
+        <Reveal><blockquote className="mt-12 max-w-3xl border-l-2 border-lv-ink pl-6 font-display text-[clamp(1.3rem,2.4vw,1.7rem)] leading-snug tracking-[-0.03em]">{over.mission}</blockquote></Reveal>
       </Section>
-      <Section tone="raised">
+      <Section tone="surface">
         <div className="grid gap-4 md:grid-cols-2">
           <div className="rounded-[24px] bg-lv-card p-8">
             <Eyebrow>{over.skillsTitle}</Eyebrow>

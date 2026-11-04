@@ -75,12 +75,6 @@ export const packages: Package[] = [
 export const standardPackages = packages.filter((p) => p.id !== "custom");
 export const customPackage = packages.find((p) => p.id === "custom")!;
 
-export const analysis = {
-  price: 750,
-  creditDays: 60,
-  includes: ["Proceskaart", "Nulmeting", "Input- en toegangscheck", "Businesscase", "Acceptatiecriteria"],
-};
-
 export const managementIncludes = [
   "Monitoring",
   "Incidentafhandeling",
@@ -92,12 +86,6 @@ export const managementIncludes = [
 
 export const costMicrocopy =
   "Prijzen vanaf, exclusief btw. De prijs hangt vooral af van het aantal aanvragen, het aantal bronnen en of er een koppeling met jullie pakket nodig is; dat leggen we vooraf vast, net als het verbruik. Bestaande softwarelicenties en bijzondere data- of berichtkosten kunnen aanvullend zijn.";
-
-/** Eerste jaar (M10): inrichting + 12 maanden beheer. Altijd berekend, nooit als letterlijk bedrag. */
-export const firstYearFrom = (p: Pick<Package, "setupFrom" | "monthlyFrom">) => p.setupFrom + 12 * p.monthlyFrom;
-/** "Inrichting + eerste 12 maanden beheer vanaf €19.950". De maandkosten starten pas na acceptatie. */
-export const firstYearLine = (p: Pick<Package, "setupFrom" | "monthlyFrom">) =>
-  `Inrichting + eerste 12 maanden beheer vanaf ${formatEuro(firstYearFrom(p))}`;
 
 /** Rij- en kolomlabels van de vergelijking op /prijzen (tabel vanaf md, kaarten op mobiel). */
 export const scopeTableLabels = {
