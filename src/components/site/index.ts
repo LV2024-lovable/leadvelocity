@@ -16,4 +16,5 @@ export * from "./DemoStepper";
 export * from "./CheckForm";
 export * from "./ClosingCta";
 export * from "./ObjectSlot";
+export * from "./PointerFloat";
 export * from "./SamplePlan";

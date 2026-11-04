@@ -334,12 +334,50 @@ await t(`header: geen knop naar de pagina zelf op ${FORM} (1440), wel elders`, a
   expect(await page.locator(`header a[href^='${FORM}']:visible`).count() >= 1, "header-CTA ontbreekt op /prijzen");
 });
 
-await t("header: haarlijn pas na scrollen, op 1440", async () => {
+await t("header: zweeft boven de hero en reageert op scrollen, op 1440", async () => {
   await page.goto(BASE + "/", { waitUntil: "networkidle" });
   const header = page.locator("header").first();
   expect(await header.getAttribute("data-scrolled") === "false", "header meldt scroll terwijl bovenaan");
   await page.evaluate(() => window.scrollTo(0, 400));
   await page.waitForFunction(() => document.querySelector("header")?.getAttribute("data-scrolled") === "true");
+  await page.evaluate(() => window.scrollTo(0, 0));
+  const heroTop = await page.locator("[data-section='hero']").evaluate((el) => el.getBoundingClientRect().top);
+  expect(heroTop === 0, `hero begint niet onder de zwevende header: ${heroTop}`);
+  const h1Top = await page.locator("h1").evaluate((el) => el.getBoundingClientRect().top);
+  const navBottom = await page.locator("nav[aria-label='Hoofdnavigatie']").evaluate((el) => el.getBoundingClientRect().bottom);
+  expect(h1Top >= navBottom, `kop zit onder het menu: ${h1Top} < ${navBottom}`);
+});
+
+await t("menu: vlakje op de huidige pagina, schuift mee met de muis en keert terug", async () => {
+  await page.goto(BASE + "/aanpak", { waitUntil: "networkidle" });
+  const chipX = () => page.locator(".lv-nav-chip").evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).m41);
+  const linkX = (h) => page.locator(`nav[aria-label='Hoofdnavigatie'] a[href='${h}']`).evaluate((el) => el.offsetLeft);
+  expect(Math.abs(await chipX() - await linkX("/aanpak")) < 1, "vlakje staat niet op de huidige pagina");
+  await page.locator("nav[aria-label='Hoofdnavigatie'] a[href='/prijzen']").hover();
+  await page.waitForTimeout(500);
+  expect(Math.abs(await chipX() - await linkX("/prijzen")) < 1, "vlakje volgt de muis niet");
+  await page.mouse.move(700, 500);
+  await page.waitForTimeout(500);
+  expect(Math.abs(await chipX() - await linkX("/aanpak")) < 1, "vlakje keert niet terug");
+});
+
+await t("minder beweging: geen animaties, stappen meteen af, inhoud zichtbaar", async () => {
+  const ctx = await browser.newContext({ reducedMotion: "reduce", viewport: { width: 1440, height: 900 } });
+  const p = await ctx.newPage();
+  await p.goto(BASE + "/", { waitUntil: "networkidle" });
+  const running = await p.evaluate(() => document.getAnimations().filter((a) => a.playState === "running").length);
+  expect(running === 0, `${running} animaties lopen terwijl minder beweging aan staat`);
+  const lime = await p.locator("[data-step-badge]").evaluateAll((els) => els.every((e) => getComputedStyle(e).backgroundColor === "rgb(200, 255, 0)"));
+  expect(lime, "stappen niet meteen in eindstand");
+  await ctx.close();
+});
+
+await t("stappen: cijfers kleuren mee met het scrollen", async () => {
+  await page.goto(BASE + "/", { waitUntil: "networkidle" });
+  const reached = () => page.locator("[data-step-badge]").evaluateAll((els) => els.filter((e) => e.className.includes("bg-lv-lime")).length);
+  expect(await reached() === 0, "stappen al gekleurd bovenaan de pagina");
+  await page.locator("[data-section='vragen']").scrollIntoViewIfNeeded();
+  await page.waitForFunction(() => [...document.querySelectorAll("[data-step-badge]")].every((e) => e.className.includes("bg-lv-lime")));
 });
 
 await t("lettertype: Inter Tight voor koppen en tekst, geen serif, geen weight 800", async () => {
@@ -361,6 +399,15 @@ await t("mobiel menu: Aanpak, Voorbeelden, Prijzen, Over en de knop; geen horizo
   for (const h of ["/aanpak", "/voorbeelden", "/prijzen", "/over"]) expect(await m.locator(`a[href='${h}']`).count() === 1, `mobiel menu mist ${h}`);
   expect(await m.locator(`a[href^='${FORM}']`, { hasText: CTA }).count() === 1, "knop ontbreekt in mobiel menu");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), "horizontale scroll");
+  await page.keyboard.press("Escape");
+  expect(await m.count() === 0, "Escape sluit het menu niet");
+  await page.locator("button[aria-controls='mobile-nav']").click();
+  await page.mouse.click(180, 600);
+  expect(await m.count() === 0, "klikken buiten het menu sluit het niet");
+  for (const w of [320, 390]) {
+    await page.setViewportSize({ width: w, height: 800 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), `horizontale scroll op ${w}`);
+  }
   await page.setViewportSize({ width: 1440, height: 900 });
 });
 

@@ -68,12 +68,49 @@
     transform: translateY(0);
   }
 
+  /* Glas (menu): licht genoeg om boven donkere blokken leesbaar te blijven. */
+  .lv-glass, .lv-glass-strong {
+    background: rgba(255, 255, 255, 0.72);
+    -webkit-backdrop-filter: blur(22px) saturate(185%);
+    backdrop-filter: blur(22px) saturate(185%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 0 0 1px rgba(17, 20, 20, 0.07), 0 1px 2px rgba(17, 20, 20, 0.05), 0 14px 34px -14px rgba(17, 20, 20, 0.28);
+    transition: box-shadow 0.3s ease;
+  }
+  .lv-glass-strong { background: rgba(255, 255, 255, 0.88); }
+  header[data-scrolled="true"] .lv-glass {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 0 0 1px rgba(17, 20, 20, 0.08), 0 2px 4px rgba(17, 20, 20, 0.06), 0 18px 40px -14px rgba(17, 20, 20, 0.36);
+  }
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .lv-glass, .lv-glass-strong { background: rgba(255, 255, 255, 0.96); }
+  }
+
+  /* Het vlakje achter de menulinks. */
+  .lv-nav-chip { transition: opacity 0.2s ease; }
+  .lv-nav-chip[data-slide="true"] {
+    transition: opacity 0.2s ease, transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), width 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* De header zweeft: de eerste sectie houdt zijn achtergrond tot bovenaan en schuift zijn inhoud eronder vandaan. */
+  .lv-under-header > :first-child::before {
+    content: "";
+    display: block;
+    height: 72px;
+  }
+
+  /* Beeld in de tegels van "Wat we bouwen" reageert op de muis. */
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    [data-bento-tile] [data-object-slot] { transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+    [data-bento-tile]:hover [data-object-slot] { transform: scale(1.05) rotate(-1.5deg); }
+  }
+
   /* Fallback: if JS hasn't run yet, show content */
   @media (prefers-reduced-motion: reduce) {
     .reveal {
       opacity: 1;
       transform: none;
+      transition: none;
     }
+    .lv-glass, .lv-nav-chip, .lv-nav-chip[data-slide="true"] { transition: none; }
   }
 
 

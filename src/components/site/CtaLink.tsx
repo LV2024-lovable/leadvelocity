@@ -19,7 +19,7 @@ export function CtaLink({ to, children, variant = "primary", ctaId, trackParams,
   const isHash = to.startsWith("#");
   const cls = cn(
     "group inline-flex items-center justify-center gap-2 text-[15px] font-medium transition-[transform,background-color,box-shadow] duration-200 motion-reduce:transition-none",
-    variant !== "text" && "rounded-button px-5 py-3 hover:-translate-y-px active:translate-y-0 motion-reduce:hover:translate-y-0",
+    variant !== "text" && "rounded-button px-5 py-3 hover:-translate-y-px active:translate-y-0 active:scale-[0.98] motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100",
     variant === "primary" && "bg-lv-ink text-white shadow-button hover:bg-black",
     variant === "secondary" && "bg-white text-lv-ink shadow-button-light ring-1 ring-black/[0.06] hover:bg-lv-surface",
     variant === "lime" && "bg-lv-lime text-lv-ink shadow-button hover:brightness-[0.97]",

@@ -1,12 +1,14 @@
 import { Link, useLocation } from "react-router-dom";
+import { useRef } from "react";
 import { ArrowRight, Check, FileSpreadsheet, Keyboard, MessagesSquare, PhoneCall } from "lucide-react";
 import { home, type BuildTileId, type RecognizeIcon } from "@/content/pages";
 import { ctaLabels } from "@/content/site";
 import { checkHref, parseCheckContext } from "@/lib/cta";
 import { cn } from "@/lib/utils";
 import {
-  SiteLayout, Seo, Section, SectionHead, Reveal, CtaLink, Card, ObjectSlot, SamplePlan, PricingCards, Faq, ClosingCta,
+  SiteLayout, Seo, Section, SectionHead, Reveal, CtaLink, Card, ObjectSlot, PointerFloat, SamplePlan, PricingCards, Faq, ClosingCta,
 } from "@/components/site";
+import { useScrollSteps } from "@/hooks/useScrollSteps";
 
 /** Iconen bij de herkenbare taken (`home.recognize.items[].icon`). */
 const RECOGNIZE_ICONS: Record<RecognizeIcon, typeof Keyboard> = { typen: Keyboard, bellen: PhoneCall, excel: FileSpreadsheet, vragen: MessagesSquare };
@@ -23,23 +25,29 @@ const BENTO_LAYOUT: Record<BuildTileId, { tile: string; wide: boolean }> = {
 export default function Home() {
   // Oude links (bijv. /voor-wie?category=…) komen hier via een redirect binnen; de context gaat mee naar het formulier.
   const { category, process } = parseCheckContext(useLocation().search);
+  const hero = useRef<HTMLElement>(null);
+  const steps = useRef<HTMLOListElement>(null);
+  const stepProgress = useScrollSteps(steps);
+  const stepsReached = Math.floor(stepProgress * home.steps.items.length);
   return (
     <SiteLayout>
       <Seo title={home.seoTitle} description={home.seoDescription} path="/" />
 
-      {/* 1 — Hero: kop links, het hero-object rechts. Geen Reveal: alles staat er bij de eerste paint. */}
-      <section data-section="hero" className="overflow-hidden bg-lv-surface px-5 sm:px-6">
+      {/* 1 — Hero: kop links, het hero-object rechts. Korte CSS-opkomst in plaats van Reveal: werkt ook voordat de JS draait. */}
+      <section ref={hero} data-section="hero" className="overflow-hidden bg-lv-surface px-5 sm:px-6">
         <div className="mx-auto grid max-w-6xl items-center gap-x-12 gap-y-8 pb-14 pt-8 sm:pt-12 md:pb-24 lg:grid-cols-[1.08fr_1fr] lg:pt-16">
           <div>
-            <h1 className="text-balance text-[clamp(2.45rem,5.4vw,4.5rem)] font-medium leading-[1.02] tracking-[-0.035em]">{home.hero.h1}</h1>
-            <p className="mt-5 max-w-xl text-[17px] leading-relaxed text-lv-body sm:text-[18px]">{home.hero.sub}</p>
-            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <h1 className="text-balance text-[clamp(2.45rem,5.4vw,4.5rem)] font-medium leading-[1.02] tracking-[-0.035em] motion-safe:animate-rise">{home.hero.h1}</h1>
+            <p className="mt-5 max-w-xl text-[17px] leading-relaxed text-lv-body [animation-delay:70ms] motion-safe:animate-rise sm:text-[18px]">{home.hero.sub}</p>
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 [animation-delay:140ms] motion-safe:animate-rise">
               <CtaLink to={checkHref({ source: "home-hero", category, process })} ctaId="home-hero">{ctaLabels.primary}</CtaLink>
               <CtaLink to="#werkwijze" ctaId="home-hero-steps" variant="text" arrow={false}>{home.hero.secondary}</CtaLink>
             </div>
-            <p className="mt-4 text-[13.5px] text-lv-muted">{ctaLabels.micro}</p>
+            <p className="mt-4 text-[13.5px] text-lv-muted [animation-delay:200ms] motion-safe:animate-rise">{ctaLabels.micro}</p>
           </div>
-          <ObjectSlot id="hero" priority className="mx-auto max-w-[360px] sm:max-w-[480px] lg:max-w-[560px]" />
+          <PointerFloat areaRef={hero} className="mx-auto w-full max-w-[360px] [animation-delay:120ms] motion-safe:animate-rise sm:max-w-[480px] lg:max-w-[560px]">
+            <ObjectSlot id="hero" priority />
+          </PointerFloat>
         </div>
       </section>
 
@@ -73,13 +81,17 @@ export default function Home() {
           <SectionHead title={home.steps.h2} />
           <Reveal><p className="max-w-sm text-[17px] leading-relaxed text-lv-body">{home.steps.intro}</p></Reveal>
         </div>
-        <ol className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {/* Loopt mee met het scrollen; op smalle schermen doen alleen de cijfers dat. */}
+        <div aria-hidden data-step-track className="mt-12 hidden h-1 overflow-hidden rounded-full bg-lv-ink/10 lg:block">
+          <div className="h-full rounded-full bg-lv-lime transition-[width] duration-200 ease-out motion-reduce:transition-none" style={{ width: `${stepProgress * 100}%` }} />
+        </div>
+        <ol ref={steps} className="mt-12 grid gap-5 sm:grid-cols-2 lg:mt-5 lg:grid-cols-4">
           {home.steps.items.map((s, i) => (
             <li key={s.title} data-step={i + 1}>
               <Reveal delay={i * 0.07} className="h-full">
                 <Card className="flex h-full flex-col p-6">
                   <div className="flex items-center justify-between gap-3">
-                    <span aria-hidden className="flex h-10 w-10 items-center justify-center rounded-full bg-lv-ink text-[15px] font-semibold text-white shadow-button">{i + 1}</span>
+                    <span aria-hidden data-step-badge className={cn("flex h-10 w-10 items-center justify-center rounded-full text-[15px] font-semibold shadow-button transition-colors duration-300 motion-reduce:transition-none", i < stepsReached ? "bg-lv-lime text-lv-ink" : "bg-lv-ink text-white")}>{i + 1}</span>
                     {s.free && <span data-free className="rounded-full bg-lv-lime px-3 py-1 text-[13px] font-medium text-lv-ink">{home.steps.freeLabel}</span>}
                   </div>
                   <h3 className="mt-8 text-[22px] font-semibold tracking-[-0.025em]">{s.title}</h3>
