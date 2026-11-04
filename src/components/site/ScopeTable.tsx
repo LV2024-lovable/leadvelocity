@@ -21,20 +21,20 @@ const rows: { label: string; cell: (p: Package) => React.ReactNode }[] = [
 ];
 
 function Badge({ children }: { children: React.ReactNode }) {
-  return <span className="whitespace-nowrap rounded-full bg-lv-lime px-2 py-0.5 text-[10px] font-normal text-lv-ink">{children}</span>;
+  return <span className="whitespace-nowrap rounded-full bg-lv-lime px-2.5 py-0.5 text-[12px] font-medium text-lv-ink">{children}</span>;
 }
 
-/** Vergelijking van de pakketten (D11): tabel vanaf md, gestapelde kaarten op mobiel. */
+/** Vergelijking van de pakketten (D11): zwevende tabel vanaf md, gestapelde kaarten op mobiel. De aanbevolen start is licht gemarkeerd. */
 export function ScopeTable() {
   return (
     <>
-      <div className="hidden overflow-x-auto rounded-[24px] bg-lv-card md:block" role="region" aria-label={L.region} tabIndex={0}>
+      <div className="hidden overflow-x-auto rounded-card bg-white shadow-float ring-1 ring-black/[0.04] md:block" role="region" aria-label={L.region} tabIndex={0}>
         <table className="w-full min-w-[700px] table-fixed text-left text-[14px]">
           <thead>
-            <tr className="border-b border-lv-line-soft">
-              <th scope="col" className="w-[19%] p-4" />
+            <tr className="border-b border-lv-line">
+              <th scope="col" className="w-[19%] p-5" />
               {packages.map((p) => (
-                <th key={p.id} scope="col" className={cn("p-4 align-bottom font-display text-[16px] font-medium", p.badge && "bg-lv-ink/[0.04]")}>
+                <th key={p.id} scope="col" className={cn("p-5 align-bottom text-[17px] font-semibold tracking-[-0.02em]", p.badge && "bg-lv-surface")}>
                   {p.badge && <span className="mb-2 block"><Badge>{p.badge}</Badge></span>}
                   {p.name}
                 </th>
@@ -43,9 +43,9 @@ export function ScopeTable() {
           </thead>
           <tbody>
             {rows.map((r) => (
-              <tr key={r.label} className="border-b border-lv-line-soft align-top last:border-0">
-                <th scope="row" className="p-4 font-medium">{r.label}</th>
-                {packages.map((p) => <td key={p.id} className={cn("p-4 text-lv-body", p.badge && "bg-lv-ink/[0.04]")}>{r.cell(p)}</td>)}
+              <tr key={r.label} className="border-b border-lv-line align-top last:border-0">
+                <th scope="row" className="p-5 font-medium">{r.label}</th>
+                {packages.map((p) => <td key={p.id} className={cn("p-5 text-lv-body", p.badge && "bg-lv-surface")}>{r.cell(p)}</td>)}
               </tr>
             ))}
           </tbody>
@@ -54,9 +54,9 @@ export function ScopeTable() {
 
       <ul className="space-y-3 md:hidden" aria-label={L.region}>
         {packages.map((p) => (
-          <li key={p.id} data-scope-card className={cn("rounded-[24px] p-6", p.badge ? "bg-white ring-1 ring-lv-ink" : "bg-lv-card")}>
+          <li key={p.id} data-scope-card className={cn("rounded-card bg-white p-6 shadow-float", p.badge ? "ring-2 ring-lv-ink" : "ring-1 ring-black/[0.04]")}>
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-              <h3 className="font-display text-[20px] font-medium tracking-[-0.03em]">{p.name}</h3>
+              <h3 className="text-[20px] font-semibold tracking-[-0.025em]">{p.name}</h3>
               {p.badge && <Badge>{p.badge}</Badge>}
             </div>
             <dl className="mt-4 space-y-4 text-[14.5px]">

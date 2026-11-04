@@ -3,7 +3,10 @@ export type ProcessKey = "offerte-intake" | "aftersales" | "service-intake" | "p
 export type ProcessFamilyId = "aanvragen-dossiers" | "communicatie-opvolging" | "data-inzicht" | "commerciele-voorbereiding";
 export type CtaProcess = ProcessKey | "intake" | "opvolging" | "data" | "sales";
 export type PackageId = "voorbereiden" | "werkstroom" | "opschalen" | "custom";
-export type DemoId = ProcessKey;
+/** Voorbeelden op /voorbeelden (breed MKB); ook de ankers `/voorbeelden#<id>`. */
+export type DemoId = "offerte" | "klantvraag" | "opvolging" | "rapportage" | "planning";
+/** Demo's op de oude doelgroep- en campagnepagina's: één per proces. */
+export type NicheDemoId = ProcessKey;
 export type CampaignId = ProcessKey;
 export type FaqId =
   | "software" | "zelfstandig" | "oplevert" | "kosten" | "maandelijks"
@@ -44,7 +47,7 @@ export type Category = {
   /** H2 van het slotblok (ClosingCta) op de doelgroeppagina, in de taal van de doelgroep. */
   closingH2: string;
   processKey: ProcessKey;
-  demoId: DemoId;
+  demoId: NicheDemoId;
   tasks: string[];
   exampleFlow: string[];
   teamDecides: string;
@@ -73,7 +76,7 @@ export type ProcessFamily = {
   categoryIds: [CategoryId] | [CategoryId, CategoryId];
   ctaProcess: CtaProcess;
   ctaLabel: string;
-  demoId?: DemoId;
+  demoId?: NicheDemoId;
   extraBlock?: { title: string; body: string };
 };
 
@@ -82,17 +85,19 @@ export type DemoField = { label: string; value: string | null };
 export type Demo = {
   id: DemoId;
   title: string;
-  categoryId: CategoryId;
   input: { channel: string; from: string; subject: string; body: string; fields: DemoField[] };
   prepared: { summary: string; present: string[]; missing: string[]; source?: string };
   next: { conceptTitle: string; concept: string; status: string; teamDecides: string };
   evidence: Evidence;
 };
 
+/** Demo op een doelgroep- of campagnepagina: dezelfde velden, plus id per proces en de doelgroep. */
+export type NicheDemo = Omit<Demo, "id"> & { id: NicheDemoId; categoryId: CategoryId };
+
 export type Campaign = {
   id: CampaignId;
   categoryId: CategoryId;
-  demoId: DemoId;
+  demoId: NicheDemoId;
   seoTitle: string;
   seoDescription: string;
   h1: string;

@@ -1,4 +1,5 @@
 import type { ObjectSlotId } from "./objects";
+import type { DemoId } from "./types";
 /**
  * Homepage (spec 2026-11-04 §5): herhalend werk → gratis gesprek + kort plan → bouwen → beheer.
  * Sectievolgorde: hero, herken, werkwijze, plan, bouwen, waarom, prijzen, vragen, slotblok.
@@ -85,7 +86,7 @@ export const home = {
   },
 };
 
-/** Wat we nodig hebben om te starten (Aanpak en /bedankt). */
+/** Wat we nodig hebben om te starten (/bedankt). */
 const startNeed = {
   title: "Wat we nodig hebben om te starten",
   items: [
@@ -98,8 +99,6 @@ const startNeed = {
 export const buildH2For = (audience?: string) => (audience ? `Wat we voor ${audience} bouwen.` : home.build.h2);
 export const categoryHero = (audience: string) => `AI-partner voor ${audience}`;
 export const categoryPricingTitle = "Een passende start, met ruimte om uit te breiden.";
-/** Linktekst onder een demo op /voorbeelden naar de bijbehorende doelgroeppagina. */
-export const audienceLink = (audience: string) => `Voor ${audience}`;
 export const categoryFaqTitle = "Wat je waarschijnlijk wilt weten.";
 
 /** Vaste labels op de doelgroeppagina's (CategoryPage). */
@@ -120,14 +119,22 @@ export const categoryPage = {
   moreAbout: "Meer over",
 };
 
+/** /voorbeelden (spec 2026-11-04 §5, §9): vijf voorbeelden voor het brede MKB, elk gelabeld "Voorbeeld". */
 export const voorbeeldenPage = {
   seoTitle: "Voorbeelden | Lead Velocity",
-  seoDescription: "Vier gelabelde voorbeelden met fictieve gegevens: van binnengekomen informatie via voorbereiding naar een volgende actie.",
+  seoDescription: "Vijf voorbeelden van wat we voor het MKB bouwen: offertes en aanvragen, klantvragen, opvolging, rapportages en planning. Van binnengekomen werk naar een voorbereide volgende stap.",
   eyebrow: "Voorbeelden",
-  h1: "Bekijk wat een oplossing concreet oplevert.",
-  intro: "Vier illustratieve demo's met fictieve gegevens. Elk voorbeeld laat drie stappen zien: binnengekomen informatie, voorbereiding en de volgende actie.",
-  /** Toegankelijke naam van de springbalk naar de vier doelgroepen. */
-  jumpLabel: "Spring naar een doelgroep",
+  h1: "Zo ziet het werk eruit als het voorwerk al gedaan is.",
+  intro: "Vijf voorbeelden van oplossingen die we voor het MKB bouwen. Elk voorbeeld laat drie stappen zien: wat er binnenkomt, wat we voorbereiden en wat jullie team daarna beslist.",
+  /** Toegankelijke naam van de springbalk naar de vijf voorbeelden. */
+  jumpLabel: "Spring naar een voorbeeld",
+  /** Korte namen in de springbalk, in dezelfde volgorde als `demos`. */
+  jumpNames: { offerte: "Offertes", klantvraag: "Klantvragen", opvolging: "Opvolging", rapportage: "Rapportages", planning: "Planning" } as Record<DemoId, string>,
+  /** Ink-paneel tussen de voorbeelden. */
+  other: {
+    title: "Staat jullie werk er niet tussen?",
+    body: "Vaak lijkt het op een van deze voorbeelden: iets komt binnen, iemand zoekt het uit, typt het over of belt na. In het gesprek kijken we naar jullie eigen werk.",
+  },
 };
 
 export const partnership = {
@@ -186,12 +193,17 @@ export const prijzenPage = {
   notATool: "Je betaalt niet voor een losse tool, maar voor een oplossing die getest is op jullie voorbeelden en daarna door ons wordt beheerd.",
   /** Bovenaan /prijzen (spec §3, §5): het gesprek en het plan kosten niets. */
   freeLine: "Het strategiegesprek en het plan zijn gratis. Betalen begint pas bij het bouwen.",
+  freeCard: {
+    title: "Gratis: strategiegesprek + kort plan",
+    body: "In 20 minuten kijken we welk werk bij jullie steeds terugkomt. Daarna krijgen jullie een kort plan met wat we eerst aanpakken en welk pakket daarbij past.",
+  },
   /** Kop boven de pakketkaarten (alleen voor schermlezers; de H1 staat er direct boven). */
   packagesTitle: "Pakketten",
   eyebrow: "Prijzen",
   faqEyebrow: "Veelgestelde vragen",
   faqTitle: "Over kosten en scope.",
   termsTitle: "Voorwaarden",
+  termsIntro: "Zo werken we, in elk pakket.",
   terms: [
     "Prijzen zijn vanaf-prijzen, exclusief btw.",
     "De scope leggen we vooraf vast in het voorstel.",
@@ -201,30 +213,68 @@ export const prijzenPage = {
   faqIds: ["kosten", "maandelijks", "uitbreiden", "loont", "oplevert"] as const,
 };
 
-export const samenwerken = {
+/**
+ * /aanpak (spec 2026-11-04 §5): gesprek → plan → bouwen → beheer, met per fase wat wij en wat jullie doen.
+ * Teksten uit `partnership` en de oude pagina Samenwerken, zonder de analyse.
+ */
+export const aanpakPage = {
   seoTitle: "Aanpak | Lead Velocity",
-  seoDescription: "Van gratis strategiegesprek en kort plan naar bouwen, beheer en uitbreiden: zo werken we samen.",
+  seoDescription: "Van gratis strategiegesprek en kort plan naar bouwen en beheer: per stap wat wij doen en wat jullie doen. Betalen begint pas bij het bouwen.",
   eyebrow: "Aanpak",
-  h1: "Wij bouwen het, wij beheren het, samen breiden we uit.",
-  intro: "Een gebruikelijke start heeft één proceseigenaar en twee gerichte werksessies. Dat is een uitgangspunt, geen absoluut maximum voor elk project.",
-  steps: [
-    { title: "Strategiegesprek", output: "Een eerste beeld van het herhalende werk en waar AI tijd kan schelen.", client: "Een gesprek van 20 minuten over het werk dat terugkomt.", decision: "Is een plan zinvol?" },
-    { title: "Plan", output: "Een kort plan: welk werk eerst, wat het oplevert en wat de volgende stap is.", client: "Eventueel een paar voorbeelden van het werk.", decision: "Willen we dit laten bouwen?" },
-    { title: "Voorstel", output: "Vaste scope en prijs, met wat er wordt opgeleverd en wanneer de maanddienst start.", client: "Een eigenaar die het voorstel beoordeelt.", decision: "Akkoord op scope en prijs." },
-    { title: "Inrichting", output: "De oplossing, ingericht op jullie bronnen en werkwijze.", client: "Twee gerichte werksessies en representatieve voorbeelden.", decision: "Is het prototype bruikbaar?" },
-    { title: "Acceptatie", output: "Test met het team aan de hand van de afgesproken acceptatiecriteria.", client: "Gebruik en feedback van het team.", decision: "Voldoet de oplossing aan de criteria?" },
-    { title: "Beheer", output: "Monitoring, incidentafhandeling, bronupdates, rapportage en kleine wijzigingen.", client: "Melden van wijzigingen in proces of bronnen.", decision: "Uitbreiden naar aangrenzend werk?" },
+  h1: "Eerst een plan. Daarna bouwen en beheren we het.",
+  intro: "Vier stappen, met per stap duidelijk wat wij doen en wat jullie doen. Het gesprek en het plan zijn gratis; betalen begint pas bij het bouwen.",
+  phasesTitle: "Vier stappen, van gesprek tot beheer",
+  weLabel: "Wat wij doen",
+  youLabel: "Wat jullie doen",
+  decisionLabel: "Daarna beslissen jullie",
+  freeLabel: "Gratis",
+  phases: [
+    {
+      title: "Gesprek",
+      free: true,
+      we: "In 20 minuten kijken we welk herhalend werk bij jullie tijd kost, wat jullie software al doet en waar AI kan helpen.",
+      you: "Vertellen welk werk bij jullie steeds terugkomt. Voorbereiden hoeft niet.",
+      decision: "Is een plan zinvol?",
+    },
+    {
+      title: "Plan",
+      free: true,
+      we: "Een kort plan: welk werk we eerst aanpakken, wat dat oplevert en wat de volgende stap is.",
+      you: "Het plan lezen, eventueel een paar voorbeelden van het werk sturen.",
+      decision: "Willen we dit laten bouwen?",
+    },
+    {
+      title: "Bouwen",
+      free: false,
+      we: "Een voorstel met vaste scope en prijs. Daarna richten we de oplossing in op jullie bronnen en werkwijze, en testen we op de afgesproken criteria.",
+      you: "Voorbeelden en toegang aanleveren, twee gerichte werksessies, testen met het team en accepteren.",
+      decision: "Voldoet de oplossing aan de afgesproken criteria?",
+      steps: ["Voorstel", "Inrichting", "Acceptatie"],
+    },
+    {
+      title: "Beheer",
+      free: false,
+      we: "Monitoring, incidentafhandeling, bronupdates, rapportage en kleine wijzigingen. De maandkosten starten pas na acceptatie.",
+      you: "Wijzigingen in proces of bronnen melden, en samen kijken wat de volgende stap is.",
+      decision: "Uitbreiden naar aangrenzend werk?",
+    },
+  ] as { title: string; free: boolean; we: string; you: string; decision: string; steps?: string[] }[],
+  planTitle: "Wat staat er in het plan",
+  planIntro: "Na het gesprek krijgen jullie een kort plan op één pagina. Concreet, op basis van het werk dat jullie zelf noemen, en zonder beloofde percentages.",
+  planPoints: [
+    { title: "Welk werk we eerst aanpakken", body: "Het werk dat het vaakst terugkomt en waar de gegevens al digitaal binnenkomen." },
+    { title: "Wat het oplevert", body: "In woorden: wat jullie team niet meer hoeft te doen en wat het nog wel controleert." },
+    { title: "Wat de volgende stap is", body: "Wat we zouden bouwen, en welk pakket daarbij past. Of dat we het afraden." },
   ],
-  /** Kop boven de vier fasen (alleen voor schermlezers; PartnerTrack zonder eigen kop, D8). */
-  phasesTitle: "De vier fasen van de samenwerking",
-  stepLabels: { output: "Wat wij opleveren", client: "Wat we van jullie nodig hebben", decision: "Beslismoment" },
-  /** Stappen per fase in partnership.phases (gesprek, plan, bouwen, beheer). */
-  phaseSteps: [[0], [1], [2, 3, 4], [5]] as number[][],
+  planNote: "Het plan is gratis. Jullie beslissen zelf of je verder gaat.",
+  managementTitle: "Wat beheer inhoudt",
+  managementIntro: "Na de acceptatie blijft de oplossing van ons. We houden haar in de gaten en passen haar aan als jullie werk verandert.",
+  managementStart: "De maandkosten starten pas na acceptatie.",
   expandTitle: "Uitbreiden",
   expandBody: "Werkt de eerste oplossing, dan breiden we die uit of bouwen we de volgende erbij. Dat is het pakket Opschalen.",
-  needTitle: startNeed.title,
-  need: startNeed.items,
-  faqIds: ["maandelijks", "uitbreiden", "kosten"] as const,
+  pricingLink: "Bekijk de pakketten en prijzen",
+  faqTitle: "Vragen over de aanpak.",
+  faqIds: ["inzet", "kosten", "maandelijks", "fouten", "doorlooptijd", "uitbreiden"] as const,
 };
 
 export const over = {
@@ -273,15 +323,17 @@ export const checkPage = {
   nextTitle: "Zo gaat het verder",
   nextSteps: [
     "We lezen je aanvraag en nemen contact op via je voorkeur, mail of telefoon, om een moment te plannen.",
-    "In 20 minuten bespreken we welk werk steeds terugkomt, wat jullie software al doet en waar AI helpt.",
-    "Daarna krijg je een kort plan: welk werk we eerst aanpakken, wat dat oplevert en wat de volgende stap is.",
-    "Het gesprek en het plan zijn gratis. Je beslist zelf of je verder gaat.",
+    "Een gesprek van 20 minuten over welk werk steeds terugkomt, wat jullie software al doet en waar AI helpt.",
+    "Daarna ontvang je een kort plan: welk werk we eerst aanpakken, wat dat oplevert en wat de volgende stap is.",
+    "Geen vervolgverplichting. Het gesprek en het plan zijn gratis; je beslist zelf of je verder gaat.",
   ] as [string, string, string, string],
   founderLine: "Je spreekt de oprichter van Lead Velocity, geen verkoper.",
   /** Op mobiel: springlink van de intro naar het formulier (D9). */
   toForm: "Naar het formulier",
   formTitle: "Je aanvraag",
   phoneLabel: "Liever direct bellen?",
+  /** Link naar het voorbeeldplan op /aanpak#plan. */
+  samplePlanLink: "Bekijk een voorbeeldplan",
   form: {
     name: "Naam",
     company: "Bedrijf",
@@ -325,4 +377,8 @@ export const bedanktPage = {
   prepare: startNeed.items,
   phoneLabel: "Liever direct bellen?",
   cta: "Bekijk een passend voorbeeld",
+  /** Verwijzing naar het voorbeeldplan (Task 4): zo ziet het plan na het gesprek eruit. */
+  planTitle: "Na het gesprek: een kort plan",
+  planBody: "Benieuwd hoe dat eruitziet? Bekijk alvast een voorbeeld.",
+  planLink: "Bekijk een voorbeeldplan",
 };

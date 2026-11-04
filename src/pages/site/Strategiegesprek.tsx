@@ -1,5 +1,5 @@
-import { useLocation } from "react-router-dom";
-import { ArrowDown, Phone } from "lucide-react";
+import { Link, useLocation } from "react-router-dom";
+import { ArrowDown, ArrowRight, FileText, Phone } from "lucide-react";
 import { checkPage } from "@/content/pages";
 import { contact } from "@/content/site";
 import { parseCheckContext, STRATEGY_PATH } from "@/lib/cta";
@@ -36,6 +36,10 @@ export default function Strategiegesprek() {
                   <Phone aria-hidden className="h-3.5 w-3.5" />{contact.phone}
                 </a>
               </p>
+              <Link to="/aanpak#plan" className="group mt-3 inline-flex items-center gap-1.5 text-[14px] font-medium text-lv-ink underline-offset-4 hover:underline md:mt-4 md:text-[15px]">
+                <FileText aria-hidden className="h-4 w-4" />{checkPage.samplePlanLink}
+                <ArrowRight aria-hidden className="h-4 w-4 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none" />
+              </Link>
             </div>
             {contact.calendarUrl && (
               <a href={contact.calendarUrl} target="_blank" rel="noopener noreferrer" className="mt-8 inline-flex rounded-button bg-white px-5 py-3 text-[15px] font-medium shadow-button-light ring-1 ring-black/[0.06] hover:bg-lv-surface">

@@ -373,11 +373,16 @@ await t("koppen: geen niveau overgeslagen op de hoofdpagina's", async () => {
 });
 
 await t("demo: stappen doorlopen en knop met context", async () => {
-  await page.goto(BASE + "/voorbeelden?demo=aftersales", { waitUntil: "networkidle" });
-  const first = page.locator("[role=tablist]").first();
-  await first.locator("[role=tab]").nth(2).click();
-  const href = await page.locator("[data-demo-stepper] a[href^='/strategiegesprek']").first().getAttribute("href");
-  expect(href.includes("demo=aftersales") && href.includes("process=aftersales"), `href ${href}`);
+  await page.goto(BASE + "/voorbeelden?demo=klantvraag", { waitUntil: "networkidle" });
+  const stepper = page.locator("[data-demo-stepper=klantvraag]");
+  await stepper.locator("[role=tab]").nth(2).click();
+  const href = await stepper.locator("a[href^='/strategiegesprek']").first().getAttribute("href");
+  expect(href.includes("demo=klantvraag") && href.includes("source=voorbeelden"), `href ${href}`);
+  await page.goto(BASE + "/campagnes/aftersales", { waitUntil: "networkidle" });
+  const niche = page.locator("[data-demo-stepper=aftersales]");
+  await niche.locator("[role=tab]").nth(2).click();
+  const nicheHref = await niche.locator("a[href^='/strategiegesprek']").first().getAttribute("href");
+  expect(nicheHref.includes("demo=aftersales") && nicheHref.includes("process=aftersales"), `campagne-href ${nicheHref}`);
 });
 
 await t("/inzichten: geen gearchiveerde artikelen of whitepaper in de lijst, beschrijving zonder hype", async () => {
@@ -758,6 +763,120 @@ await t(`390px ${FORM}: formulier binnen 2 schermen, springlink werkt, stappen b
   await mobile.waitForFunction(() => { const r = document.querySelector("#aanvraag").getBoundingClientRect(); return r.top >= 0 && r.top < 200; }, null, { timeout: 3000 });
   await page.goto(BASE + FORM, { waitUntil: "networkidle" });
   expect(!(await page.locator("[data-to-form]").isVisible()), "springlink zichtbaar op desktop");
+});
+
+// ── Aanpak, voorbeelden, prijzen, strategiegesprek (Task 4) ─────────────
+
+const DEMO_IDS = ["offerte", "klantvraag", "opvolging", "rapportage", "planning"];
+
+await t("/aanpak: 4 fasen met 'Wat wij doen' en 'Wat jullie doen', voorbeeldplan, beheer en FAQ", async () => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(BASE + "/aanpak", { waitUntil: "networkidle" });
+  const phases = page.locator("[data-phase]");
+  expect(await phases.count() === 4, `verwacht 4 fasen, kreeg ${await phases.count()}`);
+  const titles = await phases.locator("h3").allInnerTexts();
+  expect(titles.map((x) => x.trim()).join("|") === "Gesprek|Plan|Bouwen|Beheer", `fasen: ${titles.join("|")}`);
+  for (let i = 0; i < 4; i++) {
+    const txt = await phases.nth(i).innerText();
+    expect(txt.includes("Wat wij doen") && txt.includes("Wat jullie doen"), `fase ${i + 1} mist 'Wat wij doen'/'Wat jullie doen'`);
+  }
+  expect(await phases.nth(0).locator("[data-free]").count() === 1 && await phases.nth(1).locator("[data-free]").count() === 1, "'Gratis' ontbreekt bij gesprek of plan");
+  expect(await phases.nth(2).locator("[data-free]").count() === 0 && await phases.nth(3).locator("[data-free]").count() === 0, "'Gratis' bij bouwen of beheer");
+  const plan = page.locator("#plan [data-sample-plan]");
+  expect(await plan.count() === 1, "voorbeeldplan ontbreekt in #plan");
+  expect((await plan.locator("[data-sample-plan-label]").innerText()).trim() === "Voorbeeld", "voorbeeldplan niet gelabeld 'Voorbeeld'");
+  expect(await page.locator("main h2", { hasText: "Wat staat er in het plan" }).count() === 1, "kop 'Wat staat er in het plan' ontbreekt");
+  const beheer = page.locator("[data-section=beheer]");
+  expect(await beheer.count() === 1 && (await beheer.innerText()).includes("Monitoring"), "sectie 'Wat beheer inhoudt' ontbreekt of noemt geen monitoring");
+  expect(await page.locator("[data-section=vragen] [data-state]").count() >= 4, "FAQ ontbreekt of heeft minder dan 4 vragen");
+  const order = await page.evaluate(() => ["[data-phase]", "#plan", "[data-section=beheer]", "[data-section=vragen]", "[data-closing-cta]"].map((q) => document.querySelector(q).getBoundingClientRect().top));
+  expect(order.every((y, i) => i === 0 || y > order[i - 1]), `volgorde fasen → plan → beheer → vragen → slotblok klopt niet (${order.map(Math.round).join(",")})`);
+});
+
+await t("/aanpak#plan springt naar het voorbeeldplan", async () => {
+  await page.goto(BASE + "/aanpak#plan", { waitUntil: "networkidle" });
+  await page.waitForFunction(() => { const r = document.getElementById("plan").getBoundingClientRect(); return r.top >= -2 && r.top < window.innerHeight / 2; }, null, { timeout: 3000 });
+});
+
+await t("/voorbeelden: 5 voorbeelden met id, elk 'Voorbeeld'-label, springlinks werken", async () => {
+  await page.goto(BASE + "/voorbeelden", { waitUntil: "networkidle" });
+  const ids = await page.$$eval("[data-example]", (els) => els.map((e) => e.id));
+  expect(ids.join(",") === DEMO_IDS.join(","), `voorbeeld-ids: ${ids.join(",")}`);
+  for (const id of DEMO_IDS) {
+    const ex = page.locator(`#${id}`);
+    expect(await ex.locator("[data-demo-stepper]").count() === 1, `${id}: geen DemoStepper`);
+    expect((await ex.locator("[data-demo-label]").innerText()).trim() === "Voorbeeld", `${id}: label is geen 'Voorbeeld'`);
+    expect(await ex.locator("[data-object-slot]").count() === 1, `${id}: geen 3D-icoon`);
+  }
+  const jumps = await page.$$eval("[data-jump-bar] a", (as) => as.map((a) => a.getAttribute("href")));
+  expect(jumps.join(",") === DEMO_IDS.map((d) => `#${d}`).join(","), `springbalk: ${jumps.join(",")}`);
+  await page.locator("[data-jump-bar] a[href='#rapportage']").click();
+  await page.waitForFunction(() => { const r = document.getElementById("rapportage").getBoundingClientRect(); return r.top >= 0 && r.top < 300; }, null, { timeout: 3000 });
+  const covered = await page.evaluate(() => {
+    const bar = document.querySelector("[data-jump-bar]").getBoundingClientRect();
+    return document.querySelector("#rapportage h2").getBoundingClientRect().top < bar.bottom;
+  });
+  expect(!covered, "kop van het voorbeeld valt onder de springbalk");
+});
+
+for (const id of DEMO_IDS) {
+  await t(`/voorbeelden#${id}: element bestaat en staat in beeld`, async () => {
+    await page.goto(BASE + "/", { waitUntil: "networkidle" });
+    await page.goto(BASE + `/voorbeelden#${id}`, { waitUntil: "networkidle" });
+    expect(await page.locator(`#${id}`).count() === 1, `#${id} ontbreekt`);
+    await page.waitForFunction((x) => { const r = document.getElementById(x).getBoundingClientRect(); return r.top >= -2 && r.top < window.innerHeight / 2; }, id, { timeout: 3000 });
+  });
+}
+
+await t("homepage-bento: link naar /voorbeelden#planning komt bij het voorbeeld uit", async () => {
+  await page.goto(BASE + "/", { waitUntil: "networkidle" });
+  await page.locator("[data-bento-tile=planning] a[href='/voorbeelden#planning']").click();
+  await page.waitForURL("**/voorbeelden#planning");
+  await page.waitForFunction(() => { const el = document.getElementById("planning"); if (!el) return false; const r = el.getBoundingClientRect(); return r.top >= -2 && r.top < window.innerHeight / 2; }, null, { timeout: 3000 });
+});
+
+await t("/prijzen: gratis-kaart met knop vóór de pakketten, voorwaarden zonder analyse", async () => {
+  await page.goto(BASE + "/prijzen", { waitUntil: "networkidle" });
+  const card = page.locator("[data-free-card]");
+  expect(await card.count() === 1, "gratis-kaart ontbreekt");
+  const txt = norm(await card.innerText());
+  expect(txt.includes("Gratis: strategiegesprek + kort plan"), `kop gratis-kaart onjuist: ${txt.slice(0, 80)}`);
+  expect(await card.locator(`a[href^='${FORM}']`).count() === 1, "gratis-kaart zonder knop naar het formulier");
+  const y = await page.evaluate(() => ({ card: document.querySelector("[data-free-card]").getBoundingClientRect().top, pkg: document.querySelector("[data-package]").getBoundingClientRect().top }));
+  expect(y.card < y.pkg, "gratis-kaart staat niet vóór de pakketten");
+  const terms = norm(await page.locator("[data-terms]").innerText());
+  expect(terms.includes("De maandkosten starten na acceptatie.") && !/analyse|750/i.test(terms), `voorwaarden onjuist: ${terms.slice(0, 120)}`);
+});
+
+await t(`${FORM}: de vier stappen uit het plan, link naar het voorbeeldplan`, async () => {
+  await page.goto(BASE + FORM, { waitUntil: "networkidle" });
+  const steps = (await page.locator("[data-next-steps] li").allInnerTexts()).map(norm);
+  expect(/aanvraag/i.test(steps[0]) && /contact op/i.test(steps[0]), `stap 1: ${steps[0]}`);
+  expect(/20 minuten/.test(steps[1]) && /gesprek/i.test(steps[1]), `stap 2: ${steps[1]}`);
+  expect(/ontvang/i.test(steps[2]) && /kort plan/i.test(steps[2]), `stap 3: ${steps[2]}`);
+  expect(/geen vervolgverplichting/i.test(steps[3]), `stap 4: ${steps[3]}`);
+  const link = page.locator("main a[href='/aanpak#plan']");
+  expect(await link.count() === 1 && (await link.innerText()).includes("Bekijk een voorbeeldplan"), "link 'Bekijk een voorbeeldplan' naar /aanpak#plan ontbreekt");
+  const txt = norm(await page.locator("main").innerText()).toLowerCase();
+  for (const bad of ["bevestiging", "werkdag", "binnen 24", "binnen 48", "binnen één", "binnen een dag"]) expect(!new RegExp(`\\b${bad}\\b`).test(txt), `'${bad}' hoort niet op ${FORM}`);
+});
+
+await t("/bedankt: verwijzing naar het voorbeeldplan", async () => {
+  await page.goto(BASE + "/bedankt", { waitUntil: "networkidle" });
+  expect(await page.locator("main a[href='/aanpak#plan']").count() === 1, "link naar /aanpak#plan ontbreekt op /bedankt");
+});
+
+await t("geen 'fictief' op voorbeelden, aanpak, prijzen, strategiegesprek en home", async () => {
+  for (const r of ["/", "/voorbeelden", "/aanpak", "/prijzen", FORM, "/bedankt"]) {
+    await page.goto(BASE + r, { waitUntil: "networkidle" });
+    // Doorloop alle demo-stappen, zodat ook verborgen tabpanelen meetellen.
+    for (const stepper of await page.locator("[data-demo-stepper]").all()) {
+      for (const i of [1, 2]) await stepper.locator("[role=tab]").nth(i).click();
+    }
+    const txt = await page.evaluate(() => document.body.innerText + " " + document.title + " " + (document.querySelector('meta[name="description"]')?.content ?? ""));
+    const m = txt.match(/.{0,30}fictie.{0,30}/i);
+    expect(!m, `${r}: "${m?.[0]}"`);
+  }
 });
 
 // ── 3D-objecten (Task 2, Review Focus 3) ─────────────────────────────────

@@ -1,81 +1,129 @@
-import { Link } from "react-router-dom";
-import { ArrowRight, Check } from "lucide-react";
-import { home, partnership, samenwerken } from "@/content/pages";
-import { cn } from "@/lib/utils";
-import { SiteLayout, Seo, Section, SectionHead, PartnerTrack, Faq, ClosingCta, Card } from "@/components/site";
+import { Check } from "lucide-react";
+import { aanpakPage as A } from "@/content/pages";
+import { managementIncludes } from "@/content/pricing";
+import { SiteLayout, Seo, Section, SectionHead, Reveal, Card, SamplePlan, Faq, ClosingCta, CtaLink, ObjectSlot } from "@/components/site";
 
-const groupTitleCls = "text-[14px] font-semibold tracking-[-0.01em] text-lv-ink";
-/** Stip op de tijdlijn; lime als klein accent. */
-const dotCls = "absolute -left-[4.5px] top-[2.6rem] h-2 w-2 rounded-full bg-lv-lime ring-1 ring-black/10";
-
-/** Tijdelijk de inhoud van de oude pagina Samenwerken in de nieuwe stijl; Task 4 herschrijft hem. */
+/**
+ * /aanpak (spec 2026-11-04 §5): vier fasen met per fase wat wij en wat jullie doen, daarna het voorbeeldplan (#plan),
+ * wat beheer inhoudt (ink-paneel) en de FAQ. Ritme: wit → lichtgrijs → wit → ink → lichtgrijs → slotblok.
+ */
 export default function Aanpak() {
   return (
     <SiteLayout>
-      <Seo title={samenwerken.seoTitle} description={samenwerken.seoDescription} path="/aanpak" />
-      <Section className="pb-12 pt-14 md:pb-12 md:pt-20">
-        <SectionHead as="h1" eyebrow={samenwerken.eyebrow} title={samenwerken.h1} intro={samenwerken.intro} />
-      </Section>
-      <Section className="pt-0 md:pt-0">
-        {/* Kopstructuur: H1 → (verborgen) H2 → H3 per fase; PartnerTrack zelf heeft hier geen kop (D8). */}
-        <h2 className="sr-only">{samenwerken.phasesTitle}</h2>
-        <PartnerTrack source="samenwerken" showCta={false} showLabel={false} hideHead align="left" />
-      </Section>
-      {/* Tijdlijn van alle stappen (D4b): één rail met een stip per stap; een groepskop alleen bij fasen met meer dan één stap (D8). */}
-      <Section tone="surface">
-        <div data-timeline className="border-l border-lv-line">
-          {partnership.phases.map((ph, pi) => {
-            const steps = samenwerken.phaseSteps[pi];
-            if (steps.length === 0) return null;
-            return (
-              <div key={ph.title}>
-                {steps.length > 1 && <h2 className={cn(groupTitleCls, "pl-8 pt-10 md:pl-10")}>{ph.title}</h2>}
-                <ol>
-                  {steps.map((si) => {
-                    const s = samenwerken.steps[si];
-                    return (
-                      <li key={s.title} data-step className="relative grid gap-5 border-b border-lv-line py-8 pl-8 md:grid-cols-[12rem_1fr_1fr_1fr] md:pl-10">
-                        <span aria-hidden className={dotCls} />
-                        <div>
-                          <span className="text-[12px] text-lv-muted">{String(si + 1).padStart(2, "0")}</span>
-                          <h3 className="mt-1 font-display text-[24px] font-medium tracking-[-0.03em]">{s.title}</h3>
-                        </div>
-                        {(["output", "client", "decision"] as const).map((k) => (
-                          <div key={k}>
-                            <p className="text-[12.5px] font-medium text-lv-muted">{samenwerken.stepLabels[k]}</p>
-                            <p className="mt-1.5 text-[15px] leading-relaxed text-lv-body">{s[k]}</p>
-                          </div>
-                        ))}
-                      </li>
-                    );
-                  })}
-                </ol>
-              </div>
-            );
-          })}
-          <div className="relative pb-2 pl-8 pt-8 md:pl-10">
-            <span aria-hidden className={dotCls} />
-            <h2 className="font-display text-[24px] font-medium tracking-[-0.03em]">{samenwerken.expandTitle}</h2>
-            <p className="mt-3 max-w-2xl text-[16.5px] leading-relaxed text-lv-body">{samenwerken.expandBody}</p>
-            <Link to="/prijzen" className="mt-4 inline-flex items-center gap-1.5 text-[15px] font-medium underline-offset-4 hover:underline">
-              {home.pricing.link}
-              <ArrowRight aria-hidden className="h-4 w-4" />
-            </Link>
-          </div>
+      <Seo title={A.seoTitle} description={A.seoDescription} path="/aanpak" />
+
+      {/* Hero: kop links, de vier stappen als korte keten rechts. */}
+      <Section className="pb-12 pt-14 md:pb-16 md:pt-20">
+        <div className="grid items-end gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+          <SectionHead as="h1" compact eyebrow={A.eyebrow} title={A.h1} intro={A.intro} />
+          <Reveal>
+            <ol aria-label={A.phasesTitle} className="grid grid-cols-2 gap-3">
+              {A.phases.map((p, i) => (
+                <li key={p.title} className="flex items-center justify-between gap-3 rounded-2xl bg-white px-4 py-3.5 shadow-float ring-1 ring-black/[0.04]">
+                  <span className="flex items-center gap-3 text-[16px] font-semibold tracking-[-0.02em]">
+                    <span aria-hidden className="flex h-7 w-7 items-center justify-center rounded-full bg-lv-ink text-[13px] text-white shadow-button">{i + 1}</span>
+                    {p.title}
+                  </span>
+                  {p.free && <span className="rounded-full bg-lv-lime px-2.5 py-0.5 text-[12px] font-medium text-lv-ink">{A.freeLabel}</span>}
+                </li>
+              ))}
+            </ol>
+          </Reveal>
         </div>
       </Section>
-      <Section>
-        <Card className="p-8">
-          <p className="font-display text-[22px] font-medium leading-tight">{samenwerken.needTitle}</p>
-          <ul className="mt-5 space-y-3 text-[15.5px]">
-            {samenwerken.need.map((n) => <li key={n} className="flex gap-3"><Check aria-hidden className="mt-1 h-4 w-4 shrink-0" />{n}</li>)}
-          </ul>
-        </Card>
+
+      {/* Vier fasen: per fase een brede kaart met wat wij en wat jullie doen, en het beslismoment. */}
+      <Section name="fasen" tone="surface">
+        <h2 className="sr-only">{A.phasesTitle}</h2>
+        <ol className="space-y-5">
+          {A.phases.map((p, i) => (
+            <li key={p.title} data-phase={i + 1}>
+              <Reveal delay={i * 0.04}>
+                <Card className="grid gap-6 p-6 sm:p-8 lg:grid-cols-[0.75fr_1fr_1fr] lg:gap-10">
+                  <div>
+                    <div className="flex items-center gap-3">
+                      <span aria-hidden className="text-[44px] font-medium leading-none tracking-[-0.04em] text-lv-ink/15">{String(i + 1).padStart(2, "0")}</span>
+                      {p.free && <span data-free className="rounded-full bg-lv-lime px-3 py-1 text-[13px] font-medium text-lv-ink">{A.freeLabel}</span>}
+                    </div>
+                    <h3 className="mt-4 text-[26px] font-semibold tracking-[-0.03em]">{p.title}</h3>
+                    {p.steps && (
+                      <p className="mt-3 flex flex-wrap gap-1.5">
+                        {p.steps.map((s) => <span key={s} className="rounded-full bg-lv-surface px-2.5 py-1 text-[12.5px] font-medium text-lv-body ring-1 ring-lv-line">{s}</span>)}
+                      </p>
+                    )}
+                  </div>
+                  <div>
+                    <p className="text-[13px] font-medium text-lv-muted">{A.weLabel}</p>
+                    <p className="mt-2 text-[15.5px] leading-relaxed text-lv-ink">{p.we}</p>
+                  </div>
+                  <div className="rounded-2xl bg-lv-surface p-5">
+                    <p className="text-[13px] font-medium text-lv-muted">{A.youLabel}</p>
+                    <p className="mt-2 text-[15.5px] leading-relaxed text-lv-body">{p.you}</p>
+                    <p className="mt-4 border-t border-lv-line pt-3 text-[14px] text-lv-body">
+                      <span className="font-medium text-lv-ink">{A.decisionLabel}:</span> {p.decision}
+                    </p>
+                  </div>
+                </Card>
+              </Reveal>
+            </li>
+          ))}
+        </ol>
       </Section>
-      <Section className="pt-0 md:pt-0">
-        <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
-          <SectionHead title={home.faqTitle} />
-          <Faq ids={samenwerken.faqIds} />
+
+      {/* Wat staat er in het plan: het voorbeeldplan links, de uitleg rechts (gespiegeld t.o.v. de homepage). */}
+      <Section id="plan" name="plan" className="scroll-mt-16">
+        <div className="grid items-center gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
+          <Reveal className="lg:order-2">
+            <SectionHead title={A.planTitle} intro={A.planIntro} />
+            <ul className="mt-8 space-y-5">
+              {A.planPoints.map((p) => (
+                <li key={p.title} className="flex gap-3.5">
+                  <span aria-hidden className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-lv-ink"><Check className="h-3.5 w-3.5 text-white" strokeWidth={3} /></span>
+                  <div>
+                    <h3 className="text-[17px] font-semibold tracking-[-0.02em]">{p.title}</h3>
+                    <p className="mt-1 text-[15px] leading-relaxed text-lv-body">{p.body}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-7 text-[15px] font-medium text-lv-ink">{A.planNote}</p>
+          </Reveal>
+          <Reveal className="lg:order-1"><SamplePlan /></Reveal>
+        </div>
+      </Section>
+
+      {/* Wat beheer inhoudt: ink-paneel als contrast, met de lijst uit pricing.ts en uitbreiden. */}
+      <section data-section="beheer" className="px-4 pb-16 sm:px-6 md:pb-24">
+        <Reveal className="mx-auto max-w-6xl">
+          <div className="grid gap-10 rounded-[32px] bg-lv-ink px-6 py-12 text-white shadow-float-lg sm:px-10 md:px-14 md:py-16 lg:grid-cols-[1fr_1fr] lg:gap-16">
+            <div>
+              <h2 className="text-balance text-[clamp(2rem,4.4vw,3.3rem)] font-medium leading-[1.05] tracking-[-0.03em]">{A.managementTitle}</h2>
+              <p className="mt-5 max-w-md text-[16.5px] leading-relaxed text-white/75">{A.managementIntro}</p>
+              <p className="mt-6 inline-flex items-center gap-2.5 text-[15px] font-medium">
+                <span aria-hidden className="h-2 w-2 rounded-full bg-lv-lime" />{A.managementStart}
+              </p>
+              <ObjectSlot id="clock" className="mt-8 hidden max-w-[150px] lg:block" />
+            </div>
+            <div>
+              <ul className="divide-y divide-white/15 border-y border-white/15">
+                {managementIncludes.map((x) => (
+                  <li key={x} className="flex gap-3 py-3.5 text-[15.5px] leading-snug">
+                    <Check aria-hidden className="mt-0.5 h-4 w-4 shrink-0 text-lv-lime" />{x}
+                  </li>
+                ))}
+              </ul>
+              <h3 className="mt-8 text-[19px] font-semibold tracking-[-0.02em]">{A.expandTitle}</h3>
+              <p className="mt-2 text-[15px] leading-relaxed text-white/75">{A.expandBody}</p>
+              <CtaLink to="/prijzen" ctaId="aanpak-prijzen" variant="text" className="mt-4 text-white">{A.pricingLink}</CtaLink>
+            </div>
+          </div>
+        </Reveal>
+      </section>
+
+      <Section name="vragen" tone="surface">
+        <div className="grid gap-8 lg:grid-cols-[0.75fr_1.25fr] lg:gap-16">
+          <SectionHead title={A.faqTitle} className="lg:sticky lg:top-28 lg:self-start" />
+          <Reveal><Faq ids={A.faqIds} /></Reveal>
         </div>
       </Section>
 

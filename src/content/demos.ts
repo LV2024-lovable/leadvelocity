@@ -1,9 +1,10 @@
-import type { Demo, DemoId } from "./types";
+import type { Demo, DemoId, NicheDemo, NicheDemoId } from "./types";
 
-export const DEMO_LABEL = "Illustratieve demo";
+/** Label op elke demo (spec 2026-11-04 §6): voorbeelden heten "Voorbeeld", zonder "fictief"-taal. */
+export const DEMO_LABEL = "Voorbeeld";
 /** Zichtbare labels van de DemoStepper. */
 export const demoLabels = {
-  tabs: ["Input", "Voorbereid", "Volgende stap"],
+  tabs: ["Ontvangen", "Voorbereid", "Volgende stap"],
   next: ["Bekijk de voorbereiding", "Bekijk de volgende stap"],
   tablistSuffix: "in drie stappen",
   missingValue: "Ontbreekt",
@@ -11,13 +12,164 @@ export const demoLabels = {
   missing: "Ontbreekt",
   source: "Bron:",
   status: "Status:",
-  teamDecides: "Je team beslist: ",
+  teamDecides: "Jullie team beslist: ",
   cta: "Bekijk of dit bij jullie past",
 } as const;
 
 export const DEMO_CLOSING = "Dit voorbeeld laat de werkwijze zien. De inrichting en uitkomst hangen af van jullie proces en gegevens.";
 
+/**
+ * Voorbeelden op /voorbeelden (spec 2026-11-04 §5, §9): breed MKB, één per oplossing in de bento op de homepage.
+ * Voorbeeldbedrijven, geen resultaatcijfers. Elk voorbeeld heeft een ontbrekend gegeven dat het team aanvult.
+ */
 export const demos: Demo[] = [
+  {
+    id: "offerte",
+    title: "Offerteaanvraag uit de mail",
+    input: {
+      channel: "E-mail met Excel-bijlage",
+      from: "inkoop@voorbeeldbedrijf-a.nl",
+      subject: "Aanvraag offerte",
+      body: "Graag een offerte voor 12 stuks artikel X en 4 stuks artikel Y. Zie de bijgevoegde lijst.",
+      fields: [
+        { label: "Klant", value: "Voorbeeldbedrijf A" },
+        { label: "Artikelen", value: "Artikel X, artikel Y" },
+        { label: "Aantallen", value: "12 en 4 stuks" },
+        { label: "Gewenste leverdatum", value: null },
+      ],
+    },
+    prepared: {
+      summary: "Aanvraag van Voorbeeldbedrijf A voor twee artikelen, als conceptofferte klaargezet in jullie systeem.",
+      present: ["Klant herkend in het klantenbestand", "Artikelen en aantallen uit de bijlage overgenomen"],
+      missing: ["Gewenste leverdatum"],
+    },
+    next: {
+      conceptTitle: "Conceptvraag aan de klant",
+      concept: "Bedankt voor je aanvraag. Op welke datum wil je de artikelen ontvangen? Dan maken we de offerte compleet.",
+      status: "Wacht op controle door de binnendienst",
+      teamDecides: "Prijs, alternatieven en leverdatum blijven bij jullie binnendienst.",
+    },
+    evidence: "illustrative",
+  },
+  {
+    id: "klantvraag",
+    title: "Vraag die steeds terugkomt",
+    input: {
+      channel: "Contactformulier op de website",
+      from: "klant@voorbeeldbedrijf-b.nl",
+      subject: "Levertijd en retour",
+      body: "Wanneer wordt mijn bestelling geleverd? En hoe stuur ik een artikel terug dat niet past?",
+      fields: [
+        { label: "Klant", value: "Voorbeeldbedrijf B" },
+        { label: "Onderwerp", value: "Levertijd en retour" },
+        { label: "Ordernummer", value: null },
+      ],
+    },
+    prepared: {
+      summary: "Twee vragen die vaker binnenkomen. Het antwoord over retour komt uit jullie eigen retourvoorwaarden.",
+      present: ["Klant herkend", "Retourvoorwaarden gevonden"],
+      missing: ["Ordernummer, nodig om de levertijd op te zoeken"],
+      source: "Retourvoorwaarden op jullie website",
+    },
+    next: {
+      conceptTitle: "Conceptantwoord",
+      concept: "Bedankt voor je bericht. Terugsturen kan via het retourformulier op onze website; daar staan ook de voorwaarden. Wil je je ordernummer sturen? Dan zoeken we de levertijd voor je op.",
+      status: "Wacht op goedkeuring door de klantenservice",
+      teamDecides: "Uitzonderingen, coulance en het contact met de klant blijven bij jullie klantenservice.",
+    },
+    evidence: "illustrative",
+  },
+  {
+    id: "opvolging",
+    title: "Offerte zonder reactie",
+    input: {
+      channel: "Offertelijst in Excel en de mailbox",
+      from: "Offertelijst binnendienst",
+      subject: "Openstaande offertes",
+      body: "Offerte aan Voorbeeldbedrijf C, twee weken geleden verstuurd. Nog geen reactie, en nog niet nagebeld.",
+      fields: [
+        { label: "Klant", value: "Voorbeeldbedrijf C" },
+        { label: "Offerte", value: "Verstuurd" },
+        { label: "Contactpersoon", value: "Inkoper" },
+        { label: "Reactie klant", value: null },
+      ],
+    },
+    prepared: {
+      summary: "De offerte aan Voorbeeldbedrijf C staat open en komt terug op de lijst van vandaag.",
+      present: ["Offerte en contactpersoon gevonden", "Verzenddatum uit de mailbox"],
+      missing: ["Reactie van de klant"],
+    },
+    next: {
+      conceptTitle: "Conceptmail om op te volgen",
+      concept: "Twee weken geleden stuurden we je onze offerte. Heb je nog vragen, of wil je dat we iets aanpassen? Bel of mail gerust.",
+      status: "Op de lijst van vandaag, wacht op de verkoper",
+      teamDecides: "Of en hoe er wordt opgevolgd, en eventuele aanpassingen in de offerte, beslist jullie verkoper.",
+    },
+    evidence: "illustrative",
+  },
+  {
+    id: "rapportage",
+    title: "Weekoverzicht uit meerdere bronnen",
+    input: {
+      channel: "Exports uit ERP en webshop, plus een Excel-lijst",
+      from: "ERP, webshop en buitendienst",
+      subject: "Weekoverzicht verkoop",
+      body: "Elke maandag worden de orders uit het ERP, de webshop en de lijst van de buitendienst met de hand samengevoegd tot één overzicht.",
+      fields: [
+        { label: "Orders ERP", value: "Export aanwezig" },
+        { label: "Orders webshop", value: "Export aanwezig" },
+        { label: "Lijst buitendienst", value: null },
+      ],
+    },
+    prepared: {
+      summary: "Orders uit ERP en webshop samengevoegd in één weekoverzicht, per klant en per artikelgroep.",
+      present: ["ERP-export ingelezen", "Webshoporders ingelezen"],
+      missing: ["Lijst van de buitendienst voor deze week"],
+    },
+    next: {
+      conceptTitle: "Concept van het weekoverzicht",
+      concept: "Het overzicht staat klaar, nog zonder de buitendienst. Zodra die lijst binnen is, wordt het aangevuld en kan het naar de directie.",
+      status: "Wacht op controle door de administratie",
+      teamDecides: "Welke cijfers meetellen en wat er met het overzicht gebeurt, bepaalt jullie team.",
+    },
+    evidence: "illustrative",
+  },
+  {
+    id: "planning",
+    title: "Servicemelding inplannen",
+    input: {
+      channel: "E-mail van een klant",
+      from: "facilitair@voorbeeldbedrijf-d.nl",
+      subject: "Storing koelcel",
+      body: "Onze koelcel geeft een foutmelding. Kan er deze week iemand langskomen?",
+      fields: [
+        { label: "Klant", value: "Voorbeeldbedrijf D" },
+        { label: "Melding", value: "Foutmelding koelcel" },
+        { label: "Locatie", value: "Hoofdvestiging" },
+        { label: "Type en serienummer", value: null },
+      ],
+    },
+    prepared: {
+      summary: "Melding van Voorbeeldbedrijf D, met een voorstel voor monteur en moment op basis van de planning.",
+      present: ["Klant en locatie herkend", "Monteur in de regio met ruimte in de planning"],
+      missing: ["Type en serienummer van de koelcel"],
+    },
+    next: {
+      conceptTitle: "Voorstel voor de planner",
+      concept: "Donderdagochtend inplannen bij de monteur in deze regio. Eerst type en serienummer opvragen, zodat de juiste onderdelen mee kunnen.",
+      status: "Wacht op akkoord van de planner",
+      teamDecides: "Prioriteit, monteur en het definitieve moment beslist jullie planner.",
+    },
+    evidence: "illustrative",
+  },
+];
+
+export function demoById(id: DemoId): Demo | undefined {
+  return demos.find((d) => d.id === id);
+}
+
+/** Demo's op de oude doelgroep- en campagnepagina's (buiten het menu, noindex). */
+export const nicheDemos: NicheDemo[] = [
   {
     id: "offerte-intake",
     title: "Offerteaanvraag",
@@ -67,7 +219,7 @@ export const demos: Demo[] = [
       summary: "Claim van Voorbeelddealer B voor een Demo-100, gecontroleerd op de dossiervereisten.",
       present: ["Dealer herkend", "Model en serienummer aanwezig"],
       missing: ["Aankoopbewijs"],
-      source: "Fictieve dossiervereisten",
+      source: "Dossiervereisten van de importeur",
     },
     next: {
       conceptTitle: "Conceptvraag aan de dealer",
@@ -135,6 +287,6 @@ export const demos: Demo[] = [
   },
 ];
 
-export function demoById(id: DemoId): Demo | undefined {
-  return demos.find((d) => d.id === id);
+export function nicheDemoById(id: NicheDemoId): NicheDemo | undefined {
+  return nicheDemos.find((d) => d.id === id);
 }

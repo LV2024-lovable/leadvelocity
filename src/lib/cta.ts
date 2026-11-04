@@ -1,7 +1,7 @@
-import type { CategoryId, CtaProcess, PackageId, DemoId, CampaignId } from "@/content/types";
+import type { CategoryId, CtaProcess, PackageId, DemoId, NicheDemoId, CampaignId } from "@/content/types";
 import { categories } from "@/content/categories";
 import { packages } from "@/content/pricing";
-import { demos } from "@/content/demos";
+import { demos, nicheDemos } from "@/content/demos";
 import { campaigns } from "@/content/campaigns";
 import { processOptions } from "@/content/site";
 
@@ -10,7 +10,8 @@ export type CheckContext = {
   category?: CategoryId;
   process?: CtaProcess;
   package?: PackageId;
-  demo?: DemoId;
+  /** Voorbeeld op /voorbeelden of demo op een doelgroep- of campagnepagina. */
+  demo?: DemoId | NicheDemoId;
   campaign?: CampaignId;
 };
 
@@ -29,7 +30,7 @@ export function checkHref(ctx: CheckContext): string {
   return build(STRATEGY_PATH, ORDER.map((k) => [k, ctx[k]]));
 }
 
-export function demoHref(demo?: DemoId, source?: string): string {
+export function demoHref(demo?: DemoId | NicheDemoId, source?: string): string {
   return build("/voorbeelden", [["demo", demo], ["source", source]]);
 }
 
@@ -37,7 +38,7 @@ const known = {
   category: new Set<string>(categories.map((c) => c.id)),
   process: new Set<string>(processOptions.map((p) => p.value).filter((v) => v !== "anders")),
   package: new Set<string>(packages.map((p) => p.id)),
-  demo: new Set<string>(demos.map((d) => d.id)),
+  demo: new Set<string>([...demos, ...nicheDemos].map((d) => d.id)),
   campaign: new Set<string>(campaigns.map((c) => c.id)),
 };
 

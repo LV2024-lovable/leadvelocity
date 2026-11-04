@@ -6,9 +6,9 @@
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import {
-  packages, formatEuro, categories, processes, demos, campaigns, faqs,
-  demoById, processById, categoryById, DEMO_CLOSING, redirects, home,
-  mainNav, ctaLabels, samenwerken, checkPage,
+  packages, formatEuro, categories, processes, demos, nicheDemos, campaigns, faqs,
+  nicheDemoById, processById, categoryById, DEMO_CLOSING, DEMO_LABEL, redirects, home,
+  mainNav, ctaLabels, aanpakPage, checkPage,
   prijzenPage, indexableRoutes, archivedRoutes,
 } from "../src/content";
 import * as content from "../src/content";
@@ -37,9 +37,9 @@ check(packages.filter((p) => p.badge).length === 1, "precies één pakket mag ee
 check(formatEuro(12500) === "€12.500" && formatEuro(595) === "€595", "formatEuro onjuist");
 
 // --- aantallen en verwijzingen ---
-check(categories.length === 4 && processes.length === 4 && demos.length === 4 && campaigns.length === 4, "verwacht 4×4 categorieën/processen/demo's/campagnes");
+check(categories.length === 4 && processes.length === 4 && nicheDemos.length === 4 && campaigns.length === 4, "verwacht 4×4 categorieën/processen/doelgroepdemo's/campagnes");
 for (const c of categories) {
-  check(!!demoById(c.demoId), `categorie ${c.id}: demo ${c.demoId} bestaat niet`);
+  check(!!nicheDemoById(c.demoId), `categorie ${c.id}: demo ${c.demoId} bestaat niet`);
   check(c.tasks.length >= 4 && c.limits.length >= 1 && c.measures.length >= 2, `categorie ${c.id}: taken/grenzen/meet onvolledig`);
   check(c.seoTitle.endsWith("| Lead Velocity"), `categorie ${c.id}: seoTitle eindigt niet op '| Lead Velocity'`);
 }
@@ -49,10 +49,10 @@ for (const p of processes) {
 }
 for (const c of campaigns) {
   check(c.noindex === true, `campagne ${c.id}: noindex moet true zijn`);
-  check(!!demoById(c.demoId) && !!categoryById(c.categoryId), `campagne ${c.id}: demo/categorie bestaat niet`);
+  check(!!nicheDemoById(c.demoId) && !!categoryById(c.categoryId), `campagne ${c.id}: demo/categorie bestaat niet`);
   check(c.tasks.length === 3, `campagne ${c.id}: precies 3 taken`);
 }
-for (const d of demos) {
+for (const d of [...demos, ...nicheDemos]) {
   check(d.evidence === "illustrative", `demo ${d.id}: evidence moet 'illustrative' zijn`);
   check(d.input.fields.some((f) => f.value === null), `demo ${d.id}: moet een ontbrekend veld hebben`);
 }
@@ -209,7 +209,7 @@ const nieuweFaqs = ["fouten", "doorlooptijd", "inzet", "rommelig"] as const;
 for (const id of [...nieuweFaqs, "aannemen", "chatgpt", "erp-module"]) check(faqIdSet.has(id as never), `FAQ ${id} ontbreekt`);
 for (const id of nieuweFaqs) check(categories.some((c) => (c.faqIds as string[]).includes(id)), `FAQ ${id} staat bij geen enkele doelgroep`);
 const alleFaqLijsten: [string, readonly string[]][] = [
-  ["home", home.faqIds], ["prijzenPage", prijzenPage.faqIds], ["samenwerken", samenwerken.faqIds],
+  ["home", home.faqIds], ["prijzenPage", prijzenPage.faqIds], ["aanpakPage", aanpakPage.faqIds],
   ...categories.map((c) => [c.id, c.faqIds] as [string, string[]]), ...campaigns.map((c) => [`campagne ${c.id}`, c.faqIds] as [string, string[]]),
 ];
 for (const [naam, ids] of alleFaqLijsten) for (const id of ids) check(faqIdSet.has(id as never), `${naam}: onbekende FAQ ${id}`);
@@ -289,6 +289,47 @@ for (const s of [home.closing.h2, home.closing.body]) check(!/automatiser|loont/
     check(!/\d\s?%|procent/i.test(s), `samplePlan: percentage in "${s}"`);
     check(!/bespaart|besparing|\bROI\b|rendement/i.test(s), `samplePlan: beloofde opbrengst in "${s}"`);
   }
+}
+
+// --- Aanpak, voorbeelden, prijzen, strategiegesprek (Task 4) ---
+// Vijf voorbeelden voor het brede MKB; de id's zijn ook de ankers op /voorbeelden en de bento-links op de homepage.
+check(demos.map((d) => d.id).join(",") === "offerte,klantvraag,opvolging,rapportage,planning", `demos onjuist: ${demos.map((d) => d.id).join(",")}`);
+check(demos.every((d) => !("categoryId" in d)), "demos hebben geen categoryId meer (breed MKB)");
+check(DEMO_LABEL === "Voorbeeld", `DEMO_LABEL moet "Voorbeeld" zijn: "${DEMO_LABEL}"`);
+{
+  const demoTekst: { pad: string; s: string }[] = [];
+  const walkDemo = (v: unknown, pad: string) => {
+    if (typeof v === "string") demoTekst.push({ pad, s: v });
+    else if (Array.isArray(v)) v.forEach((x, i) => walkDemo(x, `${pad}[${i}]`));
+    else if (v && typeof v === "object") Object.entries(v).forEach(([k, x]) => walkDemo(x, `${pad}.${k}`));
+  };
+  walkDemo(demos, "demos"); walkDemo(nicheDemos, "nicheDemos"); walkDemo(content.demoLabels, "demoLabels"); walkDemo(DEMO_CLOSING, "DEMO_CLOSING");
+  for (const { pad, s } of demoTekst) {
+    check(!/%|procent/i.test(s), `${pad}: percentage in "${s}"`);
+    check(!/bespaar|besparing|\bROI\b|rendement/i.test(s), `${pad}: beloofde opbrengst in "${s}"`);
+    check(!/fictie/i.test(s), `${pad}: "fictief" — gebruik alleen het label "Voorbeeld"`);
+  }
+}
+// Geen "fictief"-taal in de zichtbare copy van deze pagina's (besluit Bart 2026-10-18).
+for (const { pad, s } of strings) {
+  if (/^(voorbeeldenPage|aanpakPage|prijzenPage|checkPage|bedanktPage|home|samplePlan)\./.test(pad)) check(!/fictie/i.test(s), `${pad}: "fictief" — gebruik alleen het label "Voorbeeld"`);
+}
+// /aanpak: vier fasen met wat wij en jullie doen; geen analyse.
+check(aanpakPage.phases.map((p) => p.title).join("|") === "Gesprek|Plan|Bouwen|Beheer", `aanpakPage.phases onjuist: ${aanpakPage.phases.map((p) => p.title).join("|")}`);
+check(aanpakPage.phases.every((p) => p.we.length > 0 && p.you.length > 0), "aanpakPage: elke fase heeft 'Wat wij doen' en 'Wat jullie doen'");
+check(aanpakPage.phases.map((p) => !!p.free).join(",") === "true,true,false,false", "aanpakPage: alleen gesprek en plan zijn gratis");
+check(aanpakPage.weLabel === "Wat wij doen" && aanpakPage.youLabel === "Wat jullie doen", "aanpakPage: labels 'Wat wij doen'/'Wat jullie doen'");
+check(aanpakPage.planTitle === "Wat staat er in het plan", `aanpakPage.planTitle onjuist: "${aanpakPage.planTitle}"`);
+// /prijzen: gratis-kaart bovenaan.
+check(prijzenPage.freeCard.title === "Gratis: strategiegesprek + kort plan", `prijzenPage.freeCard.title onjuist: "${prijzenPage.freeCard.title}"`);
+// /strategiegesprek: vier stappen zoals in het plan, met link naar het voorbeeldplan.
+check(/geen vervolgverplichting/i.test(checkPage.nextSteps[3]), `checkPage.nextSteps[3] noemt 'geen vervolgverplichting' niet: "${checkPage.nextSteps[3]}"`);
+check(checkPage.samplePlanLink === "Bekijk een voorbeeldplan", `checkPage.samplePlanLink onjuist: "${checkPage.samplePlanLink}"`);
+// Geen reactietermijn of bevestigingsmail op het formulier en de bedankpagina.
+for (const { pad, s } of strings) {
+  if (!/^(checkPage|bedanktPage)\./.test(pad)) continue;
+  check(!/bevestiging/i.test(s), `${pad}: belooft een bevestiging`);
+  check(!/werkdag|binnen \d|binnen (een|één) (dag|uur)|\d+\s?uur/i.test(s), `${pad}: noemt een reactietermijn`);
 }
 
 if (fouten.length) { console.error(`✗ ${fouten.length} fout(en):\n- ${fouten.join("\n- ")}`); process.exit(1); }

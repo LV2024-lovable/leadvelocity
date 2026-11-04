@@ -2,7 +2,7 @@ import { Check } from "lucide-react";
 import type { CampaignId } from "@/content/types";
 import { campaignById, campaignCopy } from "@/content/campaigns";
 import { categoryById } from "@/content/categories";
-import { demoById } from "@/content/demos";
+import { nicheDemoById } from "@/content/demos";
 import { standardPackages, formatEuro, scopeLine, costMicrocopy } from "@/content/pricing";
 import { ctaLabels } from "@/content/site";
 import { checkHref } from "@/lib/cta";
@@ -15,7 +15,7 @@ export default function CampaignPage({ id }: { id: CampaignId }) {
   useScrollTopAndUtm();
   const c = campaignById(id)!;
   const cat = categoryById(c.categoryId)!;
-  const demo = demoById(c.demoId)!;
+  const demo = nicheDemoById(c.demoId)!;
   const href = (src: string) => checkHref({ source: src, category: c.categoryId, process: c.id, campaign: c.id });
   const from = standardPackages[0];
 

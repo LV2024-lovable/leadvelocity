@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Check, X } from "lucide-react";
 import type { CategoryId } from "@/content/types";
 import { categoryById, GENERIC_NOT_FIT } from "@/content/categories";
-import { demoById } from "@/content/demos";
+import { nicheDemoById } from "@/content/demos";
 import { home, buildH2For, categoryHero, categoryPricingTitle, categoryFaqTitle, categoryPage } from "@/content/pages";
 import { ctaLabels } from "@/content/site";
 import { checkHref, demoHref } from "@/lib/cta";
@@ -13,7 +13,7 @@ import {
 
 export default function CategoryPage({ id }: { id: CategoryId }) {
   const c = categoryById(id)!;
-  const demo = demoById(c.demoId)!;
+  const demo = nicheDemoById(c.demoId)!;
   const checkCtx = { category: c.id, process: c.processKey } as const;
 
   return (

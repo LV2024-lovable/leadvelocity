@@ -3,7 +3,7 @@ import { ArrowRight, Check } from "lucide-react";
 import type { ProcessFamilyId } from "@/content/types";
 import { processById } from "@/content/processes";
 import { categoryById } from "@/content/categories";
-import { demoById } from "@/content/demos";
+import { nicheDemoById } from "@/content/demos";
 import { checkHref } from "@/lib/cta";
 import { SiteLayout, Seo, Section, SectionHead, Reveal, CtaLink, DemoStepper, HumanControl, CategoryCard, Eyebrow } from "@/components/site";
 import NotFound from "@/pages/NotFound";
@@ -12,7 +12,7 @@ export default function ProcessPage() {
   const { id } = useParams();
   const p = processById(id as ProcessFamilyId);
   if (!p) return <NotFound />;
-  const demo = p.demoId ? demoById(p.demoId) : undefined;
+  const demo = p.demoId ? nicheDemoById(p.demoId) : undefined;
 
   return (
     <SiteLayout>
