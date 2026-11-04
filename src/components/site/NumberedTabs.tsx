@@ -1,7 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { categories } from "@/content/categories";
-import { home } from "@/content/pages";
+import { categoryPage } from "@/content/pages";
 import type { CategoryId } from "@/content/types";
 import { CATEGORY_TONE, ExposureArt } from "./ExposureArt";
 import { Pill } from "./Pill";
@@ -57,7 +57,7 @@ export function NumberedTabs({ value, onChange }: { value?: CategoryId; onChange
             </ul>
             <div>
               <Link to={`/${active.id}`} className="inline-flex items-center gap-1.5 rounded-[10px] bg-black/60 px-3 py-2 text-[13.5px] text-white ring-1 ring-white/15 backdrop-blur hover:bg-black/70 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-0">
-                {home.hero.moreAbout} {active.name.toLowerCase()} <ArrowRight aria-hidden className="h-3.5 w-3.5" />
+                {categoryPage.moreAbout} {active.name.toLowerCase()} <ArrowRight aria-hidden className="h-3.5 w-3.5" />
               </Link>
             </div>
           </div>

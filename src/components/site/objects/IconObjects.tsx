@@ -1,11 +1,7 @@
 import React from "react";
-import { Box, CheckGlyph, MailGlyph, ObjectStage } from "./clay";
+import { Box, CheckGlyph, Ground, MailGlyph, ObjectStage } from "./clay";
 
 /** Kleine, iconische kleiobjecten (1:1). Maten in cqw; het slot is 100 × 100. */
-
-const Ground = ({ x = 22, y = 82, w = 56 }: { x?: number; y?: number; w?: number }) => (
-  <Box x={x} y={y} w={w} h={7} className="obj-ground" />
-);
 
 export function InboxObject() {
   return (

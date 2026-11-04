@@ -1,112 +1,92 @@
-import type { FaqId } from "./types";
+/**
+ * Homepage (spec 2026-11-04 §5): herhalend werk → gratis gesprek + kort plan → bouwen → beheer.
+ * Sectievolgorde: hero, herken, werkwijze, plan, bouwen, waarom, prijzen, vragen, slotblok.
+ */
 export const home = {
-  seoTitle: "Lead Velocity — Jouw AI-partner voor het MKB",
-  seoDescription: "Wij bouwen en beheren AI-oplossingen die het handwerk uit aanvragen, klantcontact en opvolging halen. Voor groothandels, importeurs, servicebedrijven en maatwerkbedrijven.",
+  seoTitle: "Lead Velocity — AI voor het MKB, met een plan vooraf",
+  seoDescription: "Wij zoeken samen uit waar AI jullie team echt tijd scheelt, maken er een kort plan van en zetten het daarna voor jullie neer. Het strategiegesprek en het plan zijn gratis.",
   hero: {
-    eyebrow: "Aanvragen, claims en meldingen: compleet en opgevolgd",
-    h1Prefix: "Jouw AI-partner voor",
-    audienceGeneric: "het MKB",
-    sub: "Wij halen het overtypen, nabellen en nazoeken uit aanvragen, claims en meldingen. Jullie team controleert en verstuurt; wij richten het in en beheren het.",
-    forWho: "Voor technische groothandels, importeurs, servicebedrijven en maatwerkbedrijven met 10‑75 medewerkers.",
-    secondary: "Bekijk een voorbeeld",
-    secondaryMicro: "Eén aanvraag, stap voor stap.",
-    pickerLabel: "Waar wil je mee beginnen?",
-    moreAbout: "Meer over",
-    artTop: "Zo werkt het, stap voor stap",
-    artBottom: "Jullie team beslist",
+    h1: "Jullie team doet te veel werk dat slimmer kan.",
+    sub: "Wij zoeken samen uit waar AI jullie echt tijd scheelt, maken er een kort plan van en zetten het daarna voor jullie neer. Jullie team houdt de controle.",
+    secondary: "Zo werkt het",
   },
-  genericSituations: [
-    "Een aanvraag ligt een dag in de mailbox, omdat niemand tijd had om hem na te lopen.",
-    "Er ontbreekt een nummer of bijlage, dus mailen jullie twee keer heen en weer.",
-    "Wat nog openstaat, zit in iemands hoofd of in een Excel die niet bij is.",
-  ] as [string, string, string],
   recognize: {
     h2: "Herken je dit?",
-    costLine: "Elke onvolledige aanvraag betekent terugmailen, wachten en opnieuw beginnen. Ondertussen ligt de offerte stil en mailt de klant een tweede keer. Tel eens hoeveel aanvragen er gisteren niet compleet waren: daar zit de tijd die je team terugkrijgt.",
-  },
-  /** Status quo (M2): de antwoorden komen uit faq.ts (zelfde tekst als de FAQ-items). */
-  alternatives: {
-    title: "Waarom niet gewoon…",
+    intro: "Werk dat elke dag terugkomt, steeds op dezelfde manier. Precies daar begint het plan.",
     items: [
-      { lead: "…iemand extra aannemen?", faqId: "aannemen" },
-      { lead: "…ChatGPT of Copilot gebruiken?", faqId: "chatgpt" },
-      { lead: "…een module van ons ERP?", faqId: "erp-module" },
-    ] as { lead: string; faqId: FaqId }[],
+      "Aanvragen uit de mail overtypen in jullie systeem",
+      "Klanten en leveranciers nabellen over hetzelfde",
+      "Een Excel bijhouden die nooit helemaal klopt",
+      "Steeds dezelfde vragen beantwoorden",
+    ] as [string, string, string, string],
   },
-  /** Waarom nu (M3). De enige bronclaim op de site: één plek, met link. */
-  whyNow: {
-    text: "Extra mensen vinden is lastig: volgens UWV is de vraag naar personeel in de groothandel nog altijd groter dan het aanbod, ook voor commercieel medewerkers binnendienst en klantenservice.",
-    sourceLabel: "Bron: UWV, Personeelstekort groothandel blijft, aantal vacatures daalt",
-    sourceUrl: "https://www.uwv.nl/nl/arbeidsmarktinformatie/sector/detail-groothandel/personeelstekort-blijft-aantal-vacatures-daalt",
+  steps: {
+    h2: "Zo werkt het.",
+    intro: "Vier stappen. Pas bij het bouwen gaan jullie betalen.",
+    freeLabel: "Gratis",
+    items: [
+      { title: "Gesprek", free: true, body: "In 20 minuten bespreken we welk herhalend werk jullie de meeste tijd kost." },
+      { title: "Plan", free: true, body: "Daarna krijgen jullie een kort plan: welk werk we eerst aanpakken, wat dat oplevert en wat de volgende stap is." },
+      { title: "Bouwen", free: false, body: "Met een vaste scope en prijs vooraf richten we het in op jullie werkwijze, en jullie team test het." },
+      { title: "Beheer", free: false, body: "Na acceptatie beheren wij het en breiden we samen uit; pas dan starten de maandkosten." },
+    ],
   },
-  /** Onderscheid (M11): intro onder de H2 van "Wat we bouwen". */
-  difference: "Geen losse AI-tool en geen nieuw systeem. Wij richten één terugkerend proces in, van binnenkomende aanvraag tot opvolging, naast de mailbox en het pakket dat jullie al hebben. Jullie team keurt goed wat de deur uitgaat, tenzij we samen iets anders hebben afgesproken en getest. Wij beheren het daarna en breiden uit als het werkt.",
-  fits: {
+  plan: {
+    h2: "Na het gesprek: een kort plan.",
+    intro: "Op één pagina: welk werk we eerst aanpakken, hoe we dat doen en wat de volgende stap is. Zonder beloofde percentages, wel concreet.",
     points: [
-      "Werkt vanuit jullie mailbox, bijvoorbeeld Outlook of Gmail.",
-      "Leest Excel-lijsten, pdf's en foto's die klanten nu al sturen.",
-      "Met jullie pakket, zoals Exact, AFAS, Business Central of SAP Business One, koppelen we waar dat kan. Anders werken we via export of Excel; dat zien jullie terug in het plan.",
-      "Jullie medewerker houdt de laatste stap: controleren en versturen.",
+      "Gebaseerd op het werk dat jullie zelf noemen",
+      "Eerst het werk dat het vaakst terugkomt",
+      "Gratis; betalen begint pas bij het bouwen",
     ],
-    needTitle: "Wat we nodig hebben om te starten",
-    need: [
-      "Voorbeelden van aanvragen uit de afgelopen weken",
-      "Toegang tot de mailbox of een doorstuuradres",
-      "Eén persoon die beslist en meedenkt",
-    ],
-  },
-  pricing: { h2: "Beginnen, beheren, uitbreiden.", link: "Vergelijk de pakketten" },
-  qualifier: {
-    h2: "Voor wie dit werkt (en voor wie niet)",
-    fitTitle: "Past goed",
-    fit: [
-      "10‑75 medewerkers, met minstens twee mensen die dit werk doen",
-      "Aanvragen, claims of meldingen komen binnen per mail, als pdf of als Excel",
-      "Er komt genoeg terug om te automatiseren",
-      "Eén persoon die beslist en meedenkt",
-      "Je wilt dat je team de concepten controleert",
-    ],
-    notFitTitle: "Past niet",
-    notFit: [
-      "Je zoekt een nieuw ERP of CRM",
-      "Elke aanvraag is volledig anders",
-      "Er is de eerste weken geen tijd om mee te kijken",
-      "Je wilt dat het systeem zonder controle zelf beslist",
-      "Het volume is erg laag",
-    ],
-    doubt: "Twijfel je? Dat bespreken we in 20 minuten, en als het niet past zeggen we dat.",
-  },
-  assurances: {
-    points: [
-      "Vaste prijs en vooraf afgesproken scope",
-      "Externe acties beginnen met akkoord van jullie medewerker",
-      "Jullie data blijft van jullie; toegang en bewaren leggen we vooraf vast",
-      "Maandkosten starten pas na acceptatie",
-    ],
-  },
-  about: {
-    h2: "Praktisch gebouwd, samen met de mensen die ermee werken.",
-    body: "Lead Velocity is opgericht door Bart Wilbrink. We combineren commerciële ervaring, automatisering en het bruikbaar maken van informatie. We beginnen bij het dagelijkse werk en bouwen van daaruit een systeem dat je team kan gebruiken.",
-    cta: "Over Lead Velocity",
-  },
-  faqTitle: "Vragen, beantwoord.",
-  /** Max 8 (C9). aannemen/chatgpt/erp-module staan al in "Waarom niet gewoon…"; software, zelfstandig en maandelijks staan op /prijzen en de doelgroeppagina's. */
-  faqIds: ["fouten", "rommelig", "inzet", "doorlooptijd", "mensen", "ai", "kosten", "loont"] as const,
-  closing: {
-    h2: "Hoeveel aanvragen waren gisteren niet compleet?",
-    body: "In 20 minuten kijken we samen of automatiseren bij jullie loont. Past het niet, dan zeggen we dat ook.",
-    pickLabel: "Of kies je situatie:",
   },
   build: {
     h2: "Wat we voor jullie bouwen.",
+    intro: "Voorbeelden van oplossingen die we voor het MKB inrichten. Elk voorbeeld laat zien wat binnenkomt, wat we voorbereiden en wat jullie team beslist.",
+    tileLink: "Bekijk het voorbeeld",
+    tiles: [
+      { id: "offerte", title: "Offertes en aanvragen", body: "Aanvragen uit mail en bijlagen uitgelezen en als concept klaargezet, zodat jullie alleen nog controleren." },
+      { id: "klantvraag", title: "Klantvragen", body: "Vragen die steeds terugkomen krijgen een conceptantwoord uit jullie eigen informatie; jullie medewerker keurt het goed." },
+      { id: "opvolging", title: "Opvolging", body: "Offertes en acties die blijven liggen, komen op tijd terug op de lijst." },
+      { id: "rapportage", title: "Rapportages en overzicht", body: "Cijfers uit mailbox, Excel en ERP in één overzicht, zonder knippen en plakken." },
+      { id: "planning", title: "Planning", body: "Afspraken en inzet voorbereid op basis van wat er binnenkomt; jullie planner beslist." },
+    ] as { id: "offerte" | "klantvraag" | "opvolging" | "rapportage" | "planning"; title: string; body: string }[],
+    otherTitle: "Staat jullie werk er niet tussen?",
+    otherBody: "Vaak lijkt het erop. In het gesprek kijken we naar jullie eigen werk.",
+  },
+  why: {
+    h2: "Waarom met ons.",
+    points: [
+      { title: "Jullie team houdt de controle", body: "Wat de deur uitgaat, keurt jullie medewerker goed, tenzij we samen iets anders afspreken en testen." },
+      { title: "Het past in wat jullie al gebruiken", body: "Mailbox, Excel of ERP: we koppelen waar dat kan, en anders werken we via een export. Dat staat in het plan." },
+      { title: "Vaste prijs vooraf", body: "Scope en prijs liggen vast voordat we bouwen. De maandkosten starten na acceptatie." },
+      { title: "Wij beheren het daarna", body: "We houden het in de gaten, passen kleine dingen aan en breiden uit als het werkt." },
+    ],
+  },
+  pricing: {
+    h2: "Bouwen en beheren, met een vaste prijs.",
+    freeLine: "Het strategiegesprek en het plan zijn gratis.",
+    link: "Vergelijk de pakketten",
+  },
+  faqTitle: "Vragen, beantwoord.",
+  faqIds: ["kosten", "maandelijks", "software", "ai", "fouten", "inzet", "loont"] as const,
+  closing: {
+    h2: "Waar verliest jullie team de meeste tijd?",
+    body: "In 20 minuten zoeken we samen uit welk werk slimmer kan. Daarna krijgen jullie een kort plan.",
   },
   showcase: {
-    h2: "Zo ziet het eruit.",
-    intro: "Illustratieve demo's met fictieve gegevens. Elk voorbeeld laat zien wat binnenkomt, wat we voorbereiden en wat jullie team beslist.",
-    cta: "Bekijk het voorbeeld",
     allLink: "Bekijk alle voorbeelden",
   },
-  aboutLine: { text: "Lead Velocity is opgericht door Bart Wilbrink.", link: "Over ons" },
+};
+
+/** Wat we nodig hebben om te starten (Aanpak en /bedankt). */
+const startNeed = {
+  title: "Wat we nodig hebben om te starten",
+  items: [
+    "Voorbeelden van het werk uit de afgelopen weken",
+    "Toegang tot de mailbox of een doorstuuradres",
+    "Eén persoon die beslist en meedenkt",
+  ],
 };
 
 export const buildH2For = (audience?: string) => (audience ? `Wat we voor ${audience} bouwen.` : home.build.h2);
@@ -130,6 +110,8 @@ export const categoryPage = {
   fitLabel: "Passend",
   measuresLabel: "Wat we meten",
   notFitLabel: "Niet passend",
+  /** Link onder de doelgroepkeuze (NumberedTabs). */
+  moreAbout: "Meer over",
 };
 
 export const voorbeeldenPage = {
@@ -153,7 +135,12 @@ export const partnership = {
     { title: "Beheer", we: "Monitoring, incidentafhandeling, bronupdates, rapportage en kleine wijzigingen.", you: "Wijzigingen in proces of bronnen melden. De maandkosten starten pas na acceptatie." },
   ],
   assurancesTitle: "Waar je op kunt rekenen",
-  assurances: home.assurances.points,
+  assurances: [
+    "Vaste prijs en vooraf afgesproken scope",
+    "Externe acties beginnen met akkoord van jullie medewerker",
+    "Jullie data blijft van jullie; toegang en bewaren leggen we vooraf vast",
+    "Maandkosten starten pas na acceptatie",
+  ],
 };
 
 export const voorWie = {
@@ -229,8 +216,8 @@ export const samenwerken = {
   phaseSteps: [[0], [1], [2, 3, 4], [5]] as number[][],
   expandTitle: "Uitbreiden",
   expandBody: "Werkt de eerste oplossing, dan breiden we die uit of bouwen we de volgende erbij. Dat is het pakket Opschalen.",
-  needTitle: home.fits.needTitle,
-  need: home.fits.need,
+  needTitle: startNeed.title,
+  need: startNeed.items,
   faqIds: ["maandelijks", "uitbreiden", "kosten"] as const,
 };
 
@@ -327,9 +314,9 @@ export const bedanktPage = {
   seoTitle: "Bedankt | Lead Velocity",
   h1: "Bedankt, je aanvraag is ontvangen.",
   body: "We nemen contact op via je gekozen contactvoorkeur om een passend moment af te spreken.",
-  /** Voorbereiding tegen no-shows (C12): punten uit home.fits.need. Geen termijn, geen agenda. */
+  /** Voorbereiding tegen no-shows (C12): dezelfde punten als op Aanpak. Geen termijn, geen agenda. */
   prepareTitle: "Handig om klaar te hebben",
-  prepare: home.fits.need,
+  prepare: startNeed.items,
   phoneLabel: "Liever direct bellen?",
   cta: "Bekijk een passend voorbeeld",
 };

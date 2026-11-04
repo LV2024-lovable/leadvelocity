@@ -10,3 +10,4 @@ export * from "./pages";
 export * from "./privacy";
 export * from "./redirects";
 export * from "./objects";
+export * from "./sample-plan";

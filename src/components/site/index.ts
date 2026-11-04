@@ -24,3 +24,4 @@ export * from "./PartnerTrack";
 export * from "./ClosingCta";
 export * from "./SituationList";
 export * from "./ObjectSlot";
+export * from "./SamplePlan";

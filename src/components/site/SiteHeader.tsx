@@ -40,26 +40,29 @@ export function SiteHeader() {
         scrolled || open ? "border-lv-line/80" : "border-transparent",
       )}
     >
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3 sm:px-6">
-        <div className="lg:flex-1"><Logo /></div>
-        <nav aria-label="Hoofdnavigatie" className="hidden text-[15px] text-lv-body lg:block">
-          <ul className="flex items-center gap-8">
-            {mainNav.map((l) => (
-              <li key={l.href}>
-                <NavLink to={l.href} className={({ isActive }) => cn("transition-colors hover:text-lv-ink", isActive && "text-lv-ink")}>{l.label}</NavLink>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <div className="flex items-center justify-end gap-2 lg:flex-1">
-          {!onCheckPage && (
-            <CtaLink to={checkHref({ source: "header" })} ctaId="header" className="px-3.5 py-2 text-[13.5px] sm:px-4 sm:text-[14px]" arrow={false}>
-              {ctaLabels.short}
-            </CtaLink>
-          )}
-          <button type="button" className="rounded-button p-2 lg:hidden" aria-expanded={open} aria-controls="mobile-nav" aria-label={open ? "Menu sluiten" : "Menu openen"} onClick={() => setOpen((o) => !o)}>
-            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
+      {/* Zelfde inzet als Section: padding buiten de max-w-6xl, zodat logo en sectie-inhoud gelijk beginnen. */}
+      <div className="px-5 sm:px-6">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 py-3">
+          <div className="lg:flex-1"><Logo /></div>
+          <nav aria-label="Hoofdnavigatie" className="hidden text-[15px] text-lv-body lg:block">
+            <ul className="flex items-center gap-8">
+              {mainNav.map((l) => (
+                <li key={l.href}>
+                  <NavLink to={l.href} className={({ isActive }) => cn("transition-colors hover:text-lv-ink", isActive && "text-lv-ink")}>{l.label}</NavLink>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <div className="flex items-center justify-end gap-2 lg:flex-1">
+            {!onCheckPage && (
+              <CtaLink to={checkHref({ source: "header" })} ctaId="header" className="px-3.5 py-2 text-[13.5px] sm:px-4 sm:text-[14px]" arrow={false}>
+                {ctaLabels.short}
+              </CtaLink>
+            )}
+            <button type="button" className="rounded-button p-2 lg:hidden" aria-expanded={open} aria-controls="mobile-nav" aria-label={open ? "Menu sluiten" : "Menu openen"} onClick={() => setOpen((o) => !o)}>
+              {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </button>
+          </div>
         </div>
       </div>
       {open && (

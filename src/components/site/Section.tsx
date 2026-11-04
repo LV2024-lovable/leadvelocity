@@ -10,10 +10,11 @@ export type SectionTone = "bg" | "surface" | "ink";
  * Sectie met vast ritme: `py-16 md:py-24`; `size="lg"` (md:py-32) voor een ruimere band.
  * `tone`: wit (`bg`), zeer lichtgrijs (`surface`) of ink voor hard contrast.
  */
-export function Section({ id, children, className, tone = "bg", story, size = "md" }: { id?: string; children: React.ReactNode; className?: string; tone?: SectionTone; story?: StoryStep; size?: "md" | "lg" }) {
+export function Section({ id, name, children, className, tone = "bg", story, size = "md" }: { id?: string; /** `data-section`: naam van de sectie (volgorde-tests). */ name?: string; children: React.ReactNode; className?: string; tone?: SectionTone; story?: StoryStep; size?: "md" | "lg" }) {
   return (
     <section
       id={id}
+      data-section={name}
       data-story={story}
       className={cn(
         "px-5 py-16 sm:px-6",

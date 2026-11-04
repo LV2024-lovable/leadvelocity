@@ -24,6 +24,11 @@ export function Box({ x, y, w, h, r = 0, className, style, children }: {
   );
 }
 
+/** Contactschaduw op de ondergrond onder een object. */
+export function Ground({ x = 22, y = 82, w = 56, h = 7 }: { x?: number; y?: number; w?: number; h?: number }) {
+  return <Box x={x} y={y} w={w} h={h} className="obj-ground" />;
+}
+
 /** Vinkje als lijn, voor op een ink- of lime-vlak. */
 export function CheckGlyph({ color = "#fff", stroke = 3.2 }: { color?: string; stroke?: number }) {
   return (

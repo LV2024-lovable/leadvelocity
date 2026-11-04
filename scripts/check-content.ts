@@ -74,7 +74,7 @@ const walk = (v: unknown, pad: string) => {
 };
 Object.entries(content).forEach(([k, v]) => { if (typeof v !== "function") walk(v, k); });
 for (const { pad, s } of strings) for (const re of verboden) check(!re.test(s), `${pad}: verboden patroon ${re} in "${s.slice(0, 80)}"`);
-check(!strings.some(({ pad, s }) => /Bart/.test(s) && !/^(over|home\.about)/.test(pad)), "naam 'Bart' alleen in over.* en home.about.*");
+check(!strings.some(({ pad, s }) => /Bart/.test(s) && !/^over\./.test(pad)), "naam 'Bart' alleen in over.*");
 
 // --- geen euro-literals buiten src/content ---
 const scan = (dir: string): string[] =>
@@ -204,26 +204,16 @@ check(!checkPage.nextSteps.some((s) => /bevestiging/i.test(s)), "checkPage.nextS
 check(!checkPage.nextSteps.some((s) => /werkdag|binnen \d/i.test(s)), "checkPage.nextSteps noemt een reactietermijn");
 
 // --- Ronde 4: boodschap en marktfit ---
-// FAQ: nieuwe ids bestaan; de vier bezwaar-FAQ's staan op home en bij minstens één doelgroep; home max 8.
+// FAQ: nieuwe ids bestaan en de vier bezwaar-FAQ's staan bij minstens één doelgroep.
 const faqIdSet = new Set(faqs.map((f) => f.id));
 const nieuweFaqs = ["fouten", "doorlooptijd", "inzet", "rommelig"] as const;
 for (const id of [...nieuweFaqs, "aannemen", "chatgpt", "erp-module"]) check(faqIdSet.has(id as never), `FAQ ${id} ontbreekt`);
-check(home.faqIds.length <= 8, `home.faqIds heeft ${home.faqIds.length} items (max 8)`);
-for (const id of nieuweFaqs) {
-  check((home.faqIds as readonly string[]).includes(id), `home.faqIds mist ${id}`);
-  check(categories.some((c) => (c.faqIds as string[]).includes(id)), `FAQ ${id} staat bij geen enkele doelgroep`);
-}
+for (const id of nieuweFaqs) check(categories.some((c) => (c.faqIds as string[]).includes(id)), `FAQ ${id} staat bij geen enkele doelgroep`);
 const alleFaqLijsten: [string, readonly string[]][] = [
   ["home", home.faqIds], ["prijzenPage", prijzenPage.faqIds], ["samenwerken", samenwerken.faqIds],
   ...categories.map((c) => [c.id, c.faqIds] as [string, string[]]), ...campaigns.map((c) => [`campagne ${c.id}`, c.faqIds] as [string, string[]]),
 ];
 for (const [naam, ids] of alleFaqLijsten) for (const id of ids) check(faqIdSet.has(id as never), `${naam}: onbekende FAQ ${id}`);
-// "Waarom niet gewoon…" leunt op dezelfde FAQ-teksten (één bron).
-check(home.alternatives.items.map((i) => i.faqId).join(",") === "aannemen,chatgpt,erp-module", "home.alternatives moet aannemen, chatgpt en erp-module tonen");
-// UWV is de enige nieuwe bronclaim: precies één keer in alle content, met link.
-const uwv = strings.filter(({ s }) => /uwv/i.test(s));
-check(uwv.filter(({ s }) => /^https:\/\/www\.uwv\.nl\//.test(s)).length === 1, `UWV-link moet precies één keer in content staan (${uwv.map((u) => u.pad).join(", ")})`);
-check(/^https:\/\/www\.uwv\.nl\//.test(home.whyNow.sourceUrl), "home.whyNow.sourceUrl moet naar uwv.nl wijzen");
 // Geen jargon in de pakketten (M10).
 for (const p of packages) for (const s of [p.promise, ...p.includes]) check(!/template|conceptactie/i.test(s), `${p.id}: jargon in "${s}"`);
 check(!prijzenPage.terms.some((s) => /template/i.test(s)), "prijzenPage.terms bevat nog 'template'");
@@ -242,8 +232,6 @@ check(!processById("commerciele-voorbereiding")!.categoryIds.includes("maatwerk-
 // Doorlooptijd: "ingepland", niet "ingericht" — geen suggestie van een opleverhistorie.
 for (const { pad, s } of strings) check(!(/4[–-]6 weken/.test(s) && /worden ingericht/i.test(s)), `${pad}: "4–6 weken" met "worden ingericht" suggereert een opleverhistorie — gebruik "ingepland"`);
 check(strings.some(({ s }) => /binnen 4–6 weken worden ingepland/.test(s)), "doorlooptijd: 'binnen 4–6 weken worden ingepland' ontbreekt");
-// UWV (M3): precies de afgesproken, voorzichtige formulering.
-check(home.whyNow.text === "Extra mensen vinden is lastig: volgens UWV is de vraag naar personeel in de groothandel nog altijd groter dan het aanbod, ook voor commercieel medewerkers binnendienst en klantenservice.", "home.whyNow.text wijkt af van de afgesproken UWV-formulering");
 // Slotblok per doelgroep: eigen vraag in de taal van de doelgroep.
 for (const c of categories) check(/^Hoeveel \w+ waren gisteren niet compleet\?$/.test(c.closingH2 ?? ""), `categorie ${c.id}: closingH2 onjuist: "${c.closingH2}"`);
 // /inzichten: de vier doelgroepen, zonder hype.
@@ -270,6 +258,34 @@ for (const c of categories) check(/^Hoeveel \w+ waren gisteren niet compleet\?$/
       check(!!o && o.width > 0 && o.height > 0, `object ${id}: vaste width/height ontbreken`);
       check(!!o && (o.image === null || /^\/objects\/[a-z0-9-]+\.(webp|png|avif|jpg)$/.test(o.image)), `object ${id}: image moet null zijn of een pad onder /objects/`);
     }
+  }
+}
+
+// --- Homepage (Task 3, spec §5 en §6) ---
+check(home.hero.h1 === "Jullie team doet te veel werk dat slimmer kan.", `home.hero.h1 onjuist: "${home.hero.h1}"`);
+check(home.recognize.items.length === 4, `home.recognize: verwacht 4 kaarten, kreeg ${home.recognize.items.length}`);
+check(home.steps.items.map((s) => s.title).join("|") === "Gesprek|Plan|Bouwen|Beheer", `home.steps onjuist: ${home.steps.items.map((s) => s.title).join("|")}`);
+check(home.steps.items.map((s) => s.free).join(",") === "true,true,false,false", "home.steps: alleen gesprek en plan zijn gratis");
+check(home.build.tiles.map((t) => t.id).join(",") === "offerte,klantvraag,opvolging,rapportage,planning", `home.build.tiles onjuist: ${home.build.tiles.map((t) => t.id).join(",")}`);
+check(home.why.points.length === 4, "home.why: verwacht 4 punten (spec §5.6)");
+check(home.pricing.freeLine === "Het strategiegesprek en het plan zijn gratis.", `home.pricing.freeLine onjuist: "${home.pricing.freeLine}"`);
+check([...home.faqIds].join(",") === "kosten,maandelijks,software,ai,fouten,inzet,loont", `home.faqIds onjuist: ${home.faqIds.join(",")}`);
+for (const s of [home.closing.h2, home.closing.body]) check(!/automatiser|loont/i.test(s), `home.closing hoort bij het nieuwe verhaal: "${s}"`);
+// Voorbeeldplan: gelabeld, kwalitatief, zonder beloofde besparing.
+{
+  const { samplePlan } = content;
+  check(samplePlan?.label === "Voorbeeld", `samplePlan.label moet "Voorbeeld" zijn: "${samplePlan?.label}"`);
+  check(samplePlan?.items.length >= 2 && samplePlan.items.filter((i) => i.eerst).length === 1, "samplePlan: minstens 2 items, precies één 'eerst'");
+  const planTekst: string[] = [];
+  const walkPlan = (v: unknown) => {
+    if (typeof v === "string") planTekst.push(v);
+    else if (Array.isArray(v)) v.forEach(walkPlan);
+    else if (v && typeof v === "object") Object.values(v).forEach(walkPlan);
+  };
+  walkPlan(samplePlan);
+  for (const s of planTekst) {
+    check(!/\d\s?%|procent/i.test(s), `samplePlan: percentage in "${s}"`);
+    check(!/bespaart|besparing|\bROI\b|rendement/i.test(s), `samplePlan: beloofde opbrengst in "${s}"`);
   }
 }
 

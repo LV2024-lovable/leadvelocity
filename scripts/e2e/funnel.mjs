@@ -551,6 +551,132 @@ await t("/bedankt: voorbereidingsblok en telefoon, geen termijn of agenda", asyn
   for (const bad of ["werkdag", "agenda", "binnen 24"]) expect(!txt.toLowerCase().includes(bad), `'${bad}' hoort niet op /bedankt`);
 });
 
+// ── Homepage (Task 3, spec §5) ─────────────────────────────────────────
+
+const HOME_SECTIONS = ["hero", "herken", "werkwijze", "plan", "bouwen", "waarom", "prijzen", "vragen"];
+
+await t(`homepage: secties in volgorde ${HOME_SECTIONS.join(",")}, daarna het slotblok`, async () => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(BASE + "/", { waitUntil: "networkidle" });
+  const order = await page.$$eval("main [data-section], main [data-closing-cta]", (els) => els.map((e) => e.getAttribute("data-section") ?? "slot"));
+  expect(order.join(",") === [...HOME_SECTIONS, "slot"].join(","), `volgorde ${order.join(",")}`);
+});
+
+await t("homepage: H1 exact", async () => {
+  const h1 = norm((await page.locator("h1").innerText()).trim());
+  expect(h1 === "Jullie team doet te veel werk dat slimmer kan.", `h1 "${h1}"`);
+  expect(await page.locator("[data-section=hero] h1").count() === 1, "h1 staat niet in de hero");
+});
+
+await t("homepage: hero met primaire knop, microregel en hero-object", async () => {
+  const hero = page.locator("[data-section=hero]");
+  const cta = hero.locator("a[href^='/strategiegesprek?source=home-hero']");
+  expect(await cta.count() === 1 && (await cta.innerText()).includes(CTA), "primaire knop ontbreekt in de hero");
+  expect(norm(await hero.innerText()).includes(MICRO), "microregel ontbreekt in de hero");
+  expect(await hero.locator("[data-object-slot=hero]").count() === 1, "hero-object ontbreekt");
+});
+
+await t("homepage: 'Gratis' staat bij stap 1 en 2, niet bij 3 en 4", async () => {
+  const steps = page.locator("[data-section=werkwijze] [data-step]");
+  expect(await steps.count() === 4, `verwacht 4 stappen, kreeg ${await steps.count()}`);
+  for (const [n, want] of [[1, true], [2, true], [3, false], [4, false]]) {
+    const free = page.locator(`[data-section=werkwijze] [data-step='${n}'] [data-free]`);
+    const has = (await free.count()) === 1 && /gratis/i.test(await free.innerText());
+    expect(has === want, `stap ${n}: gratis ${has ? "wel" : "niet"} getoond`);
+  }
+  expect(await page.locator("#werkwijze[data-section=werkwijze]").count() === 1, "anker #werkwijze ontbreekt");
+});
+
+await t("homepage: voorbeeldplan gelabeld 'Voorbeeld'", async () => {
+  const plan = page.locator("[data-section=plan] [data-sample-plan]");
+  expect(await plan.count() === 1, "voorbeeldplan ontbreekt in de plansectie");
+  expect((await plan.locator("[data-sample-plan-label]").innerText()).trim() === "Voorbeeld", "label 'Voorbeeld' ontbreekt");
+  expect(await plan.locator("li").count() >= 2, "voorbeeldplan heeft te weinig items");
+  const txt = await plan.innerText();
+  for (const bad of [/\d\s?%/, /bespaart|besparing|rendement|\bROI\b/i]) expect(!bad.test(txt), `voorbeeldplan bevat ${bad}`);
+});
+
+await t("homepage: 5 bento-tegels met ObjectSlot en link naar /voorbeelden#…", async () => {
+  const tiles = page.locator("[data-section=bouwen] [data-bento-tile]");
+  expect(await tiles.count() === 5, `verwacht 5 tegels, kreeg ${await tiles.count()}`);
+  const ids = await tiles.evaluateAll((els) => els.map((e) => e.getAttribute("data-bento-tile")));
+  expect(ids.join(",") === "offerte,klantvraag,opvolging,rapportage,planning", `tegels ${ids.join(",")}`);
+  for (const id of ids) {
+    const tile = page.locator(`[data-bento-tile='${id}']`);
+    expect(await tile.locator(`[data-object-slot='${id}']`).count() === 1, `${id}: ObjectSlot ontbreekt`);
+    expect(await tile.locator(`a[href='/voorbeelden#${id}']`).count() === 1, `${id}: link naar /voorbeelden#${id} ontbreekt`);
+  }
+  // Asymmetrisch: niet alle tegels even breed.
+  const widths = await tiles.evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().width)));
+  expect(new Set(widths).size > 1, `bento is symmetrisch: ${widths.join(",")}`);
+});
+
+await t("homepage: prijzen met 'Het strategiegesprek en het plan zijn gratis.' boven de pakketten; FAQ met 7 vragen", async () => {
+  const sec = page.locator("[data-section=prijzen]");
+  const free = sec.locator("[data-free-line]");
+  expect((await free.innerText()).trim() === "Het strategiegesprek en het plan zijn gratis.", "gratis-regel ontbreekt");
+  const [y1, y2] = [await free.evaluate((e) => e.getBoundingClientRect().top), await sec.locator("[data-package]").first().evaluate((e) => e.getBoundingClientRect().top)];
+  expect(y1 < y2, "gratis-regel staat niet boven de pakketten");
+  expect(await sec.locator("[data-package]").count() === 4, "verwacht 4 pakketten");
+  const faqCount = await page.locator("[data-section=vragen] button[aria-controls]").count();
+  expect(faqCount === 7, `verwacht 7 FAQ-items, kreeg ${faqCount}`);
+});
+
+await t("hero-object: zonder Reveal, direct zichtbaar; animeert één keer en blijft geordend", async () => {
+  const slot = page.locator("[data-section=hero] [data-object-slot=hero]");
+  expect(await slot.evaluate((el) => !el.closest(".reveal")), "hero-slot staat in een Reveal (opacity-gate)");
+  expect(await slot.evaluate((el) => getComputedStyle(el.parentElement).opacity) === "1", "hero-slot niet direct zichtbaar");
+  const anim = await slot.evaluate((el) => [...el.querySelectorAll(".obj-sort, .obj-done")].map((c) => {
+    const cs = getComputedStyle(c);
+    return { iter: cs.animationIterationCount, dir: cs.animationDirection, will: cs.willChange };
+  }));
+  expect(anim.length === 10, `verwacht 10 geanimeerde delen, kreeg ${anim.length}`);
+  expect(anim.every((a) => a.iter === "1" && a.dir === "normal" && a.will === "auto"), `animatie niet eenmalig of met will-change: ${JSON.stringify(anim[0])}`);
+  // Na afloop: kaartjes recht, vinkjes zichtbaar.
+  await page.waitForTimeout(2600);
+  const end = await slot.evaluate((el) => ({
+    sort: [...el.querySelectorAll(".obj-sort")].map((c) => getComputedStyle(c).transform),
+    done: [...el.querySelectorAll(".obj-done")].map((c) => getComputedStyle(c).opacity),
+  }));
+  expect(end.sort.every((tf) => tf === "none" || tf === "matrix(1, 0, 0, 1, 0, 0)"), `kaartjes niet geordend: ${end.sort.join(" | ")}`);
+  expect(end.done.every((o) => o === "1"), `vinkjes niet zichtbaar: ${end.done.join(",")}`);
+});
+
+await t("hero-object: bij reduced motion direct de geordende lijst", async () => {
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" });
+  const p = await ctx.newPage();
+  try {
+    await p.goto(BASE + "/", { waitUntil: "networkidle" });
+    const st = await p.locator("[data-object-slot=hero]").evaluate((el) => ({
+      sort: [...el.querySelectorAll(".obj-sort")].map((c) => getComputedStyle(c).transform),
+      done: [...el.querySelectorAll(".obj-done")].map((c) => getComputedStyle(c).opacity),
+    }));
+    expect(st.sort.every((tf) => tf === "none"), `kaartjes scheef bij reduced motion: ${st.sort.join(" | ")}`);
+    expect(st.done.every((o) => o === "1"), "vinkjes verborgen bij reduced motion");
+  } finally { await ctx.close(); }
+});
+
+await t("header: logo begint op dezelfde lijn als de sectie-inhoud (1440)", async () => {
+  await page.goto(BASE + "/", { waitUntil: "networkidle" });
+  const logo = await page.locator("header a[aria-label$='home']").evaluate((e) => e.getBoundingClientRect().left);
+  const h1 = await page.locator("[data-section=hero] h1").evaluate((e) => e.getBoundingClientRect().left);
+  expect(Math.abs(logo - h1) <= 1, `logo ${logo}px, h1 ${h1}px`);
+});
+
+for (const [w, h] of [[390, 844], [360, 740]]) {
+  await t(`${w}px: primaire knop in eerste viewport, bento en kaarten zonder overflow`, async () => {
+    const p = await browser.newPage({ viewport: { width: w, height: h } });
+    try {
+      await p.goto(BASE + "/", { waitUntil: "networkidle" });
+      const btn = await p.locator("[data-section=hero] a[href^='/strategiegesprek?source=home-hero']").evaluate((e) => e.getBoundingClientRect().bottom);
+      expect(btn <= h, `knop eindigt op ${Math.round(btn)}px (viewport ${h})`);
+      const wide = await p.$$eval("[data-bento-tile], [data-sample-plan], [data-step], [data-section=herken] li", (els) =>
+        els.filter((e) => e.getBoundingClientRect().right > window.innerWidth + 0.5).length);
+      expect(wide === 0, `${wide} kaarten steken buiten beeld`);
+    } finally { await p.close(); }
+  });
+}
+
 // ── Mobiel ──────────────────────────────────────────────────────────────
 
 const mobile = await browser.newPage({ viewport: { width: 390, height: 844 } });
@@ -654,13 +780,16 @@ await t("ObjectSlot: fallback zichtbaar zonder afbeelding", async () => {
 await t("ObjectSlot: kapotte afbeelding valt terug", async () => {
   let gevraagd = false;
   await page.route("**/objects/hero.webp", (route) => { gevraagd = true; return route.fulfill({ status: 404, body: "" }); });
-  await page.goto(BASE + OBJ + "?objtest=broken", { waitUntil: "networkidle" });
-  expect(gevraagd, "?objtest=broken vroeg /objects/hero.webp niet op");
-  await heroSlot().locator("[data-object-fallback]").waitFor({ state: "visible", timeout: 3000 });
-  expect(await heroSlot().locator("img").count() === 0, "kapotte img blijft staan");
-  const h = await slotHeight();
-  expect(Math.abs(h - heroHoogte) <= 1, `slothoogte verspringt: ${heroHoogte}px → ${h}px`);
-  await page.unroute("**/objects/hero.webp");
+  try {
+    await page.goto(BASE + OBJ + "?objtest=broken", { waitUntil: "networkidle" });
+    expect(gevraagd, "?objtest=broken vroeg /objects/hero.webp niet op");
+    await heroSlot().locator("[data-object-fallback]").waitFor({ state: "visible", timeout: 3000 });
+    expect(await heroSlot().locator("img").count() === 0, "kapotte img blijft staan");
+    const h = await slotHeight();
+    expect(Math.abs(h - heroHoogte) <= 1, `slothoogte verspringt: ${heroHoogte}px → ${h}px`);
+  } finally {
+    await page.unroute("**/objects/hero.webp");
+  }
 });
 
 await mobile.close();

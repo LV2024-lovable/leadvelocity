@@ -1,5 +1,5 @@
 import React from "react";
-import { Box, CheckGlyph, ObjectStage } from "./clay";
+import { Box, CheckGlyph, Ground, ObjectStage } from "./clay";
 
 /** Voorbeeldplan (6:5): een document met drie stappen; de eerste is afgevinkt. */
 const steps = [
@@ -11,7 +11,7 @@ const steps = [
 export function PlanDocument() {
   return (
     <ObjectStage>
-      <Box x={20} y={77} w={60} h={4.5} className="obj-ground" />
+      <Ground x={20} y={77} w={60} h={4.5} />
       {/* Onderliggend blad voor diepte */}
       <Box x={25} y={8} w={54} h={70} r={4} className="obj-clay" style={{ transform: "rotate(4deg)" }} />
       <Box x={21} y={6} w={56} h={72} r={4} className="obj-clay" />

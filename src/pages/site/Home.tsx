@@ -1,195 +1,198 @@
-import { useState } from "react";
-import { Link, useLocation, useSearchParams } from "react-router-dom";
-import { ArrowRight, Check, X } from "lucide-react";
-import { home, buildH2For } from "@/content/pages";
-import { categories, categoryById } from "@/content/categories";
-import { demoById, demos } from "@/content/demos";
-import { faqById } from "@/content/faq";
+import { Link } from "react-router-dom";
+import { ArrowRight, Check, FileSpreadsheet, Keyboard, MessagesSquare, PhoneCall } from "lucide-react";
+import { home } from "@/content/pages";
 import { ctaLabels } from "@/content/site";
-import type { CategoryId } from "@/content/types";
-import { checkHref, demoHref, parseCheckContext } from "@/lib/cta";
+import { checkHref } from "@/lib/cta";
+import { cn } from "@/lib/utils";
 import {
-  SiteLayout, Seo, Section, SectionHead, Reveal, CtaLink, DemoStepper, PricingCards, Faq, Eyebrow, SegmentPicker,
-  ExposureArt, CATEGORY_TONE, Pill, NumberedTabs, MediaCard, PartnerTrack, ClosingCta, SituationList,
+  SiteLayout, Seo, Section, SectionHead, Reveal, CtaLink, Card, ObjectSlot, SamplePlan, PricingCards, Faq, ClosingCta,
 } from "@/components/site";
 
+/** Iconen bij de vier herkenbare taken, in dezelfde volgorde als `home.recognize.items`. */
+const RECOGNIZE_ICONS = [Keyboard, PhoneCall, FileSpreadsheet, MessagesSquare];
+
+/** Bento (lg: 3 kolommen): breed – hoog – klein – klein – breed – slotkaart. */
+const BENTO_LAYOUT: Record<(typeof home.build.tiles)[number]["id"], { tile: string; wide: boolean }> = {
+  offerte: { tile: "md:col-span-2", wide: true },
+  klantvraag: { tile: "lg:row-span-2", wide: false },
+  opvolging: { tile: "", wide: false },
+  rapportage: { tile: "", wide: false },
+  planning: { tile: "lg:col-span-2", wide: true },
+};
+
 export default function Home() {
-  const initial = parseCheckContext(useLocation().search).category;
-  const [segment, setSegmentState] = useState<CategoryId | undefined>(initial);
-  const [, setSearchParams] = useSearchParams();
-  /** De keuze komt ook in de URL (?category=), zodat de vaste onderbalk op mobiel dezelfde context meestuurt. */
-  const setSegment = (id: CategoryId) => {
-    setSegmentState(id);
-    setSearchParams((prev) => {
-      const next = new URLSearchParams(prev);
-      next.set("category", id);
-      return next;
-    }, { replace: true, preventScrollReset: true });
-  };
-  const c = segment ? categoryById(segment) : undefined;
-
-  const h1 = `${home.hero.h1Prefix} ${c?.audience ?? home.hero.audienceGeneric}.`;
-  const sub = c?.sub ?? home.hero.sub;
-  const situations = c?.situations ?? home.genericSituations;
-  const demo = demoById(c?.demoId ?? "offerte-intake")!;
-  const ctx = (source: string) => checkHref({ source, category: c?.id, process: c?.processKey });
-
   return (
     <SiteLayout>
       <Seo title={home.seoTitle} description={home.seoDescription} path="/" />
 
-      {/* 1 — Hero, gecentreerd; compact zodat beeld en demokaart boven de vouw beginnen (D1) */}
-      <section className="px-5 pt-8 sm:px-6 md:pt-10">
-        <div className="mx-auto max-w-5xl text-center">
-          <Pill>{home.hero.eyebrow}</Pill>
-          <h1 className="mt-5 break-words text-balance font-display text-[clamp(2.3rem,6.4vw,4.8rem)] font-normal leading-[1.02] tracking-[-0.03em]" aria-live="polite">{h1}</h1>
-          <p className="mx-auto mt-4 max-w-3xl text-[16.5px] leading-relaxed text-lv-body md:mt-5 md:text-[18px]">{sub}</p>
-          <div className="mt-6 flex flex-wrap justify-center gap-3 md:mt-7">
-            <CtaLink to={ctx("home-hero")} ctaId="home-hero-check" trackParams={{ category: c?.id }}>{ctaLabels.primary}</CtaLink>
-            <CtaLink to={demoHref(c?.demoId, "home-hero")} ctaId="home-hero-demo" variant="secondary">{home.hero.secondary}</CtaLink>
+      {/* 1 — Hero: kop links, het hero-object rechts. Geen Reveal: alles staat er bij de eerste paint. */}
+      <section data-section="hero" className="overflow-hidden bg-lv-surface px-5 sm:px-6">
+        <div className="mx-auto grid max-w-6xl items-center gap-x-12 gap-y-8 pb-14 pt-8 sm:pt-12 md:pb-24 lg:grid-cols-[1.08fr_1fr] lg:pt-16">
+          <div>
+            <h1 className="text-balance text-[clamp(2.45rem,5.4vw,4.5rem)] font-medium leading-[1.02] tracking-[-0.035em]">{home.hero.h1}</h1>
+            <p className="mt-5 max-w-xl text-[17px] leading-relaxed text-lv-body sm:text-[18px]">{home.hero.sub}</p>
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <CtaLink to={checkHref({ source: "home-hero" })} ctaId="home-hero">{ctaLabels.primary}</CtaLink>
+              <CtaLink to="#werkwijze" ctaId="home-hero-steps" variant="text" arrow={false}>{home.hero.secondary}</CtaLink>
+            </div>
+            <p className="mt-4 text-[13.5px] text-lv-muted">{ctaLabels.micro}</p>
           </div>
-          {/* C7: regel 1 de risico-omkering; regel 2 (vanaf sm, zonder gekozen doelgroep) voor wie. Het analysebedrag staat in Samenwerken en Prijzen. */}
-          <p className="mx-auto mt-4 max-w-3xl text-[13px] leading-relaxed text-lv-muted">{ctaLabels.reassure}</p>
-          {!c && <p className="mx-auto mt-1 hidden max-w-3xl text-[13px] leading-relaxed text-lv-muted sm:block">{home.hero.forWho}</p>}
-          <div className="mt-6">
-            <SegmentPicker value={segment} onChange={setSegment} label={home.hero.pickerLabel} align="center" inline />
-          </div>
+          <ObjectSlot id="hero" priority className="mx-auto max-w-[360px] sm:max-w-[480px] lg:max-w-[560px]" />
         </div>
-
-        <ExposureArt tone="dusk" className="mx-auto mt-8 max-w-6xl">
-          <div className="flex flex-col gap-4 p-3 sm:p-6 md:gap-6 md:p-8">
-            <div className="flex justify-start">
-              {c ? (
-                <Link to={`/${c.id}`} className="inline-flex items-center gap-1.5 rounded-full bg-black/60 px-3 py-1 text-[12.5px] font-medium text-white ring-1 ring-white/15 backdrop-blur hover:bg-black/70 focus-visible:ring-2 focus-visible:ring-white">
-                  {home.hero.moreAbout} {c.name.toLowerCase()} <ArrowRight aria-hidden className="h-3.5 w-3.5" />
-                </Link>
-              ) : <Pill tone="dark" dot>{home.hero.artTop}</Pill>}
-            </div>
-            <div className="mx-auto w-full max-w-xl">
-              <DemoStepper key={demo.id} demo={demo} source="home-hero" compact />
-            </div>
-            <div className="flex justify-end"><Pill tone="dark">{home.hero.artBottom}</Pill></div>
-          </div>
-        </ExposureArt>
       </section>
 
-      {/* 2 — Herkenbaar */}
-      <Section story="herkenbaar">
-        <SectionHead story="herkenbaar" align="center" title={home.recognize.h2} />
-        <SituationList items={situations} className="mx-auto mt-10 max-w-4xl md:mt-12" />
-        <p className="mx-auto mt-8 max-w-2xl text-center text-[15.5px] leading-relaxed text-lv-body">{home.recognize.costLine}</p>
-
-        {/* Status quo (M2) en waarom nu (M3): binnen Herkenbaar, geen eigen verhaalstap */}
-        <div data-alternatives className="mx-auto mt-16 max-w-5xl md:mt-20">
-          <Reveal>
-            <h3 className="text-balance text-center font-display text-[26px] font-normal leading-tight tracking-[-0.03em]">{home.alternatives.title}</h3>
-          </Reveal>
-          <ul className="mt-8 grid gap-3 md:grid-cols-3">
-            {home.alternatives.items.map((x, i) => (
-              <li key={x.faqId} className="h-full">
-                <Reveal delay={i * 0.05} className="h-full rounded-[24px] bg-white p-7 ring-1 ring-lv-line">
-                  <h4 className="font-display text-[19px] font-medium leading-snug tracking-[-0.03em]">{x.lead}</h4>
-                  <p className="mt-3 text-[15px] leading-relaxed text-lv-body">{faqById(x.faqId).a}</p>
-                </Reveal>
-              </li>
-            ))}
+      {/* 2 — Herken je dit?: kop links, vier zwevende kaartjes verspringend rechts */}
+      <Section name="herken">
+        <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+          <SectionHead title={home.recognize.h2} intro={home.recognize.intro} className="lg:sticky lg:top-28 lg:self-start" />
+          <ul className="grid gap-4 sm:grid-cols-2 sm:gap-5">
+            {home.recognize.items.map((item, i) => {
+              const Icon = RECOGNIZE_ICONS[i];
+              return (
+                <li key={item} className={cn(i % 2 === 1 && "sm:translate-y-8")}>
+                  <Reveal delay={i * 0.06}>
+                    <Card className="flex h-full items-start gap-4 p-5 sm:flex-col sm:p-6">
+                      <span aria-hidden className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-lv-surface shadow-[inset_0_1px_2px_rgba(17,20,20,0.08)]">
+                        <Icon className="h-5 w-5 text-lv-ink" strokeWidth={1.75} />
+                      </span>
+                      <p className="text-[17px] font-medium leading-snug tracking-[-0.015em] sm:text-[19px]">{item}</p>
+                    </Card>
+                  </Reveal>
+                </li>
+              );
+            })}
           </ul>
-          {/* De UWV-bron gaat over de groothandel: alleen zonder gekozen doelgroep of bij groothandels. */}
-          {(!c || c.id === "groothandels") && (
-            <p data-why-now className="mx-auto mt-8 max-w-2xl text-center text-[14px] leading-relaxed text-lv-muted">
-              {home.whyNow.text}{" "}
-              <a href={home.whyNow.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-lv-ink">{home.whyNow.sourceLabel}</a>
-            </p>
-          )}
         </div>
       </Section>
 
-      {/* 3 — Wat we bouwen */}
-      <Section story="bouwen">
-        <SectionHead story="bouwen" align="center" title={buildH2For(c?.audience)} intro={home.difference} />
-        <div className="mt-12">
-          <NumberedTabs value={segment} onChange={setSegment} />
+      {/* 3 — Zo werkt het: brede lichtgrijze band met vier tastbare stappen */}
+      <Section id="werkwijze" name="werkwijze" tone="surface" size="lg" className="scroll-mt-16">
+        <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <SectionHead title={home.steps.h2} />
+          <Reveal><p className="max-w-sm text-[17px] leading-relaxed text-lv-body">{home.steps.intro}</p></Reveal>
         </div>
-        <ul className="mx-auto mt-10 grid max-w-4xl gap-x-8 gap-y-3 text-[15px] text-lv-body sm:grid-cols-2">
-          {home.fits.points.map((p) => <li key={p} className="flex gap-3"><Check aria-hidden className="mt-1 h-4 w-4 shrink-0" />{p}</li>)}
-        </ul>
-      </Section>
-
-      {/* 4 — Voorbeelden */}
-      <Section story="voorbeelden">
-        <SectionHead story="voorbeelden" align="center" title={home.showcase.h2} intro={home.showcase.intro} />
-        <ul className="mt-12 grid gap-3 md:grid-cols-2">
-          {demos.map((d, i) => (
-            <li key={d.id} className="h-full">
-              <Reveal delay={i * 0.05} className="h-full">
-                <MediaCard
-                  tone={CATEGORY_TONE[d.categoryId]}
-                  label={categoryById(d.categoryId)!.name}
-                  title={d.title}
-                  body={d.prepared.summary}
-                  href={demoHref(d.id, "home-showcase")}
-                  cta={home.showcase.cta}
-                />
+        <ol className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {home.steps.items.map((s, i) => (
+            <li key={s.title} data-step={i + 1}>
+              <Reveal delay={i * 0.07} className="h-full">
+                <Card className="flex h-full flex-col p-6">
+                  <div className="flex items-center justify-between gap-3">
+                    <span aria-hidden className="flex h-10 w-10 items-center justify-center rounded-full bg-lv-ink text-[15px] font-semibold text-white shadow-button">{i + 1}</span>
+                    {s.free && <span data-free className="rounded-full bg-lv-lime px-3 py-1 text-[13px] font-medium text-lv-ink">{home.steps.freeLabel}</span>}
+                  </div>
+                  <h3 className="mt-8 text-[22px] font-semibold tracking-[-0.025em]">{s.title}</h3>
+                  <p className="mt-2 text-[15px] leading-relaxed text-lv-body">{s.body}</p>
+                </Card>
               </Reveal>
             </li>
           ))}
-        </ul>
-        <div className="mt-10 flex justify-center">
-          <CtaLink to="/voorbeelden" ctaId="home-examples" variant="secondary" arrow>{home.showcase.allLink}</CtaLink>
-        </div>
+        </ol>
       </Section>
 
-      {/* 5 — Samenwerken */}
-      <Section story="samenwerken">
-        <PartnerTrack source="home-partner" />
-      </Section>
-
-      {/* 6 — Prijzen, met voor wie dit werkt */}
-      <Section story="prijzen" id="pakketten">
-        <SectionHead story="prijzen" align="center" title={home.pricing.h2} />
-        <div className="mt-12"><PricingCards source="home-packages" /></div>
-        <div className="mt-8 flex justify-center">
-          <Link to="/prijzen" className="inline-flex items-center gap-1.5 text-[15px] font-medium underline-offset-4 hover:underline">{home.pricing.link}<ArrowRight aria-hidden className="h-4 w-4" /></Link>
-        </div>
-
-        <h3 className="mt-20 text-balance text-center font-display text-[26px] font-normal leading-tight tracking-[-0.03em]">{home.qualifier.h2}</h3>
-        <div className="mt-8 grid gap-3 md:grid-cols-2">
-          <div className="rounded-[24px] bg-white p-8 ring-1 ring-lv-line">
-            <Eyebrow>{home.qualifier.fitTitle}</Eyebrow>
-            <ul className="space-y-3 text-[15.5px]">{home.qualifier.fit.map((x) => <li key={x} className="flex gap-3"><Check aria-hidden className="mt-1 h-4 w-4 shrink-0" />{x}</li>)}</ul>
+      {/* 4 — Het plan: uitleg met kleiobject links, het voorbeeldplan als document rechts */}
+      <Section name="plan">
+        <div className="grid items-center gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+          <div>
+            <SectionHead title={home.plan.h2} intro={home.plan.intro} />
+            <Reveal>
+              <ul className="mt-7 space-y-3">
+                {home.plan.points.map((p) => (
+                  <li key={p} className="flex gap-3 text-[15.5px] text-lv-ink">
+                    <span aria-hidden className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-lv-ink"><Check className="h-3 w-3 text-white" strokeWidth={3} /></span>
+                    {p}
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+            <ObjectSlot id="plan" className="mt-8 hidden max-w-[300px] lg:block" />
           </div>
-          <div className="rounded-[24px] border border-lv-line p-8">
-            <Eyebrow>{home.qualifier.notFitTitle}</Eyebrow>
-            <ul className="space-y-3 text-[15.5px] text-lv-body">{home.qualifier.notFit.map((x) => <li key={x} className="flex gap-3"><X aria-hidden className="mt-1 h-4 w-4 shrink-0" />{x}</li>)}</ul>
+          <Reveal><SamplePlan /></Reveal>
+        </div>
+      </Section>
+
+      {/* 5 — Wat we bouwen: asymmetrische bento met een kleiobject per oplossing */}
+      <Section name="bouwen" tone="surface">
+        <SectionHead title={home.build.h2} intro={home.build.intro} />
+        <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {home.build.tiles.map((t, i) => {
+            const layout = BENTO_LAYOUT[t.id];
+            return (
+              <Reveal key={t.id} delay={(i % 3) * 0.06} className={layout.tile}>
+                <Card data-bento-tile={t.id} className={cn("flex h-full flex-col gap-5 p-6 sm:p-7", layout.wide && "sm:flex-row sm:items-center")}>
+                  <ObjectSlot id={t.id} className={cn("max-w-[112px] sm:max-w-[150px]", layout.wide ? "sm:order-2 sm:max-w-[190px] sm:shrink-0" : t.id === "klantvraag" && "lg:my-auto lg:max-w-[230px] lg:self-center")} />
+                  <div className={cn(layout.wide && "sm:flex-1")}>
+                    <h3 className="text-[21px] font-semibold tracking-[-0.025em]">{t.title}</h3>
+                    <p className="mt-2 text-[15px] leading-relaxed text-lv-body">{t.body}</p>
+                    <Link to={`/voorbeelden#${t.id}`} className="group mt-4 inline-flex items-center gap-1.5 text-[14.5px] font-medium text-lv-ink underline-offset-4 hover:underline">
+                      {home.build.tileLink}<span className="sr-only">: {t.title}</span>
+                      <ArrowRight aria-hidden className="h-4 w-4 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none" />
+                    </Link>
+                  </div>
+                </Card>
+              </Reveal>
+            );
+          })}
+          <Reveal delay={0.12} className="md:col-span-2 lg:col-span-1">
+            <div className="flex h-full flex-col justify-between gap-6 rounded-card bg-lv-ink p-6 text-white shadow-float sm:p-7">
+              <div>
+                <h3 className="text-[21px] font-semibold tracking-[-0.025em]">{home.build.otherTitle}</h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-white/75">{home.build.otherBody}</p>
+              </div>
+              <CtaLink to={checkHref({ source: "home-build" })} ctaId="home-build" variant="lime" className="self-start">{ctaLabels.primary}</CtaLink>
+            </div>
+          </Reveal>
+        </div>
+        <Reveal className="mt-8">
+          <CtaLink to="/voorbeelden" ctaId="home-build-all" variant="secondary">{home.showcase.allLink}</CtaLink>
+        </Reveal>
+      </Section>
+
+      {/* 6 — Waarom wij: smaller ink-paneel op wit, als contrast in het ritme */}
+      <section data-section="waarom" className="px-4 py-16 sm:px-6 md:py-24">
+        <Reveal className="mx-auto max-w-5xl">
+          <div className="rounded-[32px] bg-lv-ink px-6 py-12 text-white shadow-float-lg sm:px-10 md:px-14 md:py-16">
+            <h2 className="max-w-xl text-balance text-[clamp(2rem,4.4vw,3.3rem)] font-medium leading-[1.05] tracking-[-0.03em]">{home.why.h2}</h2>
+            <ul className="mt-10 grid gap-x-12 gap-y-8 md:grid-cols-2">
+              {home.why.points.map((p) => (
+                <li key={p.title} className="border-t border-white/15 pt-6">
+                  <h3 className="flex items-center gap-3 text-[19px] font-semibold tracking-[-0.02em]">
+                    <span aria-hidden className="h-2 w-2 shrink-0 rounded-full bg-lv-lime" />
+                    {p.title}
+                  </h3>
+                  <p className="mt-2 text-[15px] leading-relaxed text-white/75">{p.body}</p>
+                </li>
+              ))}
+            </ul>
           </div>
+        </Reveal>
+      </section>
+
+      {/* 7 — Prijzen: compact, met bovenaan dat gesprek en plan gratis zijn */}
+      <Section name="prijzen" className="pt-4 md:pt-6">
+        <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+          <SectionHead title={home.pricing.h2} />
+          <Reveal>
+            <p data-free-line className="inline-flex items-center gap-2.5 rounded-full bg-white px-4 py-2 text-[15px] font-medium text-lv-ink shadow-button-light ring-1 ring-black/[0.05]">
+              <span aria-hidden className="h-2 w-2 rounded-full bg-lv-lime ring-1 ring-black/10" />
+              {home.pricing.freeLine}
+            </p>
+          </Reveal>
         </div>
-        <div className="mt-12 text-center">
-          <p className="mx-auto max-w-3xl font-display text-[22px] font-normal leading-snug">{home.qualifier.doubt}</p>
-          <CtaLink to={ctx("home-qualifier")} ctaId="home-qualifier-check" className="mt-6">{ctaLabels.primary}</CtaLink>
+        <Reveal className="mt-10"><PricingCards source="home-pricing" /></Reveal>
+        <Reveal className="mt-6">
+          <CtaLink to="/prijzen" ctaId="home-pricing-all" variant="text">{home.pricing.link}</CtaLink>
+        </Reveal>
+      </Section>
+
+      {/* 8 — Vragen: smal, kop links */}
+      <Section name="vragen" tone="surface">
+        <div className="grid gap-8 lg:grid-cols-[0.75fr_1.25fr] lg:gap-16">
+          <SectionHead title={home.faqTitle} className="lg:sticky lg:top-28 lg:self-start" />
+          <Reveal><Faq ids={home.faqIds} /></Reveal>
         </div>
       </Section>
 
-      {/* 7 — Vragen */}
-      <Section story="vragen">
-        <SectionHead story="vragen" align="center" title={home.faqTitle} />
-        <div className="mx-auto mt-12 max-w-3xl"><Faq ids={home.faqIds} /></div>
-      </Section>
-
-      {/* Slot */}
-      <ClosingCta source="home-bottom" category={c?.id} process={c?.processKey}>
-        <p className="mt-10 text-[14px] text-white/85">
-          {home.aboutLine.text}{" "}
-          <Link to="/over" className="whitespace-nowrap font-medium text-white underline underline-offset-4">{home.aboutLine.link}</Link>
-        </p>
-        <p className="mt-3 text-[14px] text-white/85">
-          {home.closing.pickLabel}{" "}
-          {categories.map((x, i) => (
-            <span key={x.id}>
-              <Link to={`/${x.id}`} className="underline underline-offset-4 hover:text-white">{x.heroNoun}</Link>{i < categories.length - 1 ? " · " : ""}
-            </span>
-          ))}
-        </p>
-      </ClosingCta>
+      <ClosingCta source="home-closing" />
     </SiteLayout>
   );
 }

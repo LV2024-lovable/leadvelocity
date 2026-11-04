@@ -16,7 +16,7 @@ export const objectFallbackKinds = [
 ] as const;
 export type ObjectFallbackKind = (typeof objectFallbackKinds)[number];
 
-export type ObjectSlot = {
+export type ObjectSlotConfig = {
   image: string | null;
   alt: string;
   fallback: ObjectFallbackKind;
@@ -24,9 +24,9 @@ export type ObjectSlot = {
   height: number;
 };
 
-const icon = (alt: string, fallback: ObjectFallbackKind): ObjectSlot => ({ image: null, alt, fallback, width: 512, height: 512 });
+const icon = (alt: string, fallback: ObjectFallbackKind): ObjectSlotConfig => ({ image: null, alt, fallback, width: 512, height: 512 });
 
-export const objectSlots: Record<ObjectSlotId, ObjectSlot> = {
+export const objectSlots: Record<ObjectSlotId, ObjectSlotConfig> = {
   hero: {
     image: null,
     alt: "Een rommelige stapel taken en mails die zich ordent tot een overzichtelijke lijst",
