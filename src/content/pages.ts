@@ -269,13 +269,13 @@ export const over = {
   ],
 };
 
-/** /inzichten (footer-only). Alleen artikelen die niet in het archief staan (archivedRoutes). */
+/** /inzichten (noindex, buiten menu en footer). */
 export const inzichtenPage = {
   seoTitle: "Inzichten | Lead Velocity",
-  seoDescription: "Artikelen over aanvragen, klantcontact en opvolging in het MKB: voor technische groothandels, importeurs en distributeurs, servicebedrijven en maatwerkbedrijven.",
+  seoDescription: "Artikelen over aanvragen, klantcontact en opvolging in het MKB: wat er in de praktijk bij komt kijken.",
   eyebrow: "Inzichten",
   h1: "Inzichten over aanvragen, klantcontact en opvolging.",
-  intro: "Artikelen voor technische groothandels, importeurs en distributeurs, servicebedrijven en maatwerkbedrijven: wat er in de praktijk bij komt kijken, met bronnen waar een claim dat nodig heeft.",
+  intro: "Artikelen over aanvragen, klantcontact en opvolging in het MKB: wat er in de praktijk bij komt kijken, met bronnen waar een claim dat nodig heeft.",
   allLabel: "Alles" as const,
   featuredLabel: "Uitgelicht",
   allPostsLabel: "Alle artikelen",

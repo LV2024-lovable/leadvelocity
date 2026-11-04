@@ -215,7 +215,13 @@ for (const [naam, ids] of alleFaqLijsten) for (const id of ids) check(faqIdSet.h
 for (const p of packages) for (const s of [p.promise, ...p.includes]) check(!/template|conceptactie/i.test(s), `${p.id}: jargon in "${s}"`);
 check(!prijzenPage.terms.some((s) => /template/i.test(s)), "prijzenPage.terms bevat nog 'template'");
 // Archief (M9): bereikbaar, maar noindex en niet in de sitemap.
-check(archivedRoutes.length === 11, `verwacht 11 gearchiveerde routes, kreeg ${archivedRoutes.length}`);
+check(archivedRoutes.length === 13, `verwacht 13 gearchiveerde routes, kreeg ${archivedRoutes.length}`);
+// Ruling eindreview: de hub en het resterende artikel zijn noindex en staan niet in de footer.
+for (const r of ["/inzichten", "/inzichten/ai-in-nederlandse-technische-groothandel-2026"]) {
+  check(archivedRoutes.includes(r), `${r} hoort in archivedRoutes`);
+  check(!content.footerNav.some((c) => c.links.some((l) => l.href === r)), `${r} staat nog in de footer`);
+}
+check(archivedRoutes.includes(content.hubArticleRoute), "hubArticleRoute hoort gearchiveerd te zijn");
 for (const r of archivedRoutes) check(!indexableRoutes.includes(r), `${r} is gearchiveerd maar staat nog in indexableRoutes`);
 // Fix-ronde: geen onbewezen of absolute claims, geen intern jargon, korte SEO-titels.
 for (const { pad, s } of strings) {
@@ -257,11 +263,11 @@ check(aanpakPage.expandBody === "Meer volume of kanalen: dat is het pakket Opsch
 check(/vaste prijs in het voorstel/.test(home.pricing.h2), `home.pricing.h2: "${home.pricing.h2}"`);
 // Slotblok per doelgroep: eigen vraag in de taal van de doelgroep.
 for (const c of categories) check(/^Hoeveel \w+ waren gisteren niet compleet\?$/.test(c.closingH2 ?? ""), `categorie ${c.id}: closingH2 onjuist: "${c.closingH2}"`);
-// /inzichten: de vier doelgroepen, zonder hype.
+// /inzichten: breed MKB, geen opsomming van de vier oude doelgroepen, zonder hype.
 {
   const { inzichtenPage } = content;
   for (const s of [inzichtenPage.seoDescription, inzichtenPage.intro]) {
-    for (const w of ["groothandels", "importeurs", "servicebedrijven", "maatwerkbedrijven"]) check(s.includes(w), `inzichtenPage noemt "${w}" niet: "${s}"`);
+    for (const w of ["groothandels", "importeurs", "servicebedrijven", "maatwerkbedrijven"]) check(!s.includes(w), `inzichtenPage noemt nog "${w}": "${s}"`);
     check(!/marge|redden|hype|diepgaand|maakindustrie|transport/i.test(s), `inzichtenPage: hype of oude doelgroep in "${s}"`);
   }
 }

@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowUpRight, Calendar, Clock } from 'lucide-react';
 import { SiteLayout, Seo, Section, SectionHead, Eyebrow, Card } from '@/components/site';
 import { cn } from '@/lib/utils';
-import { archivedRoutes } from '@/content/site';
+import { archivedRoutes, hubArticleRoute } from '@/content/site';
 import { inzichtenPage } from '@/content/pages';
 import { posts as allPosts, PostIndexEntry } from '../data/blogPosts';
 import NewsletterSignup from '../components/NewsletterSignup';
@@ -11,12 +11,15 @@ import NewsletterSignup from '../components/NewsletterSignup';
 const ALL = inzichtenPage.allLabel;
 type Category = typeof ALL | PostIndexEntry['category'];
 
-/** Gearchiveerde artikelen (M9) blijven bereikbaar via hun eigen URL, maar staan niet in de lijst. */
-const posts = allPosts.filter((p) => !archivedRoutes.includes(`/inzichten/${p.slug}`));
+/** Gearchiveerde artikelen (M9) blijven bereikbaar via hun eigen URL, maar staan niet in de lijst; alleen `hubArticleRoute` staat er nog. */
+const posts = allPosts.filter((p) => {
+  const route = `/inzichten/${p.slug}`;
+  return route === hubArticleRoute || !archivedRoutes.includes(route);
+});
 const postCategories = [...new Set(posts.map((p) => p.category))];
 const categories: Category[] = [ALL, ...postCategories];
 
-/** /inzichten (footer-only) in de nieuwe stijl (Task 5). Inhoud en filtering ongewijzigd. */
+/** /inzichten (noindex, buiten menu en footer) in de nieuwe stijl. */
 const Inzichten = () => {
   const [activeCategory, setActiveCategory] = useState<Category>(ALL);
 

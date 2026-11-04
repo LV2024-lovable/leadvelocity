@@ -122,7 +122,7 @@ Vraag jezelf voor elk blok af:
 
 ### Routes (fase 1)
 
-`/` · `/aanpak` · `/voorbeelden` · `/prijzen` · `/over` · `/strategiegesprek` (formulier) · `/bedankt` (noindex) · `/privacy` · `/inzichten` (footer-only). Buiten menu en footer, noindex, in nieuwe stijl: de vier doelgroeppagina's (`/groothandels`, `/importeurs-distributeurs`, `/service-onderhoud`, `/maatwerk-montage`) en `/campagnes/*` (4). Menu: Aanpak · Voorbeelden · Prijzen · Over. Oude routes (o.a. `/samenwerken`, `/adviesgesprek`, `/werkstroomcheck`, `/voor-wie`, `/oplossingen`) verwijzen door met behoud van de querystring: `src/content/redirects.ts`. Archief (transport, maakindustrie, CSRD, OEE, vrachtwagenheffing, whitepapers, promptpacks): bereikbaar maar `noindex`, via `archivedRoutes` in `src/content/site.ts`.
+`/` · `/aanpak` · `/voorbeelden` · `/prijzen` · `/over` · `/strategiegesprek` (formulier) · `/bedankt` (noindex) · `/privacy`. Buiten menu en footer, noindex, in nieuwe stijl: `/inzichten` en het artikel daarop (bereikbaar via URL), de vier doelgroeppagina's (`/groothandels`, `/importeurs-distributeurs`, `/service-onderhoud`, `/maatwerk-montage`) en `/campagnes/*` (4). Menu: Aanpak · Voorbeelden · Prijzen · Over. Oude routes (o.a. `/samenwerken`, `/adviesgesprek`, `/werkstroomcheck`, `/voor-wie`, `/oplossingen`) verwijzen door met behoud van de querystring: `src/content/redirects.ts`. Archief (transport, maakindustrie, CSRD, OEE, vrachtwagenheffing, whitepapers, promptpacks): bereikbaar maar `noindex`, via `archivedRoutes` in `src/content/site.ts`.
 
 ### Structuur
 

@@ -42,7 +42,6 @@ export const footerNav = [
       { label: "Voorbeelden", href: "/voorbeelden" },
       { label: "Prijzen", href: "/prijzen" },
       { label: "Over", href: "/over" },
-      { label: "Inzichten", href: "/inzichten" },
     ],
   },
   {
@@ -86,11 +85,12 @@ export const frequencyOptions = [
   { value: "onbekend", label: "Weet ik niet" },
 ] as const;
 
+/** Het enige artikel dat op de (zelf gearchiveerde) /inzichten-hub blijft staan, zodat de hub niet leeg is. */
+export const hubArticleRoute = "/inzichten/ai-in-nederlandse-technische-groothandel-2026";
+
 /** Voor de sitemap — alleen publiceerbare, indexeerbare pagina's. */
 export const indexableRoutes = [
   "/", "/aanpak", "/voorbeelden", "/prijzen", "/over", "/strategiegesprek", "/privacy",
-  "/inzichten",
-  "/inzichten/ai-in-nederlandse-technische-groothandel-2026",
 ];
 
 /**
@@ -104,10 +104,13 @@ export const nicheRoutes = [
 
 /**
  * Archief (M9): content van vóór de positionering van 2026-10-09 (transport, maakindustrie, CSRD, OEE,
- * vrachtwagenheffing) plus de whitepapers en promptpacks. Blijft bereikbaar, maar `noindex` en niet in de
- * sitemap tot de claim-audit van fase 2. `Seo` zet de robots-tag op basis van deze lijst.
+ * vrachtwagenheffing) plus de whitepapers en promptpacks, en sinds de eindreview van 2026-11-04 ook de /inzichten-hub
+ * en het laatste artikel daarop. Blijft bereikbaar, maar `noindex` en niet in de sitemap tot de claim-audit van
+ * fase 2. `Seo` zet de robots-tag op basis van deze lijst.
  */
 export const archivedRoutes = [
+  "/inzichten",
+  "/inzichten/ai-in-nederlandse-technische-groothandel-2026",
   "/inzichten/ai-voor-nederlandse-maakindustrie-oee",
   "/inzichten/predictive-maintenance-machinebouw",
   "/inzichten/vrachtwagenheffing-2026-ai-compensatie",

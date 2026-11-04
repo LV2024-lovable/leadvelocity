@@ -57,7 +57,7 @@ const App = () => (
             <Route path="/campagnes/service-intake" element={<CampaignPage key="service-intake" id="service-intake" />} />
             <Route path="/campagnes/project-intake" element={<CampaignPage key="project-intake" id="project-intake" />} />
 
-            {/* Inzichten — footer-only, inhoud ongewijzigd */}
+            {/* Inzichten: noindex, buiten menu en footer, wel bereikbaar */}
             <Route path="/inzichten" element={<Inzichten />} />
             <Route path="/inzichten/ai-in-nederlandse-technische-groothandel-2026" element={<AiInGroothandel2026 />} />
             <Route path="/inzichten/ai-pricing-voor-groothandel" element={<AiPricingVoorGroothandel />} />

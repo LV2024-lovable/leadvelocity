@@ -96,7 +96,8 @@ await t("noindex op nichepagina's, /bedankt en archief; niet op de hoofdpagina's
   for (const [r, want] of [["/campagnes/aftersales", true], ["/bedankt", true], ["/groothandels", true],
     ["/", false], ["/aanpak", false], ["/prijzen", false], [FORM, false],
     ["/inzichten/vrachtwagenheffing-2026-ai-compensatie", true], ["/whitepapers/ai-voor-nederlandse-transport-2026", true],
-    ["/bronnen/prompts/maakindustrie-2026", true], ["/inzichten/ai-pricing-voor-groothandel", true], ["/inzichten/ai-in-nederlandse-technische-groothandel-2026", false]]) {
+    ["/bronnen/prompts/maakindustrie-2026", true], ["/inzichten/ai-pricing-voor-groothandel", true], ["/inzichten/ai-in-nederlandse-technische-groothandel-2026", true], ["/inzichten", true],
+    ["/voorbeelden", false], ["/over", false], ["/privacy", false]]) {
     await page.goto(BASE + r, { waitUntil: "networkidle" });
     const has = await page.locator('meta[name="robots"][content*="noindex"]').count();
     expect(!!has === want, `${r}: noindex=${!!has}`);
@@ -363,9 +364,10 @@ await t("mobiel menu: Aanpak, Voorbeelden, Prijzen, Over en de knop; geen horizo
   await page.setViewportSize({ width: 1440, height: 900 });
 });
 
-await t("footer: links naar de hoofdpagina's en Inzichten, onderste rij met ©-jaar, Privacy en LinkedIn", async () => {
+await t("footer: links naar de hoofdpagina's, geen Inzichten, onderste rij met ©-jaar, Privacy en LinkedIn", async () => {
   await page.goto(BASE + "/", { waitUntil: "networkidle" });
-  for (const h of ["/aanpak", "/voorbeelden", "/prijzen", "/over", "/inzichten"]) expect(await page.locator(`footer a[href='${h}']`).count() >= 1, `footer mist ${h}`);
+  for (const h of ["/aanpak", "/voorbeelden", "/prijzen", "/over"]) expect(await page.locator(`footer a[href='${h}']`).count() >= 1, `footer mist ${h}`);
+  expect(await page.locator("footer a[href^='/inzichten']").count() === 0, "footer linkt nog naar /inzichten");
   const row = page.locator("footer [data-footer-legal]");
   expect(await row.count() === 1, "onderste rij ontbreekt");
   const txt = await row.innerText();
@@ -488,7 +490,11 @@ await t("/inzichten: geen gearchiveerde artikelen of whitepaper in de lijst, bes
   }
   expect(hrefs.some((h) => h === "/inzichten/ai-in-nederlandse-technische-groothandel-2026"), "groothandelsartikel ontbreekt in de lijst");
   const desc = await page.locator('meta[name="description"]').getAttribute("content");
-  for (const w of ["groothandels", "importeurs", "servicebedrijven", "maatwerkbedrijven"]) expect(desc.includes(w), `beschrijving noemt ${w} niet`);
+  const intro = await page.locator("main").innerText();
+  for (const w of ["importeurs", "servicebedrijven", "maatwerkbedrijven"]) {
+    expect(!desc.includes(w), `beschrijving noemt nog ${w}`);
+    expect(!intro.includes(w), `intro noemt nog ${w}`);
+  }
   expect(!(await page.locator("main").innerText()).toLowerCase().match(/maakindustrie|transport/), "/inzichten toont nog maakindustrie- of transportartikelen");
 });
 
