@@ -82,7 +82,7 @@ export default function CampaignPage({ id }: { id: CampaignId }) {
           </div>
         </Section>
 
-        <SamplePlanTeaser tone="bg" />
+        <SamplePlanTeaser />
 
         <Section>
           <SectionHead title={campaignCopy.priceTitle} intro={scopeLine} />

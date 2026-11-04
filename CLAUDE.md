@@ -1,6 +1,6 @@
 # Lead Velocity — Project Context voor Claude
 
-**Laatst bijgewerkt:** 2026-10-13
+**Laatst bijgewerkt:** 2026-11-04
 
 Dit document bevat alle context die Claude nodig heeft om zinvol mee te werken aan Lead Velocity. Lees het in z'n geheel voordat je begint met taken — positionering, product, tone-of-voice en do-not's staan hier allemaal.
 
@@ -69,7 +69,7 @@ Dit is wat we aantoonbaar kunnen bouwen vandaag:
 
 Eerste selectiehypothese: circa 10–75 medewerkers, minstens twee mensen in het betreffende kantoorproces, digitaal binnenkomende informatie en genoeg herhaling. Buyer: eigenaar/directeur, of binnendienst-, aftersales-, service- of operationeel manager met de directie voor budget.
 
-Vier categorieën (websiteingangen): technische groothandels · importeurs en distributeurs · service en onderhoud · maatwerk en montage. Fietsen, koffieapparatuur en kozijnen zijn voorbeelden binnen categorieën, geen losse niches.
+Vier categorieën (noindex nichepagina's bereikbaar via URL en outreach, geen ingang meer op de site): technische groothandels · importeurs en distributeurs · service en onderhoud · maatwerk en montage. Fietsen, koffieapparatuur en kozijnen zijn voorbeelden binnen categorieën, geen losse niches.
 
 ---
 
@@ -133,7 +133,7 @@ Vraag jezelf voor elk blok af:
 
 ### Formulier-integratie
 
-Het aanvraagformulier (`/adviesgesprek`, `src/components/site/CheckForm.tsx`) post naar de Edge Function `supabase/functions/werkstroomcheck`. Die valideert, slaat de aanvraag op in tabel `werkstroomcheck_requests` (migratie `supabase/migrations/20261009120000_werkstroomcheck_requests.sql`, met defaults voor eigenaar en volgende actie) en mailt via Resend naar `info@leadvelocity.nl`. **Functie en migratie moeten nog gedeployed worden** (`supabase db push`, `supabase functions deploy werkstroomcheck`) — alleen met akkoord van Bart; zie `docs/superpowers/2026-10-09-livegang.md`.
+Het aanvraagformulier (`/strategiegesprek`; `/adviesgesprek` verwijst door, `src/components/site/CheckForm.tsx`) post naar de Edge Function `supabase/functions/werkstroomcheck`. Die valideert, slaat de aanvraag op in tabel `werkstroomcheck_requests` (migratie `supabase/migrations/20261009120000_werkstroomcheck_requests.sql`, met defaults voor eigenaar en volgende actie) en mailt via Resend naar `info@leadvelocity.nl`. **Functie en migratie moeten nog gedeployed worden** (`supabase db push`, `supabase functions deploy werkstroomcheck`) — alleen met akkoord van Bart; zie `docs/superpowers/2026-10-09-livegang.md`.
 
 `supabase/functions/email-notify/` bedient alleen nog de behouden formulieren buiten de check: whitepaper-, promptpack-, content-upgrade- en nieuwsbriefaanvragen.
 
@@ -180,7 +180,7 @@ Gebruik deze voor nieuwe copy, use-cases, blog-content. Elke sector heeft TL;DR 
 ## 9. Beslissingen al genomen
 
 - **De handover van 2026-10-09 is leidend** voor positionering, copy, prijzen en routes.
-- **Vier categorieën, één pakketstructuur, één proces per campagne.**
+- **Vier categorieën als noindex nichepagina's, één pakketstructuur, één proces per campagne.**
 - **Gratis strategiegesprek is de enige ingang** (knoplabels uit `ctaLabels` in `src/content/site.ts`; "werkstroomcheck" staat nergens in copy). Oude URL's `/adviesgesprek`, `/werkstroomcheck` en de AI-kansenscan verwijzen door naar `/strategiegesprek`, met behoud van querystring.
 - **Geen garantie op de site** tot de contracttekst er is.
 - **Geen verzonnen bewijs:** demo's zijn gelabeld "Illustratieve demo"; cases en logo's alleen met goedgekeurde gegevens.
@@ -210,8 +210,8 @@ Zie `docs/superpowers/2026-10-09-livegang.md` voor livegang-afhankelijkheden (pr
 
 ### Hoe een klant typisch bij ons komt
 1. Outreach of website → campagne- of categoriepagina → gelabelde demo
-2. Gratis adviesgesprek (20 min) → analyse €750 (verrekenbaar binnen 60 dagen)
-3. Vaste scope en prijs → inrichting → acceptatie → maanddienst → uitbreiding
+2. Gratis strategiegesprek (20 min) → gratis kort plan
+3. Vaste scope en prijs → bouwen → acceptatie → beheer (maandkosten) → uitbreiding
 
 ### Contact-routing
 - Formulieren landen in **info@leadvelocity.nl** via Supabase/Resend
@@ -219,7 +219,7 @@ Zie `docs/superpowers/2026-10-09-livegang.md` voor livegang-afhankelijkheden (pr
 - LinkedIn company: `linkedin.com/company/leadvelocity-2/`
 
 ### Wat NIET doen in klantgesprek
-- Geen maatwerk-scope committen zonder betaalde analyse (€750)
+- Geen maatwerk-scope committen vóór het plan en een vast voorstel
 - Werk buiten de standaard-scope van een pakket niet ter plekke prijzen — vooraf apart offreren
 - Geen beloftes die we nog niet 3x hebben geleverd
 
@@ -259,4 +259,4 @@ Zie `docs/superpowers/2026-10-09-livegang.md` voor livegang-afhankelijkheden (pr
 
 ---
 
-*Einde project-context. Laatst bijgewerkt: 2026-10-13. Update dit document wanneer positionering, aanbod of werkstijl significant verandert.*
+*Einde project-context. Laatst bijgewerkt: 2026-11-04. Update dit document wanneer positionering, aanbod of werkstijl significant verandert.*
