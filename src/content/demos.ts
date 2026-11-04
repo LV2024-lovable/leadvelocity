@@ -5,6 +5,8 @@ export const DEMO_LABEL = "Voorbeeld";
 /** Zichtbare labels van de DemoStepper. */
 export const demoLabels = {
   tabs: ["Ontvangen", "Voorbereid", "Volgende stap"],
+  /** Stappen op /voorbeelden (DemoFlow). */
+  flow: ["Binnengekomen", "Voorbereid", "Jullie team beslist"],
   next: ["Bekijk de voorbereiding", "Bekijk de volgende stap"],
   tablistSuffix: "in drie stappen",
   missingValue: "Ontbreekt",

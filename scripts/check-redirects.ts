@@ -10,6 +10,8 @@ const app = readFileSync("src/App.tsx", "utf8");
 const routePaths = new Set([...app.matchAll(/path="([^"]+)"/g)].map((m) => m[1]));
 // Branchepagina's staan niet letterlijk in App.tsx: die rendert ze uit `branches`.
 if (app.includes("branches.map")) for (const b of content.branches) routePaths.add(content.branchPath(b.id));
+// Hetzelfde voor cases.
+if (app.includes("cases.map")) for (const c of content.cases) routePaths.add(content.casePath(c.slug));
 const fouten: string[] = [];
 
 /** Matcht een redirect-bron (mag eindigen op "/*") met een pad. */

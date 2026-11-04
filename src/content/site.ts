@@ -29,11 +29,14 @@ export const ctaLabels = {
   reassure: "20 minuten, gratis. Past het niet, dan zeggen we dat, en stopt het daar.",
 };
 
+/** Menu (besluit Bart 2026-11-04). Industrieën springt naar het brancheoverzicht op /voorbeelden. */
 export const mainNav = [
+  { label: "Home", href: "/" },
   { label: "Aanpak", href: "/aanpak" },
-  { label: "Voorbeelden", href: "/voorbeelden" },
+  { label: "Industrieën", href: "/voorbeelden#branches" },
   { label: "Prijzen", href: "/prijzen" },
-  { label: "Over", href: "/over" },
+  { label: "Over ons", href: "/over" },
+  { label: "Contact", href: "/contact" },
 ];
 
 /** De doelgroeppagina's staan niet meer in menu of footer (spec §5); ze blijven bereikbaar via hun URL. */
@@ -46,6 +49,7 @@ export const footerNav = [
       { label: "Prijzen", href: "/prijzen" },
       { label: "Over", href: "/over" },
       { label: "Veiligheid en data", href: "/veiligheid" },
+      { label: "Contact", href: "/contact" },
     ],
   },
   {
@@ -102,7 +106,7 @@ export const hubArticleRoute = "/inzichten/ai-in-nederlandse-technische-groothan
 
 /** Voor de sitemap — alleen publiceerbare, indexeerbare pagina's. */
 export const indexableRoutes = [
-  "/", "/aanpak", "/voorbeelden", "/prijzen", "/over", "/veiligheid", "/strategiegesprek", "/privacy",
+  "/", "/aanpak", "/voorbeelden", "/prijzen", "/over", "/contact", "/veiligheid", "/cases/dome-auctions", "/strategiegesprek", "/privacy",
   "/voorbeelden/technische-groothandel", "/voorbeelden/transport-logistiek", "/voorbeelden/import-distributie", "/voorbeelden/service-onderhoud", "/voorbeelden/maatwerk-montage", "/voorbeelden/productie-maakindustrie",
 ];
 

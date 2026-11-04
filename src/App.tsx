@@ -14,6 +14,7 @@ import { RedirectWithQuery } from "./components/site/RedirectWithQuery";
 import Bedankt from "./pages/site/Bedankt";
 import Privacy from "./pages/site/Privacy";
 import Veiligheid from "./pages/site/Veiligheid";
+import Contact from "./pages/site/Contact";
 import CampaignPage from "./pages/site/CampaignPage";
 import BranchPage from "./pages/site/BranchPage";
 import CasePage from "./pages/site/CasePage";
@@ -58,6 +59,7 @@ export const AppShell = () => (
             <Route path="/strategiegesprek" element={<Strategiegesprek />} />
             <Route path="/bedankt" element={<Bedankt />} />
             {cases.map((c) => <Route key={c.slug} path={casePath(c.slug)} element={<CasePage key={c.slug} slug={c.slug} />} />)}
+            <Route path="/contact" element={<Contact />} />
             <Route path="/veiligheid" element={<Veiligheid />} />
             <Route path="/privacy" element={<Privacy />} />
             <Route path="/campagnes/offerte-intake" element={<CampaignPage key="offerte-intake" id="offerte-intake" />} />

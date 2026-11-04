@@ -118,7 +118,7 @@ for (const r of NICHE) {
     expect(await page.locator("a[href*='adviesgesprek']").count() === 0, "link naar adviesgesprek");
     expect(!/adviesgesprek/i.test(txt), "toont nog 'adviesgesprek'");
     const [k, v] = nicheContext(r);
-    const hrefs = await page.$$eval(`main a[href^='${FORM}']`, (as) => as.filter((a) => !a.closest("[data-demo-stepper]")).map((a) => a.getAttribute("href")));
+    const hrefs = await page.$$eval(`main a[href^='${FORM}']`, (as) => as.filter((a) => !a.closest("[data-demo-stepper], [data-demo-flow]")).map((a) => a.getAttribute("href")));
     expect(hrefs.length >= 2, `verwacht minstens twee knoppen naar ${FORM} in de inhoud, kreeg ${hrefs.length}`);
     const zonder = hrefs.filter((h) => new URL(h, BASE).searchParams.get(k) !== v);
     expect(zonder.length === 0, `knoppen zonder ${k}=${v}: ${zonder.join(", ")}`);
@@ -305,14 +305,14 @@ await t("geen nepbewijs op de hoofdpagina's", async () => {
 
 // ── Header, footer, slotblok ────────────────────────────────────────────
 
-await t("header: Aanpak|Voorbeelden|Prijzen|Over + knop", async () => {
+await t("header: Home|Aanpak|Industrieën|Prijzen|Over ons|Contact + knop", async () => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(BASE + "/", { waitUntil: "networkidle" });
   const nav = page.locator("nav[aria-label='Hoofdnavigatie']");
   const top = await nav.locator(":scope > ul > li > a").allInnerTexts();
-  expect(top.map((s) => s.trim()).join("|") === "Aanpak|Voorbeelden|Prijzen|Over", `menu: ${top.join("|")}`);
+  expect(top.map((s) => s.trim()).join("|") === "Home|Aanpak|Industrieën|Prijzen|Over ons|Contact", `menu: ${top.join("|")}`);
   const hrefs = await nav.locator(":scope > ul > li > a").evaluateAll((as) => as.map((a) => a.getAttribute("href")));
-  expect(hrefs.join("|") === "/aanpak|/voorbeelden|/prijzen|/over", `menu-links: ${hrefs.join("|")}`);
+  expect(hrefs.join("|") === "/|/aanpak|/voorbeelden#branches|/prijzen|/over|/contact", `menu-links: ${hrefs.join("|")}`);
   const btn = page.locator(`header a[href^='${FORM}']:visible`);
   expect(await btn.count() === 1, `verwacht één zichtbare headerknop, kreeg ${await btn.count()}`);
   expect((await btn.innerText()).trim() === CTA_SHORT, `headerknop: "${await btn.innerText()}"`);
@@ -391,12 +391,12 @@ await t("lettertype: Inter Tight voor koppen en tekst, geen serif, geen weight 8
   }
 });
 
-await t("mobiel menu: Aanpak, Voorbeelden, Prijzen, Over en de knop; geen horizontale scroll", async () => {
+await t("mobiel menu: Home, Aanpak, Industrieën, Prijzen, Over ons, Contact en de knop; geen horizontale scroll", async () => {
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto(BASE + "/", { waitUntil: "networkidle" });
   await page.locator("button[aria-controls='mobile-nav']").click();
   const m = page.locator("#mobile-nav");
-  for (const h of ["/aanpak", "/voorbeelden", "/prijzen", "/over"]) expect(await m.locator(`a[href='${h}']`).count() === 1, `mobiel menu mist ${h}`);
+  for (const h of ["/", "/aanpak", "/voorbeelden#branches", "/prijzen", "/over", "/contact"]) expect(await m.locator(`a[href='${h}']`).count() === 1, `mobiel menu mist ${h}`);
   expect(await m.locator(`a[href^='${FORM}']`, { hasText: CTA }).count() === 1, "knop ontbreekt in mobiel menu");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), "horizontale scroll");
   await page.keyboard.press("Escape");
@@ -518,9 +518,8 @@ await t("koppen: geen niveau overgeslagen op de hoofdpagina's", async () => {
 
 await t("demo: stappen doorlopen en knop met context", async () => {
   await page.goto(BASE + "/voorbeelden?demo=klantvraag", { waitUntil: "networkidle" });
-  const stepper = page.locator("[data-demo-stepper=klantvraag]");
-  await stepper.locator("[role=tab]").nth(2).click();
-  const href = await stepper.locator("a[href^='/strategiegesprek']").first().getAttribute("href");
+  const flow = page.locator("[data-demo-flow=klantvraag]");
+  const href = await flow.locator("a[href^='/strategiegesprek']").first().getAttribute("href");
   expect(href.includes("demo=klantvraag") && href.includes("source=voorbeelden"), `href ${href}`);
   await page.goto(BASE + "/campagnes/aftersales", { waitUntil: "networkidle" });
   const niche = page.locator("[data-demo-stepper=aftersales]");
@@ -980,7 +979,7 @@ await t("/voorbeelden: 5 voorbeelden met id, elk 'Voorbeeld'-label, springlinks 
   expect(ids.join(",") === DEMO_IDS.join(","), `voorbeeld-ids: ${ids.join(",")}`);
   for (const id of DEMO_IDS) {
     const ex = page.locator(`#${id}`);
-    expect(await ex.locator("[data-demo-stepper]").count() === 1, `${id}: geen DemoStepper`);
+    expect(await ex.locator("[data-demo-flow]").count() === 1, `${id}: geen DemoFlow`);
     expect((await ex.locator("[data-demo-label]").innerText()).trim() === "Voorbeeld", `${id}: label is geen 'Voorbeeld'`);
     expect(await ex.locator("[data-object-slot]").count() === 1, `${id}: geen 3D-icoon`);
   }
@@ -1069,9 +1068,7 @@ await t("formulier vanuit een voorbeeld (klantvraag): demo gaat mee in de gestub
   await page.route("**/functions/v1/werkstroomcheck", async (r) => { body = r.request().postDataJSON(); await r.fulfill({ status: 200, contentType: "application/json", body: '{"ok":true}' }); });
   try {
     await page.goto(BASE + "/voorbeelden#klantvraag", { waitUntil: "networkidle" });
-    const stepper = page.locator("[data-demo-stepper=klantvraag]");
-    await stepper.locator("[role=tab]").nth(2).click();
-    await stepper.locator(`a[href^='${FORM}']`).click();
+    await page.locator(`[data-demo-flow=klantvraag] a[href^='${FORM}']`).click();
     await page.waitForURL(`**${FORM}?**`);
     await page.fill("#name", "Test Persoon"); await page.fill("#company", "Testbedrijf"); await page.fill("#email", "t@testbedrijf.nl"); await page.fill("#work", "Klantvragen beantwoorden");
     await page.click("button[type=submit]");

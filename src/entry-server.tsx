@@ -6,7 +6,7 @@ import { branchRoutes } from "./content/branches";
 import { publishedCaseRoutes } from "./content/cases";
 import { indexableRoutes, nicheRoutes } from "./content/site";
 
-export const routes = [...indexableRoutes, ...nicheRoutes, ...branchRoutes, ...publishedCaseRoutes];
+export const routes = [...new Set([...indexableRoutes, ...nicheRoutes, ...branchRoutes, ...publishedCaseRoutes])];
 
 /** Prerender (scripts/prerender-plugin.ts): HTML en head-tags van één route. */
 export function render(url: string) {

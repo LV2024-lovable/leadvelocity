@@ -110,18 +110,12 @@ export const categoryPage = {
 export const voorbeeldenPage = {
   seoTitle: "Voorbeelden | Lead Velocity",
   seoDescription: "Vijf voorbeelden van wat we voor het MKB bouwen: offertes en aanvragen, klantvragen, opvolging, rapportages en planning. Van binnengekomen werk naar een voorbereide volgende stap.",
-  eyebrow: "Voorbeelden",
   h1: "Zo ziet het werk eruit als het voorwerk al gedaan is.",
-  intro: "Vijf voorbeelden van oplossingen die we voor het MKB bouwen. Elk voorbeeld laat drie stappen zien: wat er binnenkomt, wat we voorbereiden en wat jullie team daarna beslist.",
+  intro: "Vijf voorbeelden, steeds in drie stappen: wat binnenkomt, wat wij voorbereiden en wat jullie team beslist.",
   /** Toegankelijke naam van de springbalk naar de vijf voorbeelden. */
   jumpLabel: "Spring naar een voorbeeld",
   /** Korte namen in de springbalk, in dezelfde volgorde als `demos`. */
   jumpNames: { offerte: "Offertes", klantvraag: "Klantvragen", opvolging: "Opvolging", rapportage: "Rapportages", planning: "Planning" } as Record<DemoId, string>,
-  /** Ink-paneel tussen de voorbeelden. */
-  other: {
-    title: "Staat jullie werk er niet tussen?",
-    body: "Vaak lijkt het op een van deze voorbeelden: iets komt binnen, iemand zoekt het uit, typt het over of belt na. In het gesprek kijken we naar jullie eigen werk.",
-  },
 };
 
 /** Labels in de HumanControl-kaarten. */
@@ -263,6 +257,19 @@ export const aanpakPage = {
   },
   faqTitle: "Vragen over de aanpak.",
   faqIds: ["inzet", "kosten", "maandelijks", "eigendom", "stoppen", "fouten", "doorlooptijd", "uitbreiden"] as const,
+};
+
+/** /contact: de directe routes; het gratis gesprek blijft de hoofdingang. */
+export const contactPage = {
+  seoTitle: "Contact | Lead Velocity",
+  seoDescription: "Bel, mail of stuur een bericht via LinkedIn. Of plan direct een gratis strategiegesprek van 20 minuten.",
+  eyebrow: "Contact",
+  h1: "Neem contact op.",
+  intro: "Een vraag of liever eerst even overleggen? Bel of mail ons gerust.",
+  phoneLabel: "Bellen",
+  emailLabel: "Mailen",
+  linkedinLabel: "LinkedIn",
+  linkedinValue: "Lead Velocity op LinkedIn",
 };
 
 /** /veiligheid: alleen wat we waar kunnen maken; geen keurmerken die we niet hebben. */

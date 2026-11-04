@@ -57,6 +57,7 @@ function DesktopNav() {
           <li key={l.href}>
             <NavLink
               to={l.href}
+              end={l.href === "/"}
               onMouseEnter={(e) => place(e.currentTarget)}
               onFocus={(e) => place(e.currentTarget)}
               className={({ isActive }) => cn("relative block rounded-[10px] px-3.5 py-2 transition-colors hover:text-lv-ink", isActive ? "text-lv-ink" : "text-lv-ink/80")}
@@ -133,7 +134,7 @@ export function SiteHeader() {
           <ul className="flex flex-col text-[17px] font-medium">
             {mainNav.map((l) => (
               <li key={l.href}>
-                <NavLink to={l.href} onClick={closeMobile} className={({ isActive }) => cn("block rounded-xl px-3 py-3 transition-colors active:bg-white", isActive && "bg-white shadow-button-light")}>{l.label}</NavLink>
+                <NavLink to={l.href} end={l.href === "/"} onClick={closeMobile} className={({ isActive }) => cn("block rounded-xl px-3 py-3 transition-colors active:bg-white", isActive && "bg-white shadow-button-light")}>{l.label}</NavLink>
               </li>
             ))}
           </ul>

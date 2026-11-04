@@ -14,11 +14,11 @@ export default function CasePage({ slug }: { slug: string }) {
 
       <Section tone="surface" className="pb-12 pt-14 md:pb-16 md:pt-20">
         <SectionHead as="h1" eyebrow={`${L.eyebrow} · ${c.client} · ${c.sector}`} title={c.title} intro={c.intro} />
-        <dl className="mt-10 grid gap-4 sm:grid-cols-3">
+        <dl className="mt-10 grid max-w-2xl gap-4 sm:grid-cols-2">
           {c.metrics.map((m) => (
-            <Card key={m.label} float={false} className="p-6 shadow-float">
-              <dd className="text-[clamp(2.2rem,4vw,3rem)] font-medium leading-none tracking-[-0.03em]">{m.value ?? "[X]"}</dd>
+            <Card key={m.label} float={false} className="flex flex-col-reverse p-6 shadow-float">
               <dt className="mt-2 text-[15px] text-lv-body">{m.label}</dt>
+              <dd className="text-[clamp(2.2rem,4vw,3rem)] font-medium leading-none tracking-[-0.03em]">{m.value ?? "[X]"}</dd>
             </Card>
           ))}
         </dl>
