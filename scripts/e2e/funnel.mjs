@@ -704,8 +704,12 @@ await t("homepage: prijzen met 'Het strategiegesprek en het plan zijn gratis.' b
   expect(faqCount === 7, `verwacht 7 FAQ-items, kreeg ${faqCount}`);
 });
 
-await t("hero-object: zonder Reveal, direct zichtbaar; animeert één keer en blijft geordend", async () => {
+// De CSS-animatie hoort bij de fallback; met de afbeelding actief draait ze niet. Daarom: heroafbeelding 404'en.
+await t("hero-object (fallback): zonder Reveal, direct zichtbaar; animeert één keer en blijft geordend", async () => {
+  await page.route("**/objects/hero.webp", (route) => route.fulfill({ status: 404, body: "" }));
+  try { await page.goto(BASE + "/", { waitUntil: "networkidle" }); } finally { await page.unroute("**/objects/hero.webp"); }
   const slot = page.locator("[data-section=hero] [data-object-slot=hero]");
+  await slot.locator("[data-object-fallback]").waitFor({ state: "visible", timeout: 3000 });
   expect(await slot.evaluate((el) => !el.closest(".reveal")), "hero-slot staat in een Reveal (opacity-gate)");
   expect(await slot.evaluate((el) => getComputedStyle(el.parentElement).opacity) === "1", "hero-slot niet direct zichtbaar");
   const anim = await slot.evaluate((el) => [...el.querySelectorAll(".obj-sort, .obj-done")].map((c) => {
@@ -724,11 +728,13 @@ await t("hero-object: zonder Reveal, direct zichtbaar; animeert één keer en bl
   expect(end.done.every((o) => o === "1"), `vinkjes niet zichtbaar: ${end.done.join(",")}`);
 });
 
-await t("hero-object: bij reduced motion direct de geordende lijst", async () => {
+await t("hero-object (fallback): bij reduced motion direct de geordende lijst", async () => {
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" });
   const p = await ctx.newPage();
   try {
+    await p.route("**/objects/hero.webp", (route) => route.fulfill({ status: 404, body: "" }));
     await p.goto(BASE + "/", { waitUntil: "networkidle" });
+    await p.locator("[data-object-slot=hero] [data-object-fallback]").waitFor({ state: "visible", timeout: 3000 });
     const st = await p.locator("[data-object-slot=hero]").evaluate((el) => ({
       sort: [...el.querySelectorAll(".obj-sort")].map((c) => getComputedStyle(c).transform),
       done: [...el.querySelectorAll(".obj-done")].map((c) => getComputedStyle(c).opacity),
@@ -1008,14 +1014,37 @@ const heroSlot = () => page.locator("[data-object-slot=hero]");
 const slotHeight = () => heroSlot().evaluate((el) => el.getBoundingClientRect().height);
 let heroHoogte = 0;
 
-await t("ObjectSlot: fallback zichtbaar zonder afbeelding", async () => {
+await t("ObjectSlot: heroafbeelding geladen, hoge prioriteit, geen fallback", async () => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(BASE + OBJ, { waitUntil: "networkidle" });
   expect(await heroSlot().count() === 1, "[data-object-slot=hero] ontbreekt");
   heroHoogte = await slotHeight();
   expect(heroHoogte > 200, `slothoogte ${heroHoogte}px (≤ 200)`);
-  expect(await heroSlot().locator("img").count() === 0, "img aanwezig terwijl objects.ts geen afbeelding heeft");
-  expect(await heroSlot().locator("[data-object-fallback]").isVisible(), "CSS/SVG-fallback niet zichtbaar");
+  const img = heroSlot().locator("img");
+  expect(await img.count() === 1, "hero-img ontbreekt");
+  const info = await img.evaluate((el) => ({ w: el.naturalWidth, prio: el.getAttribute("fetchpriority"), loading: el.getAttribute("loading"), width: el.getAttribute("width"), height: el.getAttribute("height"), src: el.currentSrc }));
+  expect(info.w > 0, `hero-afbeelding niet geladen (naturalWidth ${info.w})`);
+  expect(info.src.endsWith("/objects/hero.webp"), `onverwachte src ${info.src}`);
+  expect(info.prio === "high" && info.loading === "eager", `prioriteit ${info.prio}/${info.loading}`);
+  expect(!!info.width && !!info.height, "width/height ontbreken op de hero-img");
+  expect(await heroSlot().locator("[data-object-fallback]").count() === 0, "fallback zichtbaar terwijl de afbeelding laadt");
+});
+
+await t("ObjectSlot: lazy slot laadt na scrollen (bento-tegel)", async () => {
+  const img = page.locator("[data-bento-tile=offerte] [data-object-slot=offerte] img");
+  expect(await img.count() === 1, "offerte-img ontbreekt");
+  expect(await img.getAttribute("loading") === "lazy", "offerte-img is niet lazy");
+  await img.scrollIntoViewIfNeeded();
+  await page.waitForFunction(() => { const i = document.querySelector("[data-bento-tile=offerte] img"); return i && i.complete && i.naturalWidth > 0; }, null, { timeout: 5000 });
+  expect(await page.locator("[data-bento-tile=offerte] [data-object-fallback]").count() === 0, "fallback naast geladen afbeelding");
+});
+
+await t("ObjectSlot: slot zonder afbeelding toont CSS-fallback", async () => {
+  await page.goto(BASE + "/aanpak", { waitUntil: "networkidle" });
+  const slot = page.locator("[data-object-slot=clock]");
+  await slot.scrollIntoViewIfNeeded();
+  expect(await slot.locator("img").count() === 0, "img aanwezig in slot zonder image");
+  expect(await slot.locator("[data-object-fallback]").isVisible(), "CSS/SVG-fallback niet zichtbaar");
 });
 
 await t("ObjectSlot: kapotte afbeelding valt terug", async () => {

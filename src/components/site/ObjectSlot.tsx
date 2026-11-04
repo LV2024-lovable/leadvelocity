@@ -37,7 +37,7 @@ export function ObjectSlot({ id, className, priority = false }: { id: ObjectSlot
           {...(priority ? HIGH_PRIORITY : {})}
           decoding="async"
           onError={() => setFailed(true)}
-          className="absolute inset-0 h-full w-full object-contain"
+          className="absolute inset-0 h-full w-full object-contain mix-blend-multiply"
         />
       ) : (
         <div role="img" aria-label={slot.alt} className="absolute inset-0">

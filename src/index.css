@@ -94,7 +94,9 @@
   }
   .reveal.visible {
     opacity: 1;
-    transform: translateY(0);
+    /* `none` i.p.v. translateY(0): geen stacking context na het onthullen, zodat mix-blend-multiply
+       van de 3D-beelden (ObjectSlot) de achtergrond van de pagina blijft zien. */
+    transform: none;
   }
 
   /* Fallback: if JS hasn't run yet, show content */

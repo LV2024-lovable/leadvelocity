@@ -24,18 +24,18 @@ export type ObjectSlotConfig = {
   height: number;
 };
 
-const icon = (alt: string, fallback: ObjectFallbackKind): ObjectSlotConfig => ({ image: null, alt, fallback, width: 512, height: 512 });
+const icon = (alt: string, fallback: ObjectFallbackKind, image: string | null = null): ObjectSlotConfig => ({ image, alt, fallback, width: 512, height: 512 });
 
 export const objectSlots: Record<ObjectSlotId, ObjectSlotConfig> = {
   hero: {
-    image: null,
-    alt: "Een rommelige stapel taken en mails die zich ordent tot een overzichtelijke lijst",
+    image: "/objects/hero.webp",
+    alt: "Een stapel mails die door een poort schuift en aan de andere kant een overzichtelijke lijst met vinkjes wordt",
     fallback: "stack-to-list",
     width: 1200,
-    height: 1000,
+    height: 720,
   },
   plan: {
-    image: null,
+    image: "/objects/plan.webp",
     alt: "Een kort plan op papier met drie stappen, de eerste afgevinkt",
     fallback: "plan-document",
     width: 960,
@@ -44,9 +44,9 @@ export const objectSlots: Record<ObjectSlotId, ObjectSlotConfig> = {
   inbox: icon("Een inbakje met binnengekomen mails", "inbox"),
   clock: icon("Een klok die de tijd bijhoudt", "clock"),
   check: icon("Een vinkje: werk gecontroleerd en klaar", "check"),
-  offerte: icon("Een offerte die klaarligt om te controleren", "quote-document"),
-  klantvraag: icon("Een tekstballon met een vraag van een klant", "chat"),
-  opvolging: icon("Een pijl in een rondje: acties die worden opgevolgd", "follow-up"),
-  rapportage: icon("Een staafdiagram met een overzicht uit meerdere bronnen", "bar-chart"),
-  planning: icon("Een kalender met een ingeplande afspraak", "calendar"),
+  offerte: icon("Een offerte die klaarligt om te controleren", "quote-document", "/objects/offerte.webp"),
+  klantvraag: icon("Een tekstballon met een vraag van een klant", "chat", "/objects/klantvraag.webp"),
+  opvolging: icon("Een pijl in een rondje: acties die worden opgevolgd", "follow-up", "/objects/opvolging.webp"),
+  rapportage: icon("Een staafdiagram met een overzicht uit meerdere bronnen", "bar-chart", "/objects/rapportage.webp"),
+  planning: icon("Een kalender met een ingeplande afspraak", "calendar", "/objects/planning.webp"),
 };
