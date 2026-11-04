@@ -8,6 +8,7 @@ export type DemoId = "offerte" | "klantvraag" | "opvolging" | "rapportage" | "pl
 export type NicheDemoId = ProcessKey;
 export type CampaignId = ProcessKey;
 export type FaqId =
+  | "eigendom" | "stoppen"
   | "software" | "zelfstandig" | "oplevert" | "kosten" | "maandelijks"
   | "uitbreiden" | "whatsapp" | "loont" | "veilig" | "ai" | "mensen"
   | "aannemen" | "chatgpt" | "erp-module" | "fouten" | "doorlooptijd" | "inzet" | "rommelig";

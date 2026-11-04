@@ -1,4 +1,4 @@
-import { Check } from "lucide-react";
+import { Check, Minus, X } from "lucide-react";
 import { aanpakPage as A } from "@/content/pages";
 import { managementIncludes } from "@/content/pricing";
 import { SiteLayout, Seo, Section, SectionHead, Reveal, Card, SamplePlan, Faq, ClosingCta, CtaLink, ObjectSlot } from "@/components/site";
@@ -120,7 +120,61 @@ export default function Aanpak() {
         </Reveal>
       </section>
 
-      <Section name="vragen" tone="surface">
+      {/* Past dit bij jullie: de lezer valt zelf af of door. */}
+      <Section name="past">
+        <SectionHead title={A.fit.title} intro={A.fit.intro} />
+        <div className="mt-10 grid gap-5 lg:grid-cols-3">
+          {[
+            { label: A.fit.yesLabel, items: A.fit.yes, Icon: Check },
+            { label: A.fit.noLabel, items: A.fit.no, Icon: X },
+            { label: A.fit.notDoLabel, items: A.fit.notDo, Icon: Minus },
+          ].map(({ label, items, Icon }, i) => (
+            <Reveal key={label} delay={i * 0.04}>
+              <Card float={false} className="h-full p-6 shadow-float sm:p-7">
+                <h3 className="text-[19px] font-semibold tracking-[-0.02em]">{label}</h3>
+                <ul className="mt-4 space-y-3">
+                  {items.map((x) => (
+                    <li key={x} className="flex gap-3 text-[15.5px] leading-snug text-lv-body">
+                      <Icon aria-hidden className="mt-0.5 h-4 w-4 shrink-0 text-lv-ink" />{x}
+                    </li>
+                  ))}
+                </ul>
+              </Card>
+            </Reveal>
+          ))}
+        </div>
+      </Section>
+
+      {/* Vergelijking: de FAQ-argumenten naast elkaar; op mobiel horizontaal scrollen in eigen vlak. */}
+      <Section name="vergelijking" tone="surface">
+        <SectionHead title={A.compare.title} intro={A.compare.intro} />
+        <Reveal className="mt-10">
+          <div className="overflow-x-auto rounded-2xl bg-white shadow-float">
+            <table className="w-full min-w-[760px] border-collapse text-left text-[15px] leading-snug">
+              <thead>
+                <tr>
+                  <th scope="col" className="p-4 font-medium text-lv-muted"><span className="sr-only">{A.compare.rowLabel}</span></th>
+                  {A.compare.columns.map((c, i) => (
+                    <th key={c} scope="col" className={`p-4 font-semibold ${i === A.compare.columns.length - 1 ? "bg-lv-lime text-lv-ink" : ""}`}>{c}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {A.compare.rows.map((r) => (
+                  <tr key={r.label} className="border-t border-lv-line">
+                    <th scope="row" className="p-4 font-medium text-lv-ink">{r.label}</th>
+                    {r.cells.map((c, i) => (
+                      <td key={c} className={`p-4 ${i === r.cells.length - 1 ? "bg-lv-surface font-medium text-lv-ink" : "text-lv-body"}`}>{c}</td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </Reveal>
+      </Section>
+
+      <Section name="vragen">
         <div className="grid gap-8 lg:grid-cols-[0.75fr_1.25fr] lg:gap-16">
           <SectionHead title={A.faqTitle} className="lg:sticky lg:top-28 lg:self-start" />
           <Reveal><Faq ids={A.faqIds} /></Reveal>

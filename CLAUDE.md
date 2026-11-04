@@ -87,7 +87,7 @@ Vier categorieën (noindex nichepagina's bereikbaar via URL en outreach, geen in
 
 ### DON'T
 
-- ❌ **Geen persoonlijke namen in copy**, behalve op `/over` en in de Over-sectie van de homepage, waar Bart Wilbrink als oprichter wordt genoemd (handover §8, §15). Elders "wij/ons".
+- ❌ **Geen persoonlijke namen in copy**, behalve op `/over`, in de Over-sectie van de homepage en bij het gesprek op `/strategiegesprek`, waar Bart Wilbrink als oprichter wordt genoemd (handover §8, §15; besluit Bart 2026-11-04). Elders "wij/ons".
 - ❌ **Geen "50-250 FTE"** in klant-copy — zeg "MKB"
 - ❌ **Geen bronvermelding overal.** Alleen waar een claim het nodig heeft, bij voorkeur gebundeld op één plek; elders niet
 - ❌ **Geen verzonnen cijfers.** Nooit "50+ klanten geholpen" of "3x meer leads" zonder staving
@@ -130,6 +130,10 @@ Vraag jezelf voor elk blok af:
 - `src/components/site/*` — SiteHeader, SiteFooter, ObjectSlot (3D-objecten: CSS/SVG-fallback plus optionele afbeelding per slot, `src/content/objects.ts`), SamplePlan, DemoStepper, PricingCards, CheckForm, …
 - `src/pages/site/*` — paginasjablonen (Home, Aanpak, Voorbeelden, Prijzen, Strategiegesprek, CategoryPage, CampaignPage, …)
 - `supabase/functions/werkstroomcheck` — aanvraag opslaan + mail via Resend
+
+### Prerender
+
+`vite build` schrijft via `scripts/prerender-plugin.ts` per route uit `indexableRoutes` en `nicheRoutes` een eigen `index.html` met tekst en head-tags; lazy routes (archief) blijven SPA. Nieuwe pagina's hoeven alleen in die lijsten. `public/llms.txt` noemt de prijzen; de check bewaakt dat.
 
 ### Formulier-integratie
 
@@ -188,6 +192,8 @@ Gebruik deze voor nieuwe copy, use-cases, blog-content. Elke sector heeft TL;DR 
 - Geen nep-bewijs (logo's, sterren, cijfers, cases) — de spec van 2026-10-12.
 - **Rode draad (vervangen 2026-11-04):** de vaste verhaallabels (`storyLabels`) zijn vervallen; elke pagina volgt zijn eigen ritme uit de spec. "Oplossing" = wat we bouwen. Geen "automatisering" in koppen of SEO-titels.
 - **Nieuwe positionering en aanbod (besluit Bart 2026-11-04):** AI-implementatiepartner voor het brede MKB; gratis strategiegesprek en kort plan; geen analyse van €750; pakketten en prijzen ongewijzigd; formulier op `/strategiegesprek`. Zie de spec in `docs/superpowers/specs/2026-11-04-ai-implementatiepartner-design.md`.
+- **Eigendom (besluit Bart 2026-11-04):** code en data zijn eigendom van de klant. De contracttekst moet dit volgen.
+- **Cases (besluit Bart 2026-11-04):** de zes door Bart genoemde bedrijven mogen als case. Opzetten met feiten en open vragen staan lokaal in `.planning/cases/` (niet in git; deze repo is publiek). Bart werkt ze uit. Eigen producten krijgen het label eigen product, geen klantcase.
 - **Path C** — hybride 12-maanden lean, beslisdatum juni 2027.
 
 ---
@@ -250,7 +256,7 @@ Zie `docs/superpowers/2026-10-09-livegang.md` voor livegang-afhankelijkheden (pr
 ## 13. Werkstijl-afspraken
 
 - **Altijd checken of de copy voldoet aan tone-of-voice sectie 6** vóór commit
-- **Geen persoonlijke namen in klant-copy** buiten `/over` en de Over-sectie van de homepage (zie §6)
+- **Geen persoonlijke namen in klant-copy** buiten `/over`, de Over-sectie van de homepage en `/strategiegesprek` (zie §6)
 - **Bij twijfel over positionering of prijzen**: check de handover [`docs/strategy/2026-10-09-website-gtm-handover.md`](./docs/strategy/2026-10-09-website-gtm-handover.md) en [`src/content/pricing.ts`](./src/content/pricing.ts); het masterplan alleen nog voor Path C
 - **Bij twijfel over use-cases/cijfers**: check research-docs (`.planning/research/*.md`)
 - **Bij twijfel over outreach-wording**: check sequence-docs (`docs/outreach/sequence-*.md`)

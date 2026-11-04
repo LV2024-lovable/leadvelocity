@@ -5,12 +5,14 @@ import { useEffect, useState, type RefObject } from "react";
  * scherm komt en is klaar als het laatste item op 35% staat. Bij "minder beweging" meteen 1.
  */
 export function useScrollSteps(ref: RefObject<HTMLElement>) {
-  const [progress, setProgress] = useState(() =>
-    typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 1 : 0,
-  );
+  // Start op 0, ook bij "minder beweging": de voorgerenderde HTML moet gelijk zijn aan de eerste render.
+  const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setProgress(1);
+      return;
+    }
     let frame = 0;
     const measure = () => {
       frame = 0;

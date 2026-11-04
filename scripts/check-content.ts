@@ -68,7 +68,15 @@ const walk = (v: unknown, pad: string) => {
 };
 Object.entries(content).forEach(([k, v]) => { if (typeof v !== "function") walk(v, k); });
 for (const { pad, s } of strings) for (const re of verboden) check(!re.test(s), `${pad}: verboden patroon ${re} in "${s.slice(0, 80)}"`);
-check(!strings.some(({ pad, s }) => /Bart/.test(s) && !/^over\./.test(pad)), "naam 'Bart' alleen in over.*");
+// Besluit Bart 2026-11-04: zijn naam mag ook bij het gesprek staan.
+check(!strings.some(({ pad, s }) => /Bart/.test(s) && !/^(over\.|checkPage\.founderLine)/.test(pad)), "naam 'Bart' alleen in over.* en checkPage.founderLine");
+
+// --- llms.txt noemt dezelfde prijzen als pricing.ts ---
+const llms = readFileSync("public/llms.txt", "utf8");
+for (const p of packages) for (const n of [p.setupFrom, p.monthlyFrom]) {
+  const bedrag = `€${n.toLocaleString("nl-NL")}`;
+  check(llms.includes(bedrag), `public/llms.txt mist ${bedrag} (${p.name})`);
+}
 
 // --- geen euro-literals buiten src/content ---
 const scan = (dir: string): string[] =>
@@ -398,6 +406,13 @@ for (const b of content.branches) {
   check(new Set(b.solutions.map((s) => s.id)).size === b.solutions.length, `branche ${b.id}: dubbele oplossing-id`);
   check(b.solutions.every((s) => s.decides && s.measures.length >= 1 && s.sources.length >= 1 && s.packageIds.length >= 1), `branche ${b.id}: oplossing mist beslisser, meting, bron of pakket`);
   check(b.indexable === indexableRoutes.includes(content.branchPath(b.id)), `branche ${b.id}: indexable en indexableRoutes lopen niet gelijk`);
+}
+
+// --- Cases: gepubliceerd alleen met cijfers en periode (besluit Bart 2026-11-04) ---
+for (const c of content.cases) {
+  if (!c.published) continue;
+  check(c.metrics.every((m) => m.value) && !!c.period, `case ${c.slug}: gepubliceerd zonder alle cijfers en periode`);
+  check(indexableRoutes.includes(content.casePath(c.slug)), `case ${c.slug}: staat niet in indexableRoutes`);
 }
 
 if (fouten.length) { console.error(`✗ ${fouten.length} fout(en):\n- ${fouten.join("\n- ")}`); process.exit(1); }

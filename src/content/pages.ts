@@ -67,7 +67,7 @@ export const home = {
       { title: "Jullie team houdt de controle", body: "Wat de deur uitgaat, keurt jullie medewerker goed, tenzij we samen iets anders afspreken en testen." },
       { title: "Het past in wat jullie al gebruiken", body: "Mailbox, Excel of ERP: we koppelen waar dat kan, en anders werken we via een export. Dat staat in het plan." },
       { title: "Vaste prijs vooraf", body: "Scope en prijs liggen vast voordat we bouwen. De maandkosten starten na acceptatie." },
-      { title: "Wij beheren het daarna", body: "We houden het in de gaten, passen kleine dingen aan en breiden uit als het werkt." },
+      { title: "Wij beheren het, jullie blijven eigenaar", body: "We houden het in de gaten, passen kleine dingen aan en breiden uit als het werkt. De code en jullie data blijven van jullie." },
     ],
   },
   pricing: {
@@ -223,8 +223,65 @@ export const aanpakPage = {
   expandTitle: "Uitbreiden",
   expandBody: "Meer volume of kanalen: dat is het pakket Opschalen. Een nieuw proces krijgt een eigen scope en prijs.",
   pricingLink: "Bekijk de pakketten en prijzen",
+  /** Selectie uit CLAUDE.md §5; laat de lezer zelf zien of een gesprek zinvol is. */
+  fit: {
+    title: "Past dit bij jullie?",
+    intro: "Lees dit eerst. Dan weten jullie in een minuut of een gesprek zinvol is.",
+    yesLabel: "Past goed als",
+    yes: [
+      "Minstens twee mensen werken in het proces waar het om gaat",
+      "De informatie digitaal binnenkomt, via mail, formulieren of bijlagen",
+      "Hetzelfde werk elke week terugkomt",
+      "Eén persoon kan beslissen en meedenken",
+    ],
+    noLabel: "Past niet als",
+    no: [
+      "Het werk elke keer helemaal anders is",
+      "AI zonder afspraken en test beslissingen moet nemen die klanten raken",
+      "Jullie alleen een losse tool of licentie zoeken",
+    ],
+    notDoLabel: "Wat we niet doen",
+    notDo: [
+      "Bouwen voordat scope en prijs vastliggen",
+      "Vooraf besparingspercentages beloven",
+      "Jullie software vervangen als dat niet nodig is",
+    ],
+  },
+  /** Maakt de FAQ-argumenten (chatgpt, erp-module, aannemen) naast elkaar leesbaar. */
+  compare: {
+    title: "Wat past bij jullie werk?",
+    intro: "Soms is iets anders beter. Dat zeggen we dan ook.",
+    rowLabel: "Vergelijking",
+    columns: ["Losse AI-tool", "ERP-module", "Iemand erbij", "Lead Velocity"],
+    rows: [
+      { label: "Goed voor", cells: ["Eén mail of tekst per keer", "Nette orders in dat ene pakket", "Werk waar mensen het verschil maken", "Terugkerend werk uit mail, pdf en Excel"] },
+      { label: "Kent jullie werk", cells: ["Alleen wat iemand erin plakt", "Wat in het pakket staat", "Na het inwerken", "Ingericht op jullie bronnen en werkwijze"] },
+      { label: "Houdt bij wat openstaat", cells: ["Nee", "Binnen het pakket", "Zolang die persoon het bijhoudt", "Ja, in één overzicht"] },
+      { label: "Wie beheert het", cells: ["Iedere medewerker zelf", "Jullie leverancier", "Jullie zelf", "Wij, na acceptatie"] },
+      { label: "Als het stopt", cells: ["Ieders eigen werkwijze verdwijnt", "Het blijft bij het pakket", "De kennis vertrekt met die persoon", "Code en data blijven van jullie"] },
+    ],
+  },
   faqTitle: "Vragen over de aanpak.",
-  faqIds: ["inzet", "kosten", "maandelijks", "fouten", "doorlooptijd", "uitbreiden"] as const,
+  faqIds: ["inzet", "kosten", "maandelijks", "eigendom", "stoppen", "fouten", "doorlooptijd", "uitbreiden"] as const,
+};
+
+/** /veiligheid: alleen wat we waar kunnen maken; geen keurmerken die we niet hebben. */
+export const veiligheidPage = {
+  seoTitle: "Veiligheid en data | Lead Velocity",
+  seoDescription: "Van wie de code en data zijn, welke gegevens we gebruiken, wat het systeem zelf mag en hoe we dat vastleggen.",
+  eyebrow: "Veiligheid en data",
+  h1: "Jullie data, jullie systeem, jullie controle.",
+  intro: "Wat wij bouwen werkt met jullie gegevens. Hier staat hoe we daarmee omgaan, en ook wat we niet hebben.",
+  sections: [
+    { title: "Eigendom", body: "De code en jullie data zijn eigendom van jullie bedrijf. Stoppen jullie met het beheer, dan dragen we ze over met de uitleg die nodig is om verder te gaan." },
+    { title: "Wat het systeem zelf mag", body: "We beginnen met voorbereiden: het systeem zet concepten klaar en jullie medewerker keurt ze goed. Wat zelfstandig mag, spreken we per proces af en testen we eerst." },
+    { title: "Welke gegevens we gebruiken", body: "Alleen de gegevens die nodig zijn voor het afgesproken proces. Toegang, verwerking en bewaartermijnen leggen we per inrichting vast." },
+    { title: "Welke AI-diensten we gebruiken", body: "In het voorstel staat welke dienst we gebruiken en waar de gegevens worden verwerkt. We werken met zakelijke diensten die jullie gegevens niet gebruiken om modellen te trainen." },
+    { title: "Verwerkersovereenkomst", body: "Verwerken we persoonsgegevens namens jullie, dan leggen we dat vast in een verwerkersovereenkomst." },
+    { title: "Wat we niet hebben", body: "We hebben geen ISO 27001-certificering. Stellen jullie daar eisen aan, bespreek het dan in het gesprek. Dan kijken we samen of het past." },
+  ],
+  faqTitle: "Vragen over veiligheid.",
+  faqIds: ["veilig", "ai", "fouten", "eigendom", "stoppen"] as const,
 };
 
 export const over = {
@@ -278,7 +335,7 @@ export const checkPage = {
     "Daarna ontvang je een kort plan: welk werk we eerst aanpakken, wat dat oplevert en wat de volgende stap is.",
     "Geen vervolgverplichting. Het gesprek en het plan zijn gratis; je beslist zelf of je verder gaat.",
   ] as [string, string, string, string],
-  founderLine: "Je spreekt de oprichter van Lead Velocity, geen verkoper.",
+  founderLine: "Je spreekt Bart Wilbrink, de oprichter van Lead Velocity.",
   /** Op mobiel: springlink van de intro naar het formulier (D9). */
   toForm: "Naar het formulier",
   formTitle: "Je aanvraag",

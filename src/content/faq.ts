@@ -11,6 +11,8 @@ export const faqs: FaqItem[] = [
   { id: "loont", q: "Wat als AI bij ons weinig oplevert?", a: "Dan zeggen we dat in het gesprek of in het plan, en bouwen we niets. Soms is een bestaande softwarefunctie of een kleine procesaanpassing de betere stap." },
   { id: "veilig", q: "Zijn onze gegevens veilig?", a: "Toegang, verwerking, bewaartermijnen en verantwoordelijkheden worden per inrichting vastgelegd. We gebruiken alleen gegevens die nodig zijn voor het afgesproken proces." },
   { id: "ai", q: "Gebruiken jullie AI? En wat gebeurt er met onze data?", a: "Ja, waar het helpt: om tekst uit mails en bijlagen te lezen en concepten te schrijven. Daarnaast gebruiken we vaste regels. We gebruiken alleen de gegevens die nodig zijn voor het afgesproken proces, en leggen toegang, verwerking en bewaartermijnen per inrichting vast." },
+  { id: "eigendom", q: "Van wie is wat jullie bouwen?", a: "Van jullie. De code en jullie data zijn eigendom van jullie bedrijf. Wij beheren de oplossing, maar jullie zitten daar niet aan vast." },
+  { id: "stoppen", q: "Wat als we stoppen met het beheer?", a: "Dan dragen we de code, de gegevens en de uitleg over, zodat jullie zelf of met een andere partij verder kunnen. De opzegtermijn staat in het voorstel." },
   { id: "mensen", q: "Vervangt dit mijn mensen?", a: "Nee. Het systeem doet het voorwerk; jullie medewerkers controleren, beslissen en houden het klantcontact. Zo houden ze meer tijd over voor verkopen en helpen." },
   // Status quo (M2).
   { id: "aannemen", q: "Waarom niet gewoon iemand extra aannemen?", a: "Dat kan, als je die persoon vindt. Een extra medewerker gaat ook overtypen en nabellen. Wij halen dat voorwerk weg, zodat de mensen die je hebt toekomen aan prijzen, adviseren en klantcontact." },

@@ -1,6 +1,7 @@
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import React, { lazy, Suspense } from "react";
+import { cases, casePath } from "./content/cases";
 import { redirects } from "./content/redirects";
 import Home from "./pages/site/Home";
 import CategoryPage from "./pages/site/CategoryPage";
@@ -12,8 +13,10 @@ import Strategiegesprek from "./pages/site/Strategiegesprek";
 import { RedirectWithQuery } from "./components/site/RedirectWithQuery";
 import Bedankt from "./pages/site/Bedankt";
 import Privacy from "./pages/site/Privacy";
+import Veiligheid from "./pages/site/Veiligheid";
 import CampaignPage from "./pages/site/CampaignPage";
 import BranchPage from "./pages/site/BranchPage";
+import CasePage from "./pages/site/CasePage";
 import { branches, branchPath } from "./content/branches";
 import NotFound from "./pages/NotFound";
 
@@ -32,9 +35,9 @@ const MaakindustriePromptPack = lazy(() => import("./pages/promptpacks/Maakindus
 const TransportPromptPack = lazy(() => import("./pages/promptpacks/TransportPromptPack"));
 const BrandAssets = lazy(() => import("./pages/BrandAssets"));
 
-const App = () => (
-  <React.StrictMode>
-      <BrowserRouter>
+/** Routes en toaster: gedeeld door de browser (BrowserRouter) en de prerender (StaticRouter). */
+export const AppShell = () => (
+  <>
           {/* Inzichten, whitepapers, promptpacks en brand laden pas bij bezoek — houdt de hoofdbundel klein */}
           <Suspense fallback={null}>
           <Routes>
@@ -54,6 +57,8 @@ const App = () => (
             <Route path="/over" element={<Over />} />
             <Route path="/strategiegesprek" element={<Strategiegesprek />} />
             <Route path="/bedankt" element={<Bedankt />} />
+            {cases.map((c) => <Route key={c.slug} path={casePath(c.slug)} element={<CasePage key={c.slug} slug={c.slug} />} />)}
+            <Route path="/veiligheid" element={<Veiligheid />} />
             <Route path="/privacy" element={<Privacy />} />
             <Route path="/campagnes/offerte-intake" element={<CampaignPage key="offerte-intake" id="offerte-intake" />} />
             <Route path="/campagnes/aftersales" element={<CampaignPage key="aftersales" id="aftersales" />} />
@@ -79,7 +84,14 @@ const App = () => (
           </Routes>
           </Suspense>
           <Sonner />
-      </BrowserRouter>
+  </>
+);
+
+const App = () => (
+  <React.StrictMode>
+    <BrowserRouter>
+      <AppShell />
+    </BrowserRouter>
   </React.StrictMode>
 );
 

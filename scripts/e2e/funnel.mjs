@@ -573,9 +573,9 @@ await t("formulier: copy 'gratis strategiegesprek + kort plan', geen termijn of 
   const steps = page.locator("[data-next-steps] li");
   expect(await steps.count() === 4, `verwacht 4 stappen, kreeg ${await steps.count()}`);
   expect(await page.locator("main h2", { hasText: "Zo gaat het verder" }).count() === 1, "kop 'Zo gaat het verder' ontbreekt");
-  expect(txt.includes("Je spreekt de oprichter van Lead Velocity, geen verkoper."), "oprichterregel ontbreekt");
+  expect(txt.includes("Je spreekt Bart Wilbrink, de oprichter van Lead Velocity."), "oprichterregel ontbreekt");
   expect(await page.locator("main a[href='tel:+31625471528']").count() >= 1, "telefoonnummer ontbreekt");
-  for (const bad of ["werkdag", "Bart", "binnen 24", "bevestiging"]) expect(!txt.includes(bad), `'${bad}' hoort niet op ${FORM}`);
+  for (const bad of ["werkdag", "binnen 24", "bevestiging"]) expect(!txt.includes(bad), `'${bad}' hoort niet op ${FORM}`);
   const after = await page.locator("button[type=submit] ~ p").first().innerText();
   expect(after.includes("Geen vervolgverplichting."), "geruststelling onder verzendknop ontbreekt");
   expect(await page.locator("[data-next-steps]").evaluate((e) => getComputedStyle(e.closest("[data-aside]")).position) === "sticky", "linkerkolom niet sticky op desktop");
@@ -1246,11 +1246,11 @@ await t("linkpreview: ruwe index.html en Seo-tags kloppen, og-image 1200×630", 
   const raw = await (await fetch(BASE + "/")).text();
   const meta = (attr) => raw.match(new RegExp(`<meta[^>]*${attr}[^>]*content="([^"]*)"`))?.[1];
   const title = "Lead Velocity — AI voor het MKB, met een plan vooraf";
-  expect(raw.includes(`<title>${title}</title>`), "ruwe <title> onjuist");
+  expect(raw.includes(`<title>${title}</title>`) || raw.includes(`<title data-rh="true">${title}</title>`), "ruwe <title> onjuist");
   expect(meta('property="og:title"') === title && meta('name="twitter:title"') === title, "og/twitter-titel onjuist in de ruwe html");
   expect(/^Wij zoeken samen uit/.test(meta('property="og:description"') ?? ""), "og:description onjuist in de ruwe html");
   expect(meta('property="og:image"') === "https://www.leadvelocity.nl/og-image.jpg" && meta('name="twitter:image"') === "https://www.leadvelocity.nl/og-image.jpg", "og/twitter-image ontbreekt in de ruwe html");
-  expect(meta('property="og:url"') === "https://www.leadvelocity.nl/", "og:url ontbreekt in de ruwe html");
+  expect(/^https:\/\/www\.leadvelocity\.nl\/?$/.test(meta('property="og:url"') ?? ""), "og:url ontbreekt in de ruwe html");
   await page.goto(BASE + "/aanpak", { waitUntil: "networkidle" });
   for (const q of ['meta[property="og:image"]', 'meta[name="twitter:image"]', 'meta[property="og:url"]', 'meta[property="og:title"]']) {
     expect(await page.locator(q).count() === 1, `${q}: ${await page.locator(q).count()}× op /aanpak`);
