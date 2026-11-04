@@ -1062,6 +1062,33 @@ await t("ObjectSlot: kapotte afbeelding valt terug", async () => {
   }
 });
 
+await t("3D-beelden: transparant aan de rand, dekkend object, geen mix-blend", async () => {
+  await page.goto(BASE + "/", { waitUntil: "networkidle" });
+  const blend = await page.locator("[data-object-slot=hero] img").evaluate((e) => getComputedStyle(e).mixBlendMode);
+  expect(blend === "normal", `mix-blend-mode ${blend}`);
+  await page.locator("[data-section=herken] .reveal").first().waitFor();
+  await page.waitForFunction(() => document.querySelector(".reveal.visible"));
+  await page.waitForTimeout(800);
+  const tf = await page.evaluate(() => getComputedStyle(document.querySelector(".reveal.visible")).transform);
+  expect(tf === "matrix(1, 0, 0, 1, 0, 0)", `.reveal.visible transform ${tf} (verwacht translateY(0))`);
+  for (const id of ["hero", "plan", "offerte", "klantvraag", "opvolging", "rapportage", "planning"]) {
+    const m = await page.evaluate(async (src) => {
+      const img = new Image(); img.src = src; await img.decode();
+      const c = document.createElement("canvas"); c.width = img.naturalWidth; c.height = img.naturalHeight;
+      const x = c.getContext("2d", { willReadFrequently: true }); x.drawImage(img, 0, 0);
+      const { data } = x.getImageData(0, 0, c.width, c.height);
+      const a = (px, py) => data[(py * c.width + px) * 4 + 3];
+      let edge = 0;
+      for (let i = 0; i < c.width; i++) edge = Math.max(edge, a(i, 0), a(i, c.height - 1));
+      for (let i = 0; i < c.height; i++) edge = Math.max(edge, a(0, i), a(c.width - 1, i));
+      return { w: c.width, edge, centre: a(c.width >> 1, c.height >> 1) };
+    }, `/objects/${id}.webp`);
+    expect(m.w <= 1200, `${id}: ${m.w}px breed`);
+    expect(m.edge === 0, `${id}: rand niet transparant (alpha ${m.edge})`);
+    expect(m.centre === 255, `${id}: objectmidden niet dekkend (alpha ${m.centre})`);
+  }
+});
+
 await mobile.close();
 
 await browser.close();

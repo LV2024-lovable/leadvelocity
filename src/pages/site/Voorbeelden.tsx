@@ -76,7 +76,7 @@ export default function Voorbeelden() {
               )}
               <Section tone={i % 2 === 0 ? "bg" : "surface"} className="py-14 md:py-20">
                 <div id={d.id} data-example className={cn("grid scroll-mt-36 items-start gap-8 lg:gap-14", flip ? "lg:grid-cols-[1.2fr_0.8fr]" : "lg:grid-cols-[0.8fr_1.2fr]")}>
-                  <div className={cn("min-w-0 lg:sticky lg:top-40", i % 2 === 0 ? "bg-lv-bg" : "bg-lv-surface", flip && "lg:order-2")}>
+                  <div className={cn("min-w-0 lg:sticky lg:top-40", flip && "lg:order-2")}>
                     <ObjectSlot id={d.id} className="max-w-[112px] sm:max-w-[140px]" />
                     <p className="mt-5 text-[14px] font-medium text-lv-muted">{String(i + 1).padStart(2, "0")} / {String(demos.length).padStart(2, "0")}</p>
                     <h2 className="mt-1 text-[clamp(1.7rem,3vw,2.3rem)] font-medium leading-[1.08] tracking-[-0.03em]">{tile.title}</h2>
