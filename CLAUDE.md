@@ -8,11 +8,11 @@ Dit document bevat alle context die Claude nodig heeft om zinvol mee te werken a
 
 ## 1. Wat is Lead Velocity?
 
-**Jouw AI-partner voor het MKB, per doelgroep.** (besluit Bart 2026-10-12) Wij bouwen en beheren AI-oplossingen die het handwerk uit aanvragen, klantcontact en opvolging halen, voor technische groothandels, importeurs en distributeurs, servicebedrijven en maatwerk en montage.
+**Jouw AI-implementatiepartner voor het brede MKB.** (besluit Bart 2026-11-04, spec: [`docs/superpowers/specs/2026-11-04-ai-implementatiepartner-design.md`](./docs/superpowers/specs/2026-11-04-ai-implementatiepartner-design.md)) Wij zoeken samen uit waar AI het herhalend werk van een team scheelt, maken er een kort plan van, bouwen het en beheren het. Geen branche-keuze meer op de homepage; de vier doelgroeppagina's blijven bereikbaar via hun URL (buiten menu en footer).
 
 Merkbelofte: **Minder uitzoekwerk. Meer werk gedaan.**
 
-Homepage (besluit Bart 2026-10-12, vervangt de regel "geen AI in H1" uit de messagingstrategie van 2026-10-11): H1 **"Jouw AI-partner voor [doelgroep]."** — zonder gekozen doelgroep "Jouw AI-partner voor het MKB."; met een keuzeknop of `?category=` wordt [doelgroep] `categories[].audience` en de subkop `categories[].sub`. Per doelgroep tonen we 3–4 oplossingen (`categories[].solutions`). Geen automatisch wisselende tekst.
+Homepage (besluit Bart 2026-11-04, vervangt de H1 "Jouw AI-partner voor [doelgroep]." van 2026-10-12): H1 **"Jullie team doet te veel werk dat slimmer kan."** Sub: wij zoeken samen uit waar AI jullie echt tijd scheelt, maken er een kort plan van en zetten het daarna voor jullie neer; jullie team houdt de controle. Volgorde: hero, herken je dit, zo werkt het (gesprek, plan, bouwen, beheer), kort plan, wat we bouwen, waarom, prijzen, vragen, slotblok. Teksten in `src/content/pages.ts` (`home`).
 
 **Leidende bron:** [`docs/strategy/2026-10-09-website-gtm-handover.md`](./docs/strategy/2026-10-09-website-gtm-handover.md). Bij twijfel over positionering, copy, prijzen of claims gaat dat document voor.
 
@@ -24,7 +24,7 @@ Homepage (besluit Bart 2026-10-12, vervangt de regel "geen AI in H1" uit de mess
 
 Merkbelofte: **Minder uitzoekwerk. Meer werk gedaan.**
 
-Homepage (besluit Bart 2026-10-12, vervangt de regel "geen AI in H1" uit de messagingstrategie van 2026-10-11): H1 **"Jouw AI-partner voor [doelgroep]."** — zonder gekozen doelgroep "Jouw AI-partner voor het MKB."; met een keuzeknop of `?category=` wordt [doelgroep] `categories[].audience` en de subkop `categories[].sub`. Per doelgroep tonen we 3–4 oplossingen (`categories[].solutions`). Geen automatisch wisselende tekst. Generieke eyebrow en sub (ronde 4, 2026-10-17): "Aanvragen, claims en meldingen: compleet en opgevolgd" en "Wij halen het overtypen, nabellen en nazoeken uit aanvragen, claims en meldingen. Jullie team controleert en verstuurt; wij richten het in en beheren het."
+Homepage-hero: zie §1 (besluit 2026-11-04).
 
 Ondersteunende uitleg: **Wij automatiseren terugkerend werk rond aanvragen, klantcommunicatie en opvolging. Ingericht op jullie werkwijze, met jullie team in controle.**
 
@@ -38,7 +38,7 @@ Iedere pagina beantwoordt: welk werk, voor wie, wat verandert, wat blijft bij he
 
 ---
 
-## 3. Wat we verkopen — drie pakketten plus Maatwerk
+## 3. Wat we verkopen — gratis gesprek en plan, daarna vier pakketten
 
 Prijzen staan in `src/content/pricing.ts` (vanaf, excl. btw). Wijzig je een prijs, wijzig hem daar én hier; de check controleert dat. Pakketnamen Start · Compleet · Opschalen · Maatwerk (besluit Bart 2026-10-12); de interne id's (`voorbereiden`, `werkstroom`, `opschalen`, `custom`) blijven gelijk voor bestaande `?package=`-links en worden nergens getoond.
 
@@ -47,9 +47,7 @@ Prijzen staan in `src/content/pricing.ts` (vanaf, excl. btw). Wijzig je een prij
 - **Opschalen — €7.950 + €1.950** per maand — een bewezen oplossing uitbreiden
 - **Maatwerk — €12.500 + €2.500** per maand — meerdere processen of bijzondere koppelingen
 
-Funnel: gratis adviesgesprek (20 min) → gelabeld voorbeeld → analyse €750 (verrekenbaar binnen 60 dagen) → vaste scope en prijs → inrichting → acceptatie → maanddienst → uitbreiding.
-
-Op de site: "We leggen vooraf vast wat wordt opgeleverd en wanneer de maanddienst start." Per pakket tonen we "Eerste jaar vanaf …, bij 12 maanden beheer", berekend uit `pricing.ts` (`firstYearFrom`). Geen garantie of "geld terug" tot de contracttekst er is.
+Funnel (besluit Bart 2026-11-04): gratis strategiegesprek (20 min) → gratis kort plan (welk werk eerst, wat het oplevert kwalitatief, volgende stap) → vaste scope en prijs → inrichting → acceptatie → maandkosten → uitbreiding. De betaalde analyse van €750, de verrekening en de eerstejaarsregel zijn van de site en uit `pricing.ts`; `check-content.ts` bewaakt dat ze niet terugkomen. Betalen begint pas bij het bouwen. Geen garantie of reactietermijn op de site tot de contracttekst er is.
 
 Vier procesfamilies: aanvragen en dossiers · communicatie en opvolging · data en inzicht · commerciële voorbereiding.
 
@@ -119,18 +117,18 @@ Vraag jezelf voor elk blok af:
 - **shadcn/ui** componenten (beschikbaar onder `src/components/ui/`)
 - **Supabase** voor formulier-aanvragen + Edge Functions
 - **Resend** via Supabase Edge Functions (`werkstroomcheck`, `email-notify`) → `info@leadvelocity.nl`
-- **Fonts:** Newsreader (koppen, 400/500) + Hanken Grotesk (tekst) + JetBrains Mono (labels)
+- **Font:** Inter Tight (koppen en tekst, 400/500/600); geen serif, geen mono-labels als stijlelement
 - **Hosting:** Lovable (via GitHub → Lovable auto-deploy bij push naar `main`)
 
 ### Routes (fase 1)
 
-`/` · `/voor-wie` · `/groothandels` · `/importeurs-distributeurs` · `/service-onderhoud` · `/maatwerk-montage` · `/oplossingen` (+ 4 detailpagina's) · `/samenwerken` (`/werkwijze` verwijst door) · `/prijzen` · `/voorbeelden` · `/over` · `/adviesgesprek` · `/bedankt` (noindex) · `/privacy` · `/campagnes/*` (4, noindex) · `/inzichten` (footer-only). Oude routes: `src/content/redirects.ts`. Archief (transport, maakindustrie, CSRD, OEE, vrachtwagenheffing, whitepapers, promptpacks): bereikbaar maar `noindex`, via `archivedRoutes` in `src/content/site.ts`.
+`/` · `/aanpak` · `/voorbeelden` · `/prijzen` · `/over` · `/strategiegesprek` (formulier) · `/bedankt` (noindex) · `/privacy` · `/inzichten` (footer-only). Buiten menu en footer, noindex, in nieuwe stijl: de vier doelgroeppagina's (`/groothandels`, `/importeurs-distributeurs`, `/service-onderhoud`, `/maatwerk-montage`) en `/campagnes/*` (4). Menu: Aanpak · Voorbeelden · Prijzen · Over. Oude routes (o.a. `/samenwerken`, `/adviesgesprek`, `/werkstroomcheck`, `/voor-wie`, `/oplossingen`) verwijzen door met behoud van de querystring: `src/content/redirects.ts`. Archief (transport, maakindustrie, CSRD, OEE, vrachtwagenheffing, whitepapers, promptpacks): bereikbaar maar `noindex`, via `archivedRoutes` in `src/content/site.ts`.
 
 ### Structuur
 
 - `src/content/*` — alle copy, prijzen, demo's, campagnes (getypeerd)
-- `src/components/site/*` — SiteHeader, SiteFooter, DemoStepper, PricingCards, CheckForm, …
-- `src/pages/site/*` — paginasjablonen (CategoryPage, ProcessPage, CampaignPage, …)
+- `src/components/site/*` — SiteHeader, SiteFooter, ObjectSlot (3D-objecten: CSS/SVG-fallback plus optionele afbeelding per slot, `src/content/objects.ts`), SamplePlan, DemoStepper, PricingCards, CheckForm, …
+- `src/pages/site/*` — paginasjablonen (Home, Aanpak, Voorbeelden, Prijzen, Strategiegesprek, CategoryPage, ProcessPage, CampaignPage, …)
 - `supabase/functions/werkstroomcheck` — aanvraag opslaan + mail via Resend
 
 ### Formulier-integratie
@@ -183,12 +181,13 @@ Gebruik deze voor nieuwe copy, use-cases, blog-content. Elke sector heeft TL;DR 
 
 - **De handover van 2026-10-09 is leidend** voor positionering, copy, prijzen en routes.
 - **Vier categorieën, één pakketstructuur, één proces per campagne.**
-- **Gratis adviesgesprek is de enige ingang** (besluit Bart 2026-10-11: de handover-term "werkstroomcheck" wordt nergens meer in copy gebruikt; knoplabels uit `ctaLabels` in `src/content/site.ts`). Oude URL's `/werkstroomcheck` en de AI-kansenscan verwijzen door, met behoud van querystring.
+- **Gratis strategiegesprek is de enige ingang** (knoplabels uit `ctaLabels` in `src/content/site.ts`; "werkstroomcheck" staat nergens in copy). Oude URL's `/adviesgesprek`, `/werkstroomcheck` en de AI-kansenscan verwijzen door naar `/strategiegesprek`, met behoud van querystring.
 - **Geen garantie op de site** tot de contracttekst er is.
 - **Geen verzonnen bewijs:** demo's zijn gelabeld "Illustratieve demo"; cases en logo's alleen met goedgekeurde gegevens.
-- **Huisstijl (2026-10-12, Orrin-look):** Newsreader-serif voor koppen (400/500), Hanken Grotesk voor tekst, gebroken wit `lv-paper`, kaarten `lv-card`, zwarte knoppen `rounded-[10px]`, long-exposure-beeldvlakken via `ExposureArt` (tinten per categorie via `CATEGORY_TONE`), lime alleen als klein accent.
+- **Huisstijl (besluit Bart 2026-11-04):** licht en tastbaar (OrbAI-richting): wit en zeer lichtgrijs, ink `#111414`, lime `#C8FF00` als enig kleuraccent (vlak achter ink-tekst, nooit als tekst op wit), zachte diepe schaduwen, zwevende kaarten, één schreefloze letter (Inter Tight), font-weight nooit 800. De Orrin-look van 2026-10-12 (serif, ExposureArt) is vervangen.
 - Geen nep-bewijs (logo's, sterren, cijfers, cases) — de spec van 2026-10-12.
-- **Rode draad (besluit Bart 2026-10-13):** elke hoofdpagina volgt Herkenbaar → Wat we bouwen → Voorbeelden → Samenwerken → Prijzen → Vragen, met vaste labels (`storyLabels`). Header: Voor wie ▾ · Samenwerken · Voorbeelden · Prijzen. "Oplossing" = wat we voor een doelgroep bouwen; procesfamilies heten "Per proces" en staan alleen in de footer. Geen "automatisering" in koppen of SEO-titels.
+- **Rode draad (vervangen 2026-11-04):** de vaste verhaallabels (`storyLabels`) zijn vervallen; elke pagina volgt zijn eigen ritme uit de spec. "Oplossing" = wat we bouwen; procesfamilies heten "Per proces" en staan alleen in de footer-archieflaag. Geen "automatisering" in koppen of SEO-titels.
+- **Nieuwe positionering en aanbod (besluit Bart 2026-11-04):** AI-implementatiepartner voor het brede MKB; gratis strategiegesprek en kort plan; geen analyse van €750; pakketten en prijzen ongewijzigd; formulier op `/strategiegesprek`. Zie de spec in `docs/superpowers/specs/2026-11-04-ai-implementatiepartner-design.md`.
 - **Path C** — hybride 12-maanden lean, beslisdatum juni 2027.
 
 ---
@@ -196,6 +195,14 @@ Gebruik deze voor nieuwe copy, use-cases, blog-content. Elke sector heeft TL;DR 
 ## 10. Open werkpunten
 
 Zie `docs/superpowers/2026-10-09-livegang.md` voor livegang-afhankelijkheden (prijsakkoord, privacytekst, functie-deploy, contactgegevens, foto, agenda, 301's, analytics). Fase 2: `/campagnes/commerciele-voorbereiding`, `/resultaten/*` (alleen echt bewijs), claim-audit van `/inzichten`.
+
+**Open voor Bart (na de ombouw van 2026-11-04):**
+- Maatwerk-pakket: de regel "Betaald ontwerp" (`src/content/pricing.ts`) is nog niet bevestigd; nu het plan gratis is, kan die woordkeuze verwarren.
+- Reactietermijn na een aanvraag: bewust niet op de site; leg vast of we er een noemen.
+- Agenda-URL (`contact.calendarUrl` in `src/content/site.ts`); nu alleen de aanvraagflow.
+- Contracttermen (acceptatie, garantie, opzegging): tot die er zijn staat er niets over op de site.
+- De bevestigingsmail van de Edge Function `werkstroomcheck` spreekt nog van "adviesgesprek"; de tekst moet naar "strategiegesprek" (functie ongewijzigd gelaten, deploy alleen met akkoord van Bart).
+- AI-beelden voor de objectslots (Task 7) en akkoord daarop.
 
 ---
 

@@ -15,6 +15,12 @@
 >
 > **Afwijking vastgesteld door Bart (2026-10-13):**
 > - Rode draad: elke hoofdpagina volgt Herkenbaar → Wat we bouwen → Voorbeelden → Samenwerken → Prijzen → Vragen, met vaste labels. Header: Voor wie ▾ · Samenwerken · Voorbeelden · Prijzen; `/werkwijze` wordt `/samenwerken` (de oude URL verwijst door). "Oplossing" = wat we voor een doelgroep bouwen; procesfamilies heten "Per proces" en staan alleen in de footer. Geen "automatisering" in koppen of SEO-titels.
+>
+> **Afwijkingen vastgesteld door Bart (2026-11-04)** (spec: `docs/superpowers/specs/2026-11-04-ai-implementatiepartner-design.md`):
+> - Positionering: AI-implementatiepartner voor het brede MKB; de homepage-H1 is **"Jullie team doet te veel werk dat slimmer kan."** Dit vervangt de H1 van 2026-10-12 en de doelgroepkeuze op de homepage. De vier doelgroeppagina's blijven bereikbaar via hun URL.
+> - Aanbod: gratis strategiegesprek en kort plan. De betaalde analyse van €750, de verrekening en de eerstejaarsregel vervallen. Pakketten en prijzen blijven ongewijzigd.
+> - Routes: `/aanpak` vervangt `/samenwerken`, `/strategiegesprek` vervangt `/adviesgesprek`; oude URL's verwijzen door met behoud van de querystring. Menu: Aanpak · Voorbeelden · Prijzen · Over. De rode draad van 2026-10-13 (vaste verhaallabels) vervalt.
+> - Stijl: licht en tastbaar met lime als accent, één schreefloze letter (Inter Tight).
 
 ## Lees dit eerst, Claude
 

@@ -21,7 +21,7 @@ export default function Voorbeelden() {
   const [params] = useSearchParams();
   const requested = params.get("demo");
   // Oude links (doelgroep-, campagnepagina's, /bedankt) gebruiken een proces-id: die wijzen naar het passende voorbeeld.
-  const target = requested && requested in nicheDemoToExample ? nicheDemoToExample[requested as NicheDemoId] : requested;
+  const target = requested && Object.prototype.hasOwnProperty.call(nicheDemoToExample, requested) ? nicheDemoToExample[requested as NicheDemoId] : requested;
   const match = demos.find((d) => d.id === target);
 
   useEffect(() => {

@@ -185,10 +185,9 @@ for (const { pad, s } of strings) {
   check(!/eerste (jaar|12 maanden)/i.test(s), `${pad}: eerstejaarsregel (spec §3)`);
 }
 for (const k of ["analysis", "firstYearFrom", "firstYearLine", "sampleAnalysis"]) check(!(k in content), `src/content exporteert nog "${k}"`);
-// De voorbeeldanalyse staat niet meer in de UI; component en content worden in Task 6 opgeruimd.
+// De voorbeeldanalyse bestaat niet meer; niets in de UI mag ernaar verwijzen.
 for (const dir of ["src/pages/site", "src/components/site"]) {
   for (const f of scan(dir)) {
-    if (/SampleAnalysis\.tsx$/.test(f)) continue;
     check(!/sample-analysis|SampleAnalysis/.test(readFileSync(f, "utf8")), `${f}: gebruikt nog de voorbeeldanalyse`);
   }
 }

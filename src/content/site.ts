@@ -26,18 +26,6 @@ export const ctaLabels = {
   reassure: "20 minuten, gratis. Past het niet, dan zeggen we dat, en stopt het daar.",
 };
 
-export type StoryStep = "herkenbaar" | "bouwen" | "voorbeelden" | "samenwerken" | "prijzen" | "vragen";
-export const STORY_ORDER: StoryStep[] = ["herkenbaar", "bouwen", "voorbeelden", "samenwerken", "prijzen", "vragen"];
-/** Vaste labels per stap in de verhaallijn — overal gelijk (spec rode draad §1). */
-export const storyLabels: Record<StoryStep, string> = {
-  herkenbaar: "Herkenbaar",
-  bouwen: "Wat we bouwen",
-  voorbeelden: "Voorbeelden",
-  samenwerken: "Samenwerken",
-  prijzen: "Prijzen",
-  vragen: "Vragen",
-};
-
 export const mainNav = [
   { label: "Aanpak", href: "/aanpak" },
   { label: "Voorbeelden", href: "/voorbeelden" },

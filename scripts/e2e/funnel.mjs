@@ -1002,8 +1002,8 @@ await t("/aanpak: 'De maandkosten starten pas na acceptatie.' precies één keer
 });
 
 // ── 3D-objecten (Task 2, Review Focus 3) ─────────────────────────────────
-// Testpagina /_objects bestaat alleen in DEV (verwijderd in Task 6).
-const OBJ = "/_objects";
+// Het heroslot staat op de homepage; `?objtest=broken` werkt alleen in DEV.
+const OBJ = "/";
 const heroSlot = () => page.locator("[data-object-slot=hero]");
 const slotHeight = () => heroSlot().evaluate((el) => el.getBoundingClientRect().height);
 let heroHoogte = 0;

@@ -29,8 +29,6 @@ const GroothandelPromptPack = lazy(() => import("./pages/promptpacks/Groothandel
 const MaakindustriePromptPack = lazy(() => import("./pages/promptpacks/MaakindustriePromptPack"));
 const TransportPromptPack = lazy(() => import("./pages/promptpacks/TransportPromptPack"));
 const BrandAssets = lazy(() => import("./pages/BrandAssets"));
-// Alleen in DEV: overzicht van alle 3D-objecten (Task 2); niet in productie, niet in de sitemap, weg in Task 6.
-const ObjectsPreview = import.meta.env.DEV ? lazy(() => import("./pages/dev/ObjectsPreview")) : null;
 
 const App = () => (
   <React.StrictMode>
@@ -74,7 +72,6 @@ const App = () => (
             <Route path="/bronnen/prompts/maakindustrie-2026" element={<MaakindustriePromptPack />} />
             <Route path="/bronnen/prompts/transport-2026" element={<TransportPromptPack />} />
             <Route path="/brand" element={<BrandAssets />} />
-            {ObjectsPreview && <Route path="/_objects" element={<ObjectsPreview />} />}
             <Route path="*" element={<NotFound />} />
           </Routes>
           </Suspense>

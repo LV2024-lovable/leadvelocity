@@ -40,7 +40,7 @@ export const home = {
   },
   plan: {
     h2: "Na het gesprek: een kort plan.",
-    intro: "Op één pagina: welk werk we eerst aanpakken, hoe we dat doen en wat de volgende stap is. Concreet, en zonder beloofde percentages.",
+    intro: "Welk werk we eerst aanpakken, hoe we dat doen en wat de volgende stap is. Concreet, en zonder beloofde percentages.",
     points: [
       "Gebaseerd op het werk dat jullie zelf noemen",
       "Eerst het werk dat het vaakst terugkomt",
@@ -114,8 +114,6 @@ export const categoryPage = {
   fitLabel: "Passend",
   measuresLabel: "Wat we meten",
   notFitLabel: "Niet passend",
-  /** Link onder de doelgroepkeuze (NumberedTabs). */
-  moreAbout: "Meer over",
 };
 
 /** /voorbeelden (spec 2026-11-04 §5, §9): vijf voorbeelden voor het brede MKB, elk gelabeld "Voorbeeld". */
@@ -136,23 +134,10 @@ export const voorbeeldenPage = {
   },
 };
 
-export const partnership = {
-  h2: "We starten met één oplossing en bouwen samen verder.",
-  weLabel: "Wat wij doen",
-  youLabel: "Wat jullie doen",
-  phases: [
-    { title: "Gratis strategiegesprek", we: "In 20 minuten kijken we welk herhalend werk bij jullie tijd kost en waar AI kan helpen.", you: "Vertellen welk werk bij jullie steeds terugkomt." },
-    { title: "Kort plan", we: "Een kort plan: welk werk we eerst aanpakken, wat dat oplevert en wat de volgende stap is. Ook gratis.", you: "Het plan lezen en beslissen of je verder wilt." },
-    { title: "Bouwen", we: "Een vaste scope en prijs vooraf. Daarna richten we de oplossing in op jullie bronnen en testen we op de afgesproken criteria.", you: "Voorbeelden en toegang aanleveren, twee gerichte werksessies, testen en accepteren." },
-    { title: "Beheer", we: "Monitoring, incidentafhandeling, bronupdates, rapportage en kleine wijzigingen.", you: "Wijzigingen in proces of bronnen melden. De maandkosten starten pas na acceptatie." },
-  ],
-  assurancesTitle: "Waar je op kunt rekenen",
-  assurances: [
-    "Vaste prijs en vooraf afgesproken scope",
-    "Externe acties beginnen met akkoord van jullie medewerker",
-    "Jullie data blijft van jullie; toegang en bewaren leggen we vooraf vast",
-    "Maandkosten starten pas na acceptatie",
-  ],
+/** Labels in de HumanControl-kaarten. */
+export const humanControl = {
+  preparedLabel: "Het systeem bereidt voor",
+  decidesLabel: "Je team beslist",
 };
 
 export const voorWie = {
@@ -214,7 +199,6 @@ export const prijzenPage = {
 
 /**
  * /aanpak (spec 2026-11-04 §5): gesprek → plan → bouwen → beheer, met per fase wat wij en wat jullie doen.
- * Teksten uit `partnership` en de oude pagina Samenwerken, zonder de analyse.
  */
 export const aanpakPage = {
   seoTitle: "Aanpak | Lead Velocity",
@@ -267,7 +251,7 @@ export const aanpakPage = {
   ],
   planNote: "Het plan is gratis. Jullie beslissen zelf of je verder gaat.",
   managementTitle: "Wat beheer inhoudt",
-  managementIntro: "Na de acceptatie blijven wij verantwoordelijk voor de oplossing. We houden die in de gaten en passen haar aan als jullie werk verandert.",
+  managementIntro: "Na de acceptatie beheren wij de oplossing. We houden die in de gaten en passen die aan als jullie werk verandert.",
   managementStart: "De maandkosten starten pas na acceptatie.",
   expandTitle: "Uitbreiden",
   expandBody: "Werkt de eerste oplossing, dan breiden we die uit of bouwen we de volgende erbij. Dat is het pakket Opschalen.",
