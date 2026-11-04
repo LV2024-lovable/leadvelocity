@@ -1,7 +1,10 @@
 // Run: npx tsx scripts/check-redirects.ts
 // Oude routes → nieuwe structuur (spec 2026-11-04 §5). Querystrings gaan mee via RedirectWithQuery.
 import { readFileSync } from "node:fs";
-import { redirects, indexableRoutes, archivedRoutes } from "../src/content";
+import * as content from "../src/content";
+const { redirects, indexableRoutes, archivedRoutes } = content;
+/** Nichepagina's (Task 5): oude doelgroep- en campagnepagina's, bereikbaar maar noindex. */
+const nicheRoutes: string[] = (content as { nicheRoutes?: string[] }).nicheRoutes ?? [];
 
 const app = readFileSync("src/App.tsx", "utf8");
 const routePaths = new Set([...app.matchAll(/path="([^"]+)"/g)].map((m) => m[1]));
@@ -58,6 +61,14 @@ for (const r of redirects) if (indexableRoutes.some((p) => matches(r.from, p))) 
 for (const p of archivedRoutes) {
   if (!routePaths.has(p)) fouten.push(`gearchiveerde route ${p} bestaat niet in App.tsx`);
   if (sitemapPaths.has(p)) fouten.push(`sitemap.xml bevat gearchiveerde route ${p}`);
+}
+
+// Nichepagina's (Task 5): bereikbaar, noindex, niet in de sitemap.
+if (nicheRoutes.length !== 8) fouten.push(`verwacht 8 nicheRoutes, kreeg ${nicheRoutes.length}`);
+for (const p of nicheRoutes) {
+  if (!routePaths.has(p)) fouten.push(`nichepagina ${p} bestaat niet in App.tsx`);
+  if (sitemapPaths.has(p)) fouten.push(`sitemap.xml bevat nichepagina ${p}`);
+  if (indexableRoutes.includes(p)) fouten.push(`nichepagina ${p} staat in indexableRoutes`);
 }
 
 if (fouten.length) { console.error(`✗ ${fouten.length}:\n- ${fouten.join("\n- ")}`); process.exit(1); }

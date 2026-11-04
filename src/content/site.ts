@@ -101,9 +101,17 @@ export const frequencyOptions = [
 /** Voor de sitemap — alleen publiceerbare, indexeerbare pagina's. */
 export const indexableRoutes = [
   "/", "/aanpak", "/voorbeelden", "/prijzen", "/over", "/strategiegesprek", "/privacy",
-  "/groothandels", "/importeurs-distributeurs", "/service-onderhoud", "/maatwerk-montage",
   "/inzichten",
   "/inzichten/ai-in-nederlandse-technische-groothandel-2026",
+];
+
+/**
+ * Nichepagina's (spec 2026-11-04 §5): de vier doelgroep- en de vier campagnepagina's. Bereikbaar, buiten het menu,
+ * `noindex` en niet in de sitemap tot ze als nichepagina worden herschreven. `Seo` zet de robots-tag op basis van deze lijst.
+ */
+export const nicheRoutes = [
+  "/groothandels", "/importeurs-distributeurs", "/service-onderhoud", "/maatwerk-montage",
+  "/campagnes/offerte-intake", "/campagnes/aftersales", "/campagnes/service-intake", "/campagnes/project-intake",
 ];
 
 /**

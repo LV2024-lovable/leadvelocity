@@ -26,7 +26,7 @@ const TONES: Record<ExposureTone, [string, string, string, string]> = {
 export function ExposureArt({ tone = "dusk", className, children }: { tone?: ExposureTone; className?: string; children?: React.ReactNode }) {
   const [base, a, b, c] = TONES[tone];
   return (
-    <div className={cn("relative isolate overflow-hidden rounded-[28px] shadow-float", className)} style={{ backgroundColor: base }}>
+    <div data-exposure-art className={cn("relative isolate overflow-hidden rounded-[28px] shadow-float", className)} style={{ backgroundColor: base }}>
       <div
         aria-hidden
         className="absolute -inset-[10%]"

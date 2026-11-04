@@ -2,6 +2,7 @@ import React from 'react';
 import BlogPost, { BlogPostConfig } from '../../components/BlogPost';
 import { getRelated } from '../../data/blogPosts';
 import { checkHref, demoHref } from '@/lib/cta';
+import { ctaLabels } from '@/content/site';
 
 const config: BlogPostConfig = {
   slug: 'ai-in-nederlandse-technische-groothandel-2026',
@@ -205,7 +206,7 @@ const config: BlogPostConfig = {
     body: 'Kies zelf hoe ver je nu wilt gaan — van een voorbeeld bekijken tot direct starten met een concrete AI-toepassing.',
     hot: {
       href: checkHref({ source: 'inzichten-ai-in-nederlandse-technische-groothandel-2026' }),
-      label: 'Plan een gratis adviesgesprek',
+      label: ctaLabels.primary,
     },
     warm: {
       href: demoHref(undefined, 'inzichten-ai-in-nederlandse-technische-groothandel-2026'),

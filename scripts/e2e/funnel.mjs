@@ -92,8 +92,8 @@ await t("groothandelsartikel linkt geen gearchiveerde route (ook niet als gerela
   for (const r of ARCHIVED) expect(!hrefs.includes(r), `link naar gearchiveerde route ${r}`);
 });
 
-await t("noindex op campagnes, /bedankt en archief; niet op de hoofdpagina's", async () => {
-  for (const [r, want] of [["/campagnes/aftersales", true], ["/bedankt", true], ["/groothandels", false],
+await t("noindex op nichepagina's, /bedankt en archief; niet op de hoofdpagina's", async () => {
+  for (const [r, want] of [["/campagnes/aftersales", true], ["/bedankt", true], ["/groothandels", true],
     ["/", false], ["/aanpak", false], ["/prijzen", false], [FORM, false],
     ["/inzichten/vrachtwagenheffing-2026-ai-compensatie", true], ["/whitepapers/ai-voor-nederlandse-transport-2026", true],
     ["/bronnen/prompts/maakindustrie-2026", true], ["/inzichten/ai-pricing-voor-groothandel", true], ["/inzichten/ai-in-nederlandse-technische-groothandel-2026", false]]) {
@@ -101,6 +101,83 @@ await t("noindex op campagnes, /bedankt en archief; niet op de hoofdpagina's", a
     const has = await page.locator('meta[name="robots"][content*="noindex"]').count();
     expect(!!has === want, `${r}: noindex=${!!has}`);
   }
+});
+
+// ── Nichepagina's: oude doelgroep- en campagnepagina's (Review Focus 2, Task 5) ──
+
+/** Context die elke knop op de nichepagina meegeeft aan het formulier. */
+const nicheContext = (r) => r.startsWith("/campagnes/") ? ["campaign", r.split("/").pop()] : ["category", r.slice(1)];
+
+for (const r of NICHE) {
+  await t(`${r}: noindex, geen 750, geen adviesgesprek-links, knoppen naar ${FORM} met context`, async () => {
+    await page.goto(BASE + r, { waitUntil: "networkidle" });
+    expect(await page.locator('meta[name="robots"][content*="noindex"]').count() === 1, "geen noindex");
+    const txt = norm(await page.evaluate(() => document.body.innerText));
+    expect(!/\b750\b/.test(txt), "toont nog 750");
+    expect(await page.locator("a[href*='adviesgesprek']").count() === 0, "link naar adviesgesprek");
+    expect(!/adviesgesprek/i.test(txt), "toont nog 'adviesgesprek'");
+    const [k, v] = nicheContext(r);
+    const hrefs = await page.$$eval(`main a[href^='${FORM}']`, (as) => as.filter((a) => !a.closest("[data-demo-stepper]")).map((a) => a.getAttribute("href")));
+    expect(hrefs.length >= 2, `verwacht minstens twee knoppen naar ${FORM} in de inhoud, kreeg ${hrefs.length}`);
+    const zonder = hrefs.filter((h) => new URL(h, BASE).searchParams.get(k) !== v);
+    expect(zonder.length === 0, `knoppen zonder ${k}=${v}: ${zonder.join(", ")}`);
+    if (k === "campaign") {
+      const kop = await page.locator(`header a[href^='${FORM}']`).first().getAttribute("href");
+      expect(new URL(kop, BASE).searchParams.get(k) === v, `headerknop zonder ${k}=${v}: ${kop}`);
+    }
+  });
+}
+
+await t("nichepagina's: geen storyLabels-pillen, geen 'AI-partner voor', geen PartnerTrack; wel voorbeeldplan en slotblok", async () => {
+  for (const r of NICHE) {
+    await page.goto(BASE + r, { waitUntil: "networkidle" });
+    expect(await page.locator("[data-story]").count() === 0, `${r}: secties met data-story (storyLabels)`);
+    expect(await page.locator("[data-partner-track]").count() === 0, `${r}: PartnerTrack staat er nog`);
+    const txt = norm(await page.locator("main").innerText());
+    expect(!/AI-partner voor/i.test(txt), `${r}: label 'AI-partner voor …'`);
+    for (const label of ["Herkenbaar", "Wat we bouwen", "Samenwerken"]) {
+      expect(await page.locator("main span.rounded-full", { hasText: new RegExp(`^${label}$`) }).count() === 0, `${r}: pil '${label}'`);
+    }
+    expect(await page.locator("main [data-sample-plan]").count() === 1, `${r}: voorbeeldplan ontbreekt`);
+    expect(await page.locator("[data-closing-cta]").count() === 1, `${r}: slotblok ontbreekt`);
+    expect(await page.locator("main [data-exposure-art]").count() === 0, `${r}: oud beeldvlak (ExposureArt)`);
+    const y = await page.evaluate(() => ({ plan: document.querySelector("main [data-sample-plan]").getBoundingClientRect().top, closing: document.querySelector("[data-closing-cta]").getBoundingClientRect().top }));
+    expect(y.plan < y.closing, `${r}: voorbeeldplan staat niet boven het slotblok`);
+  }
+});
+
+// ── "adviesgesprek" komt nergens meer in zichtbare tekst voor (de redirect blijft) ──
+
+await t("geen 'adviesgesprek' zichtbaar op indexeerbare pagina's, inzichten, whitepapers en promptpacks", async () => {
+  const INDEXABLE = ["/", "/aanpak", "/voorbeelden", "/prijzen", "/over", FORM, "/privacy", "/inzichten", "/inzichten/ai-in-nederlandse-technische-groothandel-2026"];
+  for (const r of [...INDEXABLE, ...ARCHIVED, "/bedankt"]) {
+    await page.goto(BASE + r, { waitUntil: "networkidle" });
+    const txt = norm(await page.evaluate(() => document.body.innerText));
+    const m = txt.match(/.{0,30}adviesgesprek.{0,20}/i);
+    expect(!m, `${r}: "${m?.[0]}"`);
+    expect(await page.locator("a[href*='adviesgesprek']").count() === 0, `${r}: link naar adviesgesprek`);
+  }
+});
+
+// ── /inzichten en artikelen in de nieuwe stijl ──
+
+await t("/inzichten laadt in nieuwe stijl, geen archieflinks", async () => {
+  for (const r of ["/inzichten", "/inzichten/ai-in-nederlandse-technische-groothandel-2026", "/inzichten/ai-pricing-voor-groothandel"]) {
+    await page.goto(BASE + r, { waitUntil: "networkidle" });
+    expect(await page.locator("main#main").count() === 1, `${r}: geen SiteLayout (main#main)`);
+    const old = await page.locator("[class*='lv-lime-ink'], [class*='lv-paper'], .grain, .dot-pattern, [class*='font-700']").count();
+    expect(old === 0, `${r}: ${old} elementen met oude stijlklassen (lime-ink, paper, grain, dot-pattern, font-700)`);
+    const w = await page.locator("h1").evaluate((e) => Number(getComputedStyle(e).fontWeight));
+    expect(w <= 600, `${r}: h1 font-weight ${w}`);
+    const bg = await page.evaluate(() => getComputedStyle(document.querySelector("main").parentElement).backgroundColor);
+    expect(bg === "rgb(255, 255, 255)", `${r}: achtergrond ${bg}`);
+  }
+  await page.goto(BASE + "/inzichten", { waitUntil: "networkidle" });
+  const cards = page.locator("main [data-post-card]");
+  expect(await cards.count() >= 1, "geen artikelkaarten [data-post-card]");
+  expect(await cards.first().evaluate((e) => getComputedStyle(e).boxShadow !== "none"), "artikelkaart zweeft niet (geen schaduw)");
+  const hrefs = await page.$$eval("main a[href]", (as) => as.map((a) => new URL(a.href).pathname.replace(/\/+$/, "")));
+  for (const a of ARCHIVED) expect(!hrefs.includes(a), `archieflink ${a}`);
 });
 
 // ── Redirects (Review Focus 1) ──────────────────────────────────────────
@@ -279,15 +356,15 @@ await t("footer: links naar de hoofdpagina's en Inzichten, onderste rij met ©-j
   expect(await row.locator("a[href*='linkedin.com']").count() === 1, "LinkedIn-link ontbreekt in onderste rij");
 });
 
-await t("slotblok (ClosingCta) op hoofdpagina's, niet op formulier, bedankt en privacy", async () => {
-  for (const r of ["/", "/aanpak", "/voorbeelden", "/prijzen", "/over", "/groothandels"]) {
+await t("slotblok (ClosingCta) op hoofd- en nichepagina's, niet op formulier, bedankt en privacy", async () => {
+  for (const r of ["/", "/aanpak", "/voorbeelden", "/prijzen", "/over", "/groothandels", "/campagnes/aftersales"]) {
     await page.goto(BASE + r, { waitUntil: "networkidle" });
     const block = page.locator("[data-closing-cta]");
     expect(await block.count() === 1, `${r}: verwacht één slotblok, kreeg ${await block.count()}`);
     expect(await block.locator(`a[href^='${FORM}']`).count() >= 1, `${r}: slotblok zonder knop naar ${FORM}`);
     expect((await block.innerText()).includes(MICRO), `${r}: microregel ontbreekt in slotblok`);
   }
-  for (const r of [FORM, "/bedankt", "/privacy", "/campagnes/aftersales"]) {
+  for (const r of [FORM, "/bedankt", "/privacy"]) {
     await page.goto(BASE + r, { waitUntil: "networkidle" });
     expect(await page.locator("[data-closing-cta]").count() === 0, `${r}: slotblok hoort hier niet`);
   }
@@ -362,7 +439,7 @@ await t("toetsenbord: eerste Tab geeft zichtbare focus", async () => {
 });
 
 await t("koppen: geen niveau overgeslagen op de hoofdpagina's", async () => {
-  for (const r of [...MAIN, "/bedankt", "/privacy"]) {
+  for (const r of [...MAIN, "/bedankt", "/privacy", "/groothandels", "/campagnes/aftersales", "/inzichten", "/inzichten/ai-in-nederlandse-technische-groothandel-2026"]) {
     await page.goto(BASE + r, { waitUntil: "networkidle" });
     const levels = await page.$$eval("h1, h2, h3, h4, h5, h6", (hs) => hs.map((h) => [Number(h.tagName[1]), h.textContent.trim().slice(0, 40)]));
     expect(levels[0]?.[0] === 1, `${r}: eerste kop is geen h1 (${levels[0]})`);

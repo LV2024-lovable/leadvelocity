@@ -2,6 +2,7 @@ import React from 'react';
 import BlogPost, { BlogPostConfig } from '../../components/BlogPost';
 import { getRelated } from '../../data/blogPosts';
 import { checkHref, demoHref } from '@/lib/cta';
+import { ctaLabels } from '@/content/site';
 
 const config: BlogPostConfig = {
   slug: 'csrd-scope-3-automatisering-transport',
@@ -184,7 +185,7 @@ const config: BlogPostConfig = {
     body: 'Drie paden om CSRD-rapportage te automatiseren.',
     hot: {
       href: checkHref({ source: 'inzichten-csrd-scope-3-automatisering-transport' }),
-      label: 'Plan een gratis adviesgesprek',
+      label: ctaLabels.primary,
     },
     warm: {
       href: demoHref(undefined, 'inzichten-csrd-scope-3-automatisering-transport'),

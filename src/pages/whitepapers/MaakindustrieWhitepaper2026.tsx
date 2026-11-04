@@ -5,6 +5,7 @@ import WhitepaperRequestForm from '../../components/WhitepaperRequestForm';
 import SchemaMarkup from '../../components/SchemaMarkup';
 import { useReveal } from '../../hooks/useReveal';
 import { checkHref } from '@/lib/cta';
+import { ctaLabels } from '@/content/site';
 
 const whatYouGet = [
   {
@@ -225,7 +226,7 @@ const MaakindustrieWhitepaper2026 = () => {
                 <p className="font-body text-base text-lv-body leading-relaxed">
                   Liever direct in gesprek?{' '}
                   <a href={checkHref({ source: 'whitepaper-maakindustrie-2026' })} className="text-lv-lime-ink hover:underline font-500">
-                    Plan een gratis adviesgesprek →
+                    {ctaLabels.primary} →
                   </a>
                 </p>
               </div>

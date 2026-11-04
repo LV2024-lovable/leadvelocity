@@ -1,10 +1,11 @@
 import { Helmet } from "react-helmet-async";
-import { SITE_URL, archivedRoutes } from "@/content/site";
+import { SITE_URL, archivedRoutes, nicheRoutes } from "@/content/site";
 
 export function Seo({ title, description, path, noindex = false }: { title: string; description?: string; path: string; noindex?: boolean }) {
   const url = `${SITE_URL}${path === "/" ? "" : path}`;
-  // Gearchiveerde pagina's (M9) zijn altijd noindex, ook als de pagina zelf geen noindex doorgeeft.
-  const robotsNoindex = noindex || archivedRoutes.includes(path.replace(/\/+$/, "") || "/");
+  // Gearchiveerde pagina's (M9) en nichepagina's zijn altijd noindex, ook als de pagina zelf geen noindex doorgeeft.
+  const clean = path.replace(/\/+$/, "") || "/";
+  const robotsNoindex = noindex || archivedRoutes.includes(clean) || nicheRoutes.includes(clean);
   return (
     <Helmet>
       <title>{title}</title>

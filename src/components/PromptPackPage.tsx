@@ -6,6 +6,7 @@ import { toast } from 'sonner';
 import { triggerAutoRespond, AssetType } from '../lib/autoRespond';
 import { useReveal } from '../hooks/useReveal';
 import { checkHref } from '@/lib/cta';
+import { ctaLabels } from '@/content/site';
 import { PromptPack } from '../data/promptPacks';
 
 type Props = {
@@ -324,7 +325,7 @@ const PromptPackPage: React.FC<Props> = ({ pack }) => {
                 href={checkHref({ source: `promptpack-${pack.slug}` })}
                 className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-lv-lime text-lv-ink font-display font-700 text-base rounded-lg transition-all duration-300 group"
               >
-                Plan een gratis adviesgesprek
+                {ctaLabels.primary}
                 <ArrowUpRight className="w-5 h-5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
             </div>

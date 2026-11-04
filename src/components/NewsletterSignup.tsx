@@ -68,8 +68,8 @@ const NewsletterSignup: React.FC<Props> = ({ variant = 'default', sourceHint }) 
 
   if (submitted) {
     return (
-      <div className="flex items-center gap-3 p-5 rounded-lg bg-lv-lime/[0.06] border border-lv-lime-ink/30">
-        <Check className="w-5 h-5 text-lv-lime-ink flex-shrink-0" />
+      <div className="flex items-center gap-3 p-5 rounded-lg bg-lv-surface ring-1 ring-black/[0.04]">
+        <Check className="w-5 h-5 text-lv-ink flex-shrink-0" />
         <span className="font-body text-sm text-lv-ink">
           Aangemeld — eerste uitgave komt volgende maand.
         </span>
@@ -78,7 +78,7 @@ const NewsletterSignup: React.FC<Props> = ({ variant = 'default', sourceHint }) 
   }
 
   const inputBase =
-    'w-full px-4 py-3 rounded-lg border bg-lv-paper border-lv-line text-lv-ink placeholder:text-lv-faint font-body text-base focus:outline-none focus:border-lv-lime-ink/50 focus:ring-1 focus:ring-lv-lime-ink/20 transition-colors';
+    'w-full px-4 py-3 rounded-button border bg-white border-lv-line text-lv-ink placeholder:text-lv-muted font-body text-base focus:outline-none focus:border-lv-ink focus:ring-1 focus:ring-lv-ink/20 transition-colors';
 
   if (variant === 'compact') {
     return (
@@ -95,7 +95,7 @@ const NewsletterSignup: React.FC<Props> = ({ variant = 'default', sourceHint }) 
         <button
           type="submit"
           disabled={submitting}
-          className="inline-flex items-center justify-center gap-2 px-5 py-3 bg-lv-lime text-lv-ink font-display font-700 text-sm rounded-lg transition-all duration-300 disabled:opacity-60 whitespace-nowrap"
+          className="inline-flex items-center justify-center gap-2 px-5 py-3 bg-lv-ink text-white font-medium text-sm rounded-button shadow-button hover:bg-black transition-colors duration-200 disabled:opacity-60 whitespace-nowrap"
         >
           {submitting ? <Loader2 className="w-4 h-4 animate-spin" /> : <><Mail className="w-4 h-4" /> Aanmelden</>}
         </button>
@@ -127,7 +127,7 @@ const NewsletterSignup: React.FC<Props> = ({ variant = 'default', sourceHint }) 
       <button
         type="submit"
         disabled={submitting}
-        className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 bg-lv-lime text-lv-ink font-display font-700 text-base rounded-lg transition-all duration-300 group disabled:opacity-60"
+        className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 bg-lv-ink text-white font-medium text-base rounded-button shadow-button hover:bg-black transition-colors duration-200 group disabled:opacity-60"
       >
         {submitting ? (
           <>
@@ -141,7 +141,7 @@ const NewsletterSignup: React.FC<Props> = ({ variant = 'default', sourceHint }) 
           </>
         )}
       </button>
-      <p className="font-body text-xs text-lv-faint">
+      <p className="font-body text-xs text-lv-muted">
         Maandelijks, geen spam. Direct opzegbaar.
       </p>
     </form>

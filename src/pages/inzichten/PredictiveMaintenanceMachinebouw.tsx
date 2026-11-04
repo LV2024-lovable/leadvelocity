@@ -2,6 +2,7 @@ import React from 'react';
 import BlogPost, { BlogPostConfig } from '../../components/BlogPost';
 import { getRelated } from '../../data/blogPosts';
 import { checkHref, demoHref } from '@/lib/cta';
+import { ctaLabels } from '@/content/site';
 
 const config: BlogPostConfig = {
   slug: 'predictive-maintenance-machinebouw',
@@ -231,7 +232,7 @@ const config: BlogPostConfig = {
     body: 'Drie paden om te ontdekken waar de grootste winst ligt.',
     hot: {
       href: checkHref({ source: 'inzichten-predictive-maintenance-machinebouw' }),
-      label: 'Plan een gratis adviesgesprek',
+      label: ctaLabels.primary,
     },
     warm: {
       href: demoHref(undefined, 'inzichten-predictive-maintenance-machinebouw'),

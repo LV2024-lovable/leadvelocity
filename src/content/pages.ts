@@ -97,7 +97,6 @@ const startNeed = {
 };
 
 export const buildH2For = (audience?: string) => (audience ? `Wat we voor ${audience} bouwen.` : home.build.h2);
-export const categoryHero = (audience: string) => `AI-partner voor ${audience}`;
 export const categoryPricingTitle = "Een passende start, met ruimte om uit te breiden.";
 export const categoryFaqTitle = "Wat je waarschijnlijk wilt weten.";
 

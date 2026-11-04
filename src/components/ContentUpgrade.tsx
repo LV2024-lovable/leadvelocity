@@ -95,21 +95,21 @@ const ContentUpgrade: React.FC<Props> = ({
   };
 
   return (
-    <div className="my-10 md:my-12 p-6 md:p-8 rounded-2xl bg-lv-lime/[0.04] border border-lv-lime-ink/20 not-prose">
+    <div className="my-10 md:my-12 p-6 md:p-8 rounded-card bg-white shadow-float ring-1 ring-black/[0.04] not-prose">
       <div className="flex flex-col md:flex-row md:items-center gap-5 md:gap-7">
-        <div className="flex-shrink-0 w-14 h-14 rounded-xl bg-lv-lime-soft border border-lv-lime-ink/30 flex items-center justify-center">
+        <div className="flex-shrink-0 w-14 h-14 rounded-[16px] bg-lv-lime flex items-center justify-center">
           {assetType === 'tips_tricks' ? (
-            <FileText className="w-6 h-6 text-lv-lime-ink" />
+            <FileText className="w-6 h-6 text-lv-ink" />
           ) : (
-            <Download className="w-6 h-6 text-lv-lime-ink" />
+            <Download className="w-6 h-6 text-lv-ink" />
           )}
         </div>
 
         <div className="flex-1">
-          <div className="font-body text-xs font-600 text-lv-lime-ink uppercase tracking-widest mb-2">
+          <div className="text-[13.5px] font-medium text-lv-muted mb-2">
             {assetType === 'tips_tricks' ? 'Content-upgrade · Gratis PDF' : 'Content-upgrade · Nieuwsbrief'}
           </div>
-          <h3 className="font-display text-xl md:text-2xl font-700 text-lv-ink mb-3 leading-tight">
+          <h3 className="text-xl md:text-2xl font-semibold tracking-[-0.02em] text-lv-ink mb-3 leading-tight">
             {heading ?? copy.heading}
           </h3>
           <p className="font-body text-base text-lv-body leading-relaxed mb-5">
@@ -117,9 +117,9 @@ const ContentUpgrade: React.FC<Props> = ({
           </p>
 
           {submitted ? (
-            <div className="flex items-center gap-3 text-lv-lime-ink">
+            <div className="flex items-center gap-3 text-lv-ink">
               <Check className="w-5 h-5" />
-              <span className="font-body text-sm font-500">
+              <span className="text-sm font-medium">
                 {assetType === 'tips_tricks'
                   ? `Onderweg naar ${email}`
                   : 'Aangemeld — bedankt'}
@@ -133,12 +133,12 @@ const ContentUpgrade: React.FC<Props> = ({
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="naam@bedrijf.nl"
-                className="flex-1 px-4 py-3 rounded-lg border bg-lv-paper border-lv-line text-lv-ink placeholder:text-lv-faint font-body text-base focus:outline-none focus:border-lv-lime-ink/50"
+                className="flex-1 px-4 py-3 rounded-button border bg-white border-lv-line text-lv-ink placeholder:text-lv-muted font-body text-base focus:outline-none focus:border-lv-ink"
               />
               <button
                 type="submit"
                 disabled={submitting}
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 bg-lv-lime text-lv-ink font-display font-700 text-sm rounded-lg transition-all duration-300 disabled:opacity-60 whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 bg-lv-ink text-white font-medium text-sm rounded-button shadow-button hover:bg-black transition-colors duration-200 disabled:opacity-60 whitespace-nowrap"
               >
                 {submitting ? (
                   <Loader2 className="w-4 h-4 animate-spin" />

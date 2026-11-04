@@ -1,9 +1,10 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { ArrowUpRight, Calendar, Clock } from 'lucide-react';
-import { SiteHeader, SiteFooter, Seo } from '@/components/site';
+import { SiteLayout, Seo, Section, SectionHead, Eyebrow, Card } from '@/components/site';
+import { cn } from '@/lib/utils';
 import { archivedRoutes } from '@/content/site';
 import { inzichtenPage } from '@/content/pages';
-import { useReveal } from '../hooks/useReveal';
 import { posts as allPosts, PostIndexEntry } from '../data/blogPosts';
 import NewsletterSignup from '../components/NewsletterSignup';
 
@@ -15,9 +16,8 @@ const posts = allPosts.filter((p) => !archivedRoutes.includes(`/inzichten/${p.sl
 const postCategories = [...new Set(posts.map((p) => p.category))];
 const categories: Category[] = [ALL, ...postCategories];
 
+/** /inzichten (footer-only) in de nieuwe stijl (Task 5). Inhoud en filtering ongewijzigd. */
 const Inzichten = () => {
-  const heroRef = useReveal();
-  const featuredRef = useReveal();
   const [activeCategory, setActiveCategory] = useState<Category>(ALL);
 
   const featured = posts.find((p) => p.featured && activeCategory === ALL) ||
@@ -30,177 +30,114 @@ const Inzichten = () => {
   const otherPosts = filtered.filter((p) => p.slug !== featured?.slug);
 
   return (
-    <div className="min-h-screen bg-lv-paper">
+    <SiteLayout>
       <Seo title={inzichtenPage.seoTitle} description={inzichtenPage.seoDescription} path="/inzichten" />
-      <SiteHeader />
 
-      <main>
-        {/* HERO */}
-        <section className="relative overflow-hidden grain">
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-lv-lime/[0.03] rounded-full blur-[120px] pointer-events-none" />
-          <div className="absolute inset-0 dot-pattern opacity-25 pointer-events-none" />
+      {/* HERO */}
+      <Section className="pb-8 pt-12 md:pb-10 md:pt-20">
+        <SectionHead as="h1" eyebrow={inzichtenPage.eyebrow} title={inzichtenPage.h1} intro={inzichtenPage.intro} />
+      </Section>
 
-          <div ref={heroRef} className="reveal container mx-auto px-4 md:px-6 pt-32 pb-12 md:pt-40 md:pb-16 relative z-10">
-            <div className="max-w-5xl mx-auto">
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-lv-lime-ink/20 bg-lv-lime/[0.05] mb-8">
-                <span className="font-body text-sm font-500 text-lv-lime-ink">
-                  {inzichtenPage.eyebrow}
+      {/* CATEGORY FILTER — alleen als er meer dan één categorie in de lijst staat */}
+      {postCategories.length > 1 && (
+        <div className="px-5 pb-4 sm:px-6">
+          <div className="mx-auto flex max-w-6xl flex-wrap gap-2">
+            {categories.map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                aria-pressed={activeCategory === cat}
+                onClick={() => setActiveCategory(cat)}
+                className={cn(
+                  'rounded-full px-4 py-2 text-[14px] font-medium transition-colors',
+                  activeCategory === cat ? 'bg-lv-ink text-white shadow-button' : 'bg-white text-lv-ink shadow-button-light ring-1 ring-black/[0.06] hover:bg-lv-surface',
+                )}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* FEATURED */}
+      {featured && (
+        <section className="px-5 pb-10 pt-4 sm:px-6 md:pb-14">
+          <div className="mx-auto max-w-6xl">
+            <Link to={`/inzichten/${featured.slug}`} className="group block rounded-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lv-ink">
+              <Card data-post-card className="p-7 sm:p-10 md:p-14">
+                <div className="mb-6 flex flex-wrap items-center gap-3 text-[13.5px] font-medium text-lv-muted">
+                  <span className="inline-flex items-center gap-2 rounded-full bg-lv-lime px-3 py-1 text-[12.5px] text-lv-ink">{inzichtenPage.featuredLabel}</span>
+                  <span>{featured.category}</span>
+                  <span aria-hidden className="text-lv-line">/</span>
+                  <span className="flex items-center gap-1.5"><Clock aria-hidden className="h-3.5 w-3.5" />{featured.readingMinutes} {inzichtenPage.minutes}</span>
+                </div>
+                <h2 className="max-w-4xl text-balance font-display text-[clamp(1.8rem,3.8vw,2.8rem)] font-medium leading-[1.06] tracking-[-0.03em] text-lv-ink">
+                  {featured.title}
+                </h2>
+                <p className="mt-5 max-w-3xl text-[17px] leading-relaxed text-lv-body">
+                  {featured.subtitle}
+                </p>
+                <span className="mt-7 inline-flex items-center gap-2 text-[15px] font-medium text-lv-ink underline-offset-4 group-hover:underline">
+                  {inzichtenPage.readMore}
+                  <ArrowUpRight aria-hidden className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                 </span>
-              </div>
-
-              <h1 className="font-display text-[2.4rem] sm:text-5xl md:text-6xl font-normal text-lv-ink leading-[1.05] tracking-[-0.015em] mb-6 text-balance">
-                {inzichtenPage.h1}
-              </h1>
-
-              <p className="font-body text-lg md:text-xl text-lv-body leading-relaxed max-w-2xl">
-                {inzichtenPage.intro}
-              </p>
-            </div>
+              </Card>
+            </Link>
           </div>
         </section>
+      )}
 
-        {/* CATEGORY FILTER — alleen als er meer dan één categorie in de lijst staat */}
-        {postCategories.length > 1 && <section className="py-6 border-y border-lv-line-soft bg-lv-surface sticky top-16 md:top-20 z-30 backdrop-blur-lg">
-          <div className="container mx-auto px-4 md:px-6">
-            <div className="flex flex-wrap gap-2 justify-center">
-              {categories.map((cat) => (
-                <button
-                  key={cat}
-                  onClick={() => setActiveCategory(cat)}
-                  className={`px-4 py-2 rounded-lg font-body text-sm font-600 transition-colors ${
-                    activeCategory === cat
-                      ? 'bg-lv-lime text-lv-ink'
-                      : 'bg-lv-paper text-lv-body hover:text-lv-ink border border-lv-line-soft'
-                  }`}
-                >
-                  {cat}
-                </button>
-              ))}
-            </div>
-          </div>
-        </section>}
-
-        {/* FEATURED */}
-        {featured && (
-          <section ref={featuredRef} className="reveal py-14 md:py-16 relative">
-            <div className="container mx-auto px-4 md:px-6">
-              <a
-                href={`/inzichten/${featured.slug}`}
-                className="block max-w-5xl mx-auto group"
-              >
-                <div className="p-8 md:p-12 lg:p-16 rounded-3xl bg-lv-lime/[0.04] border border-lv-lime-ink/20 hover:border-lv-lime-ink/40 transition-colors relative overflow-hidden">
-                  <div className="absolute top-0 right-0 w-96 h-96 bg-lv-lime/[0.03] rounded-full blur-[80px] pointer-events-none" />
-
-                  <div className="relative z-10">
-                    <div className="flex items-center gap-4 mb-6 text-sm">
-                      <span className="font-body font-600 uppercase tracking-widest text-xs text-lv-lime-ink">
-                        {inzichtenPage.featuredLabel} · {featured.category}
-                      </span>
-                      <span className="text-lv-line">/</span>
-                      <span className="flex items-center gap-1.5 text-lv-faint">
-                        <Clock className="w-3.5 h-3.5" />
-                        {featured.readingMinutes} {inzichtenPage.minutes}
-                      </span>
+      {/* ALL POSTS — niet tonen als het uitgelichte artikel het enige is */}
+      {(otherPosts.length > 0 || !featured) && (
+        <section className="px-5 pb-16 pt-4 sm:px-6 md:pb-24">
+          <div className="mx-auto max-w-6xl">
+            <Eyebrow>{activeCategory === ALL ? inzichtenPage.allPostsLabel : inzichtenPage.categoryPostsLabel(activeCategory)}</Eyebrow>
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+              {otherPosts.map((post) => (
+                <Link key={post.slug} to={`/inzichten/${post.slug}`} className="group block h-full rounded-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lv-ink">
+                  <Card data-post-card className="flex h-full flex-col p-6 md:p-7">
+                    <div className="mb-4 flex items-center gap-3 text-[13px] font-medium text-lv-muted">
+                      <span>{post.category}</span>
+                      <span aria-hidden className="text-lv-line">/</span>
+                      <span className="flex items-center gap-1.5"><Clock aria-hidden className="h-3 w-3" />{post.readingMinutes} {inzichtenPage.minutes}</span>
                     </div>
-
-                    <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-700 text-lv-ink leading-[1.1] mb-5 group-hover:text-lv-lime-ink transition-colors">
-                      {featured.title}
-                    </h2>
-
-                    <p className="font-body text-base md:text-lg text-lv-body leading-relaxed max-w-3xl mb-6">
-                      {featured.subtitle}
-                    </p>
-
-                    <span className="inline-flex items-center gap-2 font-display text-sm font-700 text-lv-lime-ink">
-                      {inzichtenPage.readMore}
-                      <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                    </span>
-                  </div>
-                </div>
-              </a>
-            </div>
-          </section>
-        )}
-
-        {/* ALL POSTS */}
-        <section className="py-14 md:py-16 relative">
-          <div className="container mx-auto px-4 md:px-6">
-            <div className="max-w-5xl mx-auto">
-              <div className="flex items-center gap-3 mb-10">
-                <div className="h-px w-10 bg-lv-lime" />
-                <span className="font-body text-xs font-600 text-lv-lime-ink uppercase tracking-widest">
-                  {activeCategory === ALL ? inzichtenPage.allPostsLabel : inzichtenPage.categoryPostsLabel(activeCategory)}
-                </span>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                {otherPosts.map((post) => (
-                  <a
-                    key={post.slug}
-                    href={`/inzichten/${post.slug}`}
-                    className="group p-6 md:p-7 rounded-2xl bg-lv-surface border border-lv-line-soft hover:border-lv-lime-ink/30 transition-colors flex flex-col"
-                  >
-                    <div className="flex items-center gap-3 mb-4 text-xs">
-                      <span className="font-body font-600 uppercase tracking-widest text-lv-lime-ink">
-                        {post.category}
-                      </span>
-                      <span className="text-lv-line">/</span>
-                      <span className="flex items-center gap-1.5 text-lv-faint">
-                        <Clock className="w-3 h-3" />
-                        {post.readingMinutes} {inzichtenPage.minutes}
-                      </span>
-                    </div>
-
-                    <h3 className="font-display text-lg md:text-xl font-700 text-lv-ink leading-tight mb-3 group-hover:text-lv-lime-ink transition-colors">
+                    <h3 className="mb-3 text-[20px] font-semibold leading-tight tracking-[-0.02em] text-lv-ink">
                       {post.title}
                     </h3>
-
-                    <p className="font-body text-sm md:text-base text-lv-body leading-relaxed mb-5 flex-1">
+                    <p className="mb-5 flex-1 text-[15.5px] leading-relaxed text-lv-body">
                       {post.subtitle}
                     </p>
-
-                    <div className="flex items-center justify-between pt-4 border-t border-lv-line-soft">
-                      <span className="font-body text-xs text-lv-faint flex items-center gap-1.5">
-                        <Calendar className="w-3 h-3" />
-                        {post.publishedAt}
-                      </span>
-                      <ArrowUpRight className="w-4 h-4 text-lv-faint group-hover:text-lv-lime-ink transition-colors" />
+                    <div className="flex items-center justify-between border-t border-lv-line pt-4 text-[13px] text-lv-muted">
+                      <span className="flex items-center gap-1.5"><Calendar aria-hidden className="h-3 w-3" />{post.publishedAt}</span>
+                      <ArrowUpRight aria-hidden className="h-4 w-4 transition-colors group-hover:text-lv-ink" />
                     </div>
-                  </a>
-                ))}
-              </div>
-
-              {otherPosts.length === 0 && (
-                <div className="text-center py-12">
-                  <p className="font-body text-lv-body">
-                    {inzichtenPage.empty}
-                  </p>
-                </div>
-              )}
+                  </Card>
+                </Link>
+              ))}
             </div>
+            {otherPosts.length === 0 && (
+              <p className="py-12 text-center text-lv-body">{inzichtenPage.empty}</p>
+            )}
           </div>
         </section>
+      )}
 
-        {/* NEWSLETTER CTA */}
-        <section className="py-16 md:py-20 relative bg-lv-surface border-t border-lv-line-soft">
-          <div className="container mx-auto px-4 md:px-6">
-            <div className="max-w-2xl mx-auto text-center">
-              <h2 className="font-display text-2xl md:text-3xl lg:text-4xl font-700 text-lv-ink mb-5 leading-[1.1]">
-                {inzichtenPage.newsletterTitle}
-              </h2>
-              <p className="font-body text-base md:text-lg text-lv-body leading-relaxed mb-8">
-                {inzichtenPage.newsletterBody}
-              </p>
-              <div className="max-w-lg mx-auto">
-                <NewsletterSignup sourceHint="Inzichten-hub newsletter CTA" />
-              </div>
-            </div>
+      {/* NEWSLETTER CTA */}
+      <Section tone="surface">
+        <div className="mx-auto max-w-2xl text-center">
+          <h2 className="text-balance font-display text-[clamp(1.8rem,3.6vw,2.6rem)] font-medium leading-[1.06] tracking-[-0.03em] text-lv-ink">
+            {inzichtenPage.newsletterTitle}
+          </h2>
+          <p className="mt-5 text-[17px] leading-relaxed text-lv-body">
+            {inzichtenPage.newsletterBody}
+          </p>
+          <div className="mx-auto mt-8 max-w-lg">
+            <NewsletterSignup sourceHint="Inzichten-hub newsletter CTA" />
           </div>
-        </section>
-      </main>
-
-      <SiteFooter />
-    </div>
+        </div>
+      </Section>
+    </SiteLayout>
   );
 };
 

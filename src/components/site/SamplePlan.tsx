@@ -1,5 +1,10 @@
+import { Link } from "react-router-dom";
+import { ArrowRight, Check } from "lucide-react";
 import { samplePlan as P } from "@/content/sample-plan";
+import { home, checkPage } from "@/content/pages";
 import { Pill } from "./Pill";
+import { Section, SectionHead } from "./Section";
+import { Reveal } from "./Reveal";
 import { cn } from "@/lib/utils";
 
 /**
@@ -54,5 +59,35 @@ export function SamplePlan({ compact = false, className }: { compact?: boolean; 
       </div>
       {!compact && <p className="mt-4 text-[12.5px] text-lv-muted">{P.footnote}</p>}
     </article>
+  );
+}
+
+/**
+ * Teaser van het voorbeeldplan voor de doelgroep- en campagnepagina's (Task 5): uitleg met de vaste punten
+ * van de homepage links, het compacte voorbeeldplan rechts, en een link naar het volledige voorbeeld op /aanpak.
+ */
+export function SamplePlanTeaser({ tone = "surface" }: { tone?: "bg" | "surface" }) {
+  return (
+    <Section name="plan" tone={tone}>
+      <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-14">
+        <div>
+          <SectionHead title={home.plan.h2} intro={home.plan.intro} />
+          <Reveal>
+            <ul className="mt-7 space-y-3">
+              {home.plan.points.map((p) => (
+                <li key={p} className="flex gap-3 text-[15.5px] text-lv-ink">
+                  <span aria-hidden className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-lv-ink"><Check className="h-3 w-3 text-white" strokeWidth={3} /></span>
+                  {p}
+                </li>
+              ))}
+            </ul>
+            <Link to="/aanpak#plan" className="group mt-7 inline-flex items-center gap-1.5 text-[15px] font-medium text-lv-ink underline-offset-4 hover:underline">
+              {checkPage.samplePlanLink} <ArrowRight aria-hidden className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+            </Link>
+          </Reveal>
+        </div>
+        <Reveal><SamplePlan compact /></Reveal>
+      </div>
+    </Section>
   );
 }

@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowUpRight, Calendar, Clock, Tag } from 'lucide-react';
-import { SiteHeader, SiteFooter, Seo } from '@/components/site';
+import { Link } from 'react-router-dom';
+import { SiteLayout, Seo, Card, CtaLink, Eyebrow } from '@/components/site';
 import SchemaMarkup, { nlDateToIso } from './SchemaMarkup';
 import SocialShare from './SocialShare';
 import ContentUpgrade from './ContentUpgrade';
@@ -60,13 +61,18 @@ export type BlogPostConfig = {
   };
 };
 
-const categoryColors: Record<BlogPostConfig['category'], string> = {
-  Groothandel: 'text-lv-lime-ink',
-  Maakindustrie: 'text-lv-lime-ink',
-  Transport: 'text-lv-lime-ink',
-  Algemeen: 'text-lv-lime-ink',
-};
+/** Kleine sans-label (nieuwe stijl, spec 2026-11-04 §4): geen mono, geen hoofdletters. */
+const Label: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+  <p className="mb-5 flex items-center gap-2 text-[13.5px] font-medium text-lv-muted">
+    <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-lv-ink" />
+    {children}
+  </p>
+);
 
+/**
+ * Artikel-layout voor /inzichten (nieuwe stijl, Task 5). De inhoud van de artikelen blijft ongewijzigd;
+ * alleen de vormgeving volgt de gedeelde componenten (SiteLayout, Card, CtaLink).
+ */
 const BlogPost: React.FC<{ config: BlogPostConfig }> = ({ config }) => {
   const heroRef = useReveal();
   const bodyRef = useReveal(0.1);
@@ -74,7 +80,7 @@ const BlogPost: React.FC<{ config: BlogPostConfig }> = ({ config }) => {
   const ctaRef = useReveal(0.1);
 
   return (
-    <div className="min-h-screen bg-lv-paper">
+    <SiteLayout>
       <Seo title={`${config.title} — Lead Velocity`} description={config.metaDescription} path={window.location.pathname} />
       <SchemaMarkup
         schema={{
@@ -87,338 +93,261 @@ const BlogPost: React.FC<{ config: BlogPostConfig }> = ({ config }) => {
           readingMinutes: config.readingMinutes,
         }}
       />
-      <SiteHeader />
 
       <article>
         {/* HERO */}
-        <section className="relative overflow-hidden grain">
-          <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-lv-lime/[0.03] rounded-full blur-[120px] pointer-events-none" />
-          <div className="absolute inset-0 dot-pattern opacity-20 pointer-events-none" />
+        <section className="px-5 sm:px-6">
+          <div ref={heroRef} className="reveal mx-auto max-w-3xl pb-10 pt-12 md:pb-14 md:pt-20">
+            {/* Breadcrumb */}
+            <div className="mb-7 flex items-center gap-2.5 text-[13.5px]">
+              <Link to="/inzichten" className="font-medium text-lv-muted underline-offset-4 hover:text-lv-ink hover:underline">
+                Inzichten
+              </Link>
+              <span aria-hidden className="text-lv-line">/</span>
+              <span className="font-medium text-lv-ink">{config.category}</span>
+            </div>
 
-          <div ref={heroRef} className="reveal container mx-auto px-4 md:px-6 pt-32 pb-12 md:pt-40 md:pb-16 relative z-10">
-            <div className="max-w-3xl mx-auto">
-              {/* Breadcrumb */}
-              <div className="flex items-center gap-3 mb-8 text-sm">
-                <a href="/inzichten" className="font-body text-lv-faint hover:text-lv-lime-ink transition-colors">
-                  Inzichten
-                </a>
-                <span className="text-lv-line">/</span>
-                <span className={`font-body font-600 uppercase tracking-widest text-xs ${categoryColors[config.category]}`}>
-                  {config.category}
-                </span>
+            <h1 className="text-balance font-display text-[clamp(2.1rem,5vw,3.6rem)] font-medium leading-[1.05] tracking-[-0.03em] text-lv-ink">
+              {config.title}
+            </h1>
+
+            <p className="mt-5 text-[18px] leading-relaxed text-lv-body md:text-[19px]">
+              {config.subtitle}
+            </p>
+
+            {/* Meta row */}
+            <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-lv-line pt-6 text-[14px] text-lv-muted md:gap-6">
+              <div className="flex flex-wrap items-center gap-4 md:gap-6">
+                <span className="flex items-center gap-2"><Calendar aria-hidden className="h-4 w-4" />{config.publishedAt}</span>
+                <span className="flex items-center gap-2"><Clock aria-hidden className="h-4 w-4" />{config.readingMinutes} min leestijd</span>
+                <span className="flex items-center gap-2"><Tag aria-hidden className="h-4 w-4" />{config.category}</span>
               </div>
-
-              <h1 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-700 text-lv-ink leading-[1.1] tracking-tight mb-6">
-                {config.title}
-              </h1>
-
-              <p className="font-body text-lg md:text-xl text-lv-body leading-relaxed mb-8">
-                {config.subtitle}
-              </p>
-
-              {/* Meta row */}
-              <div className="flex flex-wrap items-center justify-between gap-4 md:gap-6 text-sm text-lv-faint border-t border-lv-line-soft pt-6">
-                <div className="flex flex-wrap items-center gap-4 md:gap-6">
-                  <div className="flex items-center gap-2">
-                    <Calendar className="w-4 h-4" />
-                    <span className="font-body">{config.publishedAt}</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Clock className="w-4 h-4" />
-                    <span className="font-body">{config.readingMinutes} min leestijd</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Tag className="w-4 h-4" />
-                    <span className="font-body">{config.category}</span>
-                  </div>
-                </div>
-                <SocialShare title={config.title} variant="compact" />
-              </div>
+              <SocialShare title={config.title} variant="compact" />
             </div>
           </div>
         </section>
 
         {/* INTRO LEDE */}
-        <section className="py-8 md:py-10 relative bg-lv-surface border-y border-lv-line-soft">
-          <div className="container mx-auto px-4 md:px-6">
-            <div className="max-w-3xl mx-auto">
-              <div className="font-body text-lg md:text-xl text-lv-ink leading-relaxed">
-                {config.intro}
-              </div>
-            </div>
+        <section className="px-5 sm:px-6">
+          <div className="mx-auto max-w-3xl rounded-card bg-lv-surface p-6 text-[18px] leading-relaxed text-lv-ink sm:p-8 md:text-[19px]">
+            {config.intro}
           </div>
         </section>
 
         {/* BODY */}
-        <section ref={bodyRef} className="reveal py-16 md:py-20 relative">
-          <div className="container mx-auto px-4 md:px-6">
-            <div className="max-w-3xl mx-auto space-y-8">
-              {config.sections.map((section, i) => {
-                if (section.type === 'heading' && section.level === 2) {
-                  return (
-                    <h2
-                      key={i}
-                      className="font-display text-2xl md:text-3xl font-700 text-lv-ink mt-8 md:mt-12 mb-2 leading-tight"
-                    >
-                      {section.content}
-                    </h2>
-                  );
-                }
-                if (section.type === 'heading' && section.level === 3) {
-                  return (
-                    <h3
-                      key={i}
-                      className="font-display text-xl md:text-2xl font-700 text-lv-ink mt-6 mb-2 leading-tight"
-                    >
-                      {section.content}
-                    </h3>
-                  );
-                }
-                if (section.type === 'paragraph') {
-                  return (
-                    <p key={i} className="font-body text-base md:text-lg text-lv-body leading-relaxed">
-                      {section.content}
+        <section ref={bodyRef} className="reveal px-5 py-14 sm:px-6 md:py-20">
+          <div className="mx-auto max-w-3xl space-y-7">
+            {config.sections.map((section, i) => {
+              if (section.type === 'heading' && section.level === 2) {
+                return (
+                  <h2 key={i} className="mb-1 mt-10 text-balance font-display text-[clamp(1.6rem,3vw,2.1rem)] font-semibold leading-tight tracking-[-0.025em] text-lv-ink md:mt-14">
+                    {section.content}
+                  </h2>
+                );
+              }
+              if (section.type === 'heading' && section.level === 3) {
+                return (
+                  <h3 key={i} className="mb-1 mt-6 text-[21px] font-semibold leading-tight tracking-[-0.02em] text-lv-ink md:text-[23px]">
+                    {section.content}
+                  </h3>
+                );
+              }
+              if (section.type === 'paragraph') {
+                return (
+                  <p key={i} className="text-[16.5px] leading-relaxed text-lv-body md:text-[17.5px]">
+                    {section.content}
+                  </p>
+                );
+              }
+              if (section.type === 'list') {
+                const ListTag = section.ordered ? 'ol' : 'ul';
+                return (
+                  <ListTag
+                    key={i}
+                    className={`${section.ordered ? 'list-decimal' : 'list-disc'} space-y-2 pl-6 text-[16.5px] leading-relaxed text-lv-body marker:text-lv-muted md:text-[17.5px]`}
+                  >
+                    {section.items.map((item, j) => (
+                      <li key={j} className="pl-2">
+                        {item}
+                      </li>
+                    ))}
+                  </ListTag>
+                );
+              }
+              if (section.type === 'quote') {
+                return (
+                  <blockquote key={i} className="border-l-2 border-lv-ink py-2 pl-5 md:pl-6">
+                    <p className="text-[18px] leading-relaxed text-lv-ink md:text-[20px]">
+                      "{section.content}"
                     </p>
-                  );
-                }
-                if (section.type === 'list') {
-                  const ListTag = section.ordered ? 'ol' : 'ul';
-                  return (
-                    <ListTag
-                      key={i}
-                      className={`${section.ordered ? 'list-decimal' : 'list-disc'} pl-6 space-y-2 font-body text-base md:text-lg text-lv-body leading-relaxed`}
-                    >
-                      {section.items.map((item, j) => (
-                        <li key={j} className="pl-2">
-                          {item}
-                        </li>
-                      ))}
-                    </ListTag>
-                  );
-                }
-                if (section.type === 'quote') {
-                  return (
-                    <blockquote
-                      key={i}
-                      className="border-l-4 border-lv-lime-ink pl-5 md:pl-6 py-2 italic"
-                    >
-                      <p className="font-body text-lg md:text-xl text-lv-ink leading-relaxed">
-                        "{section.content}"
+                    {section.attribution && (
+                      <p className="mt-2 text-[14px] text-lv-muted">
+                        — {section.attribution}
                       </p>
-                      {section.attribution && (
-                        <p className="font-body text-sm text-lv-faint mt-2 not-italic">
-                          — {section.attribution}
-                        </p>
-                      )}
-                    </blockquote>
-                  );
-                }
-                if (section.type === 'callout') {
-                  return (
-                    <div
-                      key={i}
-                      className="p-6 md:p-8 rounded-xl bg-lv-lime/[0.04] border border-lv-lime-ink/20 my-2"
-                    >
-                      <div className="font-body text-xs font-600 text-lv-lime-ink uppercase tracking-widest mb-3">
-                        {section.title}
-                      </div>
-                      <div className="font-body text-base md:text-lg text-lv-ink leading-relaxed">
-                        {section.content}
-                      </div>
+                    )}
+                  </blockquote>
+                );
+              }
+              if (section.type === 'callout') {
+                return (
+                  <Card key={i} float={false} className="my-2 p-6 shadow-float md:p-8">
+                    <p className="mb-3 flex items-center gap-2 text-[13.5px] font-medium text-lv-muted">
+                      <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-lv-lime ring-1 ring-black/10" />
+                      {section.title}
+                    </p>
+                    <div className="text-[16.5px] leading-relaxed text-lv-ink md:text-[17.5px]">
+                      {section.content}
                     </div>
-                  );
-                }
-                if (section.type === 'stat-row') {
-                  return (
-                    <div key={i} className="grid grid-cols-1 sm:grid-cols-3 gap-6 my-2">
-                      {section.stats.map((stat) => (
-                        <div key={stat.label} className="border-l-2 border-lv-lime-ink/40 pl-4">
-                          <div className="font-display text-2xl md:text-3xl font-700 text-lv-lime-ink mb-1 leading-none">
-                            {stat.value}
-                          </div>
-                          <div className="font-body text-sm text-lv-body leading-snug">
-                            {stat.label}
-                          </div>
+                  </Card>
+                );
+              }
+              if (section.type === 'stat-row') {
+                return (
+                  <div key={i} className="my-2 grid grid-cols-1 gap-4 sm:grid-cols-3">
+                    {section.stats.map((stat) => (
+                      <div key={stat.label} className="rounded-[20px] bg-lv-surface p-5">
+                        <div className="mb-1.5 text-[clamp(1.6rem,3vw,2rem)] font-semibold leading-none tracking-[-0.03em] text-lv-ink">
+                          {stat.value}
                         </div>
-                      ))}
-                    </div>
-                  );
-                }
-                if (section.type === 'table') {
-                  return (
-                    <div key={i} className="my-2 overflow-x-auto">
-                      <table className="w-full text-left font-body text-sm md:text-base">
-                        <thead>
-                          <tr className="border-b border-lv-line">
-                            {section.headers.map((h, hi) => (
-                              <th
-                                key={hi}
-                                className="py-3 px-3 font-display font-700 text-lv-ink"
-                              >
-                                {h}
-                              </th>
+                        <div className="text-[14px] leading-snug text-lv-body">
+                          {stat.label}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                );
+              }
+              if (section.type === 'table') {
+                return (
+                  <div key={i} className="my-2 overflow-x-auto rounded-[20px] ring-1 ring-lv-line">
+                    <table className="w-full text-left text-[14px] md:text-[15px]">
+                      <thead className="bg-lv-surface">
+                        <tr>
+                          {section.headers.map((h, hi) => (
+                            <th key={hi} className="px-4 py-3 font-semibold text-lv-ink">
+                              {h}
+                            </th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {section.rows.map((row, ri) => (
+                          <tr key={ri} className="border-t border-lv-line">
+                            {row.map((cell, ci) => (
+                              <td key={ci} className="px-4 py-3 text-lv-body">
+                                {cell}
+                              </td>
                             ))}
                           </tr>
-                        </thead>
-                        <tbody>
-                          {section.rows.map((row, ri) => (
-                            <tr key={ri} className="border-b border-lv-line-soft">
-                              {row.map((cell, ci) => (
-                                <td key={ci} className="py-3 px-3 text-lv-body">
-                                  {cell}
-                                </td>
-                              ))}
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
-                    </div>
-                  );
-                }
-                return null;
-              })}
-            </div>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                );
+              }
+              return null;
+            })}
           </div>
         </section>
 
         {/* CONTENT UPGRADE — between body and takeaways */}
-        <section className="pt-2 pb-10 relative">
-          <div className="container mx-auto px-4 md:px-6">
-            <div className="max-w-3xl mx-auto">
-              <ContentUpgrade assetType="tips_tricks" source={`blog:${config.slug}`} />
-            </div>
+        <section className="px-5 pb-10 sm:px-6">
+          <div className="mx-auto max-w-3xl">
+            <ContentUpgrade assetType="tips_tricks" source={`blog:${config.slug}`} />
           </div>
         </section>
 
         {/* KEY TAKEAWAYS */}
-        <section ref={takeawayRef} className="reveal py-14 md:py-16 relative bg-lv-surface border-y border-lv-line-soft">
-          <div className="container mx-auto px-4 md:px-6">
-            <div className="max-w-3xl mx-auto">
-              <div className="flex items-center gap-3 mb-6">
-                <div className="h-px w-10 bg-lv-lime" />
-                <span className="font-body text-xs font-600 text-lv-lime-ink uppercase tracking-widest">
-                  Kernpunten
-                </span>
-              </div>
-              <ul className="space-y-3">
-                {config.keyTakeaways.map((point, i) => (
-                  <li key={i} className="flex items-start gap-3">
-                    <span className="flex-shrink-0 w-7 h-7 rounded-full bg-lv-lime-soft border border-lv-lime-ink/30 flex items-center justify-center mt-0.5">
-                      <span className="font-display text-xs font-700 text-lv-lime-ink">{i + 1}</span>
-                    </span>
-                    <span className="font-body text-base md:text-lg text-lv-ink leading-relaxed">
-                      {point}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+        <section ref={takeawayRef} className="reveal bg-lv-surface px-5 py-14 sm:px-6 md:py-16">
+          <div className="mx-auto max-w-3xl">
+            <Label>Kernpunten</Label>
+            <ul className="space-y-3">
+              {config.keyTakeaways.map((point, i) => (
+                <li key={i} className="flex items-start gap-3">
+                  <span aria-hidden className="mt-0.5 flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-lv-ink text-[13px] font-semibold text-white">
+                    {i + 1}
+                  </span>
+                  <span className="text-[16.5px] leading-relaxed text-lv-ink md:text-[17.5px]">
+                    {point}
+                  </span>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
         {/* SHARE (between takeaways and CTA) */}
-        <section className="py-10 relative">
-          <div className="container mx-auto px-4 md:px-6">
-            <div className="max-w-3xl mx-auto">
-              <SocialShare title={config.title} />
-            </div>
+        <section className="px-5 py-10 sm:px-6">
+          <div className="mx-auto max-w-3xl">
+            <SocialShare title={config.title} />
           </div>
         </section>
 
         {/* CTA — three-level (or legacy single) */}
         {(config.ctas || config.cta) && (
-          <section ref={ctaRef} className="reveal py-16 md:py-20 relative">
-            <div className="container mx-auto px-4 md:px-6">
-              <div className="max-w-3xl mx-auto text-center">
-                <h2 className="font-display text-2xl md:text-3xl lg:text-4xl font-700 text-lv-ink mb-5 leading-[1.1]">
-                  {config.ctas?.heading ?? config.cta?.heading}
-                </h2>
-                <p className="font-body text-base md:text-lg text-lv-body leading-relaxed mb-10">
-                  {config.ctas?.body ?? config.cta?.body}
-                </p>
+          <section ref={ctaRef} className="reveal px-4 pb-14 sm:px-6 md:pb-20">
+            <div className="mx-auto max-w-5xl rounded-[32px] bg-lv-ink px-6 py-16 text-center text-white shadow-float-lg sm:px-10 md:py-20">
+              <h2 className="mx-auto max-w-3xl text-balance font-display text-[clamp(1.8rem,3.8vw,2.8rem)] font-medium leading-[1.06] tracking-[-0.03em]">
+                {config.ctas?.heading ?? config.cta?.heading}
+              </h2>
+              <p className="mx-auto mt-5 max-w-xl text-[17px] leading-relaxed text-white/80">
+                {config.ctas?.body ?? config.cta?.body}
+              </p>
 
-                {config.ctas ? (
-                  <div className="flex flex-col items-center gap-5">
-                    {/* Three-level CTA layout */}
-                    <div className="flex flex-wrap justify-center items-center gap-3">
-                      {config.ctas.hot && (
-                        <a
-                          href={config.ctas.hot.href}
-                          className="inline-flex items-center justify-center gap-2 px-7 py-4 bg-lv-lime text-lv-ink font-display font-700 text-base rounded-lg transition-all duration-300 group"
-                        >
-                          {config.ctas.hot.label}
-                          <ArrowUpRight className="w-5 h-5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                        </a>
-                      )}
-                      <a
-                        href={config.ctas.warm.href}
-                        className="inline-flex items-center justify-center gap-2 px-7 py-4 border border-lv-line text-lv-ink font-display font-600 text-base rounded-lg hover:border-lv-lime-ink/40 hover:text-lv-lime-ink transition-all duration-300"
-                      >
-                        {config.ctas.warm.label}
+              {config.ctas ? (
+                <div className="mt-9 flex flex-col items-center gap-4">
+                  {/* Three-level CTA layout */}
+                  <div className="flex flex-wrap items-center justify-center gap-3">
+                    {config.ctas.hot && (
+                      <CtaLink to={config.ctas.hot.href} ctaId={`blog-${config.slug}-hot`} variant="lime">
+                        {config.ctas.hot.label}
+                      </CtaLink>
+                    )}
+                    <CtaLink to={config.ctas.warm.href} ctaId={`blog-${config.slug}-warm`} variant="secondary">
+                      {config.ctas.warm.label}
+                    </CtaLink>
+                    {config.ctas.cold && (
+                      <a href={config.ctas.cold.href} className="inline-flex items-center gap-1.5 text-[15px] font-medium text-white underline-offset-4 hover:underline">
+                        {config.ctas.cold.label}
+                        <ArrowUpRight aria-hidden className="h-4 w-4" />
                       </a>
-                      {config.ctas.cold && (
-                        <a
-                          href={config.ctas.cold.href}
-                          className="inline-flex items-center justify-center gap-2 px-7 py-4 text-lv-body hover:text-lv-lime-ink font-body font-500 text-base transition-colors duration-200"
-                        >
-                          {config.ctas.cold.label}
-                          <ArrowUpRight className="w-4 h-4" />
-                        </a>
-                      )}
-                    </div>
-                    <p className="font-body text-xs text-lv-faint mt-2">
-                      Kies wat bij jouw situatie past — geen verplichting
-                    </p>
+                    )}
                   </div>
-                ) : (
-                  <a
-                    href={config.cta!.primaryHref}
-                    className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-lv-lime text-lv-ink font-display font-700 text-base rounded-lg transition-all duration-300 group"
-                  >
-                    {config.cta!.primaryLabel}
-                    <ArrowUpRight className="w-5 h-5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </a>
-                )}
-              </div>
+                  <p className="mt-1 text-[13px] text-white/70">
+                    Kies wat bij jouw situatie past — geen verplichting
+                  </p>
+                </div>
+              ) : (
+                <CtaLink to={config.cta!.primaryHref} ctaId={`blog-${config.slug}-primary`} variant="lime" className="mt-9">
+                  {config.cta!.primaryLabel}
+                </CtaLink>
+              )}
             </div>
           </section>
         )}
 
         {/* RELATED */}
         {config.relatedPosts && config.relatedPosts.length > 0 && (
-          <section className="py-14 md:py-16 relative bg-lv-surface border-t border-lv-line-soft">
-            <div className="container mx-auto px-4 md:px-6">
-              <div className="max-w-5xl mx-auto">
-                <div className="flex items-center gap-3 mb-8">
-                  <div className="h-px w-10 bg-lv-lime" />
-                  <span className="font-body text-xs font-600 text-lv-lime-ink uppercase tracking-widest">
-                    Ook interessant
-                  </span>
-                </div>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-                  {config.relatedPosts.map((p) => (
-                    <a
-                      key={p.slug}
-                      href={`/inzichten/${p.slug}`}
-                      className="group p-5 rounded-xl bg-lv-paper border border-lv-line-soft hover:border-lv-lime-ink/30 transition-colors"
-                    >
-                      <div className={`font-body text-xs font-600 uppercase tracking-widest mb-3 ${categoryColors[p.category as BlogPostConfig['category']]}`}>
-                        {p.category}
-                      </div>
-                      <h3 className="font-display text-base md:text-lg font-700 text-lv-ink group-hover:text-lv-lime-ink transition-colors leading-tight">
+          <section className="bg-lv-surface px-5 py-14 sm:px-6 md:py-16">
+            <div className="mx-auto max-w-5xl">
+              <Eyebrow>Ook interessant</Eyebrow>
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+                {config.relatedPosts.map((p) => (
+                  <Link key={p.slug} to={`/inzichten/${p.slug}`} className="group block h-full rounded-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lv-ink">
+                    <Card className="h-full p-6">
+                      <p className="mb-3 text-[13px] font-medium text-lv-muted">{p.category}</p>
+                      <h3 className="text-[18px] font-semibold leading-tight tracking-[-0.02em] text-lv-ink">
                         {p.title}
                       </h3>
-                    </a>
-                  ))}
-                </div>
+                    </Card>
+                  </Link>
+                ))}
               </div>
             </div>
           </section>
         )}
       </article>
-
-      <SiteFooter />
-    </div>
+    </SiteLayout>
   );
 };
 

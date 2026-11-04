@@ -1,3 +1,4 @@
+import type { CategoryId } from "@/content/types";
 import { Check } from "lucide-react";
 import { standardPackages, customPackage, formatEuro, costMicrocopy } from "@/content/pricing";
 import { checkHref } from "@/lib/cta";
@@ -6,7 +7,8 @@ import { Card } from "./Card";
 import { cn } from "@/lib/utils";
 
 /** De vier pakketten: drie zwevende kaarten (de aanbevolen start in ink met lime badge) plus Maatwerk. */
-export function PricingCards({ source, showIncludes = false }: { source: string; showIncludes?: boolean }) {
+/** `category`: op een doelgroeppagina gaat de doelgroep mee als context naar het formulier. */
+export function PricingCards({ source, category, showIncludes = false }: { source: string; category?: CategoryId; showIncludes?: boolean }) {
   return (
     <div>
       <div className="grid gap-5 lg:grid-cols-3">
@@ -29,7 +31,7 @@ export function PricingCards({ source, showIncludes = false }: { source: string;
                 </ul>
               )}
               <div className="mt-auto pt-7">
-                <CtaLink to={checkHref({ source, package: p.id })} ctaId={`package-${p.id}`} trackParams={{ package_id: p.id }} variant={featured ? "lime" : "secondary"} className="w-full">{p.ctaLabel}</CtaLink>
+                <CtaLink to={checkHref({ source, category, package: p.id })} ctaId={`package-${p.id}`} trackParams={{ package_id: p.id }} variant={featured ? "lime" : "secondary"} className="w-full">{p.ctaLabel}</CtaLink>
               </div>
             </Card>
           );
@@ -41,7 +43,7 @@ export function PricingCards({ source, showIncludes = false }: { source: string;
           <p className="mt-1 text-[14.5px] text-lv-body">{customPackage.promise}</p>
           <p className="mt-1 text-[13.5px] text-lv-muted">{formatEuro(customPackage.setupFrom)} inrichting vanaf · {formatEuro(customPackage.monthlyFrom)} per maand vanaf</p>
         </div>
-        <CtaLink to={checkHref({ source, package: "custom" })} ctaId="package-custom" trackParams={{ package_id: "custom" }} variant="secondary">{customPackage.ctaLabel}</CtaLink>
+        <CtaLink to={checkHref({ source, category, package: "custom" })} ctaId="package-custom" trackParams={{ package_id: "custom" }} variant="secondary">{customPackage.ctaLabel}</CtaLink>
       </Card>
       <p className="mt-5 text-[13.5px] text-lv-muted">{costMicrocopy}</p>
     </div>

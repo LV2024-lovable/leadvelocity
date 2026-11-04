@@ -2,6 +2,7 @@ import React from 'react';
 import BlogPost, { BlogPostConfig } from '../../components/BlogPost';
 import { getRelated } from '../../data/blogPosts';
 import { checkHref, demoHref } from '@/lib/cta';
+import { ctaLabels } from '@/content/site';
 
 const config: BlogPostConfig = {
   slug: 'ai-pricing-voor-groothandel',
@@ -216,7 +217,7 @@ const config: BlogPostConfig = {
     body: 'Niet elke groothandel is direct klaar voor AI-pricing. Drie paden, jij kiest wat nu past.',
     hot: {
       href: checkHref({ source: 'inzichten-ai-pricing-voor-groothandel' }),
-      label: 'Plan een gratis adviesgesprek',
+      label: ctaLabels.primary,
     },
     warm: {
       href: demoHref(undefined, 'inzichten-ai-pricing-voor-groothandel'),

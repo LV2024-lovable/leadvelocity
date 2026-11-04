@@ -342,5 +342,20 @@ for (const { pad, s } of strings) {
   check(!/werkdag|binnen \d|binnen (een|één) (dag|uur)|\d+\s?uur/i.test(s), `${pad}: noemt een reactietermijn`);
 }
 
+// --- Task 5: "adviesgesprek" staat nergens meer in zichtbare tekst (het heet nu het gratis strategiegesprek) ---
+// Commentaarregels tellen niet mee; /adviesgesprek blijft als redirect-bron in redirects.ts.
+for (const f of scan("src")) {
+  const pad = f.replace(/\\/g, "/");
+  if (pad === "src/content/redirects.ts") continue;
+  readFileSync(f, "utf8").split("\n").forEach((regel, i) => {
+    if (/^\s*(\/\/|\/?\*|\{\/\*)/.test(regel)) return;
+    check(!/adviesgesprek/i.test(regel), `${pad}:${i + 1}: bevat nog "adviesgesprek" — gebruik ctaLabels (strategiegesprek)`);
+  });
+}
+// --- Task 5: nichepagina's (doelgroepen + campagnes) zijn noindex en staan niet in de sitemap ---
+check(content.nicheRoutes?.length === 8, `verwacht 8 nicheRoutes, kreeg ${content.nicheRoutes?.length}`);
+for (const r of content.nicheRoutes ?? []) check(!indexableRoutes.includes(r), `${r} is een nichepagina maar staat in indexableRoutes`);
+check(!/of automatiseren loont/i.test(JSON.stringify(content.campaignCopy)), "campaignCopy: 'of automatiseren loont' past niet bij het nieuwe verhaal");
+
 if (fouten.length) { console.error(`✗ ${fouten.length} fout(en):\n- ${fouten.join("\n- ")}`); process.exit(1); }
 console.log("✓ content klopt met de spec");

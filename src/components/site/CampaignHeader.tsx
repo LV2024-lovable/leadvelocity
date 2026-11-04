@@ -5,8 +5,8 @@ import { CtaLink } from "./CtaLink";
 
 export function CampaignHeader({ ctaHref, ctaLabel, ctaId }: { ctaHref: string; ctaLabel: string; ctaId: string }) {
   return (
-    <header className="sticky top-0 z-40 border-b border-lv-line/80 bg-white/80 backdrop-blur-xl">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3.5 sm:px-6">
+    <header className="sticky top-0 z-40 border-b border-lv-line/80 bg-white/80 px-5 backdrop-blur-xl sm:px-6">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 py-3.5">
         <span className="shrink-0 whitespace-nowrap"><Logo /></span>
         <CtaLink to={ctaHref} ctaId={ctaId} className="shrink-0 whitespace-nowrap px-3.5 py-2 text-[13px] sm:px-4 sm:text-[14px]" arrow={false}>{ctaLabel}</CtaLink>
       </div>

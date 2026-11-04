@@ -2,6 +2,7 @@ import React from 'react';
 import BlogPost, { BlogPostConfig } from '../../components/BlogPost';
 import { getRelated } from '../../data/blogPosts';
 import { checkHref, demoHref } from '@/lib/cta';
+import { ctaLabels } from '@/content/site';
 
 const config: BlogPostConfig = {
   slug: 'vrachtwagenheffing-2026-ai-compensatie',
@@ -170,7 +171,7 @@ const config: BlogPostConfig = {
     body: 'Drie paden om te starten met AI-compensatie voor de vrachtwagenheffing.',
     hot: {
       href: checkHref({ source: 'inzichten-vrachtwagenheffing-2026-ai-compensatie' }),
-      label: 'Plan een gratis adviesgesprek',
+      label: ctaLabels.primary,
     },
     warm: {
       href: demoHref(undefined, 'inzichten-vrachtwagenheffing-2026-ai-compensatie'),

@@ -11,10 +11,10 @@ export const campaignCopy = {
   faqEyebrow: "Veelgestelde vragen",
   faqTitle: "Wat je waarschijnlijk wilt weten.",
   howTitle: "Hoe het gratis strategiegesprek werkt",
-  howIntro: "In 20 minuten bekijken we welk werk bij jullie steeds terugkomt, wat jullie huidige software al doet en of automatiseren loont. Gratis en vrijblijvend.",
+  howIntro: "In 20 minuten bekijken we welk werk bij jullie steeds terugkomt, wat jullie huidige software al doet en welk werk slimmer kan. Gratis en vrijblijvend.",
   howSteps: [
     "Je vraagt het gesprek aan met een kort formulier. We nemen contact op om een moment te plannen.",
-    "In 20 minuten bespreken we één proces: wat binnenkomt, wat jullie software al doet en of automatiseren loont.",
+    "In 20 minuten bespreken we één proces: wat binnenkomt, wat jullie software al doet en welk werk slimmer kan.",
     "Daarna krijg je een kort plan: wat we eerst aanpakken en wat de volgende stap is. Past het niet, dan zeggen we dat. Geen vervolgverplichting.",
   ] as [string, string, string],
 };
