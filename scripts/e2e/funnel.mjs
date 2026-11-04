@@ -268,6 +268,24 @@ await t("doorlooptijd: 'ingepland' op /prijzen, nergens 'ingericht' bij 4–6 we
   }
 });
 
+await t("doorlooptijd-FAQ op /aanpak: 'Wanneer kunnen jullie beginnen?', geen 'eerste klanten'; uitbreiden gelijk aan /prijzen", async () => {
+  await page.goto(BASE + "/aanpak", { waitUntil: "networkidle" });
+  const faq = page.locator("[data-section=vragen] button[aria-controls]", { hasText: "Wanneer kunnen jullie beginnen?" });
+  expect(await faq.count() === 1, "vraag 'Wanneer kunnen jullie beginnen?' ontbreekt");
+  await faq.click();
+  const txt = norm(await page.locator("main").innerText());
+  expect(txt.includes("De exacte planning staat in het voorstel."), "antwoord ontbreekt");
+  expect(!/eerste klanten/i.test(txt), "'eerste klanten' staat er nog");
+  expect(txt.includes("Meer volume of kanalen: dat is het pakket Opschalen. Een nieuw proces krijgt een eigen scope en prijs."), "uitbreiden-tekst op /aanpak onjuist");
+});
+
+await t("/over: missie zonder 'Praktische automatisering'", async () => {
+  await page.goto(BASE + "/over", { waitUntil: "networkidle" });
+  const txt = norm(await page.locator("main").innerText());
+  expect(txt.includes("AI bruikbaar maken voor het MKB"), "nieuwe missieregel ontbreekt");
+  expect(!txt.includes("Praktische automatisering"), "oude missieregel staat er nog");
+});
+
 await t("geen 'werkstroom' of 'werkstroomcheck' zichtbaar", async () => {
   for (const r of [...MAIN, ...NICHE.slice(0, 2), "/campagnes/aftersales"]) {
     await page.goto(BASE + r, { waitUntil: "networkidle" });
@@ -627,7 +645,8 @@ await t("/bedankt: voorbereidingsblok en telefoon, geen termijn of agenda", asyn
   await page.goto(BASE + "/bedankt", { waitUntil: "networkidle" });
   const block = page.locator("[data-prepare]");
   expect(await block.count() === 1, "voorbereidingsblok ontbreekt");
-  expect(await block.locator("li").count() >= 3, "voorbereidingsblok heeft te weinig punten");
+  expect(norm(await block.innerText()).trim() === "Handig, niet verplicht: één voorbeeld van het werk dat steeds terugkomt.", `voorbereidingsblok: ${await block.innerText()}`);
+  expect(!/mailbox|toegang|beslist/i.test(await page.locator("main").innerText()), "/bedankt vraagt om mailboxtoegang of een beslisser");
   expect(await page.locator("main a[href='tel:+31625471528']").count() === 1, "telefoonnummer ontbreekt");
   const txt = await page.locator("main").innerText();
   for (const bad of ["werkdag", "agenda", "binnen 24"]) expect(!txt.toLowerCase().includes(bad), `'${bad}' hoort niet op /bedankt`);

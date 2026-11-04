@@ -71,7 +71,7 @@ export const home = {
     ],
   },
   pricing: {
-    h2: "Bouwen en beheren, met een vaste prijs.",
+    h2: "Bouwen en beheren, met een vaste prijs in het voorstel.",
     freeLine: "Het strategiegesprek en het plan zijn gratis.",
     link: "Vergelijk de pakketten",
   },
@@ -84,16 +84,6 @@ export const home = {
   showcase: {
     allLink: "Bekijk alle voorbeelden",
   },
-};
-
-/** Wat we nodig hebben om te starten (/bedankt). */
-const startNeed = {
-  title: "Wat we nodig hebben om te starten",
-  items: [
-    "Voorbeelden van het werk uit de afgelopen weken",
-    "Toegang tot de mailbox of een doorstuuradres",
-    "Eén persoon die beslist en meedenkt",
-  ],
 };
 
 export const buildH2For = (audience?: string) => (audience ? `Wat we voor ${audience} bouwen.` : home.build.h2);
@@ -192,7 +182,7 @@ export const prijzenPage = {
     "Prijzen zijn vanaf-prijzen, exclusief btw.",
     "De scope leggen we vooraf vast in het voorstel.",
     "De maandkosten starten na acceptatie.",
-    "Een passende standaardoplossing kan doorgaans binnen 4–6 weken worden ingepland, na akkoord op het voorstel.",
+    "Een passende standaardoplossing kan doorgaans binnen 4–6 weken worden ingepland. De exacte planning staat in het voorstel.",
   ],
   faqIds: ["kosten", "maandelijks", "uitbreiden", "loont", "oplevert"] as const,
 };
@@ -254,7 +244,7 @@ export const aanpakPage = {
   managementIntro: "Na de acceptatie beheren wij de oplossing. We houden die in de gaten en passen die aan als jullie werk verandert.",
   managementStart: "De maandkosten starten pas na acceptatie.",
   expandTitle: "Uitbreiden",
-  expandBody: "Werkt de eerste oplossing, dan breiden we die uit of bouwen we de volgende erbij. Dat is het pakket Opschalen.",
+  expandBody: "Meer volume of kanalen: dat is het pakket Opschalen. Een nieuw proces krijgt een eigen scope en prijs.",
   pricingLink: "Bekijk de pakketten en prijzen",
   faqTitle: "Vragen over de aanpak.",
   faqIds: ["inzet", "kosten", "maandelijks", "fouten", "doorlooptijd", "uitbreiden"] as const,
@@ -264,7 +254,7 @@ export const over = {
   seoTitle: "Over Lead Velocity",
   seoDescription: "Lead Velocity is opgericht door Bart Wilbrink. We combineren commerciële ervaring, automatisering en het bruikbaar maken van informatie.",
   h1: "Praktisch gebouwd, samen met de mensen die ermee werken.",
-  mission: "Praktische automatisering toegankelijk maken voor ervaren MKB-bedrijven door herkenbare oplossingen te bouwen, in hun dagelijkse werkwijze te laten aansluiten en blijvend te beheren en verbeteren.",
+  mission: "AI bruikbaar maken voor het MKB: eerst uitzoeken waar het tijd scheelt, daarna bouwen en beheren.",
   founder: "Lead Velocity is opgericht door Bart Wilbrink. We combineren commerciële ervaring, automatisering en het bruikbaar maken van informatie. We beginnen bij het dagelijkse werk en bouwen van daaruit een systeem dat je team kan gebruiken.",
   skillsTitle: "Waar we goed in zijn",
   skills: ["Commerciële processen en opvolging", "Onderzoek en data-analyse op schaal", "Gegevens bruikbaar maken", "Terugkerend werk automatiseren"],
@@ -356,9 +346,8 @@ export const bedanktPage = {
   seoTitle: "Bedankt | Lead Velocity",
   h1: "Bedankt, je aanvraag is ontvangen.",
   body: "We nemen contact op via je gekozen contactvoorkeur om een passend moment af te spreken.",
-  /** Voorbereiding tegen no-shows (C12): dezelfde punten als op Aanpak. Geen termijn, geen agenda. */
-  prepareTitle: "Handig om klaar te hebben",
-  prepare: startNeed.items,
+  /** Direct na een gratis aanvraag vragen we niets dat op bouwen slaat (geen mailboxtoegang, geen beslisser). Geen termijn, geen agenda. */
+  prepare: "Handig, niet verplicht: één voorbeeld van het werk dat steeds terugkomt.",
   phoneLabel: "Liever direct bellen?",
   cta: "Bekijk een passend voorbeeld",
   /** Verwijzing naar het voorbeeldplan (Task 4): zo ziet het plan na het gesprek eruit. */

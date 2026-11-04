@@ -73,7 +73,7 @@ export const demos: Demo[] = [
     },
     next: {
       conceptTitle: "Conceptantwoord",
-      concept: "Vervelend dat er een verkeerd artikel is geleverd. Wil je het ordernummer of pakbonnummer sturen? Dan kijkt onze binnendienst naar de omruiling en laat je weten hoe het verder gaat.",
+      concept: "Vervelend dat er een verkeerd artikel is geleverd. Wil je het ordernummer of pakbonnummer sturen? Dan kijkt onze binnendienst naar een oplossing en laat je weten hoe het verder gaat.",
       status: "Wacht op goedkeuring door de binnendienst",
       teamDecides: "Omruilen of crediteren, en het contact met de klant, beslist jullie binnendienst.",
     },

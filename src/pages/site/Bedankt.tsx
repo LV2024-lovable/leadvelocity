@@ -1,5 +1,5 @@
 import { Link, useLocation } from "react-router-dom";
-import { ArrowRight, Check, Phone } from "lucide-react";
+import { ArrowRight, Phone } from "lucide-react";
 import { bedanktPage } from "@/content/pages";
 import { contact } from "@/content/site";
 import type { CheckContext } from "@/lib/cta";
@@ -26,16 +26,8 @@ export default function Bedankt() {
             <CtaLink to={demoHref(demo, "bedankt")} ctaId="bedankt-demo" variant="secondary" className="mt-8">{bedanktPage.cta}</CtaLink>
           </div>
           <div className="space-y-5">
-            {/* C12: voorbereiding tegen no-shows. */}
             <Card data-prepare float={false} className="p-6 shadow-float sm:p-8">
-              <h2 className="text-[21px] font-semibold tracking-[-0.025em]">{bedanktPage.prepareTitle}</h2>
-              <ul className="mt-4 space-y-3 text-[15.5px] text-lv-body">
-                {bedanktPage.prepare.map((x) => (
-                  <li key={x} className="flex gap-3">
-                    <span aria-hidden className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-lv-ink"><Check className="h-3 w-3 text-white" strokeWidth={3} /></span>{x}
-                  </li>
-                ))}
-              </ul>
+              <p className="text-[17px] leading-relaxed text-lv-ink">{bedanktPage.prepare}</p>
             </Card>
             <div data-plan-link className="rounded-card bg-lv-ink p-6 text-white shadow-float-lg sm:p-8">
               <h2 className="text-[21px] font-semibold tracking-[-0.025em]">{bedanktPage.planTitle}</h2>

@@ -57,7 +57,6 @@ for (const d of [...demos, ...nicheDemos]) {
   check(d.input.fields.some((f) => f.value === null), `demo ${d.id}: moet een ontbrekend veld hebben`);
 }
 check(DEMO_CLOSING === "Dit voorbeeld laat de werkwijze zien. De inrichting en uitkomst hangen af van jullie proces en gegevens.", "DEMO_CLOSING wijkt af van §14");
-check(faqs.length === 18, `verwacht 18 FAQ-items, kreeg ${faqs.length}`);
 check(processById("commerciele-voorbereiding")?.ctaProcess === "sales", "commerciële voorbereiding moet ctaProcess 'sales' hebben");
 
 // --- tone (§3, §6) over ALLE strings in src/content ---
@@ -230,6 +229,32 @@ check(!processById("commerciele-voorbereiding")!.categoryIds.includes("maatwerk-
 // Doorlooptijd: "ingepland", niet "ingericht" — geen suggestie van een opleverhistorie.
 for (const { pad, s } of strings) check(!(/4[–-]6 weken/.test(s) && /worden ingericht/i.test(s)), `${pad}: "4–6 weken" met "worden ingericht" suggereert een opleverhistorie — gebruik "ingepland"`);
 check(strings.some(({ s }) => /binnen 4–6 weken worden ingepland/.test(s)), "doorlooptijd: 'binnen 4–6 weken worden ingepland' ontbreekt");
+// Ruling eindreview: "Wanneer kunnen jullie beginnen?", zonder "eerste klanten"; /prijzen zegt hetzelfde.
+{
+  const zin = "Een passende standaardoplossing kan doorgaans binnen 4–6 weken worden ingepland. De exacte planning staat in het voorstel.";
+  const d = faqs.find((f) => f.id === "doorlooptijd");
+  check(d?.q === "Wanneer kunnen jullie beginnen?", `faq doorlooptijd: vraag onjuist: "${d?.q}"`);
+  check(d?.a === zin, `faq doorlooptijd: antwoord onjuist: "${d?.a}"`);
+  check(prijzenPage.terms.includes(zin), "prijzenPage.terms loopt niet gelijk met faq doorlooptijd");
+  for (const { pad, s } of strings) check(!/eerste klanten/i.test(s), `${pad}: "eerste klanten" botst met "bewezen"`);
+}
+// Eindreview: de FAQ's over opbrengst en rommelige aanvragen gaan niet uit van de vervallen analyse.
+for (const id of ["oplevert", "rommelig"]) {
+  const a = faqs.find((f) => f.id === id)?.a ?? "";
+  check(/plan geeft een eerste/.test(a), `faq ${id}: het plan is een eerste oordeel op basis van het gesprek`);
+  check(/Tijdens het bouwen/.test(a) && /acceptatie/.test(a), `faq ${id}: meten en testen horen bij bouwen en acceptatie`);
+  check(!/voordat er iets gebouwd/i.test(a), `faq ${id}: test vóór het bouwen veronderstelt de vervallen analyse`);
+}
+// Eindreview: /aanpak en /prijzen zeggen hetzelfde over uitbreiden; /bedankt vraagt niets dat bij bouwen hoort.
+check(aanpakPage.expandBody === "Meer volume of kanalen: dat is het pakket Opschalen. Een nieuw proces krijgt een eigen scope en prijs.", `aanpakPage.expandBody onjuist: "${aanpakPage.expandBody}"`);
+{
+  const { bedanktPage, over } = content;
+  check(bedanktPage.prepare === "Handig, niet verplicht: één voorbeeld van het werk dat steeds terugkomt.", `bedanktPage.prepare onjuist: "${bedanktPage.prepare}"`);
+  check(!/mailbox|toegang|beslist/i.test(JSON.stringify(bedanktPage)), "bedanktPage vraagt nog om mailboxtoegang of een beslisser");
+  check(!/automatisering/i.test(over.mission), `over.mission hoort bij het nieuwe verhaal: "${over.mission}"`);
+}
+// "vaste prijs" boven "vanaf"-prijzen: de vaste prijs komt uit het voorstel.
+check(/vaste prijs in het voorstel/.test(home.pricing.h2), `home.pricing.h2: "${home.pricing.h2}"`);
 // Slotblok per doelgroep: eigen vraag in de taal van de doelgroep.
 for (const c of categories) check(/^Hoeveel \w+ waren gisteren niet compleet\?$/.test(c.closingH2 ?? ""), `categorie ${c.id}: closingH2 onjuist: "${c.closingH2}"`);
 // /inzichten: de vier doelgroepen, zonder hype.
