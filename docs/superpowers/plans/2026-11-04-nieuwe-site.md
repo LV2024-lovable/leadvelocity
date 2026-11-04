@@ -95,8 +95,8 @@
     - `<CtaLink variant="primary"|"secondary"|"lime">`: zwarte knop met diepte, lichte knop, lime-vlak met ink-tekst.
     - `<Section tone="bg"|"surface"|"ink">`.
     - `<Eyebrow>`: kleine sans in ink/muted, geen mono.
-  - `ctaLabels.primary = "Plan je gratis strategiegesprek"`, `ctaLabels.short = "Gratis gesprek"`, `ctaLabels.micro = "Gratis · 30 minuten · daarna een kort plan"`.
-    - **Controller-ruling:** het huidige formulier spreekt over 20 minuten. Dat houden we aan: `"Gratis · 20 minuten · daarna een kort plan"`.
+  - `ctaLabels.primary = "Plan je gratis strategiegesprek"`, `ctaLabels.short = "Gratis gesprek"`, `ctaLabels.micro = "Gratis · 20 minuten · daarna een kort plan"`.
+    - Logo in de header: lime stip + woordmerk "Lead Velocity" in Inter Tight 600.
   - `mainNav`: Aanpak `/aanpak` · Voorbeelden `/voorbeelden` · Prijzen `/prijzen` · Over `/over`.
   - Routes `/strategiegesprek` en `/aanpak`. Een helper `checkHref(ctx)` wijst naar `/strategiegesprek`, met dezelfde querystring als nu.
 
