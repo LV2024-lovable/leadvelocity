@@ -7,7 +7,7 @@ export const OG_IMAGE_URL = `${SITE_URL}/og-image.jpg`;
 
 export const brand = {
   name: "Lead Velocity",
-  tagline: "Minder uitzoekwerk. Meer werk gedaan.",
+  tagline: "AI doet het voorwerk. Jullie team beslist.",
 };
 
 /** Contactgegevens uit de bestaande site — bevestiging door Bart is een livegang-afhankelijkheid. */

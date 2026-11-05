@@ -1,6 +1,6 @@
 # Lead Velocity — Project Context voor Claude
 
-**Laatst bijgewerkt:** 2026-11-04
+**Laatst bijgewerkt:** 2026-11-05
 
 Dit document bevat alle context die Claude nodig heeft om zinvol mee te werken aan Lead Velocity. Lees het in z'n geheel voordat je begint met taken — positionering, product, tone-of-voice en do-not's staan hier allemaal.
 
@@ -10,9 +10,9 @@ Dit document bevat alle context die Claude nodig heeft om zinvol mee te werken a
 
 **Jouw AI-implementatiepartner voor het brede MKB.** (besluit Bart 2026-11-04, spec: [`docs/superpowers/specs/2026-11-04-ai-implementatiepartner-design.md`](./docs/superpowers/specs/2026-11-04-ai-implementatiepartner-design.md)) Wij zoeken samen uit waar AI het herhalend werk van een team scheelt, maken er een kort plan van, bouwen het en beheren het. Geen branche-keuze meer op de homepage; de vier doelgroeppagina's blijven bereikbaar via hun URL (buiten menu en footer).
 
-Merkbelofte: **Minder uitzoekwerk. Meer werk gedaan.**
+Tagline en merkbelofte (besluit Bart 2026-11-05, vervangt "Minder uitzoekwerk. Meer werk gedaan."): **AI doet het voorwerk. Jullie team beslist.**
 
-Homepage (besluit Bart 2026-11-04, vervangt de H1 "Jouw AI-partner voor [doelgroep]." van 2026-10-12): H1 **"Jullie team doet te veel werk dat slimmer kan."** Sub: wij zoeken samen uit waar AI jullie echt tijd scheelt, maken er een kort plan van en zetten het daarna voor jullie neer; jullie team houdt de controle. Volgorde: hero, herken je dit, zo werkt het (gesprek, plan, bouwen, beheer), kort plan, wat we bouwen, waarom, prijzen, vragen, slotblok. Teksten in `src/content/pages.ts` (`home`).
+Homepage (besluit Bart 2026-11-05): H1 gelijk aan de tagline. Sub: wij bouwen en beheren AI-systemen voor het MKB, van sales en werving tot aanvragen en klantvragen; code en data blijven van jullie. Volgorde: hero, wat we bouwen (vier soorten systemen: sales en outreach, werving en WhatsApp-assistenten, aanvragen en dossiers, dashboards en eigen platformen), cases, herkenning (kop "Jullie team doet te veel werk dat slimmer kan."), zo werkt het (gesprek, plan, bouwen, beheer), kort plan, waarom, prijzen, vragen, slotblok. Teksten in `src/content/pages.ts` (`home`).
 
 **Leidende bron:** [`docs/strategy/2026-10-09-website-gtm-handover.md`](./docs/strategy/2026-10-09-website-gtm-handover.md). Bij twijfel over positionering, copy, prijzen of claims gaat dat document voor.
 
@@ -22,9 +22,9 @@ Homepage (besluit Bart 2026-11-04, vervangt de H1 "Jouw AI-partner voor [doelgro
 
 ## 2. Merkbelofte en boodschap (handover §3)
 
-Merkbelofte: **Minder uitzoekwerk. Meer werk gedaan.**
+Merkbelofte: **AI doet het voorwerk. Jullie team beslist.**
 
-Homepage-hero: zie §1 (besluit 2026-11-04).
+Homepage-hero: zie §1 (besluit 2026-11-05).
 
 Ondersteunende uitleg: **Wij automatiseren terugkerend werk rond aanvragen, klantcommunicatie en opvolging. Ingericht op jullie werkwijze, met jullie team in controle.**
 
@@ -267,4 +267,4 @@ Zie `docs/superpowers/2026-10-09-livegang.md` voor livegang-afhankelijkheden (pr
 
 ---
 
-*Einde project-context. Laatst bijgewerkt: 2026-11-04. Update dit document wanneer positionering, aanbod of werkstijl significant verandert.*
+*Einde project-context. Laatst bijgewerkt: 2026-11-05. Update dit document wanneer positionering, aanbod of werkstijl significant verandert.*

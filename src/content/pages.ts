@@ -8,13 +8,15 @@ import type { DemoId } from "./types";
 export type RecognizeIcon = "typen" | "bellen" | "excel" | "vragen";
 /** Oplossingen in de bento: een deel van de objectslots. */
 export type BuildTileId = Extract<ObjectSlotId, "offerte" | "klantvraag" | "opvolging" | "rapportage" | "planning">;
+/** De vier soorten systemen op de homepage. */
+export type BuildSystemId = "sales" | "werving" | "aanvragen" | "platformen";
 
 export const home = {
   seoTitle: "AI-implementatiepartner voor het MKB | Lead Velocity",
-  seoDescription: "Wij zoeken samen uit waar AI jullie team echt tijd scheelt, maken er een kort plan van en zetten het daarna voor jullie neer. Het strategiegesprek en het plan zijn gratis.",
+  seoDescription: "Wij bouwen en beheren AI-systemen voor het MKB, van sales en werving tot aanvragen en klantvragen. Het gesprek en het plan zijn gratis; code en data blijven van jullie.",
   hero: {
-    h1: "Jullie team doet te veel werk dat slimmer kan.",
-    sub: "Wij bouwen AI-oplossingen voor het MKB, met veel ervaring in werving en sales. We zoeken samen uit waar het jullie echt tijd scheelt, maken er een kort plan van en zetten het daarna neer. Jullie team houdt de controle.",
+    h1: "AI doet het voorwerk. Jullie team beslist.",
+    sub: "Wij bouwen en beheren AI-systemen voor het MKB, van sales en werving tot aanvragen en klantvragen. Code en data blijven van jullie.",
     secondary: "Zo werkt het",
   },
   work: {
@@ -22,12 +24,12 @@ export const home = {
     intro: "Voor klanten en voor onszelf.",
   },
   recognize: {
-    h2: "Herken je dit?",
+    h2: "Jullie team doet te veel werk dat slimmer kan.",
     intro: "Werk dat elke dag terugkomt, steeds op dezelfde manier. Precies daar begint het plan.",
     /** `icon`: sleutel voor het icoon in Home.tsx. */
     items: [
+      { icon: "bellen", text: "Leads en kandidaten die blijven liggen omdat niemand tijd heeft om op te volgen" },
       { icon: "typen", text: "Aanvragen uit de mail overtypen in jullie systeem" },
-      { icon: "bellen", text: "Klanten en leveranciers nabellen over hetzelfde" },
       { icon: "excel", text: "Een Excel bijhouden die nooit helemaal klopt" },
       { icon: "vragen", text: "Steeds dezelfde vragen beantwoorden" },
     ] as { icon: RecognizeIcon; text: string }[],
@@ -39,23 +41,30 @@ export const home = {
     items: [
       { title: "Gesprek", free: true, body: "In 20 minuten bespreken we welk herhalend werk jullie de meeste tijd kost." },
       { title: "Plan", free: true, body: "Daarna krijgen jullie een kort plan: welk werk we eerst aanpakken, wat dat oplevert en wat de volgende stap is." },
-      { title: "Bouwen", free: false, body: "Met een vaste scope en prijs vooraf richten we het in op jullie werkwijze, en jullie team test het." },
+      { title: "Bouwen", free: false, body: "Met een vaste scope en prijs vooraf richten we het in op jullie werkwijze, en jullie team test het. Een passende standaardoplossing kan doorgaans binnen 4–6 weken worden ingepland." },
       { title: "Beheer", free: false, body: "Na acceptatie beheren wij het en breiden we samen uit; pas dan starten de maandkosten." },
     ],
   },
   plan: {
     h2: "Na het gesprek: een kort plan.",
-    intro: "Welk werk we eerst aanpakken, hoe we dat doen en wat de volgende stap is. Concreet, en zonder beloofde percentages.",
+    intro: "Welk werk we eerst aanpakken, hoe we dat doen en wat de volgende stap is.",
     points: [
       "Gebaseerd op het werk dat jullie zelf noemen",
       "Eerst het werk dat het vaakst terugkomt",
-      "Gratis; betalen begint pas bij het bouwen",
+      "Of het advies om het niet te doen, als het niet loont",
     ],
   },
   build: {
     h2: "Wat we voor jullie bouwen.",
-    intro: "Voorbeelden van oplossingen die we voor het MKB inrichten. Elk voorbeeld laat zien wat binnenkomt, wat we voorbereiden en wat jullie team beslist.",
+    intro: "Vier soorten systemen. We beginnen steeds bij één proces dat elke week terugkomt.",
     tileLink: "Bekijk het voorbeeld",
+    /** Homepage. De `tiles` hieronder zijn de vijf voorbeelden op /voorbeelden. */
+    systems: [
+      { id: "sales", object: "opvolging", title: "Sales en outreach", body: "Signalen, scores en conceptberichten, zodat jullie team weet wie nu interessant is en de eerste zin al klaarstaat.", link: "Bekijk de case van Upply Jobs", href: "/cases/upply-jobs" },
+      { id: "werving", object: "klantvraag", title: "Werving en WhatsApp-assistenten", body: "Vragen beantwoorden en kandidaten opvolgen in het kanaal dat mensen toch al gebruiken. Het team ziet alles op één plek.", link: "Bekijk Oozy", href: "/cases/oozy" },
+      { id: "aanvragen", object: "offerte", title: "Aanvragen en dossiers", body: "Mail en bijlagen uitgelezen en compleet klaargezet, zodat jullie team alleen controleert en aanvult.", link: "Bekijk het voorbeeld", href: "/voorbeelden#offerte" },
+      { id: "platformen", object: "rapportage", title: "Dashboards en eigen platformen", body: "Cijfers uit verschillende bronnen in één overzicht, of een compleet eigen systeem als losse tools niet meer genoeg zijn.", link: "Bekijk het voorbeeld", href: "/voorbeelden#rapportage" },
+    ] as { id: BuildSystemId; object: BuildTileId; title: string; body: string; link: string; href: string }[],
     tiles: [
       { id: "offerte", title: "Offertes en aanvragen", body: "Aanvragen uit mail en bijlagen uitgelezen en als concept klaargezet, zodat jullie team alleen controleert en aanvult." },
       { id: "klantvraag", title: "Klantvragen", body: "Vragen die steeds terugkomen krijgen een conceptantwoord uit jullie eigen informatie; jullie medewerker keurt het goed." },
@@ -69,10 +78,10 @@ export const home = {
   why: {
     h2: "Waarom wij?",
     points: [
-      { title: "Jullie team houdt de controle", body: "Wat de deur uitgaat, keurt jullie medewerker goed, tenzij we samen iets anders afspreken en testen." },
-      { title: "Het past in wat jullie al gebruiken", body: "Mailbox, Excel of ERP: we koppelen waar dat kan, en anders werken we via een export. Dat staat in het plan." },
-      { title: "Vaste prijs vooraf", body: "Scope en prijs liggen vast voordat we bouwen. De maandkosten starten na acceptatie." },
-      { title: "Wij beheren het, jullie blijven eigenaar", body: "We houden het in de gaten, passen kleine dingen aan en breiden uit als het werkt. De code en jullie data blijven van jullie." },
+      { title: "Wij bouwen ook voor onszelf", body: "Oozy, Hey Nilo en TourDex zijn onze eigen platformen. Daardoor weten we wat er nodig is om zoiets na de demo overeind te houden." },
+      { title: "Sales en werving zijn ons terrein", body: "Daar zit onze meeste ervaring: outreach voor Dome Auctions, een sales layer voor Upply Jobs en ons eigen recruitmentplatform Oozy." },
+      { title: "Jullie team beslist", body: "Het systeem doet het voorwerk. Wat de deur uitgaat, keurt jullie medewerker goed, tenzij we samen iets anders afspreken en testen." },
+      { title: "Vaste prijs, en alles blijft van jullie", body: "Scope en prijs liggen vast voordat we bouwen. Daarna beheren wij het, maar de code en jullie data blijven jullie eigendom." },
     ],
   },
   pricing: {

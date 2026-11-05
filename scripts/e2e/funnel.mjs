@@ -728,7 +728,7 @@ await t("/bedankt: voorbereidingsblok en telefoon, geen termijn of agenda", asyn
 
 // ── Homepage (Task 3, spec §5) ─────────────────────────────────────────
 
-const HOME_SECTIONS = ["hero", "werk", "herken", "werkwijze", "plan", "bouwen", "waarom", "prijzen", "vragen"];
+const HOME_SECTIONS = ["hero", "bouwen", "werk", "herken", "werkwijze", "plan", "waarom", "prijzen", "vragen"];
 
 await t(`homepage: secties in volgorde ${HOME_SECTIONS.join(",")}, daarna het slotblok`, async () => {
   await page.setViewportSize({ width: 1440, height: 900 });
@@ -739,7 +739,7 @@ await t(`homepage: secties in volgorde ${HOME_SECTIONS.join(",")}, daarna het sl
 
 await t("homepage: H1 exact", async () => {
   const h1 = norm((await page.locator("h1").innerText()).trim());
-  expect(h1 === "Jullie team doet te veel werk dat slimmer kan.", `h1 "${h1}"`);
+  expect(h1 === "AI doet het voorwerk. Jullie team beslist.", `h1 "${h1}"`);
   expect(await page.locator("[data-section=hero] h1").count() === 1, "h1 staat niet in de hero");
 });
 
@@ -771,15 +771,16 @@ await t("homepage: voorbeeldplan gelabeld 'Voorbeeld'", async () => {
   for (const bad of [/\d\s?%/, /bespaart|besparing|rendement|\bROI\b/i]) expect(!bad.test(txt), `voorbeeldplan bevat ${bad}`);
 });
 
-await t("homepage: 5 bento-tegels met ObjectSlot en link naar /voorbeelden#…", async () => {
+await t("homepage: 4 bento-tegels met ObjectSlot en link", async () => {
   const tiles = page.locator("[data-section=bouwen] [data-bento-tile]");
-  expect(await tiles.count() === 5, `verwacht 5 tegels, kreeg ${await tiles.count()}`);
+  expect(await tiles.count() === 4, `verwacht 4 tegels, kreeg ${await tiles.count()}`);
   const ids = await tiles.evaluateAll((els) => els.map((e) => e.getAttribute("data-bento-tile")));
-  expect(ids.join(",") === "offerte,klantvraag,opvolging,rapportage,planning", `tegels ${ids.join(",")}`);
+  expect(ids.join(",") === "sales,werving,aanvragen,platformen", `tegels ${ids.join(",")}`);
+  const verwacht = { sales: ["opvolging", "/cases/upply-jobs"], werving: ["klantvraag", "/cases/oozy"], aanvragen: ["offerte", "/voorbeelden#offerte"], platformen: ["rapportage", "/voorbeelden#rapportage"] };
   for (const id of ids) {
     const tile = page.locator(`[data-bento-tile='${id}']`);
-    expect(await tile.locator(`[data-object-slot='${id}']`).count() === 1, `${id}: ObjectSlot ontbreekt`);
-    expect(await tile.locator(`a[href='/voorbeelden#${id}']`).count() === 1, `${id}: link naar /voorbeelden#${id} ontbreekt`);
+    expect(await tile.locator(`[data-object-slot='${verwacht[id][0]}']`).count() === 1, `${id}: ObjectSlot ontbreekt`);
+    expect(await tile.locator(`a[href='${verwacht[id][1]}']`).count() === 1, `${id}: link ontbreekt`);
   }
   // Asymmetrisch: niet alle tegels even breed.
   const widths = await tiles.evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().width)));
@@ -1004,11 +1005,11 @@ for (const id of DEMO_IDS) {
   });
 }
 
-await t("homepage-bento: link naar /voorbeelden#planning komt bij het voorbeeld uit", async () => {
+await t("homepage-bento: link naar /voorbeelden#rapportage komt bij het voorbeeld uit", async () => {
   await page.goto(BASE + "/", { waitUntil: "networkidle" });
-  await page.locator("[data-bento-tile=planning] a[href='/voorbeelden#planning']").click();
-  await page.waitForURL("**/voorbeelden#planning");
-  await page.waitForFunction(() => { const el = document.getElementById("planning"); if (!el) return false; const r = el.getBoundingClientRect(); return r.top >= -2 && r.top < window.innerHeight / 2; }, null, { timeout: 3000 });
+  await page.locator("[data-bento-tile=platformen] a[href='/voorbeelden#rapportage']").click();
+  await page.waitForURL("**/voorbeelden#rapportage");
+  await page.waitForFunction(() => { const el = document.getElementById("rapportage"); if (!el) return false; const r = el.getBoundingClientRect(); return r.top >= -2 && r.top < window.innerHeight / 2; }, null, { timeout: 3000 });
 });
 
 await t("/prijzen: gratis-kaart met knop vóór de pakketten, voorwaarden zonder analyse", async () => {
@@ -1124,12 +1125,12 @@ await t("ObjectSlot: heroafbeelding geladen, hoge prioriteit, geen fallback", as
 });
 
 await t("ObjectSlot: lazy slot laadt na scrollen (bento-tegel)", async () => {
-  const img = page.locator("[data-bento-tile=offerte] [data-object-slot=offerte] img");
+  const img = page.locator("[data-bento-tile=aanvragen] [data-object-slot=offerte] img");
   expect(await img.count() === 1, "offerte-img ontbreekt");
   expect(await img.getAttribute("loading") === "lazy", "offerte-img is niet lazy");
   await img.scrollIntoViewIfNeeded();
-  await page.waitForFunction(() => { const i = document.querySelector("[data-bento-tile=offerte] img"); return i && i.complete && i.naturalWidth > 0; }, null, { timeout: 5000 });
-  expect(await page.locator("[data-bento-tile=offerte] [data-object-fallback]").count() === 0, "fallback naast geladen afbeelding");
+  await page.waitForFunction(() => { const i = document.querySelector("[data-bento-tile=aanvragen] img"); return i && i.complete && i.naturalWidth > 0; }, null, { timeout: 5000 });
+  expect(await page.locator("[data-bento-tile=aanvragen] [data-object-fallback]").count() === 0, "fallback naast geladen afbeelding");
 });
 
 await t("ObjectSlot: slot zonder afbeelding toont CSS-fallback", async () => {
@@ -1248,7 +1249,7 @@ await t("linkpreview: ruwe index.html en Seo-tags kloppen, og-image 1200×630", 
   const title = "AI-implementatiepartner voor het MKB | Lead Velocity";
   expect(raw.includes(`<title>${title}</title>`) || raw.includes(`<title data-rh="true">${title}</title>`), "ruwe <title> onjuist");
   expect(meta('property="og:title"') === title && meta('name="twitter:title"') === title, "og/twitter-titel onjuist in de ruwe html");
-  expect(/^Wij zoeken samen uit/.test(meta('property="og:description"') ?? ""), "og:description onjuist in de ruwe html");
+  expect(/^Wij bouwen en beheren/.test(meta('property="og:description"') ?? ""), "og:description onjuist in de ruwe html");
   expect(meta('property="og:image"') === "https://www.leadvelocity.nl/og-image.jpg" && meta('name="twitter:image"') === "https://www.leadvelocity.nl/og-image.jpg", "og/twitter-image ontbreekt in de ruwe html");
   expect(/^https:\/\/www\.leadvelocity\.nl\/?$/.test(meta('property="og:url"') ?? ""), "og:url ontbreekt in de ruwe html");
   await page.goto(BASE + "/aanpak", { waitUntil: "networkidle" });
