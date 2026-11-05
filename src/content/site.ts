@@ -19,6 +19,11 @@ export const contact = {
   calendarUrl: null as string | null,
 };
 
+/** Plausible staat aan zodra hier het domein van het account staat (zie ook de tekst in content/privacy.ts). */
+export const analytics = {
+  plausibleDomain: null as string | null,
+};
+
 /** Hoofd-CTA overal op de site (spec 2026-11-04 §3, §6): één conversie, het gratis strategiegesprek. */
 export const ctaLabels = {
   primary: "Plan je gratis strategiegesprek",

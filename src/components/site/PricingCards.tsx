@@ -22,8 +22,8 @@ export function PricingCards({ source, category, showIncludes = false }: { sourc
               </div>
               <p className={cn("mt-2 text-[14.5px] leading-relaxed", featured ? "text-white/75" : "text-lv-body")}>{p.promise}</p>
               <dl className="mt-6 space-y-1">
-                <div className="flex items-baseline gap-2"><dt className="sr-only">Inrichting vanaf</dt><dd className="text-[34px] font-medium tracking-[-0.035em]">{formatEuro(p.setupFrom)}</dd><span className={cn("text-[13px]", featured ? "text-white/70" : "text-lv-muted")}>inrichting vanaf</span></div>
-                <div className="flex items-baseline gap-2"><dt className="sr-only">Beheer per maand vanaf</dt><dd className="text-[20px] font-medium tracking-[-0.02em]">{formatEuro(p.monthlyFrom)}</dd><span className={cn("text-[13px]", featured ? "text-white/70" : "text-lv-muted")}>per maand vanaf</span></div>
+                <div><dt className="sr-only">Inrichting vanaf</dt><dd className="flex items-baseline gap-2"><span className="text-[34px] font-medium tracking-[-0.035em]">{formatEuro(p.setupFrom)}</span><span className={cn("text-[13px]", featured ? "text-white/70" : "text-lv-muted")}>inrichting vanaf</span></dd></div>
+                <div><dt className="sr-only">Beheer per maand vanaf</dt><dd className="flex items-baseline gap-2"><span className="text-[20px] font-medium tracking-[-0.02em]">{formatEuro(p.monthlyFrom)}</span><span className={cn("text-[13px]", featured ? "text-white/70" : "text-lv-muted")}>per maand vanaf</span></dd></div>
               </dl>
               {showIncludes && (
                 <ul className="mt-6 space-y-2 text-[14px]">

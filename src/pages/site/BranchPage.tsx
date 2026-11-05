@@ -4,6 +4,7 @@ import { branchById, branchPage as L, branches, branchPath } from "@/content/bra
 import { DEMO_CLOSING, DEMO_LABEL } from "@/content/demos";
 import { home } from "@/content/pages";
 import { packages } from "@/content/pricing";
+import { branchSchema } from "@/content/schema";
 import { ctaLabels } from "@/content/site";
 import type { BranchId } from "@/content/types";
 import { checkHref, demoHref } from "@/lib/cta";
@@ -23,7 +24,7 @@ export default function BranchPage({ id }: { id: BranchId }) {
 
   return (
     <SiteLayout>
-      <Seo title={b.seoTitle} description={b.seoDescription} path={branchPath(b.id)} noindex={!b.indexable} />
+      <Seo title={b.seoTitle} description={b.seoDescription} path={branchPath(b.id)} noindex={!b.indexable} schema={branchSchema(b)} />
 
       <Section tone="surface" className="pb-12 pt-10 md:pb-16 md:pt-14">
         <Link to="/voorbeelden" className="text-[14px] font-medium text-lv-muted underline-offset-4 hover:underline">{L.backLink}</Link>

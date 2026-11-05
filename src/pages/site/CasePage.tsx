@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Check } from "lucide-react";
 import { casePage as L, cases } from "@/content/cases";
+import { caseSchema } from "@/content/schema";
 import NotFound from "@/pages/NotFound";
 import { SiteLayout, Seo, Section, SectionHead, Reveal, Card, ClosingCta } from "@/components/site";
 
@@ -11,7 +12,7 @@ export default function CasePage({ slug }: { slug: string }) {
 
   return (
     <SiteLayout>
-      <Seo title={c.seoTitle} description={c.seoDescription} path={`/cases/${c.slug}`} />
+      <Seo title={c.seoTitle} description={c.seoDescription} path={`/cases/${c.slug}`} schema={caseSchema(c)} />
 
       <Section tone="surface" className="pb-12 pt-14 md:pb-16 md:pt-20">
         <Link to="/cases" className="text-[14px] font-medium text-lv-muted underline-offset-4 hover:underline">{L.backLink}</Link>

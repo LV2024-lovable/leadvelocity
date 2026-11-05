@@ -1245,7 +1245,7 @@ await t("redirect /voor-wie?category=groothandels: knoppen op de homepage houden
 await t("linkpreview: ruwe index.html en Seo-tags kloppen, og-image 1200×630", async () => {
   const raw = await (await fetch(BASE + "/")).text();
   const meta = (attr) => raw.match(new RegExp(`<meta[^>]*${attr}[^>]*content="([^"]*)"`))?.[1];
-  const title = "Lead Velocity — AI voor het MKB, met een plan vooraf";
+  const title = "AI-implementatiepartner voor het MKB | Lead Velocity";
   expect(raw.includes(`<title>${title}</title>`) || raw.includes(`<title data-rh="true">${title}</title>`), "ruwe <title> onjuist");
   expect(meta('property="og:title"') === title && meta('name="twitter:title"') === title, "og/twitter-titel onjuist in de ruwe html");
   expect(/^Wij zoeken samen uit/.test(meta('property="og:description"') ?? ""), "og:description onjuist in de ruwe html");

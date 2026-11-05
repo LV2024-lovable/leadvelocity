@@ -1,4 +1,5 @@
 import type { ObjectSlotId } from "./objects";
+import { formatEuro, packages } from "./pricing";
 import type { DemoId } from "./types";
 /**
  * Homepage (spec 2026-11-04 §5): herhalend werk → gratis gesprek + kort plan → bouwen → beheer.
@@ -9,7 +10,7 @@ export type RecognizeIcon = "typen" | "bellen" | "excel" | "vragen";
 export type BuildTileId = Extract<ObjectSlotId, "offerte" | "klantvraag" | "opvolging" | "rapportage" | "planning">;
 
 export const home = {
-  seoTitle: "Lead Velocity — AI voor het MKB, met een plan vooraf",
+  seoTitle: "AI-implementatiepartner voor het MKB | Lead Velocity",
   seoDescription: "Wij zoeken samen uit waar AI jullie team echt tijd scheelt, maken er een kort plan van en zetten het daarna voor jullie neer. Het strategiegesprek en het plan zijn gratis.",
   hero: {
     h1: "Jullie team doet te veel werk dat slimmer kan.",
@@ -112,7 +113,7 @@ export const categoryPage = {
 
 /** /voorbeelden (spec 2026-11-04 §5, §9): vijf voorbeelden voor het brede MKB, elk gelabeld "Voorbeeld". */
 export const voorbeeldenPage = {
-  seoTitle: "Voorbeelden | Lead Velocity",
+  seoTitle: "Voorbeelden van AI in het MKB | Lead Velocity",
   seoDescription: "Vijf voorbeelden van wat we voor het MKB bouwen: offertes en aanvragen, klantvragen, opvolging, rapportages en planning. Van binnengekomen werk naar een voorbereide volgende stap.",
   h1: "Zo ziet het werk eruit als het voorwerk al gedaan is.",
   intro: "Vijf voorbeelden, steeds in drie stappen: wat binnenkomt, wat wij voorbereiden en wat jullie team beslist.",
@@ -129,8 +130,8 @@ export const humanControl = {
 };
 
 export const prijzenPage = {
-  seoTitle: "Prijzen | Lead Velocity",
-  seoDescription: "Drie pakketten plus maatwerk, met een eenmalige inrichting en een maandelijks bedrag voor beheer. Prijzen vanaf, exclusief btw.",
+  seoTitle: "Prijzen: wat kost AI laten bouwen? | Lead Velocity",
+  seoDescription: `Inrichting vanaf ${formatEuro(packages[0].setupFrom)}, beheer vanaf ${formatEuro(packages[0].monthlyFrom)} per maand, exclusief btw. Drie pakketten plus maatwerk. Het strategiegesprek en het plan zijn gratis.`,
   h1: "Duidelijke kosten voor starten, beheren en uitbreiden.",
   intro: "Je betaalt eenmalig voor het inrichten van een oplossing en daarna maandelijks voor het beheer ervan. De maandkosten starten pas na acceptatie.",
   setupLabel: "Inrichting vanaf",
@@ -166,7 +167,7 @@ export const prijzenPage = {
  * /aanpak (spec 2026-11-04 §5): gesprek → plan → bouwen → beheer, met per fase wat wij en wat jullie doen.
  */
 export const aanpakPage = {
-  seoTitle: "Aanpak | Lead Velocity",
+  seoTitle: "AI implementeren in het MKB: onze aanpak | Lead Velocity",
   seoDescription: "Van gratis strategiegesprek en kort plan naar bouwen en beheer: per stap wat wij doen en wat jullie doen. Betalen begint pas bij het bouwen.",
   eyebrow: "Aanpak",
   h1: "Eerst een plan. Daarna bouwen en beheren we het.",
@@ -278,7 +279,7 @@ export const contactPage = {
 
 /** /veiligheid: alleen wat we waar kunnen maken; geen keurmerken die we niet hebben. */
 export const veiligheidPage = {
-  seoTitle: "Veiligheid en data | Lead Velocity",
+  seoTitle: "Veiligheid en data bij AI-oplossingen | Lead Velocity",
   seoDescription: "Van wie de code en data zijn, welke gegevens we gebruiken, wat het systeem zelf mag en hoe we dat vastleggen.",
   eyebrow: "Veiligheid en data",
   h1: "Jullie data, jullie systeem, jullie controle.",
@@ -296,7 +297,7 @@ export const veiligheidPage = {
 };
 
 export const over = {
-  seoTitle: "Over Lead Velocity",
+  seoTitle: "Over Lead Velocity en oprichter Bart Wilbrink",
   seoDescription: "Lead Velocity is opgericht door Bart Wilbrink. We combineren commerciële ervaring, automatisering en het bruikbaar maken van informatie.",
   h1: "Praktisch gebouwd, samen met de mensen die ermee werken.",
   mission: "AI bruikbaar maken voor het MKB: eerst uitzoeken waar het tijd scheelt, daarna bouwen en beheren.",

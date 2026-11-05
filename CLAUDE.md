@@ -117,7 +117,9 @@ Vraag jezelf voor elk blok af:
 - **shadcn/ui** componenten (beschikbaar onder `src/components/ui/`)
 - **Supabase** voor formulier-aanvragen + Edge Functions
 - **Resend** via Supabase Edge Functions (`werkstroomcheck`, `email-notify`) → `info@leadvelocity.nl`
-- **Font:** Inter Tight (koppen en tekst, 400/500/600); geen serif, geen mono-labels als stijlelement
+- **Font:** Inter Tight (koppen en tekst, 400/500/600), zelf gehost in `public/fonts`; geen serif, geen mono-labels als stijlelement
+- **Structured data:** `src/content/schema.ts`, via de `schema`-prop van `Seo`. Adres en KvK pas na aanlevering door Bart
+- **Meting:** Plausible via `src/lib/track.ts`; staat uit tot `analytics.plausibleDomain` in `src/content/site.ts` is ingevuld (privacytekst volgt automatisch)
 - **Hosting:** Lovable (via GitHub → Lovable auto-deploy bij push naar `main`)
 
 ### Routes (fase 1)

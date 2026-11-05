@@ -1,3 +1,4 @@
+import { pricingSchema } from "@/content/schema";
 import { Check, X } from "lucide-react";
 import { prijzenPage as P } from "@/content/pages";
 import { ctaLabels } from "@/content/site";
@@ -12,7 +13,7 @@ import { SiteLayout, Seo, Section, SectionHead, Reveal, PricingCards, ScopeTable
 export default function Prijzen() {
   return (
     <SiteLayout>
-      <Seo title={P.seoTitle} description={P.seoDescription} path="/prijzen" />
+      <Seo title={P.seoTitle} description={P.seoDescription} path="/prijzen" schema={[pricingSchema]} />
       <Section className="pt-14 md:pt-20">
         <div className="grid items-end gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
           <SectionHead as="h1" compact eyebrow={P.eyebrow} title={P.h1} intro={P.intro} />
