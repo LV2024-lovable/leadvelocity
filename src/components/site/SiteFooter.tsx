@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { footerNav, footerLegal, contact, brand } from "@/content/site";
+import { footerNav, footerLegal, contact, brand, addressLine } from "@/content/site";
 import { Logo } from "./SiteHeader";
 
 export function SiteFooter() {
@@ -24,7 +24,7 @@ export function SiteFooter() {
         ))}
       </div>
       <div data-footer-legal className="mx-auto mt-12 flex max-w-6xl flex-wrap justify-between gap-4 border-t border-lv-line pt-6 text-[13px] text-lv-muted">
-        <p>© {new Date().getFullYear()} {brand.name}</p>
+        <p>© {new Date().getFullYear()} {brand.name} · {addressLine}</p>
         <ul className="flex flex-wrap gap-x-5 gap-y-2">
           <li><Link className="hover:text-lv-ink" to={footerLegal.privacy.href}>{footerLegal.privacy.label}</Link></li>
           <li><a className="hover:text-lv-ink" href={contact.linkedin} rel="noopener noreferrer" target="_blank">{footerLegal.linkedin}</a></li>

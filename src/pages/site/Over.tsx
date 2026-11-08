@@ -4,13 +4,13 @@ import { over } from "@/content/pages";
 import { contact } from "@/content/site";
 import { SiteLayout, Seo, Section, SectionHead, Reveal, Card, ClosingCta, CaseList } from "@/components/site";
 
-/** /over: bestaande teksten in de nieuwe stijl. Ritme: wit (kop) → ink (missie) → lichtgrijs (kaarten) → slotblok. */
+/** /over: bestaande teksten in de nieuwe stijl. Ritme: wit (kop) → ink (missie) → wit (team) → lichtgrijs (kaarten) → slotblok. */
 export default function Over() {
   return (
     <SiteLayout>
       <Seo title={over.seoTitle} description={over.seoDescription} path="/over" />
       <Section className="pb-12 pt-14 md:pb-16 md:pt-20">
-        <SectionHead as="h1" eyebrow="Over Lead Velocity" title={over.h1} intro={over.founder} />
+        <SectionHead as="h1" eyebrow={over.eyebrow} title={over.h1} intro={over.founder} />
         <Reveal>
           <ul className="mt-8 flex flex-wrap gap-3 text-[15px]">
             <li><a className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 font-medium shadow-button-light ring-1 ring-black/[0.05] hover:bg-lv-surface" href={`mailto:${contact.email}`}><Mail aria-hidden className="h-4 w-4" />{contact.email}</a></li>
@@ -29,6 +29,24 @@ export default function Over() {
           </blockquote>
         </Reveal>
       </section>
+
+      {/* Team (besluit Bart 2026-11-08): alleen voornamen en rol, geen foto's of links. */}
+      <Section>
+        <SectionHead title={over.teamTitle} intro={over.teamIntro} />
+        <ul className="mt-8 grid gap-4 sm:grid-cols-3">
+          {over.team.map((p, i) => (
+            <li key={p.name}>
+              <Reveal delay={i * 0.06} className="h-full">
+                <Card className="h-full p-6 sm:p-7">
+                  <span aria-hidden className="block h-2.5 w-2.5 rounded-full bg-lv-lime ring-1 ring-black/10" />
+                  <p className="mt-5 text-[22px] font-semibold tracking-[-0.025em] text-lv-ink">{p.name}</p>
+                  <p className="mt-1 text-[15px] text-lv-muted">{p.role}</p>
+                </Card>
+              </Reveal>
+            </li>
+          ))}
+        </ul>
+      </Section>
 
       <Section tone="surface">
         <div className="grid gap-5 md:grid-cols-2">
