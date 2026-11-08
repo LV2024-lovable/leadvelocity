@@ -284,6 +284,7 @@ export const contactPage = {
   emailLabel: "Mailen",
   linkedinLabel: "LinkedIn",
   linkedinValue: "Lead Velocity op LinkedIn",
+  addressLabel: "Adres",
 };
 
 /** /veiligheid: alleen wat we waar kunnen maken; geen keurmerken die we niet hebben. */
@@ -306,11 +307,20 @@ export const veiligheidPage = {
 };
 
 export const over = {
-  seoTitle: "Over Lead Velocity en oprichter Bart Wilbrink",
-  seoDescription: "Lead Velocity is opgericht door Bart Wilbrink. We combineren commerciële ervaring, automatisering en het bruikbaar maken van informatie.",
+  seoTitle: "Over Lead Velocity: het team en hoe we werken",
+  seoDescription: "Lead Velocity is een AI-bureau uit Amsterdam voor het MKB, opgericht door Bart Wilbrink. Strategie, bouw en beheer in één team.",
+  eyebrow: "Over Lead Velocity",
   h1: "Praktisch gebouwd, samen met de mensen die ermee werken.",
   mission: "AI bruikbaar maken voor het MKB: eerst uitzoeken waar het tijd scheelt, daarna bouwen en beheren.",
-  founder: "Lead Velocity is opgericht door Bart Wilbrink. We combineren commerciële ervaring, automatisering en het bruikbaar maken van informatie. We beginnen bij het dagelijkse werk en bouwen van daaruit een systeem dat je team kan gebruiken.",
+  founder: "Lead Velocity is een AI-bureau uit Amsterdam, opgericht door Bart Wilbrink. We combineren commerciële ervaring, automatisering en het bruikbaar maken van informatie. We beginnen bij het dagelijkse werk en bouwen van daaruit een systeem dat je team kan gebruiken.",
+  /** Team (besluit Bart 2026-11-08): alleen voornamen, geen foto's, achternamen of links. */
+  teamTitle: "Het team",
+  teamIntro: "Strategie, bouw en beheer liggen bij één team. Je hebt vaste aanspreekpunten, van het eerste gesprek tot het beheer.",
+  team: [
+    { name: "Bart", role: "Oprichter" },
+    { name: "Jeff", role: "Strategie" },
+    { name: "Nigel", role: "Ontwikkeling" },
+  ] as { name: string; role: string }[],
   skillsTitle: "Waar we goed in zijn",
   skills: ["Commerciële processen en opvolging", "Onderzoek en data-analyse op schaal", "Gegevens bruikbaar maken", "Terugkerend werk automatiseren"],
   principlesTitle: "Hoe we werken",

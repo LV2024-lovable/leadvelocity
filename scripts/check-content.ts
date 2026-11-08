@@ -9,7 +9,7 @@ import {
   packages, formatEuro, categories, demos, nicheDemos, campaigns, faqs,
   nicheDemoById, categoryById, DEMO_CLOSING, DEMO_LABEL, redirects, home,
   mainNav, ctaLabels, aanpakPage, checkPage,
-  prijzenPage, indexableRoutes, archivedRoutes,
+  prijzenPage, indexableRoutes, archivedRoutes, over, contact,
 } from "../src/content";
 import * as content from "../src/content";
 
@@ -70,6 +70,11 @@ Object.entries(content).forEach(([k, v]) => { if (typeof v !== "function") walk(
 for (const { pad, s } of strings) for (const re of verboden) check(!re.test(s), `${pad}: verboden patroon ${re} in "${s.slice(0, 80)}"`);
 // Besluit Bart 2026-11-04: zijn naam mag ook bij het gesprek staan.
 check(!strings.some(({ pad, s }) => /Bart/.test(s) && !/^(over\.|checkPage\.founderLine)/.test(pad)), "naam 'Bart' alleen in over.* en checkPage.founderLine");
+// Bureau, team en adres (besluit Bart 2026-11-08).
+check(!strings.some(({ pad, s }) => /\b(Jeff|Nigel)\b/.test(s) && !/^over\./.test(pad)), "namen 'Jeff' en 'Nigel' alleen in over.*");
+check(over.team.map((t) => t.name).join(",") === "Bart,Jeff,Nigel", "over.team: Bart, Jeff, Nigel (besluit 2026-11-08)");
+check(contact.address.street === "Dynamostraat 44" && contact.address.city === "Amsterdam" && !("postalCode" in contact.address), "adres: Dynamostraat 44, Amsterdam, zonder verzonnen postcode");
+check(!strings.some(({ s }) => /\bKvK[:\s]*\d/i.test(s)), "geen KvK-nummer in copy tot Bart het aanlevert");
 
 // --- llms.txt noemt dezelfde prijzen als pricing.ts ---
 const llms = readFileSync("public/llms.txt", "utf8");

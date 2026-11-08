@@ -6,8 +6,8 @@ import { packages } from "./pricing";
 import { brand, contact, OG_IMAGE_URL, SITE_URL } from "./site";
 
 /**
- * Structured data (schema.org) voor zoekmachines en AI-systemen. Alleen feiten die ook op de site staan;
- * adres en KvK komen er pas bij als Bart ze aanlevert.
+ * Structured data (schema.org) voor zoekmachines en AI-systemen. Alleen feiten die ook op de site staan.
+ * Het adres staat erin (besluit Bart 2026-11-08); postcode en KvK pas als Bart ze aanlevert.
  */
 const ORG_ID = `${SITE_URL}/#organization`;
 const FOUNDER_ID = `${SITE_URL}/over#bart-wilbrink`;
@@ -32,6 +32,7 @@ export const siteSchema: JsonLd = {
       description: "Nederlandse AI-implementatiepartner voor het MKB. Wij zoeken samen uit waar AI het herhalend werk van een team scheelt, maken er een kort plan van, bouwen het en beheren het.",
       email: contact.email,
       telephone: contact.phoneHref.replace("tel:", ""),
+      address: { "@type": "PostalAddress", streetAddress: contact.address.street, addressLocality: contact.address.city, addressCountry: contact.address.country },
       areaServed: { "@type": "Country", name: "Nederland" },
       knowsAbout: ["AI-implementatie", "AI-assistenten op WhatsApp", "Werving en selectie", "Sales en outreach"],
       founder: { "@id": FOUNDER_ID },

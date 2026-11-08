@@ -17,7 +17,12 @@ export const contact = {
   phoneHref: "tel:+31625471528",
   linkedin: "https://www.linkedin.com/company/leadvelocity-2/",
   calendarUrl: null as string | null,
+  /** Adres (besluit Bart 2026-11-08). Geen postcode en geen KvK tot Bart ze aanlevert; niet verzinnen. */
+  address: { street: "Dynamostraat 44", city: "Amsterdam", country: "NL" },
 };
+
+/** Adres op één regel, voor /contact en de footer. */
+export const addressLine = `${contact.address.street}, ${contact.address.city}`;
 
 /** Plausible staat aan zodra hier het domein van het account staat (zie ook de tekst in content/privacy.ts). */
 export const analytics = {
