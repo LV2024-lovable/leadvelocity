@@ -1,6 +1,6 @@
 # Lead Velocity — Project Context voor Claude
 
-**Laatst bijgewerkt:** 2026-11-05
+**Laatst bijgewerkt:** 2026-11-08
 
 Dit document bevat alle context die Claude nodig heeft om zinvol mee te werken aan Lead Velocity. Lees het in z'n geheel voordat je begint met taken — positionering, product, tone-of-voice en do-not's staan hier allemaal.
 
@@ -87,7 +87,7 @@ Vier categorieën (noindex nichepagina's bereikbaar via URL en outreach, geen in
 
 ### DON'T
 
-- ❌ **Geen persoonlijke namen in copy**, behalve op `/over`, in de Over-sectie van de homepage en bij het gesprek op `/strategiegesprek`, waar Bart Wilbrink als oprichter wordt genoemd (handover §8, §15; besluit Bart 2026-11-04). Elders "wij/ons".
+- ❌ **Geen persoonlijke namen in copy**, behalve op `/over` (oprichtersverhaal met Bart Wilbrink en het teamblok met alleen voornamen: Bart, Jeff, Nigel) en bij het gesprek op `/strategiegesprek`, waar Bart Wilbrink als oprichter wordt genoemd (handover §8, §15; besluiten Bart 2026-11-04 en 2026-11-08). Geen achternamen van het team, geen foto's, geen persoonlijke links. Elders "wij/ons". `check-content.ts` bewaakt dit.
 - ❌ **Geen "50-250 FTE"** in klant-copy — zeg "MKB"
 - ❌ **Geen bronvermelding overal.** Alleen waar een claim het nodig heeft, bij voorkeur gebundeld op één plek; elders niet
 - ❌ **Geen verzonnen cijfers.** Nooit "50+ klanten geholpen" of "3x meer leads" zonder staving
@@ -95,7 +95,7 @@ Vier categorieën (noindex nichepagina's bereikbaar via URL en outreach, geen in
 - ❌ **Geen hype-taal:** "digitale transformatie", "journey", "synergie", "cutting-edge", "disruptive", "next-gen", "revolutionair", "paradigmaverschuiving", "holistisch", "roadmap"
 - ❌ **Geen "Amerikaanse superlatieven"** of vertaalde US-cliche's ("unlocking value", "unleash potential")
 - ❌ **Geen beloftes die we niet kunnen staven** ("40% binnen 30 dagen")
-- ❌ **Geen 2-persoonsagency-framing in commerciële copy** — we zijn Lead Velocity, niet "Bart + broer"
+- ❌ **Geen freelancer- of 2-persoonsframing in commerciële copy** — we zijn Lead Velocity, een bureau met een team (besluit Bart 2026-11-08), niet "Bart + broer" of "een klein clubje".
 - ❌ **Geen "werkstroom" in zichtbare copy** (besluit Bart 2026-10-12) — zeg "oplossing" of "proces". De check in `scripts/check-content.ts` bewaakt dit.
 
 ### Tone-check voor elke copy-wijziging
@@ -118,7 +118,7 @@ Vraag jezelf voor elk blok af:
 - **Supabase** voor formulier-aanvragen + Edge Functions
 - **Resend** via Supabase Edge Functions (`werkstroomcheck`, `email-notify`) → `info@leadvelocity.nl`
 - **Font:** Inter Tight (koppen en tekst, 400/500/600), zelf gehost in `public/fonts`; geen serif, geen mono-labels als stijlelement
-- **Structured data:** `src/content/schema.ts`, via de `schema`-prop van `Seo`. Adres en KvK pas na aanlevering door Bart
+- **Structured data:** `src/content/schema.ts`, via de `schema`-prop van `Seo`. Adres (Dynamostraat 44, Amsterdam) staat erin; postcode en KvK pas na aanlevering door Bart
 - **Meting:** Plausible via `src/lib/track.ts`; staat uit tot `analytics.plausibleDomain` in `src/content/site.ts` is ingevuld (privacytekst volgt automatisch)
 - **Hosting:** Lovable (via GitHub → Lovable auto-deploy bij push naar `main`)
 
@@ -196,6 +196,7 @@ Gebruik deze voor nieuwe copy, use-cases, blog-content. Elke sector heeft TL;DR 
 - **Nieuwe positionering en aanbod (besluit Bart 2026-11-04):** AI-implementatiepartner voor het brede MKB; gratis strategiegesprek en kort plan; geen analyse van €750; pakketten en prijzen ongewijzigd; formulier op `/strategiegesprek`. Zie de spec in `docs/superpowers/specs/2026-11-04-ai-implementatiepartner-design.md`.
 - **Eigendom (besluit Bart 2026-11-04):** code en data zijn eigendom van de klant. De contracttekst moet dit volgen.
 - **Cases (besluit Bart 2026-11-04):** de zes door Bart genoemde bedrijven mogen als case. Live teksten staan in `src/content/cases.ts`; cijfers alleen van Bart. Interne opzetten met open vragen staan lokaal in `.planning/cases/` (niet in git; deze repo is publiek). Eigen producten krijgen het label eigen product, geen klantcase.
+- **Bureau en team (besluit Bart 2026-11-08):** Lead Velocity presenteert zich als bureau, niet als freelancer; het oprichtersverhaal op `/over` blijft als onderdeel van het bedrijf. Team op `/over`, alleen voornamen, geen foto's, achternamen of links: Bart (oprichter), Jeff (strategie), Nigel (ontwikkeling). Adres: Dynamostraat 44, Amsterdam, op `/contact`, in de footer en in de structured data; geen postcode en geen KvK tot Bart ze aanlevert (niet verzinnen). Het merk blijft publiek faceless: geen persoonlijke LinkedIn of personal branding. Outreach aan oprichters wordt ondertekend met voornaam namens Lead Velocity ("Bart, Lead Velocity").
 - **Path C** — hybride 12-maanden lean, beslisdatum juni 2027.
 
 ---
@@ -225,6 +226,7 @@ Zie `docs/superpowers/2026-10-09-livegang.md` voor livegang-afhankelijkheden (pr
 - Formulieren landen in **info@leadvelocity.nl** via Supabase/Resend
 - Telefoon: **+31 6 25 47 15 28** (Bart, directe lijn)
 - LinkedIn company: `linkedin.com/company/leadvelocity-2/`
+- Adres: **Dynamostraat 44, Amsterdam** (postcode en KvK volgen)
 
 ### Wat NIET doen in klantgesprek
 - Geen maatwerk-scope committen vóór het plan en een vast voorstel
@@ -258,7 +260,7 @@ Zie `docs/superpowers/2026-10-09-livegang.md` voor livegang-afhankelijkheden (pr
 ## 13. Werkstijl-afspraken
 
 - **Altijd checken of de copy voldoet aan tone-of-voice sectie 6** vóór commit
-- **Geen persoonlijke namen in klant-copy** buiten `/over`, de Over-sectie van de homepage en `/strategiegesprek` (zie §6)
+- **Geen persoonlijke namen in klant-copy** buiten `/over` (oprichter en teamvoornamen) en `/strategiegesprek` (zie §6)
 - **Bij twijfel over positionering of prijzen**: check de handover [`docs/strategy/2026-10-09-website-gtm-handover.md`](./docs/strategy/2026-10-09-website-gtm-handover.md) en [`src/content/pricing.ts`](./src/content/pricing.ts); het masterplan alleen nog voor Path C
 - **Bij twijfel over use-cases/cijfers**: check research-docs (`.planning/research/*.md`)
 - **Bij twijfel over outreach-wording**: check sequence-docs (`docs/outreach/sequence-*.md`)
@@ -267,4 +269,4 @@ Zie `docs/superpowers/2026-10-09-livegang.md` voor livegang-afhankelijkheden (pr
 
 ---
 
-*Einde project-context. Laatst bijgewerkt: 2026-11-05. Update dit document wanneer positionering, aanbod of werkstijl significant verandert.*
+*Einde project-context. Laatst bijgewerkt: 2026-11-08. Update dit document wanneer positionering, aanbod of werkstijl significant verandert.*
