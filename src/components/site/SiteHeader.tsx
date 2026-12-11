@@ -16,6 +16,19 @@ export function Logo({ className }: { className?: string }) {
   );
 }
 
+/** Ligt er onder dit punt (buiten de header) een donker, dekkend vlak? Eerste achtergrond met ≥50% dekking beslist. */
+function isDarkBehind(x: number, y: number, skip: HTMLElement) {
+  for (const el of document.elementsFromPoint(x, y)) {
+    if (skip.contains(el)) continue;
+    const m = getComputedStyle(el).backgroundColor.match(/[\d.]+/g);
+    if (!m) continue;
+    const [r, g, b, a = "1"] = m;
+    if (Number(a) < 0.5) continue;
+    return 0.2126 * Number(r) + 0.7152 * Number(g) + 0.0722 * Number(b) < 90;
+  }
+  return false;
+}
+
 /** Links in een glazen vlak; een wit vlakje schuift mee met muis of focus en rust op de huidige pagina. */
 function DesktopNav() {
   const list = useRef<HTMLUListElement>(null);
@@ -108,6 +121,30 @@ export function SiteHeader() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // Donker glas boven ink-vlakken: per glaspaneel kijken wat eronder ligt (rAF-gedempt), zonder React-render.
+  useEffect(() => {
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      header.current?.querySelectorAll<HTMLElement>(".lv-glass").forEach((panel) => {
+        const r = panel.getBoundingClientRect();
+        if (!r.width) return;
+        const dark = isDarkBehind(r.left + r.width / 2, r.top + r.height / 2, header.current!);
+        if (dark) panel.dataset.glass = "dark";
+        else delete panel.dataset.glass;
+      });
+    };
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+    schedule();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    };
+  }, [pathname]);
+
   return (
     // Zweeft boven de pagina: neemt geen ruimte in (zie `.lv-under-header`) en vangt alleen klikken op de glazen delen.
     <header ref={header} data-scrolled={scrolled} className="pointer-events-none sticky top-0 z-40 -mb-[72px] h-[72px] px-5 pt-3 sm:px-6">
@@ -119,10 +156,12 @@ export function SiteHeader() {
         <div className="pointer-events-auto hidden lg:block"><DesktopNav /></div>
         <div className="pointer-events-auto flex items-center justify-end gap-2">
           {!onCheckPage && (
-            <CtaLink to={checkHref({ source: "header" })} ctaId="header" className="h-11 px-3 text-[13.5px] ring-1 ring-white/20 max-[339px]:hidden sm:px-4 sm:text-[14px]" arrow={false}>
-              <span aria-hidden className="hidden h-1.5 w-1.5 rounded-full bg-lv-lime min-[400px]:block" />
-              {ctaLabels.short}
-            </CtaLink>
+            <div data-header-cta className="flex">
+              <CtaLink to={checkHref({ source: "header" })} ctaId="header" className="h-11 px-3 text-[13.5px] ring-1 ring-white/20 max-[339px]:hidden sm:px-4 sm:text-[14px]" arrow={false}>
+                <span aria-hidden className="hidden h-1.5 w-1.5 rounded-full bg-lv-lime min-[400px]:block" />
+                {ctaLabels.short}
+              </CtaLink>
+            </div>
           )}
           <button ref={menuButton} type="button" className="lv-glass flex h-11 w-11 items-center justify-center rounded-2xl lg:hidden" aria-expanded={open} aria-controls="mobile-nav" aria-label={open ? "Menu sluiten" : "Menu openen"} onClick={() => setOpen((o) => !o)}>
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}

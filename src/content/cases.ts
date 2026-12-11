@@ -37,6 +37,8 @@ export const casePage = {
   readLink: "Bekijk de case",
   /** Blok op /voorbeelden. */
   overviewTitle: "Bij klanten",
+  /** Tweede groep in de caselijst: eigen platformen en producten, nooit als klantcase. */
+  ownTitle: "Onze eigen platformen",
   overviewLink: "Lees de case",
   periodLabel: "Periode:",
   challengeTitle: "De uitdaging",
@@ -81,7 +83,7 @@ export const cases: CaseStudy[] = [
     published: true,
     kind: "Klant",
     client: "Upply Jobs",
-    summary: "Een sales layer bovenop Bullhorn: elke ochtend weten wie nu mensen zoekt.",
+    summary: "Bovenop Bullhorn: elke ochtend weten welke bedrijven nu mensen zoeken.",
     sector: "Recruitment",
     seoTitle: "Case Upply Jobs: sales layer op Bullhorn | Lead Velocity",
     seoDescription: "Een sales layer bovenop Bullhorn voor een Belgisch recruitmentbureau: signalen, scores en conceptberichten, met de recruiter aan het stuur.",
@@ -106,7 +108,7 @@ export const cases: CaseStudy[] = [
     published: true,
     kind: "Klant",
     client: "De Fotomeiden",
-    summary: "België openbreken, met voor elk bureau een eigen eerste zin.",
+    summary: "Voet aan de grond in België, met voor elk bureau een eigen eerste zin.",
     sector: "Events",
     seoTitle: "Case De Fotomeiden: AI-outreach in België | Lead Velocity",
     seoDescription: "Hoe De Fotomeiden België in ging: drie lagen bedrijven in beeld en voor elk een persoonlijke eerste zin, op basis van de eigen website.",

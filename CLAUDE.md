@@ -12,7 +12,7 @@ Dit document bevat alle context die Claude nodig heeft om zinvol mee te werken a
 
 Tagline en merkbelofte (besluit Bart 2026-11-05, vervangt "Minder uitzoekwerk. Meer werk gedaan."): **AI doet het voorwerk. Jullie team beslist.**
 
-Homepage (besluit Bart 2026-11-05): H1 gelijk aan de tagline. Sub: wij bouwen en beheren AI-systemen voor het MKB, van sales en werving tot aanvragen en klantvragen; code en data blijven van jullie. Volgorde: hero, wat we bouwen (vier soorten systemen: sales en outreach, werving en WhatsApp-assistenten, aanvragen en dossiers, dashboards en eigen platformen), cases, herkenning (kop "Jullie team doet te veel werk dat slimmer kan."), zo werkt het (gesprek, plan, bouwen, beheer), kort plan, waarom, prijzen, vragen, slotblok. Teksten in `src/content/pages.ts` (`home`).
+Homepage (besluit Bart 2026-11-05): H1 gelijk aan de tagline. Sub: wij bouwen en beheren AI-systemen voor het MKB, van sales en werving tot aanvragen en klantvragen; code en data blijven van jullie. Volgorde (besluit Bart 2026-11-08, na de impeccable-critique: eerst het probleem, dan de oplossing): hero, herkenning (kop "Jullie team doet te veel werk dat slimmer kan."), zo werkt het (gesprek, plan, bouwen, beheer), kort plan, wat we bouwen (vier soorten systemen: sales en outreach, werving en WhatsApp-assistenten, aanvragen en dossiers, dashboards en eigen platformen), cases (klanten voorop, eigen platformen apart), waarom, prijzen, vragen, slotblok. Teksten in `src/content/pages.ts` (`home`).
 
 **Leidende bron:** [`docs/strategy/2026-10-09-website-gtm-handover.md`](./docs/strategy/2026-10-09-website-gtm-handover.md). Bij twijfel over positionering, copy, prijzen of claims gaat dat document voor.
 

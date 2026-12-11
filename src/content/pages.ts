@@ -3,7 +3,7 @@ import { formatEuro, packages } from "./pricing";
 import type { DemoId } from "./types";
 /**
  * Homepage (spec 2026-11-04 §5): herhalend werk → gratis gesprek + kort plan → bouwen → beheer.
- * Sectievolgorde: hero, herken, werkwijze, plan, bouwen, waarom, prijzen, vragen, slotblok.
+ * Sectievolgorde (besluit Bart 2026-11-08): hero, herken, werkwijze, plan, bouwen, werk (cases), waarom, prijzen, vragen, slotblok.
  */
 export type RecognizeIcon = "typen" | "bellen" | "excel" | "vragen";
 /** Oplossingen in de bento: een deel van de objectslots. */
@@ -28,8 +28,8 @@ export const home = {
     intro: "Werk dat elke dag terugkomt, steeds op dezelfde manier. Precies daar begint het plan.",
     /** `icon`: sleutel voor het icoon in Home.tsx. */
     items: [
-      { icon: "bellen", text: "Leads en kandidaten die blijven liggen omdat niemand tijd heeft om op te volgen" },
       { icon: "typen", text: "Aanvragen uit de mail overtypen in jullie systeem" },
+      { icon: "bellen", text: "Offertes, leads en kandidaten die blijven liggen omdat niemand tijd heeft om op te volgen" },
       { icon: "excel", text: "Een Excel bijhouden die nooit helemaal klopt" },
       { icon: "vragen", text: "Steeds dezelfde vragen beantwoorden" },
     ] as { icon: RecognizeIcon; text: string }[],
@@ -79,7 +79,7 @@ export const home = {
     h2: "Waarom wij?",
     points: [
       { title: "Wij bouwen ook voor onszelf", body: "Oozy, Hey Nilo en TourDex zijn onze eigen platformen. Daardoor weten we wat er nodig is om zoiets na de demo overeind te houden." },
-      { title: "Sales en werving zijn ons terrein", body: "Daar zit onze meeste ervaring: outreach voor Dome Auctions, een sales layer voor Upply Jobs en ons eigen recruitmentplatform Oozy." },
+      { title: "Gebouwd en in gebruik", body: "Outreach voor Dome Auctions, een laag bovenop Bullhorn voor Upply Jobs en ons recruitmentplatform Oozy draaien elke dag. Hetzelfde patroon past op aanvragen, klantvragen en opvolging." },
       { title: "Jullie team beslist", body: "Het systeem doet het voorwerk. Wat de deur uitgaat, keurt jullie medewerker goed, tenzij we samen iets anders afspreken en testen." },
       { title: "Vaste prijs, en alles blijft van jullie", body: "Scope en prijs liggen vast voordat we bouwen. Daarna beheren wij het, maar de code en jullie data blijven jullie eigendom." },
     ],

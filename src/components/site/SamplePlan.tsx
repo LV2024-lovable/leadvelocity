@@ -45,10 +45,10 @@ export function SamplePlan({ compact = false, className }: { compact?: boolean; 
               </span>
               <div>
                 <p className="text-[15px] font-medium leading-snug tracking-[-0.01em]">{item.werk}</p>
-                {item.eerst && <span className="mt-1.5 inline-block rounded-full bg-lv-lime px-2.5 py-0.5 text-[12px] font-medium text-lv-ink">{P.firstLabel}</span>}
+                {item.eerst && <span className="mt-1.5 inline-block rounded-full bg-lv-lime px-2.5 py-0.5 text-[12.5px] font-medium text-lv-ink">{P.firstLabel}</span>}
               </div>
             </div>
-            <p className="pl-10 text-[14.5px] leading-relaxed text-lv-body sm:pl-0"><span className="sr-only">{P.columns.aanpak}: </span>{item.aanpak}</p>
+            <p className="pl-10 text-[15px] leading-relaxed text-lv-body sm:pl-0"><span className="sr-only">{P.columns.aanpak}: </span>{item.aanpak}</p>
           </li>
         ))}
       </ol>

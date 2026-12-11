@@ -35,6 +35,8 @@ export const ctaLabels = {
   /** Headerknop (desktop en mobiel). */
   short: "Gratis gesprek",
   micro: "Gratis · 20 minuten · daarna een kort plan",
+  /** Onder de afsluitende knop: wat er na de aanvraag gebeurt. Geen termijn (zie CLAUDE.md §3). */
+  next: "Je beschrijft kort welk werk steeds terugkomt. Wij nemen contact op per mail of telefoon, zoals jij kiest, en plannen samen de 20 minuten.",
   /** Risico-omkering onder de primaire knoppen in hero's (C7). Geen garantie, geen termijn. */
   reassure: "20 minuten, gratis. Past het niet, dan zeggen we dat, en stopt het daar.",
 };

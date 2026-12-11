@@ -23,7 +23,8 @@ export function CtaLink({ to, children, variant = "primary", ctaId, trackParams,
     variant === "primary" && "bg-lv-ink text-white shadow-button hover:bg-black",
     variant === "secondary" && "bg-white text-lv-ink shadow-button-light ring-1 ring-black/[0.06] hover:bg-lv-surface",
     variant === "lime" && "bg-lv-lime text-lv-ink shadow-button hover:brightness-[0.97]",
-    variant === "text" && "text-lv-ink underline-offset-4 hover:underline",
+    // Tekstlink: op touch ≥44px tikvlak via padding met negatieve marge, zodat de opmaak niet verspringt.
+    variant === "text" && "text-lv-ink underline-offset-4 hover:underline [@media(pointer:coarse)]:-my-3 [@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:py-3",
     className,
   );
   const onClick = () => track("cta_click", { cta_id: ctaId, ...trackParams });

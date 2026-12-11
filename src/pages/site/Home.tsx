@@ -50,52 +50,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Wat we bouwen: direct onder de hero, zodat meteen duidelijk is wat we maken. */}
-      <Section name="bouwen">
-        <SectionHead title={home.build.h2} intro={home.build.intro} />
-        <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {home.build.systems.map((t, i) => {
-            const layout = BENTO_LAYOUT[t.id];
-            return (
-              <Reveal key={t.id} delay={(i % 3) * 0.06} className={layout.tile}>
-                <Card data-bento-tile={t.id} className={cn("flex h-full flex-col gap-5 p-6 sm:p-7", layout.wide && "sm:flex-row sm:items-center")}>
-                  <ObjectSlot id={t.object} className={cn("max-w-[112px] sm:max-w-[150px]", layout.wide ? "sm:order-2 sm:max-w-[190px] sm:shrink-0" : t.id === "werving" && "lg:my-auto lg:max-w-[230px] lg:self-center")} />
-                  <div className={cn(layout.wide && "sm:flex-1")}>
-                    <h3 className="text-[21px] font-semibold tracking-[-0.025em]">{t.title}</h3>
-                    <p className="mt-2 text-[15px] leading-relaxed text-lv-body">{t.body}</p>
-                    <Link to={t.href} className="group mt-4 inline-flex items-center gap-1.5 text-[14.5px] font-medium text-lv-ink underline-offset-4 hover:underline">
-                      {t.link}<span className="sr-only">: {t.title}</span>
-                      <ArrowRight aria-hidden className="h-4 w-4 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none" />
-                    </Link>
-                  </div>
-                </Card>
-              </Reveal>
-            );
-          })}
-          <Reveal delay={0.12} className="md:col-span-2 lg:col-span-3">
-            <div className="flex h-full flex-col justify-between gap-6 rounded-card bg-lv-ink p-6 text-white shadow-float sm:p-7 lg:flex-row lg:items-center">
-              <div>
-                <h3 className="text-[21px] font-semibold tracking-[-0.025em]">{home.build.otherTitle}</h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-white/75">{home.build.otherBody}</p>
-              </div>
-              <CtaLink to={checkHref({ source: "home-build", category, process })} ctaId="home-build" variant="lime" className="self-start">{ctaLabels.primary}</CtaLink>
-            </div>
-          </Reveal>
-        </div>
-        <Reveal className="mt-8">
-          <CtaLink to="/voorbeelden" ctaId="home-build-all" variant="secondary">{home.showcase.allLink}</CtaLink>
-        </Reveal>
-      </Section>
-
-      {/* Echt werk: het bewijs bij wat we bouwen. */}
-      <Section name="werk" tone="surface">
-        <SectionHead title={home.work.h2} intro={home.work.intro} />
-        <CaseList className="mt-8" />
-        <Reveal className="mt-6">
-          <CtaLink to="/cases" ctaId="home-cases" variant="text">{casePage.allLink}</CtaLink>
-        </Reveal>
-      </Section>
-
       {/* 2 — Herken je dit?: kop links, vier zwevende kaartjes verspringend rechts */}
       <Section name="herken">
         <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
@@ -104,8 +58,8 @@ export default function Home() {
             {home.recognize.items.map((item, i) => {
               const Icon = RECOGNIZE_ICONS[item.icon];
               return (
-                <li key={item.text} className={cn(i % 2 === 1 && "sm:translate-y-8")}>
-                  <Reveal delay={i * 0.06}>
+                <li key={item.text} className="h-full">
+                  <Reveal delay={i * 0.06} className="h-full">
                     <Card className="flex h-full items-start gap-4 p-5 sm:flex-col sm:p-6">
                       <span aria-hidden className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-lv-surface shadow-[inset_0_1px_2px_rgba(17,20,20,0.08)]">
                         <Icon className="h-5 w-5 text-lv-ink" strokeWidth={1.75} />
@@ -128,7 +82,7 @@ export default function Home() {
         </div>
         {/* Loopt mee met het scrollen; op smalle schermen doen alleen de cijfers dat. */}
         <div aria-hidden data-step-track className="mt-12 hidden h-1 overflow-hidden rounded-full bg-lv-ink/10 lg:block">
-          <div className="h-full rounded-full bg-lv-lime transition-[width] duration-200 ease-out motion-reduce:transition-none" style={{ width: `${stepProgress * 100}%` }} />
+          <div className="h-full rounded-full bg-lv-ink transition-[width] duration-200 ease-out motion-reduce:transition-none" style={{ width: `${stepProgress * 100}%` }} />
         </div>
         <ol ref={steps} className="mt-12 grid gap-5 sm:grid-cols-2 lg:mt-5 lg:grid-cols-4">
           {home.steps.items.map((s, i) => (
@@ -136,10 +90,10 @@ export default function Home() {
               <Reveal delay={i * 0.07} className="h-full">
                 <Card className="flex h-full flex-col p-6">
                   <div className="flex items-center justify-between gap-3">
-                    <span aria-hidden data-step-badge className={cn("flex h-10 w-10 items-center justify-center rounded-full text-[15px] font-semibold shadow-button transition-colors duration-300 motion-reduce:transition-none", i < stepsReached ? "bg-lv-lime text-lv-ink" : "bg-lv-ink text-white")}>{i + 1}</span>
+                    <span aria-hidden data-step-badge className={cn("flex h-10 w-10 items-center justify-center rounded-full text-[15px] font-semibold shadow-button transition-colors duration-300 motion-reduce:transition-none", i < stepsReached ? "bg-lv-ink text-white" : "bg-white text-lv-ink shadow-none ring-1 ring-lv-line")}>{i + 1}</span>
                     {s.free && <span data-free className="rounded-full bg-lv-lime px-3 py-1 text-[13px] font-medium text-lv-ink">{home.steps.freeLabel}</span>}
                   </div>
-                  <h3 className="mt-8 text-[22px] font-semibold tracking-[-0.025em]">{s.title}</h3>
+                  <h3 className="mt-8 text-[22px] font-medium tracking-[-0.025em]">{s.title}</h3>
                   <p className="mt-2 text-[15px] leading-relaxed text-lv-body">{s.body}</p>
                 </Card>
               </Reveal>
@@ -169,6 +123,52 @@ export default function Home() {
         </div>
       </Section>
 
+      {/* 5 — Wat we bouwen: na het plan, als antwoord op het herkende werk. */}
+      <Section name="bouwen" tone="surface">
+        <SectionHead title={home.build.h2} intro={home.build.intro} />
+        <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {home.build.systems.map((t, i) => {
+            const layout = BENTO_LAYOUT[t.id];
+            return (
+              <Reveal key={t.id} delay={(i % 3) * 0.06} className={layout.tile}>
+                <Card data-bento-tile={t.id} className={cn("flex h-full flex-col gap-5 p-6 sm:p-7", layout.wide && "sm:flex-row sm:items-center")}>
+                  <ObjectSlot id={t.object} className={cn("max-w-[112px] sm:max-w-[150px]", layout.wide ? "sm:order-2 sm:max-w-[190px] sm:shrink-0" : t.id === "werving" && "lg:my-auto lg:max-w-[230px] lg:self-center")} />
+                  <div className={cn(layout.wide && "sm:flex-1")}>
+                    <h3 className="text-[21px] font-medium tracking-[-0.025em]">{t.title}</h3>
+                    <p className="mt-2 text-[15px] leading-relaxed text-lv-body">{t.body}</p>
+                    <Link to={t.href} className="group mt-2 inline-flex min-h-11 items-center gap-1.5 text-[15px] font-medium text-lv-ink underline-offset-4 hover:underline">
+                      {t.link}<span className="sr-only">: {t.title}</span>
+                      <ArrowRight aria-hidden className="h-4 w-4 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none" />
+                    </Link>
+                  </div>
+                </Card>
+              </Reveal>
+            );
+          })}
+          <Reveal delay={0.12} className="md:col-span-2 lg:col-span-3">
+            <div className="flex h-full flex-col justify-between gap-6 rounded-card bg-lv-ink p-6 text-white shadow-float sm:p-7 lg:flex-row lg:items-center">
+              <div>
+                <h3 className="text-[21px] font-medium tracking-[-0.025em]">{home.build.otherTitle}</h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-white/75">{home.build.otherBody}</p>
+              </div>
+              <CtaLink to={checkHref({ source: "home-build", category, process })} ctaId="home-build" variant="lime" className="self-start">{ctaLabels.primary}</CtaLink>
+            </div>
+          </Reveal>
+        </div>
+        <Reveal className="mt-8">
+          <CtaLink to="/voorbeelden" ctaId="home-build-all" variant="secondary">{home.showcase.allLink}</CtaLink>
+        </Reveal>
+      </Section>
+
+      {/* Echt werk: het bewijs bij wat we bouwen. */}
+      <Section name="werk">
+        <SectionHead title={home.work.h2} intro={home.work.intro} />
+        <CaseList className="mt-8" />
+        <Reveal className="mt-6">
+          <CtaLink to="/cases" ctaId="home-cases" variant="text">{casePage.allLink}</CtaLink>
+        </Reveal>
+      </Section>
+
       {/* 6 — Waarom wij: smaller ink-paneel op wit, als contrast in het ritme */}
       <section data-section="waarom" className="px-4 py-16 sm:px-6 md:py-24">
         <Reveal className="mx-auto max-w-5xl">
@@ -177,7 +177,7 @@ export default function Home() {
             <ul className="mt-10 grid gap-x-12 gap-y-8 md:grid-cols-2">
               {home.why.points.map((p) => (
                 <li key={p.title} className="border-t border-white/15 pt-6">
-                  <h3 className="flex items-center gap-3 text-[19px] font-semibold tracking-[-0.02em]">
+                  <h3 className="flex items-center gap-3 text-[19px] font-medium tracking-[-0.02em]">
                     <span aria-hidden className="h-2 w-2 shrink-0 rounded-full bg-lv-lime" />
                     {p.title}
                   </h3>
