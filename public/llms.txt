@@ -27,6 +27,11 @@ Het gratis strategiegesprek (20 minuten) en het korte plan zijn gratis. Betalen 
 - [API-koppelingen en integraties](https://www.leadvelocity.nl/diensten/api-koppelingen): Je systemen verbonden, zodat gegevens niet meer worden overgetypt.
 - [Maatwerk CRM en platformen](https://www.leadvelocity.nl/diensten/maatwerk-software): Een eigen CRM, klantportaal of intern platform dat past bij je werk.
 - [Recruitmentsoftware met AI](https://www.leadvelocity.nl/diensten/recruitment-software): Kandidaten sneller opvolgen, met AI naast of in plaats van je ATS.
+- [Leads direct nabellen](https://www.leadvelocity.nl/diensten/leads-nabellen): Nieuwe leads direct gebeld door een AI-belagent, met een afspraak bij je verkoper.
+- [Offertes opvolgen](https://www.leadvelocity.nl/diensten/offertes-opvolgen): Openstaande offertes bewaakt en opgevolgd per mail of telefoon.
+- [Kopers voor je voorraad](https://www.leadvelocity.nl/diensten/kopers-voor-voorraad): Per machine of partij de bedrijven die er een koper voor kunnen zijn.
+- [Afspraken bevestigen](https://www.leadvelocity.nl/diensten/afspraken-bevestigen): Elke afspraak vooraf bevestigd of verzet via WhatsApp, sms of telefoon.
+- [Sollicitanten nabellen](https://www.leadvelocity.nl/diensten/sollicitanten-nabellen): Nieuwe sollicitanten snel gebeld, voorgekwalificeerd en ingepland.
 
 ## Bewijs
 
