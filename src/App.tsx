@@ -23,6 +23,9 @@ import { branches, branchPath } from "./content/branches";
 import NotFound from "./pages/NotFound";
 import Oplossingen from "./pages/site/Oplossingen";
 import Oplossing from "./pages/site/Oplossing";
+import Diensten from "./pages/site/Diensten";
+import Dienst from "./pages/site/Dienst";
+import { services, servicePath } from "./content/services";
 import { solutions, solutionPath } from "./content/solutions";
 
 const Inzichten = lazy(() => import("./pages/Inzichten"));
@@ -65,6 +68,8 @@ export const AppShell = () => (
             <Route path="/importeurs-distributeurs" element={<CategoryPage key="importeurs-distributeurs" id="importeurs-distributeurs" />} />
             <Route path="/service-onderhoud" element={<CategoryPage key="service-onderhoud" id="service-onderhoud" />} />
             <Route path="/maatwerk-montage" element={<CategoryPage key="maatwerk-montage" id="maatwerk-montage" />} />
+            <Route path="/diensten" element={<Diensten />} />
+            {services.map((s) => <Route key={s.slug} path={servicePath(s.slug)} element={<Dienst key={s.slug} slug={s.slug} />} />)}
             <Route path="/oplossingen" element={<Oplossingen />} />
             {solutions.map((s) => <Route key={s.slug} path={solutionPath(s.slug)} element={<Oplossing key={s.slug} slug={s.slug} />} />)}
             <Route path="/aanpak" element={<Aanpak />} />

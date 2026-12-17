@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowUpRight, Calendar, Linkedin } from "lucide-react";
 import { addressLine, brand, contact, ctaLabels, footerLegal } from "@/content/site";
 import { solutions, solutionPath } from "@/content/solutions";
+import { services, servicePath } from "@/content/services";
 import { checkHref } from "@/lib/cta";
 import { scrollToTarget } from "@/hooks/useSmoothScroll";
 import { LogoMark } from "./Logo";
@@ -50,7 +51,8 @@ export function Footer() {
             </Link>
           </div>
 
-          <div className="grid gap-12 sm:grid-cols-2 xl:grid-cols-[1.4fr_1fr_0.8fr]">
+          <div className="grid gap-12 sm:grid-cols-2 xl:grid-cols-[1fr_1.15fr_0.75fr_0.8fr]">
+            <FooterCol title="Diensten" links={[...services.map((s) => ({ label: s.navLabel, href: servicePath(s.slug) })), { label: "Alle diensten", href: "/diensten" }]} />
             <FooterCol title="Oplossingen" links={solutions.map((s) => ({ label: s.name, href: solutionPath(s.slug) }))} />
             <FooterCol title="Snelle links" links={quickLinks} />
             <div>
@@ -84,7 +86,7 @@ function FooterCol({ title, links }: { title: string; links: { label: string; hr
       <ul className="mt-6 space-y-3">
         {links.map((l) => (
           <li key={l.href}>
-            <Link to={l.href} className="group relative inline-block text-[18px] tracking-[-0.02em]">
+            <Link to={l.href} className="group relative inline-block whitespace-nowrap text-[16px] tracking-[-0.02em] xl:text-[17px]">
               <span className="nx-btn-roll"><span>{l.label}</span><span aria-hidden className="text-nx-blue">{l.label}</span></span>
             </Link>
           </li>

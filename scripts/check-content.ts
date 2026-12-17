@@ -169,8 +169,8 @@ check(redirects.every((r) => r.from !== r.to && r.to.startsWith("/")), "redirect
 
 // --- Navigatie en knoppen (spec 2026-11-04 §5, §6) ---
 // Menu en knoppen: redesign 2026-12-10 (akkoord Bart).
-check(mainNav.map((l) => l.label).join("|") === "Home|Oplossingen|Cases|Aanpak|Prijzen|Over ons|Contact", `mainNav moet Home|Oplossingen|Cases|Aanpak|Prijzen|Over ons|Contact zijn, kreeg ${mainNav.map((l) => l.label).join("|")}`);
-check(mainNav.map((l) => l.href).join("|") === "/|/oplossingen|/cases|/aanpak|/prijzen|/over|/contact", `mainNav-routes onjuist: ${mainNav.map((l) => l.href).join("|")}`);
+check(mainNav.map((l) => l.label).join("|") === "Home|Diensten|Oplossingen|Cases|Aanpak|Prijzen|Over ons|Contact", `mainNav moet Home|Diensten|Oplossingen|Cases|Aanpak|Prijzen|Over ons|Contact zijn, kreeg ${mainNav.map((l) => l.label).join("|")}`);
+check(mainNav.map((l) => l.href).join("|") === "/|/diensten|/oplossingen|/cases|/aanpak|/prijzen|/over|/contact", `mainNav-routes onjuist: ${mainNav.map((l) => l.href).join("|")}`);
 check(ctaLabels.primary === "Plan een gratis strategiegesprek", `ctaLabels.primary onjuist: "${ctaLabels.primary}"`);
 check(ctaLabels.short === "Plan een gesprek", `ctaLabels.short onjuist: "${ctaLabels.short}"`);
 check(ctaLabels.micro === "Gratis · 20 minuten · daarna een kort plan", `ctaLabels.micro onjuist: "${ctaLabels.micro}"`);
@@ -195,7 +195,13 @@ for (const dir of ["src/pages/site", "src/components/site"]) {
 check(/gratis/i.test(prijzenPage.freeLine) && /strategiegesprek/i.test(prijzenPage.freeLine) && /plan/i.test(prijzenPage.freeLine), `prijzenPage.freeLine moet zeggen dat gesprek en plan gratis zijn: "${prijzenPage.freeLine}"`);
 
 const koppen = strings.filter(({ pad }) => /(^|\.)(h1|h2|seoTitle)$/.test(pad));
-check(!koppen.some(({ s }) => /automatiser/i.test(s)), `'automatiser' in kop/seoTitle: ${koppen.filter(({ s }) => /automatiser/i.test(s)).map((k) => k.pad).join(", ")}`);
+// Uitzondering (besluit 2026-12-17): dienstpagina's (services) mogen "automatisering" in kop en SEO-titel, voor vindbaarheid.
+const koppenZonderDiensten = koppen.filter(({ pad }) => !/^services(Page)?(\[|\.)/.test(pad));
+check(!koppenZonderDiensten.some(({ s }) => /automatiser/i.test(s)), `'automatiser' in kop/seoTitle: ${koppenZonderDiensten.filter(({ s }) => /automatiser/i.test(s)).map((k) => k.pad).join(", ")}`);
+// Dienstpagina's tonen geen prijzen (besluit 2026-12-17): alleen een verwijzing naar /prijzen.
+for (const { pad, s } of strings) if (/^services(\[|\.)|^servicesPage\./.test(pad)) check(!/€|\beuro\b|\bvanaf \d/i.test(s), `${pad}: prijs op een dienstpagina: "${s.slice(0, 80)}"`);
+// Elke dienst heeft de vaste opbouw.
+for (const sv of content.services) check(sv.what.length > 120 && sv.benefits.length >= 4 && sv.steps.length >= 3 && sv.faqs.length >= 3 && /\?$/.test(sv.whatTitle), `services ${sv.slug}: opbouw onvolledig`);
 
 // /adviesgesprek: de edge function mailt alleen info@, niet de aanvrager — geen bevestiging beloven (review ronde 3)
 check(checkPage.nextSteps.length === 4, "checkPage.nextSteps moet 4 stappen hebben");

@@ -27,6 +27,14 @@ export type Solution = {
 
 export const solutionPath = (slug: string) => `/oplossingen/${slug}`;
 
+/** Dienstpagina's per oplossing (besluit 2026-12-17), voor de doorverwijzing op /oplossingen/<slug>. */
+export const solutionServices: Record<SolutionId, string[]> = {
+  sales: ["leadgeneratie", "ai-outreach"],
+  operations: ["procesautomatisering", "api-koppelingen"],
+  agents: ["ai-agents", "ai-telefonist", "whatsapp-assistent"],
+  platforms: ["dashboards-rapportages", "maatwerk-software", "recruitment-software"],
+};
+
 export const solutions: Solution[] = [
   {
     id: "sales",
@@ -143,4 +151,5 @@ export const solutionsPage = {
   examplesLink: "Bekijk de uitgewerkte voorbeelden",
   otherTitle: "Andere oplossingen",
   more: "Meer over",
+  servicesTitle: "Diensten binnen deze oplossing",
 };

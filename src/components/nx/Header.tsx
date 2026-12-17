@@ -101,7 +101,7 @@ export function Header() {
         >
           <Logo spin={spin} />
 
-          <nav aria-label="Hoofdmenu" className="absolute left-1/2 hidden -translate-x-1/2 lg:block">
+          <nav aria-label="Hoofdmenu" className="absolute left-1/2 hidden -translate-x-1/2 xl:block">
             <ul className="flex items-center gap-1">
               {mainNav.filter((l) => l.href !== "/" && l.href !== "/contact").map((l) => {
                 if (l.href === "/oplossingen") {
@@ -145,8 +145,8 @@ export function Header() {
           </nav>
 
           <div className="flex items-center gap-3">
-            <span aria-hidden className={cn("nx-label hidden tabular-nums transition-opacity duration-500 lg:inline", pill ? "opacity-60" : "opacity-0")}>{pct}%</span>
-            <span aria-hidden className={cn("hidden h-6 w-px lg:block", pill ? (whiteText ? "bg-white/15" : "bg-nx-ink/10") : "bg-transparent")} />
+            <span aria-hidden className={cn("nx-label hidden tabular-nums transition-opacity duration-500 xl:inline", pill ? "opacity-60" : "opacity-0")}>{pct}%</span>
+            <span aria-hidden className={cn("hidden h-6 w-px xl:block", pill ? (whiteText ? "bg-white/15" : "bg-nx-ink/10") : "bg-transparent")} />
             <Button
               to={checkHref({ source: "header" })}
               ctaId="header"
@@ -162,7 +162,7 @@ export function Header() {
               onClick={() => setMobile(true)}
               aria-label="Menu openen"
               aria-expanded={mobile}
-              className={cn("flex h-11 items-center gap-2 rounded-full px-4 text-[15px] font-medium lg:hidden", whiteText ? "bg-white/10 text-white" : "bg-nx-grey text-nx-ink")}
+              className={cn("flex h-11 items-center gap-2 rounded-full px-4 text-[15px] font-medium xl:hidden", whiteText ? "bg-white/10 text-white" : "bg-nx-grey text-nx-ink")}
             >
               <Menu aria-hidden className="h-4 w-4" /> Menu
             </button>
@@ -173,7 +173,7 @@ export function Header() {
             id={megaId}
             onMouseEnter={openMega}
             className={cn(
-              "absolute left-0 right-0 top-[calc(100%+10px)] hidden origin-top rounded-menu bg-white p-9 text-nx-ink shadow-[0_40px_80px_-30px_rgba(0,0,0,0.45)] transition-[opacity,transform,visibility] duration-500 ease-nx lg:block",
+              "absolute left-0 right-0 top-[calc(100%+10px)] hidden origin-top rounded-menu bg-white p-9 text-nx-ink shadow-[0_40px_80px_-30px_rgba(0,0,0,0.45)] transition-[opacity,transform,visibility] duration-500 ease-nx xl:block",
               mega ? "visible translate-y-0 opacity-100" : "invisible -translate-y-2 opacity-0",
               !pill && "mx-[calc(var(--nx-gutter)+8px)]",
             )}
@@ -242,7 +242,7 @@ function MobileMenu({ open, onClose, pathname }: { open: boolean; onClose: () =>
       role="dialog"
       aria-modal="true"
       aria-label="Menu"
-      className={cn("fixed inset-0 z-[60] bg-black/40 backdrop-blur-[2px] duration-500 ease-nx lg:hidden", open ? "visible opacity-100 transition-opacity" : "invisible opacity-0 transition-[opacity,visibility]")}
+      className={cn("fixed inset-0 z-[60] bg-black/40 backdrop-blur-[2px] duration-500 ease-nx xl:hidden", open ? "visible opacity-100 transition-opacity" : "invisible opacity-0 transition-[opacity,visibility]")}
       onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}
     >
       <div className="mx-3 mt-3 flex h-[60px] items-center justify-between rounded-full bg-white pl-5 pr-2 text-nx-ink [--logo-cut:#fff]">

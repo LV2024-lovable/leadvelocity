@@ -1,6 +1,7 @@
 import { useId, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight, Check, CircleHelp, Inbox, Sparkles, UserCheck } from "lucide-react";
+import { services, servicePath, servicesPage } from "@/content/services";
 import { home } from "@/content/pages";
 import { cases, casePath } from "@/content/cases";
 import { solutionPath } from "@/content/solutions";
@@ -63,6 +64,40 @@ export function ProofBlock() {
 }
 
 /** Twee ingangen in plaats van vier gelijkwaardige oplossingen. */
+/** "Wat we bouwen": alle diensten in drie groepen (twee pijlers plus de basis), elk met een link naar de dienstpagina. */
+export function ServicesGrid() {
+  const h = home.services;
+  return (
+    <section id="diensten" data-tone="dark" className="nx-panel nx-dark nx-section scroll-mt-24">
+      <div className="nx-gutter">
+        <SectionHead dark eyebrow={h.eyebrow} title={h.h2} intro={h.intro} action={<TextLink dark to="/diensten">{h.link}</TextLink>} />
+        <div className="mt-[clamp(48px,5vw,80px)] grid gap-[10px] lg:grid-cols-3">
+          {servicesPage.groups.map((g, gi) => (
+            <Reveal key={g.id} delay={gi * 0.08} className="flex flex-col rounded-tile bg-white/[0.05] p-[clamp(24px,2.6vw,36px)] ring-1 ring-white/10">
+              <span className="nx-label text-nx-orange">{String(gi + 1).padStart(2, "0")}</span>
+              <h3 className="nx-h4 mt-4">{g.label}</h3>
+              <p className="mt-2 text-[15px] text-white/60">{g.intro}</p>
+              <ul className="mt-6 border-t border-white/10">
+                {services.filter((s) => s.group === g.id).map((s) => (
+                  <li key={s.slug} className="border-b border-white/10">
+                    <Link to={servicePath(s.slug)} className="group flex items-start justify-between gap-4 py-4">
+                      <span>
+                        <span className="block text-[17px] font-medium tracking-[-0.02em] transition-colors group-hover:text-nx-blue">{s.name}</span>
+                        <span className="mt-1 block text-[14.5px] leading-[1.5] text-white/60">{s.short}</span>
+                      </span>
+                      <ArrowUpRight aria-hidden className="mt-1 h-4 w-4 flex-none transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export function Pillars() {
   const p = home.pillars;
   return (

@@ -55,6 +55,13 @@ export const home = {
     ],
   },
   /** Twee ingangen (vervangt de vier gelijkwaardige oplossingen op de homepage; detailpagina's blijven). */
+  /** "Wat we bouwen": de diensten per pijler, direct onder de hero (besluit 2026-12-17, storyline in kopersvragen). */
+  services: {
+    eyebrow: "Wat we bouwen",
+    h2: "AI-systemen voor het werk dat elke week terugkomt.",
+    intro: "Elke dienst bouwen we rond één proces, testen we met je team en beheren we daarna. Kies waar je wilt beginnen.",
+    link: "Alle diensten",
+  },
   pillars: {
     eyebrow: "Waar we je mee helpen",
     h2: "Twee plekken waar je team tijd terugwint.",
