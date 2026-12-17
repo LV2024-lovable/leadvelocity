@@ -1,6 +1,6 @@
 # SEO-voortgang
 
-Laatst bijgewerkt: 2026-12-17. Branch `seo-groei`, twee lokale commits, niet gepusht, niet live.
+Laatst bijgewerkt: 2026-12-17. Branch `seo-groei`, lokale commits, niet gepusht, niet live.
 
 ## Onderzocht
 
