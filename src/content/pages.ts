@@ -365,18 +365,19 @@ export const veiligheidPage = {
 
 export const over = {
   seoTitle: "Over Lead Velocity: het team en hoe we werken",
-  seoDescription: "Lead Velocity is een AI-bureau uit Amsterdam voor het MKB, opgericht door Bart Wilbrink. Strategie, bouw en beheer in één team.",
+  seoDescription: "Lead Velocity is een AI-bureau uit Amsterdam voor het MKB. Strategie, bouw, data en beheer in één team.",
   eyebrow: "Over Lead Velocity",
   h1: "Praktisch gebouwd, samen met de mensen die ermee werken.",
   mission: "AI bruikbaar maken voor het MKB: eerst uitzoeken waar het tijd scheelt, daarna bouwen en beheren.",
-  founder: "Lead Velocity is een AI-bureau uit Amsterdam, opgericht door Bart Wilbrink. We combineren commerciële ervaring, automatisering en het bruikbaar maken van informatie. We beginnen bij het dagelijkse werk en bouwen van daaruit een systeem dat je team kan gebruiken.",
-  /** Team (besluit Bart 2026-11-08): alleen voornamen, geen foto's, achternamen of links. */
+  founder: "Lead Velocity is een AI-bureau uit Amsterdam. Strategie, bouw, data en beheer zitten bij ons in één team, met commerciële ervaring, automatisering en het bruikbaar maken van informatie. We beginnen bij het dagelijkse werk en bouwen van daaruit een systeem dat je team kan gebruiken.",
+  /** Team als disciplines, geen persoonsnamen (besluit Bart 2026-12-17: neerzetten als bureau, naam van de site). */
   teamTitle: "Het team",
-  teamIntro: "Strategie, bouw en beheer liggen bij één team. Je hebt vaste aanspreekpunten, van het eerste gesprek tot het beheer.",
+  teamIntro: "Elk project loopt door hetzelfde team, van het eerste gesprek tot het beheer. Je hebt vaste aanspreekpunten.",
   team: [
-    { name: "Bart", role: "Oprichter" },
-    { name: "Jeff", role: "Strategie" },
-    { name: "Nigel", role: "Ontwikkeling" },
+    { name: "Strategie", role: "Gesprek, plan en scope" },
+    { name: "Bouw", role: "AI-systemen, koppelingen en platformen" },
+    { name: "Data", role: "Bronnen, dashboards en rapportage" },
+    { name: "Beheer", role: "Monitoring, support en doorontwikkeling" },
   ] as { name: string; role: string }[],
   skillsTitle: "Waar we goed in zijn",
   skills: ["Commerciële processen en opvolging", "Onderzoek en data-analyse op schaal", "Gegevens bruikbaar maken", "Terugkerend werk automatiseren"],
@@ -423,7 +424,7 @@ export const checkPage = {
     "Daarna ontvang je een kort plan: welk werk we eerst aanpakken, wat dat oplevert en wat de volgende stap is.",
     "Geen vervolgverplichting. Het gesprek en het plan zijn gratis; je beslist zelf of je verder gaat.",
   ] as [string, string, string, string],
-  founderLine: "Je spreekt Bart Wilbrink, de oprichter van Lead Velocity.",
+  founderLine: "Je spreekt een strateeg van Lead Velocity.",
   /** Op mobiel: springlink van de intro naar het formulier (D9). */
   toForm: "Naar het formulier",
   formTitle: "Je aanvraag",

@@ -78,7 +78,7 @@ Vier categorieën (noindex nichepagina's bereikbaar via URL en outreach, geen in
 ### DO
 
 - **Nederlands, zakelijk, direct.** Werkwoord vooraan. Cijfers in de eerste alinea.
-- **Spreek in "wij" en "ons".** Persoonlijke namen alleen waar de regel in DON'T toestaat. We zijn Lead Velocity.
+- **Spreek in "wij" en "ons".** Geen persoonsnamen op de site. We zijn Lead Velocity, een bureau.
 - **Tweede persoon naar lezer:** "jouw bedrijf", "jullie sales", "jullie operatie"
 - **Concreet over pijn en resultaat.** *"Van Excel-chaos naar real-time zicht"* > *"Wij helpen organisaties bij hun digitale reis."*
 - **Sector-jargon waar relevant** (zie per vertical: `docs/outreach/sequence-*.md`)
@@ -87,7 +87,7 @@ Vier categorieën (noindex nichepagina's bereikbaar via URL en outreach, geen in
 
 ### DON'T
 
-- ❌ **Geen persoonlijke namen in copy**, behalve op `/over` (oprichtersverhaal met Bart Wilbrink en het teamblok met alleen voornamen: Bart, Jeff, Nigel) en bij het gesprek op `/strategiegesprek`, waar Bart Wilbrink als oprichter wordt genoemd (handover §8, §15; besluiten Bart 2026-11-04 en 2026-11-08). Geen achternamen van het team, geen foto's, geen persoonlijke links. Elders "wij/ons". `check-content.ts` bewaakt dit.
+- ❌ **Geen persoonsnamen op de site** (besluit Bart 2026-12-17, vervangt 2026-11-04 en 2026-11-08): niet op `/over`, niet bij het gesprek, niet in de structured data of `llms.txt`. Het team staat op `/over` als disciplines (Strategie, Bouw, Data, Beheer), zonder namen, foto's of aantallen die we niet hebben. `check-content.ts` bewaakt dit.
 - ❌ **Geen "50-250 FTE"** in klant-copy — zeg "MKB"
 - ❌ **Geen bronvermelding overal.** Alleen waar een claim het nodig heeft, bij voorkeur gebundeld op één plek; elders niet
 - ❌ **Geen verzonnen cijfers.** Nooit "50+ klanten geholpen" of "3x meer leads" zonder staving
@@ -196,7 +196,7 @@ Gebruik deze voor nieuwe copy, use-cases, blog-content. Elke sector heeft TL;DR 
 - **Nieuwe positionering en aanbod (besluit Bart 2026-11-04):** AI-implementatiepartner voor het brede MKB; gratis strategiegesprek en kort plan; geen analyse van €750; pakketten en prijzen ongewijzigd; formulier op `/strategiegesprek`. Zie de spec in `docs/superpowers/specs/2026-11-04-ai-implementatiepartner-design.md`.
 - **Eigendom (besluit Bart 2026-11-04):** code en data zijn eigendom van de klant. De contracttekst moet dit volgen.
 - **Cases (besluit Bart 2026-11-04):** de zes door Bart genoemde bedrijven mogen als case. Live teksten staan in `src/content/cases.ts`; cijfers alleen van Bart. Interne opzetten met open vragen staan lokaal in `.planning/cases/` (niet in git; deze repo is publiek). Eigen producten krijgen het label eigen product, geen klantcase.
-- **Bureau en team (besluit Bart 2026-11-08):** Lead Velocity presenteert zich als bureau, niet als freelancer; het oprichtersverhaal op `/over` blijft als onderdeel van het bedrijf. Team op `/over`, alleen voornamen, geen foto's, achternamen of links: Bart (oprichter), Jeff (strategie), Nigel (ontwikkeling). Adres: Dynamostraat 44, Amsterdam, op `/contact`, in de footer en in de structured data; geen postcode en geen KvK tot Bart ze aanlevert (niet verzinnen). Het merk blijft publiek faceless: geen persoonlijke LinkedIn of personal branding. Outreach aan oprichters wordt ondertekend met voornaam namens Lead Velocity ("Bart, Lead Velocity").
+- **Bureau en team (besluit Bart 2026-12-17, vervangt 2026-11-08):** Lead Velocity presenteert zich als bureau (agency), niet als zzp'er of eenmanszaak. Geen persoonsnamen op de site; team als disciplines op `/over`; bij het gesprek "Je spreekt een strateeg van Lead Velocity". Adres: Dynamostraat 44, Amsterdam, op `/contact`, in de footer en in de structured data; geen postcode en geen KvK tot Bart ze aanlevert (niet verzinnen). Het merk blijft publiek faceless: geen persoonlijke LinkedIn of personal branding. Outreach wordt ondertekend met voornaam namens Lead Velocity ("Bart, Lead Velocity"). Open: het 06-nummer vervangen door een vast nummer zodra dat er is.
 - **Path C** — hybride 12-maanden lean, beslisdatum juni 2027.
 
 ---
@@ -260,7 +260,7 @@ Zie `docs/superpowers/2026-10-09-livegang.md` voor livegang-afhankelijkheden (pr
 ## 13. Werkstijl-afspraken
 
 - **Altijd checken of de copy voldoet aan tone-of-voice sectie 6** vóór commit
-- **Geen persoonlijke namen in klant-copy** buiten `/over` (oprichter en teamvoornamen) en `/strategiegesprek` (zie §6)
+- **Geen persoonsnamen in klant-copy** (zie §6)
 - **Bij twijfel over positionering of prijzen**: check de handover [`docs/strategy/2026-10-09-website-gtm-handover.md`](./docs/strategy/2026-10-09-website-gtm-handover.md) en [`src/content/pricing.ts`](./src/content/pricing.ts); het masterplan alleen nog voor Path C
 - **Bij twijfel over use-cases/cijfers**: check research-docs (`.planning/research/*.md`)
 - **Bij twijfel over outreach-wording**: check sequence-docs (`docs/outreach/sequence-*.md`)

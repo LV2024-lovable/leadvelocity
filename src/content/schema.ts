@@ -10,7 +10,6 @@ import { brand, contact, OG_IMAGE_URL, SITE_URL } from "./site";
  * Het adres staat erin (besluit Bart 2026-11-08); postcode en KvK pas als Bart ze aanlevert.
  */
 const ORG_ID = `${SITE_URL}/#organization`;
-const FOUNDER_ID = `${SITE_URL}/over#bart-wilbrink`;
 const org = { "@id": ORG_ID };
 /** Datum waarop de cases en branchepagina's zijn gepubliceerd. */
 const PUBLISHED = "2026-11-04";
@@ -35,10 +34,8 @@ export const siteSchema: JsonLd = {
       address: { "@type": "PostalAddress", streetAddress: contact.address.street, addressLocality: contact.address.city, addressCountry: contact.address.country },
       areaServed: { "@type": "Country", name: "Nederland" },
       knowsAbout: ["AI-implementatie", "AI-assistenten op WhatsApp", "Werving en selectie", "Sales en outreach"],
-      founder: { "@id": FOUNDER_ID },
       sameAs: [contact.linkedin],
     },
-    { "@type": "Person", "@id": FOUNDER_ID, name: "Bart Wilbrink", jobTitle: "Oprichter", worksFor: org },
     { "@type": "WebSite", "@id": `${SITE_URL}/#website`, name: brand.name, url: `${SITE_URL}/`, inLanguage: "nl-NL", publisher: org },
   ],
 };

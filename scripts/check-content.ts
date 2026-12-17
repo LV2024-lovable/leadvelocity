@@ -68,11 +68,10 @@ const walk = (v: unknown, pad: string) => {
 };
 Object.entries(content).forEach(([k, v]) => { if (typeof v !== "function") walk(v, k); });
 for (const { pad, s } of strings) for (const re of verboden) check(!re.test(s), `${pad}: verboden patroon ${re} in "${s.slice(0, 80)}"`);
-// Besluit Bart 2026-11-04: zijn naam mag ook bij het gesprek staan.
-check(!strings.some(({ pad, s }) => /Bart/.test(s) && !/^(over\.|checkPage\.founderLine)/.test(pad)), "naam 'Bart' alleen in over.* en checkPage.founderLine");
-// Bureau, team en adres (besluit Bart 2026-11-08).
-check(!strings.some(({ pad, s }) => /\b(Jeff|Nigel)\b/.test(s) && !/^over\./.test(pad)), "namen 'Jeff' en 'Nigel' alleen in over.*");
-check(over.team.map((t) => t.name).join(",") === "Bart,Jeff,Nigel", "over.team: Bart, Jeff, Nigel (besluit 2026-11-08)");
+// Bureau, geen persoonsnamen in de copy (besluit Bart 2026-12-17; vervangt 2026-11-04 en 2026-11-08).
+check(!strings.some(({ s }) => /\b(Bart|Wilbrink|Jeff|Nigel)\b/.test(s)), "geen persoonsnamen in de copy");
+check(!/Wilbrink|\bBart\b/.test(readFileSync("public/llms.txt", "utf8")), "geen persoonsnamen in llms.txt");
+check(!/Wilbrink/.test(readFileSync("src/content/schema.ts", "utf8")), "geen persoon in de structured data");
 check(contact.address.street === "Dynamostraat 44" && contact.address.city === "Amsterdam" && !("postalCode" in contact.address), "adres: Dynamostraat 44, Amsterdam, zonder verzonnen postcode");
 check(!strings.some(({ s }) => /\bKvK[:\s]*\d/i.test(s)), "geen KvK-nummer in copy tot Bart het aanlevert");
 
