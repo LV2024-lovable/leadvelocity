@@ -12,32 +12,137 @@ export type BuildTileId = Extract<ObjectSlotId, "offerte" | "klantvraag" | "opvo
 export type BuildSystemId = "sales" | "werving" | "aanvragen" | "platformen";
 
 export const home = {
-  seoTitle: "AI-implementatiepartner voor het MKB | Lead Velocity",
-  seoDescription: "Wij bouwen en beheren AI-systemen voor het MKB, van sales en werving tot aanvragen en klantvragen. Het gesprek en het plan zijn gratis; code en data blijven van jullie.",
+  seoTitle: "AI-partner voor het MKB | Lead Velocity",
+  seoDescription: "Meer gedaan krijgen met hetzelfde team. Wij bouwen en beheren AI voor het MKB: meer tijd voor verkoop en meer aanvragen verwerken. Gratis strategiegesprek en kort plan.",
   hero: {
-    eyebrow: "AI-implementatiepartner voor het MKB",
-    h1: "AI doet het voorwerk. Jullie team beslist.",
+    eyebrow: "AI-partner voor het MKB",
+    h1: "Meer gedaan krijgen met hetzelfde team.",
     /** Regels van de H1, voor de onthulling per regel. */
-    h1Lines: ["AI doet het voorwerk.", "Jullie team beslist."],
-    sub: "We bouwen AI-systemen die het terugkerende werk overnemen. Van sales en klantcontact tot aanvragen en administratie. Zodat jullie team meer gedaan krijgt, zonder meer mensen of extra losse tools.",
-    aside: "Sales, werving, aanvragen en dashboards. Gebouwd en beheerd.",
-    secondary: "Bekijk ons werk",
-    secondaryHref: "/cases",
+    h1Lines: ["Meer gedaan krijgen", "met hetzelfde team."],
+    sub: "Je verkopers zoeken uit wie ze moeten bellen. Je binnendienst neemt gegevens over uit mails en bijlagen. Wij bouwen en beheren AI die dat voorwerk doet, zodat je team meer tijd heeft voor klanten.",
+    aside: "Van eerste contact tot verwerkte aanvraag. Gebouwd en beheerd.",
+    /** Onder de primaire knop. */
+    note: "20 minuten · vrijblijvend · daarna een kort plan",
+    labels: ["Verkoop", "Aanvragen", "Beheer"],
+    secondary: "Bekijk wat we voor Dome bouwden",
+    secondaryHref: "/cases/dome-auctions",
+  },
+  /** Direct bewijs onder de hero: Dome Auctions. Cijfers komen uit cases.ts (metrics), als bereik. */
+  proof: {
+    slug: "dome-auctions",
+    eyebrow: "Klantcase · Dome Auctions",
+    steps: [
+      { label: "Het werk", text: "Elke veiling vraagt om andere kopers in andere landen, en de looptijd is kort. Die bedrijven vinden en in hun eigen taal benaderen kostte per veiling veel handwerk." },
+      { label: "Wat wij voorbereiden", text: "Per veiling de passende bedrijven, mails per taal met een persoonlijke eerste zin, en reacties die vertaald terugkomen bij de juiste veiling." },
+      { label: "Wat het team beslist", text: "Het team start de campagne, keurt de mailversies goed en bepaalt welke contacten worden doorgezet." },
+    ],
+    statsNote: "Bereik voor Dome Auctions, in meer dan een jaar",
+    link: "Lees de case",
   },
   /** Strook onder de hero: alleen echte namen, als tekst (geen logo's zonder akkoord). */
   trust: {
     label: "Gebouwd voor en door",
   },
   intro: {
-    eyebrow: "Waarom dit werk",
-    h2: "Goed werk verdient betere systemen.",
-    body: "Informatie staat verspreid over mail, Excel, CRM en losse tools. Aanvragen worden overgetypt, leads blijven liggen en dezelfde vragen komen elke week terug. Wij brengen dat werk samen in systemen die het voorwerk doen. Jullie medewerkers houden het overzicht en nemen de beslissingen.",
+    eyebrow: "Herkenbaar?",
+    h2: "Je weet dat je iets met AI moet. Maar waar begin je?",
+    body: "Je medewerkers gebruiken misschien al ChatGPT en je hebt een paar tools geprobeerd. Ondertussen worden aanvragen nog met de hand verwerkt, zoekt je verkoopteam zelf uit wie interessant is en groeit de administratie mee met je bedrijf. Wij zoeken uit welke toepassing bij jou echt iets oplevert, en regelen de rest.",
     points: [
-      "Informatie die verspreid staat over mail, Excel en losse systemen",
-      "Aanvragen die worden overgetypt",
+      "Aanvragen die uit mails en bijlagen worden overgetypt",
+      "Verkopers die zelf uitzoeken wie ze moeten bellen",
       "Opvolging die blijft liggen omdat niemand tijd heeft",
       "Vragen die elke week terugkomen",
     ],
+  },
+  /** Twee ingangen (vervangt de vier gelijkwaardige oplossingen op de homepage; detailpagina's blijven). */
+  pillars: {
+    eyebrow: "Waar we je mee helpen",
+    h2: "Twee plekken waar je team tijd terugwint.",
+    intro: "We beginnen altijd bij één proces dat elke week terugkomt.",
+    items: [
+      {
+        id: "verkoop",
+        title: "Meer tijd voor verkoop",
+        body: "Welke bedrijven zijn nu interessant om te bellen? We verzamelen signalen, zoeken uit waarom een bedrijf past en zetten de volgende stap klaar in je CRM.",
+        examples: ["Passende bedrijven vinden en beoordelen", "Signalen volgen, zoals vacatures en nieuws", "Internationaal benaderen, in de eigen taal", "De volgende stap klaar in je CRM"],
+        proofLabel: "Gebouwd voor",
+        caseSlugs: ["dome-auctions", "upply-jobs", "de-fotomeiden"],
+        solution: "sales-gtm-intelligence",
+        link: "Meer over verkoop",
+      },
+      {
+        id: "aanvragen",
+        title: "Meer aanvragen verwerken",
+        body: "We halen gegevens uit mails en bijlagen, signaleren wat ontbreekt en zetten een concept klaar. Je binnendienst controleert de inhoud.",
+        examples: ["Aanvragen en bijlagen uitlezen", "Ontbrekende gegevens signaleren", "Een conceptofferte of order klaarzetten", "Vragen die terugkomen beantwoorden, ook via WhatsApp"],
+        proofLabel: "Zie het werken",
+        caseSlugs: [],
+        demoLink: "Bekijk de demo van offerte-intake",
+        solution: "workflow-operations",
+        link: "Meer over aanvragen",
+      },
+    ] as { id: string; title: string; body: string; examples: string[]; proofLabel: string; caseSlugs: string[]; demoLink?: string; solution: string; link: string }[],
+    footnote: "Dashboards, WhatsApp-assistenten en eigen platformen bouwen we waar ze bij een van deze twee helpen.",
+    allLink: "Alle oplossingen",
+  },
+  /** Interactieve demonstratie: voorbeeldgegevens, geen echte klant (label "Demonstratie"). */
+  demo: {
+    eyebrow: "Zo werkt het",
+    h2: "Bekijk het werk, stap voor stap.",
+    intro: "Kies een voorbeeld. Je ziet wat er binnenkomt, wat het systeem voorbereidt en wat je medewerker beslist.",
+    label: "Demonstratie met voorbeeldgegevens",
+    steps: { input: "Binnen", prep: "Voorbereid", check: "Bewust open gelaten", decide: "Je medewerker beslist" },
+    cta: "Bespreek een voorbeeld als dit",
+    items: [
+      {
+        id: "machine",
+        tab: "Machinehandel",
+        input: ["Gebruikte elektrische heftruck, 2,5 ton hefvermogen", "Bouwjaar 2019, 4.200 draaiuren", "Staat in Noord-Brabant"],
+        prep: [
+          "Kopersgroep 1: verhuurbedrijven voor intern transport in Nederland en België",
+          "Kopersgroep 2: bouwmaterialengroothandels met een eigen magazijn",
+          "Kopersgroep 3: handelaren in gebruikte heftrucks in Duitsland",
+          "Per groep: waarom het past en een lijst bedrijven om te benaderen",
+        ],
+        check: "De staat van de accu en de masthoogte. Die controleert de verkoper voordat hij belt.",
+        decide: "Welke groepen hij benadert, en het bericht per taal.",
+        note: "Toepassing voor machinehandel. Geen resultaat van een klant.",
+      },
+      {
+        id: "offerte",
+        tab: "Offerte-intake",
+        input: ["Mail: \"Graag een prijs voor onderstaande onderdelen\"", "Bijlage: lijst met 20 onderdelen, zonder artikelnummers"],
+        prep: [
+          "17 onderdelen gekoppeld aan het artikelbestand",
+          "3 onderdelen niet eenduidig: maat of uitvoering ontbreekt",
+          "Conceptofferte voor de 17 bekende regels",
+          "Een gerichte vraag aan de klant over de 3 open regels",
+        ],
+        check: "Onbekende specificaties vult het systeem nooit zelf in. Die worden een vraag aan de klant.",
+        decide: "Of de regels kloppen, wat er nog aangepast moet worden en wanneer de offerte de deur uitgaat.",
+        note: "Voorbeeld van een offerte-intake. Geen resultaat van een klant.",
+      },
+      {
+        id: "signaal",
+        tab: "Commercieel signaal",
+        input: ["Een installatiebedrijf plaatst drie vacatures voor servicemonteurs in vier weken", "Bron: eigen website en Indeed"],
+        prep: [
+          "Reden om contact te overwegen: ze groeien in service en hebben capaciteit nodig",
+          "Past bij je klantprofiel: middelgroot, in je regio",
+          "Concepttaak in je CRM: \"Bellen over capaciteit service\", met de bronnen erbij",
+        ],
+        check: "Het systeem belt en mailt niet zelf.",
+        decide: "Of bellen nu zinvol is, en wat hij zegt.",
+        note: "Voorbeeld van een commercieel signaal. Geen resultaat van een klant.",
+      },
+    ] as { id: "machine" | "offerte" | "signaal"; tab: string; input: string[]; prep: string[]; check: string; decide: string; note: string }[],
+  },
+  /** Eigen ondernemingen als onderscheid; geen persoonsnamen (besluit 2026-12-17). TourDex niet op de homepage. */
+  ventures: {
+    eyebrow: "Ook wij zijn ondernemers",
+    h2: "We gebruiken het zelf, elke dag.",
+    body: "Naast het werk voor klanten bouwen en draaien we eigen platformen voor werving en voor contact met medewerkers. We weten dus wat het vraagt om zo'n systeem na de lancering elke dag goed te laten werken. Die ervaring nemen we mee naar jouw bedrijf.",
+    slugs: ["oozy", "hey-nilo"],
   },
   solutions: {
     eyebrow: "Oplossingen",
@@ -48,26 +153,27 @@ export const home = {
   },
   approach: {
     eyebrow: "Aanpak",
-    h2: "Van gesprek tot systeem dat draait.",
-    intro: "Het gesprek en het plan zijn gratis. Betalen begint pas bij het bouwen.",
+    h2: "Van eerste gesprek tot systeem dat draait.",
+    intro: "Het gesprek en het korte plan zijn gratis. Betalen begint pas bij het bouwen.",
     items: [
-      { title: "Gratis gesprek", body: "In 20 minuten bespreken we welk terugkerend werk jullie de meeste tijd kost en wat jullie software al doet." },
-      { title: "Concreet plan", body: "Een kort plan: welk werk we eerst aanpakken, wat dat oplevert en wat de volgende stap is. Of het advies om het niet te doen." },
-      { title: "Bouwen en testen", body: "Met een vaste scope en prijs richten we het in op jullie werkwijze. Jullie team test met eigen voorbeelden en accepteert." },
-      { title: "Beheren en verbeteren", body: "Na acceptatie beheren wij het systeem, houden het in de gaten en breiden samen uit. Pas dan starten de maandkosten." },
+      { title: "Bespreken", body: "Hoe vaak komt het werk voor, wie doet het en hoeveel tijd kost het? Daar gaat het gesprek van 20 minuten over." },
+      { title: "Doorrekenen", body: "Wat kan er veranderen, welke kosten blijven en wanneer loont het? Dat zetten we in een kort plan." },
+      { title: "Bouwen en testen", body: "Scope, vaste prijs en acceptatiecriteria liggen vooraf vast. We testen samen met de mensen die het werk doen." },
+      { title: "Meten en beheren", body: "We vergelijken de uitkomst met de beginsituatie en spreken af wat we bewaken, verbeteren en apart offreren." },
     ],
     link: "Lees de aanpak",
   },
+  /** Controle: de oude tagline verhuist hierheen (brief 2026-12-17). */
   whyLV: {
-    eyebrow: "Waarom Lead Velocity",
-    h2: "Gebouwd door mensen die het werk kennen.",
+    eyebrow: "Controle",
+    h2: "AI doet het voorwerk. Jullie team beslist.",
     items: [
-      { title: "We kennen commercieel en operationeel werk", body: "Outreach, opvolging, werving en aanvragen: we beginnen bij hoe het werk nu echt loopt." },
-      { title: "We bouwen en beheren echte systemen", body: "Geen demo die na de presentatie stilvalt. Wat we bouwen draait elke dag, bij klanten en in onze eigen platformen." },
-      { title: "We werken met jullie bestaande software", body: "CRM, ERP, mailbox of planningssysteem: we bouwen eromheen en koppelen waar het kan." },
-      { title: "Jullie team houdt de controle", body: "Het systeem bereidt voor. Wat de deur uitgaat, keurt een medewerker goed, tenzij we samen iets anders afspreken en testen." },
-      { title: "Heldere scope en prijs", body: "Vanaf-prijzen staan op de site. Scope en prijs liggen vast voordat we bouwen." },
-      { title: "Data en code blijven van jullie", body: "Stoppen jullie met het beheer, dan dragen we alles over met de uitleg die nodig is." },
+      { title: "Het systeem bereidt voor", body: "Het zoekt, leest en zet klaar. Wat de deur uitgaat, keurt een medewerker goed." },
+      { title: "Vooraf afgesproken wat zelfstandig mag", body: "Wil je dat een stap zonder controle doorgaat, dan spreken we dat per stap af en testen we het eerst." },
+      { title: "Wat onbekend is, blijft een vraag", body: "Ontbreekt er informatie, dan vraagt het systeem erom. Het vult niets zelf in." },
+      { title: "Werkt met je bestaande software", body: "CRM, ERP, mailbox of planningssysteem: we bouwen eromheen en koppelen waar het kan." },
+      { title: "Vaste prijs vooraf", body: "Scope en prijs liggen vast voordat we bouwen. Pas na acceptatie starten de maandkosten." },
+      { title: "Code en data blijven van jou", body: "Stop je met het beheer, dan dragen we alles over met de uitleg die nodig is." },
     ],
   },
   work: {
@@ -140,17 +246,29 @@ export const home = {
     ],
   },
   pricing: {
-    eyebrow: "Prijzen",
-    h2: "Bouwen en beheren, met een vaste prijs in het voorstel.",
+    eyebrow: "Samenwerken",
+    h2: "Twee manieren om samen te werken, met een vaste prijs in het voorstel.",
     freeLine: "Het strategiegesprek en het plan zijn gratis.",
-    link: "Vergelijk de pakketten",
+    link: "Hoe onze prijzen werken",
+  },
+  /** Twee vormen van samenwerken; bedragen uit pricing.ts (priceAnchor). */
+  offer: [
+    { id: "project", title: "Eén proces verbeteren", body: "Een afgebakende opdracht: we verbeteren één proces, met een vaste prijs vooraf, een test met je team en duidelijke afspraken over beheer.", priceKind: "anchor" as const },
+    { id: "partner", title: "Een vaste AI-partner", body: "Na een eerste project kun je ons als vaste partner inzetten. We kiezen samen de volgende kansen, bouwen binnen een afgesproken capaciteit en beheren wat er draait. Uitbreidingen buiten die afspraak begroten we apart.", priceKind: "custom" as const },
+  ],
+  offerPrice: {
+    anchorFrom: (setup: string) => `Projecten vanaf ${setup}`,
+    anchorMonthly: (monthly: string) => `Beheer vanaf ${monthly} per maand, pas na acceptatie`,
+    custom: "Maandbedrag op maat",
+    customSub: "Afgestemd op de capaciteit die je nodig hebt",
+    note: "Bedragen exclusief btw. Elke opdracht krijgt vooraf een voorstel met vaste scope en prijs. Verbruikskosten, zoals AI- of berichtkosten, staan in dat voorstel.",
   },
   faqEyebrow: "Vragen",
   faqTitle: "Vragen, beantwoord.",
   faqIds: ["kosten", "maandelijks", "software", "ai", "fouten", "inzet", "loont"] as const,
   closing: {
-    h2: "Waar verliest jouw team de meeste tijd?",
-    body: "Vertel ons welk werk elke week blijft terugkomen. We kijken waar het slimmer kan en werken een concreet eerste plan uit.",
+    h2: "Welk werk zou je morgen uit handen willen geven?",
+    body: "Vertel ons welk werk elke week terugkomt. In 20 minuten kijken we of het de moeite waard is. Daarna krijg je een kort plan.",
   },
   showcase: {
     allLink: "Bekijk alle voorbeelden",
@@ -197,9 +315,18 @@ export const humanControl = {
 
 export const prijzenPage = {
   seoTitle: "Prijzen: wat kost AI laten bouwen? | Lead Velocity",
-  seoDescription: `Inrichting vanaf ${formatEuro(packages[0].setupFrom)}, beheer vanaf ${formatEuro(packages[0].monthlyFrom)} per maand, exclusief btw. Drie pakketten plus maatwerk. Het strategiegesprek en het plan zijn gratis.`,
-  h1: "Duidelijke kosten voor starten, beheren en uitbreiden.",
-  intro: "Je betaalt eenmalig voor het inrichten van een oplossing en daarna maandelijks voor het beheer ervan. De maandkosten starten pas na acceptatie.",
+  seoDescription: `Projecten vanaf ${formatEuro(packages[0].setupFrom)}, beheer vanaf ${formatEuro(packages[0].monthlyFrom)} per maand, exclusief btw. Elke opdracht krijgt vooraf een vaste prijs. Het strategiegesprek en het plan zijn gratis.`,
+  h1: "Een vaste prijs per opdracht, vooraf afgesproken.",
+  intro: "Geen twee processen zijn gelijk, dus we werken niet met een prijslijst. Na het gesprek en het plan krijg je een voorstel met vaste scope en prijs. Je betaalt eenmalig voor het bouwen en daarna maandelijks voor het beheer, pas na acceptatie.",
+  /** Wat de prijs van een opdracht bepaalt (vervangt de pakkettabel, besluit 2026-12-17). */
+  driversTitle: "Wat de prijs bepaalt",
+  driversIntro: "In het voorstel zie je per onderdeel waar de prijs vandaan komt.",
+  drivers: [
+    { title: "Hoeveel stappen het proces heeft", body: "Eén bron uitlezen en een concept klaarzetten is minder werk dan een proces van intake tot opvolging." },
+    { title: "Welke systemen we koppelen", body: "Een CRM of mailbox met een goede koppeling is snel aangesloten. Oudere of eigen software vraagt meer." },
+    { title: "Hoeveel controle er nodig is", body: "Waar fouten duur zijn, bouwen we meer controlemomenten en testen we op meer voorbeelden." },
+    { title: "Hoeveel beheer er nodig is", body: "Het maandbedrag hangt af van volume, het aantal bronnen en hoe vaak er iets verandert." },
+  ],
   setupLabel: "Inrichting vanaf",
   monthlyLabel: "Beheer per maand vanaf",
   matrixTitle: "Pakketten vergeleken",
@@ -211,7 +338,7 @@ export const prijzenPage = {
   freeLine: "Het strategiegesprek en het plan zijn gratis. Betalen begint pas bij het bouwen.",
   freeCard: {
     title: "Gratis: strategiegesprek + kort plan",
-    body: "In 20 minuten kijken we welk werk bij jullie steeds terugkomt. Daarna krijgen jullie een kort plan met wat we eerst aanpakken en welk pakket daarbij past.",
+    body: "In 20 minuten kijken we welk werk bij jullie steeds terugkomt. Daarna krijgen jullie een kort plan met wat we eerst aanpakken en wat dat ongeveer kost.",
   },
   /** Kop boven de pakketkaarten (alleen voor schermlezers; de H1 staat er direct boven). */
   packagesTitle: "Pakketten",
@@ -219,9 +346,9 @@ export const prijzenPage = {
   faqEyebrow: "Veelgestelde vragen",
   faqTitle: "Over kosten en scope.",
   termsTitle: "Voorwaarden",
-  termsIntro: "Zo werken we, in elk pakket.",
+  termsIntro: "Zo werken we, bij elke opdracht.",
   terms: [
-    "Prijzen zijn vanaf-prijzen, exclusief btw.",
+    "Bedragen zijn vanaf-bedragen, exclusief btw.",
     "De scope leggen we vooraf vast in het voorstel.",
     "De maandkosten starten na acceptatie.",
     "Een passende standaardoplossing kan doorgaans binnen 4–6 weken worden ingepland. De exacte planning staat in het voorstel.",
@@ -279,7 +406,7 @@ export const aanpakPage = {
   planPoints: [
     { title: "Welk werk we eerst aanpakken", body: "Het werk dat het vaakst terugkomt en waar de gegevens al digitaal binnenkomen." },
     { title: "Wat het oplevert", body: "In woorden: wat jullie team niet meer hoeft te doen en wat het nog wel controleert." },
-    { title: "Wat de volgende stap is", body: "Wat we zouden bouwen, en welk pakket daarbij past. Of dat we het afraden." },
+    { title: "Wat de volgende stap is", body: "Wat we zouden bouwen en in welke orde van grootte de prijs ligt. Of dat we het afraden." },
   ],
   planNote: "Het plan is gratis. Jullie beslissen zelf of je verder gaat.",
   managementTitle: "Wat beheer inhoudt",
@@ -287,7 +414,7 @@ export const aanpakPage = {
   managementStart: "De maandkosten starten pas na acceptatie.",
   expandTitle: "Uitbreiden",
   expandBody: "Meer volume of kanalen: dat is het pakket Opschalen. Een nieuw proces krijgt een eigen scope en prijs.",
-  pricingLink: "Bekijk de pakketten en prijzen",
+  pricingLink: "Hoe onze prijzen werken",
   /** Selectie uit CLAUDE.md §5; laat de lezer zelf zien of een gesprek zinvol is. */
   fit: {
     title: "Past dit bij jullie?",
@@ -440,24 +567,30 @@ export const checkPage = {
     packageChosen: "Gekozen pakket:",
     optional: "(optioneel)",
     choose: "Kies…",
-    work: "Welk werk komt steeds terug?",
-    workPlaceholder: "Bijvoorbeeld: offerteaanvragen komen per mail met een Excel-lijst binnen en we typen alles over in ons systeem.",
+    work: "Welk werk kost je team iedere week tijd?",
+    workPlaceholder: "Bijvoorbeeld: offerteaanvragen komen per mail binnen met een lijst in de bijlage, en we typen alles over in ons systeem.",
+    /** Invulhulp als de bezoeker vanuit een demo op de homepage komt (?source=demo_<id>). Bewerkbaar. */
+    demoPrefill: {
+      machine: "We willen sneller kopers vinden voor machines die we op voorraad hebben.",
+      offerte: "Offerteaanvragen komen per mail binnen met een lijst in de bijlage, en we typen alles over.",
+      signaal: "Ons verkoopteam zoekt zelf uit welke bedrijven nu interessant zijn om te bellen.",
+    } as Record<string, string>,
     workHelp: "Eén of twee zinnen is genoeg. De rest bespreken we in het gesprek.",
     preference: "Contactvoorkeur",
     preferenceEmail: "E-mail",
     preferenceCall: "Bel mij",
     phone: "Telefoon",
-    more: "Meer context geven (optioneel)",
+    more: "Liever gebeld, of meer context geven? (optioneel)",
     frequency: "Hoe vaak komt het voor?",
     software: "Huidige software",
     /** Eigen meldingen: het gedeelde schema geeft hier alleen Engelse standaardteksten. */
     softwareError: "Houd het kort: maximaal 300 tekens.",
     frequencyError: "Kies een van de opties.",
   },
-  submit: "Vraag het gratis strategiegesprek aan",
+  submit: "Vraag een gesprek aan",
   submitting: "Bezig met versturen…",
   /** Onder de verzendknop (C7). */
-  submitReassure: "Geen vervolgverplichting. Je zit nergens aan vast tot je een voorstel tekent.",
+  submitReassure: "We nemen contact met je op om een moment te plannen. Het gesprek staat vast zodra we samen een tijd hebben afgesproken. Geen vervolgverplichting.",
   privacy: "We gebruiken je gegevens om op deze aanvraag te reageren.",
   privacyLink: "Lees onze privacyverklaring.",
   error: "Je aanvraag is niet verstuurd. Probeer het opnieuw of mail ons.",

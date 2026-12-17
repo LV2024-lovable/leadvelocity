@@ -292,7 +292,9 @@ for (const c of categories) check(/^Hoeveel \w+ waren gisteren niet compleet\?$/
 }
 
 // --- Homepage (Task 3, spec §5 en §6) ---
-check(home.hero.h1 === "AI doet het voorwerk. Jullie team beslist.", `home.hero.h1 onjuist: "${home.hero.h1}"`);
+// Besluit Bart 2026-12-17: H1 "Meer gedaan krijgen met hetzelfde team."; de oude tagline staat bij controle (home.whyLV.h2).
+check(home.hero.h1 === "Meer gedaan krijgen met hetzelfde team.", `home.hero.h1 onjuist: "${home.hero.h1}"`);
+check(home.whyLV.h2 === "AI doet het voorwerk. Jullie team beslist.", `home.whyLV.h2 onjuist: "${home.whyLV.h2}"`);
 check(home.recognize.items.length === 4, `home.recognize: verwacht 4 kaarten, kreeg ${home.recognize.items.length}`);
 check(home.steps.items.map((s) => s.title).join("|") === "Gesprek|Plan|Bouwen|Beheer", `home.steps onjuist: ${home.steps.items.map((s) => s.title).join("|")}`);
 check(home.steps.items.map((s) => s.free).join(",") === "true,true,false,false", "home.steps: alleen gesprek en plan zijn gratis");

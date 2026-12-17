@@ -9,8 +9,8 @@ import { Reveal, SplitHeading, Tag } from "./Reveal";
  * woord opkomt, alinea eronder; rechtsonder een korte regel met knoppen; linksonder mono-labels.
  * Het beeld rechts beweegt mee met scroll (parallax via --p).
  */
-export function HomeHero({ eyebrow, lines, sub, aside, actions, labels }: {
-  eyebrow: string; lines: string[]; sub: string; aside: string; actions: React.ReactNode; labels: string[];
+export function HomeHero({ eyebrow, lines, sub, aside, actions, labels, note }: {
+  eyebrow: string; lines: string[]; sub: string; aside: string; actions: React.ReactNode; labels: string[]; note?: string;
 }) {
   const ref = useScrollProgress<HTMLElement>({ start: 0, end: 0 });
   return (
@@ -27,6 +27,7 @@ export function HomeHero({ eyebrow, lines, sub, aside, actions, labels }: {
           <Reveal delay={0.7} margin="0px" className="lg:max-w-[560px]">
             <p className="max-w-[380px] text-[clamp(20px,1.7vw,25px)] leading-[1.25] tracking-[-0.03em] text-white">{aside}</p>
             <div className="mt-6 flex flex-wrap gap-2.5">{actions}</div>
+            {note && <p className="nx-label mt-4 text-white/55">{note}</p>}
           </Reveal>
         </div>
       </div>

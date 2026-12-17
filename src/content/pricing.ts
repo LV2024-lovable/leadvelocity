@@ -102,3 +102,6 @@ export const scopeTableLabels = {
 export const scopeLine = "We leggen vooraf vast wat wordt opgeleverd en wanneer de maanddienst start.";
 
 export const extraWork = "Nieuwe processen en connectorontwikkeling zijn meerwerk.";
+
+/** Eén vanaf-anker op de site (besluit Bart 2026-12-17: geen pakkettabellen meer zichtbaar; veel werk is projectbasis). Het laagste pakket. */
+export const priceAnchor = { setupFrom: packages[0].setupFrom, monthlyFrom: packages[0].monthlyFrom };
