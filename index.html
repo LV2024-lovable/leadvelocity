@@ -28,9 +28,11 @@
     <meta data-rh="true" name="twitter:description" content="Wij bouwen en beheren AI-systemen voor het MKB, van sales en werving tot aanvragen en klantvragen. Het gesprek en het plan zijn gratis; code en data blijven van jullie." />
     <meta data-rh="true" name="twitter:image" content="https://www.leadvelocity.nl/og-image.jpg" />
 
-    <!-- Letter: Inter Tight, zelf gehost (variabel 400-600, Latin) -->
-    <link rel="preload" href="/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <style>@font-face{font-family:"Inter Tight";font-style:normal;font-weight:400 600;font-display:swap;src:url(/fonts/inter-tight-latin.woff2) format("woff2")}</style>
+    <!-- Letter: Geist en Geist Mono (SIL OFL), zelf gehost, variabel (redesign 2026-12-10) -->
+    <link rel="preload" href="/fonts/geist-variable.woff2" as="font" type="font/woff2" crossorigin>
+    <style>@font-face{font-family:"Geist";font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/geist-variable.woff2) format("woff2")}@font-face{font-family:"Geist Mono";font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/geist-mono-variable.woff2) format("woff2")}</style>
+    <!-- Animatie-begintoestanden gelden alleen met JS en zonder "minder beweging"; prerender en no-JS tonen alles. -->
+    <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("nx-js");setTimeout(function(){if(!window.__nxReady)document.documentElement.classList.remove("nx-js")},4000)}</script>
     <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
   </head>
 
