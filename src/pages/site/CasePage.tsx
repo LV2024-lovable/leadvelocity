@@ -1,78 +1,101 @@
 import { Link } from "react-router-dom";
-import { Check } from "lucide-react";
-import { casePage as L, cases } from "@/content/cases";
-import { caseSchema } from "@/content/schema";
-import NotFound from "@/pages/NotFound";
-import { SiteLayout, Seo, Section, SectionHead, Reveal, Card, ClosingCta } from "@/components/site";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { casePage, casePath, cases, publishedCases } from "@/content/cases";
+import { home } from "@/content/pages";
+import { ctaLabels } from "@/content/site";
+import { checkHref } from "@/lib/cta";
+import { Seo } from "@/components/site/Seo";
+import { Layout, Button, Reveal, SplitHeading, Tag, Scene, ClosingBurst, type SceneId } from "@/components/nx";
 
-/** Casepagina: cijfers bovenaan, daarna uitdaging, wat we bouwden, wat het team beslist en het resultaat. */
+/** /cases/<slug>: kop, groot beeld, kerngegevens, uitdaging, wat we bouwden, wat het team beslist, volgende case. */
 export default function CasePage({ slug }: { slug: string }) {
-  const c = cases.find((x) => x.slug === slug);
-  if (!c || (!c.published && !import.meta.env.DEV)) return <NotFound />;
-
+  const c = cases.find((x) => x.slug === slug)!;
+  const list = publishedCases;
+  const next = list[(list.findIndex((x) => x.slug === c.slug) + 1) % list.length];
+  const metrics = c.metrics.filter((m) => m.value);
+  const facts: { label: string; value: string }[] = [
+    { label: "Soort", value: c.kind === "Klant" ? "Klantcase" : c.kind },
+    { label: "Sector", value: c.sector },
+    ...(c.period ? [{ label: "Periode", value: c.period }] : []),
+    ...metrics.map((m) => ({ label: m.label, value: m.value! })),
+  ];
   return (
-    <SiteLayout>
-      <Seo title={c.seoTitle} description={c.seoDescription} path={`/cases/${c.slug}`} schema={caseSchema(c)} />
-
-      <Section tone="surface" className="pb-12 pt-14 md:pb-16 md:pt-20">
-        <Link to="/cases" className="text-[14px] font-medium text-lv-muted underline-offset-4 hover:underline">{L.backLink}</Link>
-        <SectionHead as="h1" className="mt-6" eyebrow={`${c.kind} · ${c.client} · ${c.sector}`} title={c.title} intro={c.intro} />
-        {c.metrics.length > 0 && <dl className="mt-10 grid max-w-2xl gap-4 sm:grid-cols-2">
-          {c.metrics.map((m) => (
-            <Card key={m.label} float={false} className="flex flex-col-reverse p-6 shadow-float">
-              <dt className="mt-2 text-[15px] text-lv-body">{m.label}</dt>
-              <dd className="text-[clamp(2.2rem,4vw,3rem)] font-medium leading-none tracking-[-0.03em]">{m.value ?? "[X]"}</dd>
-            </Card>
-          ))}
-        </dl>}
-        {c.period && <p className="mt-4 text-[14px] text-lv-muted">{L.periodLabel} {c.period}</p>}
-      </Section>
-
-      <Section>
-        <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
-          <Reveal>
-            <h2 className="text-[26px] font-semibold tracking-[-0.03em]">{L.challengeTitle}</h2>
-            <p className="mt-3 text-[16.5px] leading-relaxed text-lv-body">{c.challenge}</p>
-            {c.teamDecides && (
-              <>
-                <h2 className="mt-10 text-[26px] font-semibold tracking-[-0.03em]">{L.decidesTitle}</h2>
-                <p className="mt-3 text-[16.5px] leading-relaxed text-lv-body">{c.teamDecides}</p>
-              </>
-            )}
-          </Reveal>
-          <Reveal delay={0.04}>
-            <Card float={false} className="p-6 shadow-float sm:p-8">
-              <h2 className="text-[26px] font-semibold tracking-[-0.03em]">{L.builtTitle}</h2>
-              <ul className="mt-5 space-y-3">
-                {c.built.map((x) => (
-                  <li key={x} className="flex gap-3 text-[15.5px] leading-snug text-lv-body">
-                    <Check aria-hidden className="mt-0.5 h-4 w-4 shrink-0 text-lv-ink" />{x}
-                  </li>
-                ))}
-              </ul>
-            </Card>
-          </Reveal>
+    <Layout>
+      <Seo title={c.seoTitle} description={c.seoDescription} path={casePath(c.slug)} noindex={!c.published} />
+      <section data-tone="dark" className="nx-panel nx-dark relative isolate">
+        <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_70%_at_85%_10%,rgba(58,122,242,0.22),transparent_70%)]" />
+        <div className="nx-gutter relative pb-[clamp(40px,5vw,64px)] pt-[150px]">
+          <Reveal><Link to="/cases" className="nx-label inline-flex items-center gap-2 text-white/60 hover:text-white"><ArrowLeft aria-hidden className="h-3.5 w-3.5" />{casePage.backLink}</Link></Reveal>
+          <div className="mt-10 flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
+            <div className="max-w-[980px]">
+              <Reveal><Tag tone="light">{c.client} · {c.kind}</Tag></Reveal>
+              <SplitHeading as="h1" text={c.title} className="nx-h1 mt-7" delay={0.1} />
+            </div>
+            <Reveal delay={0.4} className="lg:max-w-[420px]"><p className="nx-lead text-white/75">{c.intro}</p></Reveal>
+          </div>
         </div>
-      </Section>
+      </section>
 
-      {(c.result || c.quote) && (
-        <Section tone="surface">
-          {c.result && (
-            <>
-              <h2 className="text-[26px] font-semibold tracking-[-0.03em]">{L.resultTitle}</h2>
-              <p className="mt-3 max-w-2xl text-[16.5px] leading-relaxed text-lv-body">{c.result}</p>
-            </>
-          )}
-          {c.quote && (
-            <blockquote className="mt-8 max-w-2xl">
-              <p className="text-[22px] font-medium leading-snug tracking-[-0.02em]">“{c.quote.text}”</p>
-              <footer className="mt-3 text-[14px] text-lv-muted">{c.quote.name}, {c.quote.role}</footer>
-            </blockquote>
-          )}
-        </Section>
-      )}
+      <Reveal className="mx-2 mt-2 aspect-[16/8] overflow-hidden rounded-panel max-md:aspect-[6/5]"><Scene id={c.slug as SceneId} /></Reveal>
 
-      <ClosingCta source={`case-${c.slug}`} />
-    </SiteLayout>
+      <section data-tone="light" className="nx-section">
+        <div className="nx-gutter">
+          <dl className="grid grid-cols-2 gap-[10px] md:grid-cols-[repeat(auto-fit,minmax(200px,1fr))]">
+            {facts.map((f, i) => (
+              <Reveal key={f.label} delay={i * 0.05} className="rounded-tile bg-nx-grey p-6">
+                <dt className="nx-label text-nx-body">{f.label}</dt>
+                <dd className="nx-h4 mt-4">{f.value}</dd>
+              </Reveal>
+            ))}
+          </dl>
+
+          <div className="mt-[clamp(64px,7vw,112px)] grid gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-20">
+            <div className="lg:sticky lg:top-[120px] lg:self-start">
+              <Reveal><Tag>{casePage.challengeTitle}</Tag></Reveal>
+              <Reveal delay={0.05}><p className="nx-h4 mt-6 leading-[1.35]">{c.challenge}</p></Reveal>
+            </div>
+            <div>
+              <Reveal><Tag>{casePage.builtTitle}</Tag></Reveal>
+              <ol className="mt-6 border-t border-[var(--nx-line)]">
+                {c.built.map((b, i) => (
+                  <Reveal as="li" key={b} delay={i * 0.04} className="flex gap-6 border-b border-[var(--nx-line)] py-5">
+                    <span className="nx-label pt-1.5 text-nx-faint">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="text-[18px] tracking-[-0.02em]">{b}</span>
+                  </Reveal>
+                ))}
+              </ol>
+              {c.teamDecides && (
+                <Reveal className="mt-10 rounded-tile bg-nx-ink p-8 text-white" data-tone="dark">
+                  <p className="nx-label text-white/60">{casePage.decidesTitle}</p>
+                  <p className="nx-h4 mt-5 leading-[1.35]">{c.teamDecides}</p>
+                </Reveal>
+              )}
+              {c.result && (
+                <Reveal className="mt-10">
+                  <Tag>{casePage.resultTitle}</Tag>
+                  <p className="nx-lead mt-5 text-nx-body">{c.result}</p>
+                </Reveal>
+              )}
+              <Reveal className="mt-10 flex flex-wrap gap-2.5">
+                <Button to={checkHref({ source: `case_${c.slug}` })} ctaId={`case_${c.slug}`} variant="blue">{ctaLabels.primary}</Button>
+              </Reveal>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section data-tone="light" className="nx-gutter">
+        <Link to={casePath(next.slug)} className="group grid items-center gap-8 border-t border-[var(--nx-line)] pt-10 md:grid-cols-[1fr_auto]">
+          <div>
+            <p className="nx-label text-nx-body">Volgende case</p>
+            <p className="nx-h2 mt-4 transition-colors duration-500 group-hover:text-nx-blue">{next.client}</p>
+            <p className="mt-3 text-[17px] text-nx-body">{next.summary}</p>
+          </div>
+          <span className="flex h-16 w-16 items-center justify-center rounded-full bg-nx-ink text-white transition-transform duration-700 ease-nx group-hover:rotate-45"><ArrowUpRight aria-hidden className="h-6 w-6" /></span>
+        </Link>
+      </section>
+
+      <ClosingBurst title={home.closing.h2} body={home.closing.body} source={`case_${c.slug}_closing`} />
+    </Layout>
   );
 }

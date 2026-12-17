@@ -1,45 +1,41 @@
 import { Link, useLocation } from "react-router-dom";
-import { ArrowRight, Phone } from "lucide-react";
+import { ArrowUpRight, Phone } from "lucide-react";
 import { bedanktPage } from "@/content/pages";
 import { contact } from "@/content/site";
-import type { CheckContext } from "@/lib/cta";
-import { demoHref } from "@/lib/cta";
-import { SiteLayout, Seo, Section, SectionHead, CtaLink, Card, ObjectSlot } from "@/components/site";
+import { demoHref, type CheckContext } from "@/lib/cta";
+import { Seo } from "@/components/site/Seo";
+import { Layout, PageHero, Button, Reveal } from "@/components/nx";
+import { PlanDoc } from "@/components/nx/PlanDoc";
 
-/** /bedankt: bestaande teksten in de nieuwe stijl, plus de verwijzing naar het voorbeeldplan. Geen termijn, geen agenda. */
+/** /bedankt: bevestiging, wat handig is om klaar te hebben, en het voorbeeldplan. Geen termijn, geen agenda. */
 export default function Bedankt() {
   const demo = (useLocation().state as { demo?: CheckContext["demo"] } | null)?.demo;
   return (
-    <SiteLayout>
+    <Layout>
       <Seo title={bedanktPage.seoTitle} path="/bedankt" noindex />
-      <Section tone="surface" className="pt-16 md:pt-24">
-        <div className="grid items-start gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
+      <PageHero compact eyebrow="Aanvraag ontvangen" title={bedanktPage.h1} intro={bedanktPage.body}
+        actions={
+          <>
+            <Button to={demoHref(demo, "bedankt")} ctaId="bedankt-demo" variant="light">{bedanktPage.cta}</Button>
+            <a href={contact.phoneHref} className="nx-btn" data-variant="outline-dark"><Phone aria-hidden className="h-4 w-4" />{contact.phone}</a>
+          </>
+        } />
+      <section data-tone="light" className="nx-section">
+        <div className="nx-gutter grid gap-12 lg:grid-cols-2 lg:gap-16">
           <div>
-            <ObjectSlot id="check" priority className="mb-6 max-w-[96px]" />
-            <SectionHead as="h1" compact title={bedanktPage.h1} intro={bedanktPage.body} />
-            <p className="mt-6 text-[15px] text-lv-body">
-              {bedanktPage.phoneLabel}{" "}
-              <a href={contact.phoneHref} className="inline-flex items-center gap-1.5 font-medium text-lv-ink underline underline-offset-4">
-                <Phone aria-hidden className="h-3.5 w-3.5" />{contact.phone}
-              </a>
-            </p>
-            <CtaLink to={demoHref(demo, "bedankt")} ctaId="bedankt-demo" variant="secondary" className="mt-8">{bedanktPage.cta}</CtaLink>
+            <Reveal className="rounded-tile bg-nx-grey p-8">
+              <p className="nx-label text-nx-body">Alvast handig</p>
+              <p className="nx-h4 mt-5 leading-[1.35]">{bedanktPage.prepare}</p>
+            </Reveal>
+            <Reveal delay={0.06} className="mt-[10px] rounded-tile bg-nx-ink p-8 text-white" data-tone="dark">
+              <h2 className="nx-h4">{bedanktPage.planTitle}</h2>
+              <p className="mt-3 text-[16px] text-white/70">{bedanktPage.planBody}</p>
+              <Link to="/aanpak#plan" className="nx-link mt-6 text-white">{bedanktPage.planLink}<ArrowUpRight aria-hidden className="h-4 w-4" /></Link>
+            </Reveal>
           </div>
-          <div className="space-y-5">
-            <Card data-prepare float={false} className="p-6 shadow-float sm:p-8">
-              <p className="text-[17px] leading-relaxed text-lv-ink">{bedanktPage.prepare}</p>
-            </Card>
-            <div data-plan-link className="rounded-card bg-lv-ink p-6 text-white shadow-float-lg sm:p-8">
-              <h2 className="text-[21px] font-semibold tracking-[-0.025em]">{bedanktPage.planTitle}</h2>
-              <p className="mt-2 text-[15px] leading-relaxed text-white/75">{bedanktPage.planBody}</p>
-              <Link to="/aanpak#plan" className="group mt-5 inline-flex items-center gap-1.5 text-[15px] font-medium text-white underline-offset-4 hover:underline">
-                {bedanktPage.planLink}
-                <ArrowRight aria-hidden className="h-4 w-4 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none" />
-              </Link>
-            </div>
-          </div>
+          <Reveal delay={0.1}><PlanDoc /></Reveal>
         </div>
-      </Section>
-    </SiteLayout>
+      </section>
+    </Layout>
   );
 }

@@ -1,41 +1,42 @@
-import { Linkedin, Mail, MapPin, Phone } from "lucide-react";
-import { contactPage as C } from "@/content/pages";
-import { addressLine, contact } from "@/content/site";
-import { SiteLayout, Seo, Section, SectionHead, Card, ClosingCta } from "@/components/site";
+import { ArrowUpRight, Linkedin, Mail, MapPin, Phone } from "lucide-react";
+import { contactPage } from "@/content/pages";
+import { addressLine, contact, ctaLabels } from "@/content/site";
+import { checkHref } from "@/lib/cta";
+import { Seo } from "@/components/site/Seo";
+import { Layout, PageHero, Button, Reveal } from "@/components/nx";
 
-/** /contact: bellen, mailen of LinkedIn, het adres, daarna het gratis gesprek als hoofdingang. */
+/** /contact: de directe routes als grote rijen; het gratis gesprek blijft de hoofdingang. */
 export default function Contact() {
-  const routes = [
-    { label: C.phoneLabel, value: contact.phone, href: contact.phoneHref, Icon: Phone },
-    { label: C.emailLabel, value: contact.email, href: `mailto:${contact.email}`, Icon: Mail },
-    { label: C.linkedinLabel, value: C.linkedinValue, href: contact.linkedin, Icon: Linkedin },
+  const rows = [
+    { icon: Phone, label: contactPage.phoneLabel, value: contact.phone, href: contact.phoneHref },
+    { icon: Mail, label: contactPage.emailLabel, value: contact.email, href: `mailto:${contact.email}` },
+    { icon: Linkedin, label: contactPage.linkedinLabel, value: contactPage.linkedinValue, href: contact.linkedin, external: true },
+    { icon: MapPin, label: contactPage.addressLabel, value: addressLine },
   ];
   return (
-    <SiteLayout>
-      <Seo title={C.seoTitle} description={C.seoDescription} path="/contact" />
-      <Section tone="surface" className="pt-14 md:pt-20">
-        <SectionHead as="h1" eyebrow={C.eyebrow} title={C.h1} intro={C.intro} />
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {routes.map(({ label, value, href, Icon }) => (
-            <a key={label} href={href} className="group block rounded-[inherit]">
-              <Card float={false} className="h-full p-6 shadow-float">
-                <Icon aria-hidden className="h-5 w-5 text-lv-ink" />
-                <p className="mt-4 text-[14px] text-lv-muted">{label}</p>
-                <p className="mt-1 break-words text-[17px] font-medium tracking-[-0.01em] text-lv-ink group-hover:underline">{value}</p>
-              </Card>
-            </a>
-          ))}
-          {/* Adres: geen link en geen postcode (besluit Bart 2026-11-08). */}
-          <div>
-            <Card float={false} className="h-full p-6 shadow-float">
-              <MapPin aria-hidden className="h-5 w-5 text-lv-ink" />
-              <p className="mt-4 text-[14px] text-lv-muted">{C.addressLabel}</p>
-              <p className="mt-1 break-words text-[17px] font-medium tracking-[-0.01em] text-lv-ink">{addressLine}</p>
-            </Card>
-          </div>
-        </div>
-      </Section>
-      <ClosingCta source="contact" />
-    </SiteLayout>
+    <Layout>
+      <Seo title={contactPage.seoTitle} description={contactPage.seoDescription} path="/contact" />
+      <PageHero compact eyebrow={contactPage.eyebrow} title={contactPage.h1} intro={contactPage.intro}
+        actions={<Button to={checkHref({ source: "contact" })} ctaId="contact" variant="blue">{ctaLabels.primary}</Button>} />
+      <section data-tone="light" className="nx-section">
+        <ul className="nx-gutter border-t border-[var(--nx-line)]">
+          {rows.map((r, i) => {
+            const inner = (
+              <>
+                <span className="nx-label w-[120px] flex-none pt-3 text-nx-body">{r.label}</span>
+                <span className="nx-h2 min-w-0 flex-1 break-words transition-colors duration-500 group-hover:text-nx-blue">{r.value}</span>
+                {r.href && <span className="hidden h-14 w-14 flex-none items-center justify-center rounded-full bg-nx-grey transition-[transform,background-color,color] duration-700 ease-nx group-hover:rotate-45 group-hover:bg-nx-ink group-hover:text-white md:flex"><ArrowUpRight aria-hidden className="h-5 w-5" /></span>}
+              </>
+            );
+            const cls = "group flex flex-col gap-3 py-[clamp(24px,3vw,40px)] md:flex-row md:items-center md:gap-10";
+            return (
+              <Reveal as="li" key={r.label} delay={i * 0.05} className="border-b border-[var(--nx-line)]">
+                {r.href ? <a href={r.href} className={cls} {...(r.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{inner}</a> : <div className={cls}>{inner}</div>}
+              </Reveal>
+            );
+          })}
+        </ul>
+      </section>
+    </Layout>
   );
 }

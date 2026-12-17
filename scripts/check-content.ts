@@ -106,7 +106,6 @@ const ctaVerboden: [RegExp, string][] = [
   [/["'`]\/adviesgesprek\b/, "/adviesgesprek"],
   [/["'`]\/samenwerken\b/, "/samenwerken"],
   [/["'`]\/voor-wie\b/, "/voor-wie"],
-  [/["'`]\/oplossingen\b/, "/oplossingen"],
 ];
 for (const f of scan("src")) {
   const tekst = readFileSync(f, "utf8");
@@ -170,10 +169,11 @@ for (const p of packages) {
 check(redirects.every((r) => r.from !== r.to && r.to.startsWith("/")), "redirect met lege of identieke bestemming");
 
 // --- Navigatie en knoppen (spec 2026-11-04 §5, §6) ---
-check(mainNav.map((l) => l.label).join("|") === "Home|Aanpak|Cases|Industrieën|Prijzen|Over ons|Contact", `mainNav moet Home|Aanpak|Cases|Industrieën|Prijzen|Over ons|Contact zijn, kreeg ${mainNav.map((l) => l.label).join("|")}`);
-check(mainNav.map((l) => l.href).join("|") === "/|/aanpak|/cases|/voorbeelden#branches|/prijzen|/over|/contact", `mainNav-routes onjuist: ${mainNav.map((l) => l.href).join("|")}`);
-check(ctaLabels.primary === "Plan je gratis strategiegesprek", `ctaLabels.primary onjuist: "${ctaLabels.primary}"`);
-check(ctaLabels.short === "Gratis gesprek", `ctaLabels.short onjuist: "${ctaLabels.short}"`);
+// Menu en knoppen: redesign 2026-12-10 (akkoord Bart).
+check(mainNav.map((l) => l.label).join("|") === "Home|Oplossingen|Cases|Aanpak|Prijzen|Over ons|Contact", `mainNav moet Home|Oplossingen|Cases|Aanpak|Prijzen|Over ons|Contact zijn, kreeg ${mainNav.map((l) => l.label).join("|")}`);
+check(mainNav.map((l) => l.href).join("|") === "/|/oplossingen|/cases|/aanpak|/prijzen|/over|/contact", `mainNav-routes onjuist: ${mainNav.map((l) => l.href).join("|")}`);
+check(ctaLabels.primary === "Plan een gratis strategiegesprek", `ctaLabels.primary onjuist: "${ctaLabels.primary}"`);
+check(ctaLabels.short === "Plan een gesprek", `ctaLabels.short onjuist: "${ctaLabels.short}"`);
 check(ctaLabels.micro === "Gratis · 20 minuten · daarna een kort plan", `ctaLabels.micro onjuist: "${ctaLabels.micro}"`);
 
 // --- Geen analyse van €750, verrekening of eerstejaarsregel (spec §3) ---

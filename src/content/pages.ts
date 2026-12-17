@@ -15,13 +15,68 @@ export const home = {
   seoTitle: "AI-implementatiepartner voor het MKB | Lead Velocity",
   seoDescription: "Wij bouwen en beheren AI-systemen voor het MKB, van sales en werving tot aanvragen en klantvragen. Het gesprek en het plan zijn gratis; code en data blijven van jullie.",
   hero: {
+    eyebrow: "AI-implementatiepartner voor het MKB",
     h1: "AI doet het voorwerk. Jullie team beslist.",
-    sub: "Wij bouwen en beheren AI-systemen voor het MKB, van sales en werving tot aanvragen en klantvragen. Code en data blijven van jullie.",
-    secondary: "Zo werkt het",
+    /** Regels van de H1, voor de onthulling per regel. */
+    h1Lines: ["AI doet het voorwerk.", "Jullie team beslist."],
+    sub: "We bouwen AI-systemen die het terugkerende werk overnemen. Van sales en klantcontact tot aanvragen en administratie. Zodat jullie team meer gedaan krijgt, zonder meer mensen of extra losse tools.",
+    aside: "Sales, werving, aanvragen en dashboards. Gebouwd en beheerd.",
+    secondary: "Bekijk ons werk",
+    secondaryHref: "/cases",
+  },
+  /** Strook onder de hero: alleen echte namen, als tekst (geen logo's zonder akkoord). */
+  trust: {
+    label: "Gebouwd voor en door",
+  },
+  intro: {
+    eyebrow: "Waarom dit werk",
+    h2: "Goed werk verdient betere systemen.",
+    body: "Informatie staat verspreid over mail, Excel, CRM en losse tools. Aanvragen worden overgetypt, leads blijven liggen en dezelfde vragen komen elke week terug. Wij brengen dat werk samen in systemen die het voorwerk doen. Jullie medewerkers houden het overzicht en nemen de beslissingen.",
+    points: [
+      "Informatie die verspreid staat over mail, Excel en losse systemen",
+      "Aanvragen die worden overgetypt",
+      "Opvolging die blijft liggen omdat niemand tijd heeft",
+      "Vragen die elke week terugkomen",
+    ],
+  },
+  solutions: {
+    eyebrow: "Oplossingen",
+    h2: "Vier soorten systemen. Eén werkwijze.",
+    intro: "We beginnen steeds bij één proces dat elke week terugkomt.",
+    link: "Bekijk de oplossing",
+    allLink: "Alle oplossingen",
+  },
+  approach: {
+    eyebrow: "Aanpak",
+    h2: "Van gesprek tot systeem dat draait.",
+    intro: "Het gesprek en het plan zijn gratis. Betalen begint pas bij het bouwen.",
+    items: [
+      { title: "Gratis gesprek", body: "In 20 minuten bespreken we welk terugkerend werk jullie de meeste tijd kost en wat jullie software al doet." },
+      { title: "Concreet plan", body: "Een kort plan: welk werk we eerst aanpakken, wat dat oplevert en wat de volgende stap is. Of het advies om het niet te doen." },
+      { title: "Bouwen en testen", body: "Met een vaste scope en prijs richten we het in op jullie werkwijze. Jullie team test met eigen voorbeelden en accepteert." },
+      { title: "Beheren en verbeteren", body: "Na acceptatie beheren wij het systeem, houden het in de gaten en breiden samen uit. Pas dan starten de maandkosten." },
+    ],
+    link: "Lees de aanpak",
+  },
+  whyLV: {
+    eyebrow: "Waarom Lead Velocity",
+    h2: "Gebouwd door mensen die het werk kennen.",
+    items: [
+      { title: "We kennen commercieel en operationeel werk", body: "Outreach, opvolging, werving en aanvragen: we beginnen bij hoe het werk nu echt loopt." },
+      { title: "We bouwen en beheren echte systemen", body: "Geen demo die na de presentatie stilvalt. Wat we bouwen draait elke dag, bij klanten en in onze eigen platformen." },
+      { title: "We werken met jullie bestaande software", body: "CRM, ERP, mailbox of planningssysteem: we bouwen eromheen en koppelen waar het kan." },
+      { title: "Jullie team houdt de controle", body: "Het systeem bereidt voor. Wat de deur uitgaat, keurt een medewerker goed, tenzij we samen iets anders afspreken en testen." },
+      { title: "Heldere scope en prijs", body: "Vanaf-prijzen staan op de site. Scope en prijs liggen vast voordat we bouwen." },
+      { title: "Data en code blijven van jullie", body: "Stoppen jullie met het beheer, dan dragen we alles over met de uitleg die nodig is." },
+    ],
   },
   work: {
+    eyebrow: "Geselecteerd werk",
     h2: "Wat we bouwden.",
-    intro: "Voor klanten en voor onszelf.",
+    intro: "Voor klanten en voor onszelf. Steeds bereidt het systeem voor en beslissen mensen.",
+    /** Volgorde op de homepage (brief: commerciële relevantie). */
+    slugs: ["dome-auctions", "upply-jobs", "hey-nilo", "de-fotomeiden"],
+    allLink: "Bekijk alle cases",
   },
   recognize: {
     h2: "Jullie team doet te veel werk dat slimmer kan.",
@@ -85,15 +140,17 @@ export const home = {
     ],
   },
   pricing: {
+    eyebrow: "Prijzen",
     h2: "Bouwen en beheren, met een vaste prijs in het voorstel.",
     freeLine: "Het strategiegesprek en het plan zijn gratis.",
     link: "Vergelijk de pakketten",
   },
+  faqEyebrow: "Vragen",
   faqTitle: "Vragen, beantwoord.",
   faqIds: ["kosten", "maandelijks", "software", "ai", "fouten", "inzet", "loont"] as const,
   closing: {
-    h2: "Waar verliest jullie team de meeste tijd?",
-    body: "In 20 minuten zoeken we samen uit welk werk slimmer kan. Daarna krijgen jullie een kort plan.",
+    h2: "Waar verliest jouw team de meeste tijd?",
+    body: "Vertel ons welk werk elke week blijft terugkomen. We kijken waar het slimmer kan en werken een concreet eerste plan uit.",
   },
   showcase: {
     allLink: "Bekijk alle voorbeelden",

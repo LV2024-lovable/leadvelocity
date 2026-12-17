@@ -1,82 +1,81 @@
-import { pricingSchema } from "@/content/schema";
-import { Check, X } from "lucide-react";
-import { prijzenPage as P } from "@/content/pages";
-import { ctaLabels } from "@/content/site";
-import { managementIncludes, scopeLine, extraWork } from "@/content/pricing";
-import { checkHref } from "@/lib/cta";
-import { SiteLayout, Seo, Section, SectionHead, Reveal, PricingCards, ScopeTable, Faq, ClosingCta, Card, CtaLink } from "@/components/site";
+import { Check } from "lucide-react";
+import { home, prijzenPage } from "@/content/pages";
+import { extraWork, formatEuro, managementIncludes, packages, scopeLine, scopeTableLabels } from "@/content/pricing";
+import { Seo } from "@/components/site/Seo";
+import { Layout, PageHero, Reveal, SectionHead, Pricing, ChatFaq, ClosingBurst } from "@/components/nx";
+import { cn } from "@/lib/utils";
 
-/**
- * /prijzen (spec 2026-11-04 §5): bovenaan de gratis-kaart naast de kop, daarna de pakketten en de vergelijking,
- * wat beheer inhoudt en de voorwaarden (ink), FAQ en het slotblok.
- */
+/** /prijzen: gratis start, pakketten (schakelaar), vergelijking, wat beheer inhoudt, voorwaarden, vragen. */
 export default function Prijzen() {
+  const p = prijzenPage;
   return (
-    <SiteLayout>
-      <Seo title={P.seoTitle} description={P.seoDescription} path="/prijzen" schema={[pricingSchema]} />
-      <Section className="pt-14 md:pt-20">
-        <div className="grid items-end gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
-          <SectionHead as="h1" compact eyebrow={P.eyebrow} title={P.h1} intro={P.intro} />
-          {/* Bovenaan (spec §3, §5): gesprek en plan zijn gratis, met een knop. Lime alleen als klein label. */}
-          <Reveal>
-            <Card data-free-card className="p-6 sm:p-7">
-              <h2 className="flex items-center gap-3 text-[21px] font-semibold leading-snug tracking-[-0.025em]">
-                <span aria-hidden className="h-2.5 w-2.5 shrink-0 rounded-full bg-lv-lime ring-1 ring-black/10" />{P.freeCard.title}
-              </h2>
-              <p className="mt-3 text-[15px] leading-relaxed text-lv-body">{P.freeCard.body}</p>
-              <p data-free-line className="mt-3 text-[15px] font-medium text-lv-ink">{P.freeLine}</p>
-              <CtaLink to={checkHref({ source: "prijzen-gratis" })} ctaId="prijzen-gratis" className="mt-6">{ctaLabels.primary}</CtaLink>
-            </Card>
+    <Layout>
+      <Seo title={p.seoTitle} description={p.seoDescription} path="/prijzen" />
+      <PageHero compact eyebrow={p.eyebrow} title={p.h1} intro={p.intro}
+        aside={
+          <div className="rounded-tile bg-white/[0.07] p-6 ring-1 ring-white/10">
+            <p className="nx-label text-nx-orange">Gratis</p>
+            <p className="nx-h4 mt-4">{p.freeCard.title}</p>
+            <p className="mt-3 text-[15px] text-white/70">{p.freeCard.body}</p>
+          </div>
+        } />
+      <div className="mt-2" />
+      <Pricing eyebrow={p.packagesTitle} title="Kies een start die past." freeLine={p.freeLine} />
+
+      <section data-tone="light" className="nx-section">
+        <div className="nx-gutter">
+          <SectionHead eyebrow="Vergelijken" title={p.matrixTitle} intro={p.notATool} />
+          <Reveal className="mt-12 overflow-x-auto rounded-tile bg-nx-grey">
+            <table className="w-full min-w-[860px] border-collapse text-left text-[15px]">
+              <caption className="sr-only">{scopeTableLabels.region}</caption>
+              <thead>
+                <tr>
+                  <th scope="col" className="p-5"><span className="sr-only">Onderdeel</span></th>
+                  {packages.map((pk) => <th key={pk.id} scope="col" className={cn("p-5 text-[18px] font-medium tracking-[-0.03em]", pk.badge && "bg-nx-ink text-white")}>{pk.name}{pk.badge && <span className="nx-label ml-2 rounded-full bg-nx-orange px-2 py-1 align-middle text-[10px]">{pk.badge}</span>}</th>)}
+                </tr>
+              </thead>
+              <tbody>
+                <Row label={scopeTableLabels.setup} cells={packages.map((pk) => formatEuro(pk.setupFrom))} strong />
+                <Row label={scopeTableLabels.monthly} cells={packages.map((pk) => formatEuro(pk.monthlyFrom))} strong />
+                <Row label={scopeTableLabels.changes} cells={packages.map((pk) => (pk.changeHoursPerMonth ? `${String(pk.changeHoursPerMonth).replace(".", ",")} ${scopeTableLabels.hours}` : scopeTableLabels.changesInProposal))} />
+                <Row label={scopeTableLabels.includes} cells={packages.map((pk) => pk.includes.join(" · "))} />
+                <Row label={scopeTableLabels.notIncluded} cells={packages.map((pk) => pk.notIncluded.join(" · "))} muted />
+              </tbody>
+            </table>
           </Reveal>
+          <Reveal><p className="mt-6 text-[15px] text-nx-body">{scopeLine} {extraWork}</p></Reveal>
         </div>
-        <h2 className="sr-only">{P.packagesTitle}</h2>
-        <Reveal className="mt-14 md:mt-16"><PricingCards source="prijzen" showIncludes /></Reveal>
-        <p className="mt-6 text-[15px] font-medium">{scopeLine}</p>
-        <p className="mt-2 max-w-3xl text-[15px] leading-relaxed text-lv-body">{P.notATool}</p>
-      </Section>
+      </section>
 
-      <Section tone="surface">
-        <SectionHead title={P.matrixTitle} />
-        <Reveal className="mt-10"><ScopeTable /></Reveal>
-      </Section>
+      <section data-tone="light" className="nx-gutter grid gap-[10px] lg:grid-cols-2">
+        <Reveal className="rounded-tile bg-nx-grey p-[clamp(28px,3vw,44px)]">
+          <p className="nx-label text-nx-body">{p.managementTitle}</p>
+          <ul className="mt-6 space-y-3">
+            {managementIncludes.map((m) => <li key={m} className="flex gap-3 text-[16px]"><span className="mt-0.5 flex h-5 w-5 flex-none items-center justify-center rounded-full bg-nx-blue text-white"><Check aria-hidden className="h-3 w-3" strokeWidth={3} /></span>{m}</li>)}
+          </ul>
+        </Reveal>
+        <Reveal delay={0.08} className="rounded-tile bg-nx-ink p-[clamp(28px,3vw,44px)] text-white" data-tone="dark">
+          <p className="nx-label text-white/60">{p.termsTitle}</p>
+          <p className="mt-3 text-[15px] text-white/60">{p.termsIntro}</p>
+          <ul className="mt-6 space-y-3">
+            {p.terms.map((t, i) => <li key={t} className="flex gap-4 text-[16px]"><span className="nx-label pt-1 text-white/40">{String(i + 1).padStart(2, "0")}</span>{t}</li>)}
+          </ul>
+        </Reveal>
+      </section>
 
-      {/* Inbegrepen en niet inbegrepen als kaarten, de voorwaarden als ink-paneel ernaast. */}
-      <Section>
-        <div className="grid gap-5 lg:grid-cols-[1fr_1fr_1.1fr]">
-          <Reveal className="h-full">
-            <Card className="h-full p-7">
-              <h2 className="text-[20px] font-semibold tracking-[-0.025em]">{P.managementTitle}</h2>
-              <ul className="mt-5 space-y-3 text-[15px]">{managementIncludes.map((x) => <li key={x} className="flex gap-3"><Check aria-hidden className="mt-0.5 h-4 w-4 shrink-0" />{x}</li>)}</ul>
-            </Card>
-          </Reveal>
-          <Reveal delay={0.06} className="h-full">
-            <Card className="h-full p-7">
-              <h2 className="text-[20px] font-semibold tracking-[-0.025em]">{P.extraTitle}</h2>
-              <p className="mt-5 flex gap-3 text-[15px] leading-relaxed text-lv-body"><X aria-hidden className="mt-0.5 h-4 w-4 shrink-0 text-lv-ink" />{extraWork}</p>
-            </Card>
-          </Reveal>
-          <Reveal delay={0.12} className="h-full">
-            <div data-terms className="h-full rounded-card bg-lv-ink p-7 text-white shadow-float-lg">
-              <h2 className="text-[20px] font-semibold tracking-[-0.025em]">{P.termsTitle}</h2>
-              <p className="mt-1 text-[14px] text-white/70">{P.termsIntro}</p>
-              <ul className="mt-5 space-y-3 text-[15px]">
-                {P.terms.map((x) => (
-                  <li key={x} className="flex gap-3"><span aria-hidden className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-lv-lime" />{x}</li>
-                ))}
-              </ul>
-            </div>
-          </Reveal>
-        </div>
-      </Section>
+      <ChatFaq eyebrow={p.faqEyebrow} title={p.faqTitle} ids={p.faqIds} />
+      <ClosingBurst title={home.closing.h2} body={home.closing.body} source="prijzen_closing" />
+    </Layout>
+  );
+}
 
-      <Section id="faq" name="vragen" tone="surface">
-        <div className="grid gap-8 lg:grid-cols-[0.75fr_1.25fr] lg:gap-16">
-          <SectionHead eyebrow={P.faqEyebrow} title={P.faqTitle} className="lg:sticky lg:top-28 lg:self-start" />
-          <Reveal><Faq ids={P.faqIds} /></Reveal>
-        </div>
-      </Section>
-
-      <ClosingCta source="prijzen-bottom" />
-    </SiteLayout>
+function Row({ label, cells, strong, muted }: { label: string; cells: string[]; strong?: boolean; muted?: boolean }) {
+  return (
+    <tr className="border-t border-[var(--nx-line)]">
+      <th scope="row" className="nx-label w-[180px] p-5 align-top font-normal text-nx-body">{label}</th>
+      {cells.map((c, i) => (
+        <td key={i} className={cn("p-5 align-top", packages[i].badge && "bg-nx-ink text-white", strong && "text-[24px] font-medium tracking-[-0.04em]", muted && !packages[i].badge && "text-nx-faint", muted && packages[i].badge && "text-white/55")}>{c}</td>
+      ))}
+    </tr>
   );
 }

@@ -1,23 +1,32 @@
 import { privacy } from "@/content/privacy";
-import { SiteLayout, Seo, Section, SectionHead, Card } from "@/components/site";
+import { Seo } from "@/components/site/Seo";
+import { Layout, PageHero, Reveal } from "@/components/nx";
 
-/** /privacy: bestaande tekst in de nieuwe stijl — kop op lichtgrijs, de secties als één leesbaar document. */
+/** /privacy: bestaande tekst als leesbaar document met inhoudsopgave. */
 export default function Privacy() {
+  const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-");
   return (
-    <SiteLayout>
+    <Layout>
       <Seo title={privacy.seoTitle} description={privacy.seoDescription} path="/privacy" />
-      <Section tone="surface" className="pt-14 md:pt-20">
-        <SectionHead as="h1" title={privacy.h1} />
-        <p className="mt-4 text-[14px] text-lv-muted">{privacy.lastUpdated}</p>
-        <Card float={false} className="mt-10 max-w-3xl divide-y divide-lv-line px-6 shadow-float sm:px-10">
-          {privacy.sections.map((s) => (
-            <section key={s.title} className="py-7">
-              <h2 className="text-[20px] font-semibold tracking-[-0.025em]">{s.title}</h2>
-              <p className="mt-2 text-[16px] leading-relaxed text-lv-body">{s.body}</p>
-            </section>
-          ))}
-        </Card>
-      </Section>
-    </SiteLayout>
+      <PageHero compact eyebrow="Juridisch" title={privacy.h1} intro={privacy.lastUpdated} />
+      <section data-tone="light" className="nx-section">
+        <div className="nx-gutter grid gap-12 lg:grid-cols-[280px_minmax(0,760px)] lg:gap-20">
+          <nav aria-label="Inhoud" className="lg:sticky lg:top-[120px] lg:self-start">
+            <p className="nx-label text-nx-body">Inhoud</p>
+            <ol className="mt-5 space-y-2.5 text-[15px]">
+              {privacy.sections.map((s) => <li key={s.title}><a href={`#${slug(s.title)}`} className="text-nx-body transition-colors hover:text-nx-ink">{s.title}</a></li>)}
+            </ol>
+          </nav>
+          <div className="divide-y divide-[var(--nx-line)] border-y border-[var(--nx-line)]">
+            {privacy.sections.map((s) => (
+              <Reveal as="section" key={s.title} id={slug(s.title)} className="scroll-mt-28 py-8">
+                <h2 className="nx-h4">{s.title}</h2>
+                <p className="mt-3 text-[17px] leading-[1.65] text-nx-body">{s.body}</p>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+    </Layout>
   );
 }

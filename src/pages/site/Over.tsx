@@ -1,78 +1,68 @@
-import { Check, Linkedin, Mail, Phone } from "lucide-react";
-import { casePage } from "@/content/cases";
-import { over } from "@/content/pages";
+import { Linkedin, Mail, Phone } from "lucide-react";
+import { home, over } from "@/content/pages";
 import { contact } from "@/content/site";
-import { SiteLayout, Seo, Section, SectionHead, Reveal, Card, ClosingCta, CaseList } from "@/components/site";
+import { Seo } from "@/components/site/Seo";
+import { Layout, PageHero, Reveal, SectionHead, SplitHeading, Tag, ClosingBurst, IntroGallery } from "@/components/nx";
 
-/** /over: bestaande teksten in de nieuwe stijl. Ritme: wit (kop) → ink (missie) → wit (team) → lichtgrijs (kaarten) → slotblok. */
+/** /over: oprichtersverhaal, missie, team (alleen voornamen, geen foto's), vaardigheden en werkprincipes. */
 export default function Over() {
   return (
-    <SiteLayout>
+    <Layout>
       <Seo title={over.seoTitle} description={over.seoDescription} path="/over" />
-      <Section className="pb-12 pt-14 md:pb-16 md:pt-20">
-        <SectionHead as="h1" eyebrow={over.eyebrow} title={over.h1} intro={over.founder} />
-        <Reveal>
-          <ul className="mt-8 flex flex-wrap gap-3 text-[15px]">
-            <li><a className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 font-medium shadow-button-light ring-1 ring-black/[0.05] hover:bg-lv-surface" href={`mailto:${contact.email}`}><Mail aria-hidden className="h-4 w-4" />{contact.email}</a></li>
-            <li><a className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 font-medium shadow-button-light ring-1 ring-black/[0.05] hover:bg-lv-surface" href={contact.phoneHref}><Phone aria-hidden className="h-4 w-4" />{contact.phone}</a></li>
-            <li><a className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 font-medium shadow-button-light ring-1 ring-black/[0.05] hover:bg-lv-surface" href={contact.linkedin} rel="noopener noreferrer" target="_blank"><Linkedin aria-hidden className="h-4 w-4" />{over.linkedinLabel}</a></li>
-          </ul>
-        </Reveal>
-      </Section>
+      <PageHero eyebrow={over.eyebrow} title={over.h1} intro={over.founder}
+        actions={
+          <>
+            <a className="nx-btn" data-variant="light" href={`mailto:${contact.email}`}><Mail aria-hidden className="h-4 w-4" />{contact.email}</a>
+            <a className="nx-btn" data-variant="outline-dark" href={contact.phoneHref}><Phone aria-hidden className="h-4 w-4" />{contact.phone}</a>
+            <a className="nx-btn" data-variant="outline-dark" href={contact.linkedin} rel="noopener noreferrer" target="_blank"><Linkedin aria-hidden className="h-4 w-4" />{over.linkedinLabel}</a>
+          </>
+        } />
 
-      {/* Missie als smaller ink-paneel: contrast in het ritme. */}
-      <section className="px-4 pb-16 sm:px-6 md:pb-24">
-        <Reveal className="mx-auto max-w-5xl">
-          <blockquote className="rounded-[32px] bg-lv-ink px-6 py-12 text-white shadow-float-lg sm:px-10 md:px-14 md:py-16">
-            <span aria-hidden className="block h-2.5 w-2.5 rounded-full bg-lv-lime" />
-            <p className="mt-6 text-balance text-[clamp(1.4rem,2.8vw,2.1rem)] font-medium leading-[1.2] tracking-[-0.025em]">{over.mission}</p>
-          </blockquote>
-        </Reveal>
+      <section data-tone="light" className="nx-section">
+        <div className="nx-gutter">
+          <Reveal><Tag>Missie</Tag></Reveal>
+          <SplitHeading as="p" text={over.mission} className="nx-h2 mt-6 max-w-[22ch]" />
+        </div>
       </section>
 
-      {/* Team (besluit Bart 2026-11-08): alleen voornamen en rol, geen foto's of links. */}
-      <Section>
-        <SectionHead title={over.teamTitle} intro={over.teamIntro} />
-        <ul className="mt-8 grid gap-4 sm:grid-cols-3">
-          {over.team.map((p, i) => (
-            <li key={p.name}>
-              <Reveal delay={i * 0.06} className="h-full">
-                <Card className="h-full p-6 sm:p-7">
-                  <span aria-hidden className="block h-2.5 w-2.5 rounded-full bg-lv-lime ring-1 ring-black/10" />
-                  <p className="mt-5 text-[22px] font-semibold tracking-[-0.025em] text-lv-ink">{p.name}</p>
-                  <p className="mt-1 text-[15px] text-lv-muted">{p.role}</p>
-                </Card>
+      <section data-tone="dark" className="nx-panel nx-dark nx-section">
+        <div className="nx-gutter">
+          <SectionHead dark eyebrow={over.teamTitle} title="Eén team, van gesprek tot beheer." intro={over.teamIntro} />
+          <ul className="mt-14 border-t border-white/[0.12]">
+            {over.team.map((t, i) => (
+              <Reveal as="li" key={t.name} delay={i * 0.06} className="group flex items-baseline justify-between gap-6 border-b border-white/[0.12] py-[clamp(22px,2.6vw,38px)]">
+                <span className="nx-display transition-transform duration-700 ease-nx md:group-hover:translate-x-3">{t.name}</span>
+                <span className="nx-label text-white/60">{t.role}</span>
               </Reveal>
-            </li>
-          ))}
-        </ul>
-      </Section>
-
-      <Section tone="surface">
-        <div className="grid gap-5 md:grid-cols-2">
-          {[{ title: over.skillsTitle, items: over.skills }, { title: over.principlesTitle, items: over.principles }].map((col, i) => (
-            <Reveal key={col.title} delay={i * 0.06} className="h-full">
-              <Card className="h-full p-7 sm:p-8">
-                <h2 className="text-[22px] font-semibold tracking-[-0.025em]">{col.title}</h2>
-                <ul className="mt-5 space-y-3 text-[15.5px]">
-                  {col.items.map((x) => (
-                    <li key={x} className="flex gap-3">
-                      <span aria-hidden className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-lv-ink"><Check className="h-3 w-3 text-white" strokeWidth={3} /></span>{x}
-                    </li>
-                  ))}
-                </ul>
-              </Card>
-            </Reveal>
-          ))}
+            ))}
+          </ul>
         </div>
-      </Section>
+      </section>
 
-      <Section name="werk">
-        <SectionHead title={casePage.h1} intro={casePage.intro} />
-        <CaseList className="mt-8" />
-      </Section>
+      <section data-tone="light" className="nx-section">
+        <div className="nx-gutter grid gap-12 lg:grid-cols-2 lg:gap-20">
+          <div>
+            <SectionHead eyebrow="Vaardigheden" title={over.skillsTitle} />
+            <ul className="mt-10 grid gap-[10px] sm:grid-cols-2">
+              {over.skills.map((s, i) => <Reveal as="li" key={s} delay={i * 0.05} className="rounded-tile bg-nx-grey p-6 text-[17px] tracking-[-0.02em]">{s}</Reveal>)}
+            </ul>
+          </div>
+          <div>
+            <SectionHead eyebrow="Werkwijze" title={over.principlesTitle} />
+            <ol className="mt-10 border-t border-[var(--nx-line)]">
+              {over.principles.map((p, i) => (
+                <Reveal as="li" key={p} delay={i * 0.04} className="flex gap-6 border-b border-[var(--nx-line)] py-5">
+                  <span className="nx-label pt-1.5 text-nx-faint">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="text-[17px] tracking-[-0.01em]">{p}</span>
+                </Reveal>
+              ))}
+            </ol>
+          </div>
+        </div>
+      </section>
 
-      <ClosingCta source="over" />
-    </SiteLayout>
+      <IntroGallery eyebrow="Ons werk" title="Wat we bouwden, voor klanten en voor onszelf." body={home.work.intro} points={[]} />
+      <ClosingBurst title={home.closing.h2} body={home.closing.body} source="over_closing" />
+    </Layout>
   );
 }

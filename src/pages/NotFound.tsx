@@ -1,20 +1,14 @@
-import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
-import { SiteLayout, Seo, Section, SectionHead, CtaLink } from "@/components/site";
+import { Seo } from "@/components/site/Seo";
+import { Layout, PageHero, Button } from "@/components/nx";
 
 export default function NotFound() {
   const { pathname } = useLocation();
-  useEffect(() => { console.error("404:", pathname); }, [pathname]);
   return (
-    <SiteLayout>
+    <Layout>
       <Seo title="Pagina niet gevonden | Lead Velocity" path={pathname} noindex />
-      <Section className="pt-24">
-        <SectionHead as="h1" title="Deze pagina bestaat niet (meer)." intro="Misschien is de inhoud verhuisd. Begin bij de homepage of bekijk de voorbeelden." />
-        <div className="mt-8 flex flex-wrap gap-3">
-          <CtaLink to="/" ctaId="404-home" variant="secondary">Naar de homepage</CtaLink>
-          <CtaLink to="/voorbeelden" ctaId="404-demo">Bekijk de voorbeelden</CtaLink>
-        </div>
-      </Section>
-    </SiteLayout>
+      <PageHero compact eyebrow="404" title="Deze pagina bestaat niet (meer)." intro="Misschien is de inhoud verhuisd. Begin bij de homepage of bekijk ons werk."
+        actions={<><Button to="/" variant="light" arrow={false}>Naar de homepage</Button><Button to="/cases" variant="blue">Bekijk ons werk</Button></>} />
+    </Layout>
   );
 }
