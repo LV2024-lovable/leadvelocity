@@ -6,7 +6,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { ChevronDown } from "lucide-react";
 import { makeSchema } from "../../../supabase/functions/werkstroomcheck/schema";
 import { checkPage } from "@/content/pages";
-import { categoryOptions, frequencyOptions, contact } from "@/content/site";
+import { frequencyOptions, contact } from "@/content/site";
 import { packages } from "@/content/pricing";
 import type { CheckContext } from "@/lib/cta";
 import { readUtm } from "@/lib/utm";
@@ -31,6 +31,8 @@ export function CheckForm({ ctx }: { ctx: CheckContext }) {
       request_id: requestId,
       category: ctx.category ?? "",
       process: ctx.process ?? "",
+      // Vanuit een demo op de homepage: het voorbeeld als bewerkbare invulhulp.
+      work: checkPage.form.demoPrefill[ctx.source?.replace(/^demo_/, "") ?? ""] ?? "",
       contact_preference: "email",
       context: {},
     },
@@ -44,7 +46,7 @@ export function CheckForm({ ctx }: { ctx: CheckContext }) {
   }, [pref, setValue, clearErrors]);
 
   // Een fout in de ingeklapte extra context mag niet onzichtbaar blijven: open dan de <details>.
-  const moreError = !!errors.software || !!errors.frequency;
+  const moreError = !!errors.software || !!errors.frequency || !!errors.phone;
   useEffect(() => {
     if (moreError && moreRef.current) moreRef.current.open = true;
   }, [moreError, errors]);
@@ -102,8 +104,7 @@ export function CheckForm({ ctx }: { ctx: CheckContext }) {
       {error && <p id={`${id}-err`} className="mt-1 text-[13px] text-red-700">{error}</p>}
     </div>
   );
-  // Categorie uit de link: verborgen, maar wel meegestuurd (C3). Proces bestaat alleen als het uit de link komt: dan als verborgen veld.
-  const showCategory = !ctx.category;
+  // Kort formulier (brief 2026-12-17): soort bedrijf alleen nog uit de link, als verborgen veld.
   // Pakket uit de link (bijv. een pakketknop op /prijzen): zichtbaar als keuze, meegestuurd in de context.
   const chosenPackage = ctx.package ? packages.find((p) => p.id === ctx.package) : undefined;
 
@@ -114,7 +115,7 @@ export function CheckForm({ ctx }: { ctx: CheckContext }) {
         <label htmlFor="website">Website</label>
         <input id="website" tabIndex={-1} autoComplete="off" {...register("website")} />
       </div>
-      {!showCategory && <input type="hidden" id="category" {...register("category")} />}
+      <input type="hidden" id="category" {...register("category")} />
       {ctx.process && <input type="hidden" id="process" {...register("process")} />}
 
       {chosenPackage && (
@@ -131,8 +132,6 @@ export function CheckForm({ ctx }: { ctx: CheckContext }) {
 
       {textField("email", "email", "email")}
 
-      {showCategory && select("category", f.category, categoryOptions)}
-
       <div data-field>
         <label htmlFor="work" className={label}>{f.work}</label>
         <textarea id="work" rows={4} placeholder={f.workPlaceholder} className={cn(field, "placeholder:text-lv-muted", err("work") && "border-red-600")} aria-invalid={!!err("work")} aria-describedby={cn("work-help", err("work") && "work-err")} {...register("work")} />
@@ -140,35 +139,36 @@ export function CheckForm({ ctx }: { ctx: CheckContext }) {
         {err("work") && <p id="work-err" className="mt-1 text-[13px] text-red-700">{err("work")}</p>}
       </div>
 
-      {/* Segmentpillen (D9): echte radio's over de pil heen, onzichtbaar; focus en keuze via peer-klassen. */}
-      <fieldset data-field>
-        <legend className={label}>{f.preference}</legend>
-        <div className="inline-flex gap-1 rounded-button bg-lv-surface p-1 ring-1 ring-lv-line">
-          {(["email", "bel"] as const).map((p) => (
-            <label key={p} className="relative cursor-pointer">
-              <input type="radio" value={p} className="peer absolute inset-0 h-full w-full cursor-pointer opacity-0" {...register("contact_preference")} />
-              <span className="block rounded-[10px] px-4 py-2 text-[15px] text-lv-body transition-colors peer-checked:bg-lv-ink peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-lv-ink peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-lv-surface">
-                {p === "email" ? f.preferenceEmail : f.preferenceCall}
-              </span>
-            </label>
-          ))}
-        </div>
-      </fieldset>
-
-      {pref === "bel" && (
-        <div data-field>
-          <label htmlFor="phone" className={label}>{f.phone}</label>
-          <input id="phone" type="tel" autoComplete="tel" className={cn(field, err("phone") && "border-red-600")} aria-invalid={!!err("phone")} aria-describedby={err("phone") ? "phone-err" : undefined} {...register("phone")} />
-          {err("phone") && <p id="phone-err" className="mt-1 text-[13px] text-red-700">{err("phone")}</p>}
-        </div>
-      )}
-
       <details ref={moreRef} className="group rounded-xl border border-lv-line bg-lv-surface">
         <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-xl px-4 py-3 text-[14.5px] font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lv-ink [&::-webkit-details-marker]:hidden">
           {f.more}
           <ChevronDown aria-hidden className="h-4 w-4 text-lv-muted transition-transform group-open:rotate-180" />
         </summary>
-        <div className="grid gap-5 px-4 pb-4 pt-1 sm:grid-cols-2">
+        <div className="space-y-5 px-4 pb-4 pt-1">
+        {/* Segmentpillen (D9): echte radio's over de pil heen, onzichtbaar; focus en keuze via peer-klassen. */}
+        <fieldset data-field>
+          <legend className={label}>{f.preference}</legend>
+          <div className="inline-flex gap-1 rounded-button bg-lv-surface p-1 ring-1 ring-lv-line">
+            {(["email", "bel"] as const).map((p) => (
+              <label key={p} className="relative cursor-pointer">
+                <input type="radio" value={p} className="peer absolute inset-0 h-full w-full cursor-pointer opacity-0" {...register("contact_preference")} />
+                <span className="block rounded-[10px] px-4 py-2 text-[15px] text-lv-body transition-colors peer-checked:bg-lv-ink peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-lv-ink peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-lv-surface">
+                  {p === "email" ? f.preferenceEmail : f.preferenceCall}
+                </span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        {pref === "bel" && (
+          <div data-field>
+            <label htmlFor="phone" className={label}>{f.phone}</label>
+            <input id="phone" type="tel" autoComplete="tel" className={cn(field, err("phone") && "border-red-600")} aria-invalid={!!err("phone")} aria-describedby={err("phone") ? "phone-err" : undefined} {...register("phone")} />
+            {err("phone") && <p id="phone-err" className="mt-1 text-[13px] text-red-700">{err("phone")}</p>}
+          </div>
+        )}
+        </div>
+        <div className="grid gap-5 px-4 pb-4 sm:grid-cols-2">
           {select("frequency", f.frequency, frequencyOptions, { setValueAs: (x) => x || undefined }, errors.frequency ? f.frequencyError : undefined)}
           <div data-field>
             <label htmlFor="software" className={label}>{f.software} {optional}</label>

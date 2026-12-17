@@ -40,6 +40,16 @@ const MaakindustriePromptPack = lazy(() => import("./pages/promptpacks/Maakindus
 const TransportPromptPack = lazy(() => import("./pages/promptpacks/TransportPromptPack"));
 const BrandAssets = lazy(() => import("./pages/BrandAssets"));
 
+/**
+ * Conceptpagina's: alleen lokaal in dev (src/pages/concept/ staat niet in git, zie .git/info/exclude).
+ * In een build is dit leeg; daar bestaan deze routes niet.
+ */
+const conceptModules = import.meta.env.DEV ? import.meta.glob<{ default: React.ComponentType }>("./pages/concept/*.tsx") : {};
+const conceptRoutes = Object.entries(conceptModules).map(([file, load]) => ({
+  path: `/concept/${file.split("/").pop()!.replace(/\.tsx$/, "").toLowerCase()}`,
+  Page: lazy(load),
+}));
+
 /** Routes en toaster: gedeeld door de browser (BrowserRouter) en de prerender (StaticRouter). */
 export const AppShell = () => (
   <>
@@ -89,6 +99,7 @@ export const AppShell = () => (
             <Route path="/bronnen/prompts/maakindustrie-2026" element={<MaakindustriePromptPack />} />
             <Route path="/bronnen/prompts/transport-2026" element={<TransportPromptPack />} />
             <Route path="/brand" element={<BrandAssets />} />
+            {conceptRoutes.map(({ path, Page }) => <Route key={path} path={path} element={<Page />} />)}
             <Route path="*" element={<NotFound />} />
           </Routes>
           </Suspense>

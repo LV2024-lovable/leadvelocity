@@ -4,7 +4,7 @@ import { contact } from "@/content/site";
 import { Seo } from "@/components/site/Seo";
 import { Layout, PageHero, Reveal, SectionHead, SplitHeading, Tag, ClosingBurst, IntroGallery } from "@/components/nx";
 
-/** /over: oprichtersverhaal, missie, team (alleen voornamen, geen foto's), vaardigheden en werkprincipes. */
+/** /over: wie we zijn, missie, team als disciplines (geen persoonsnamen), vaardigheden en werkprincipes. */
 export default function Over() {
   return (
     <Layout>

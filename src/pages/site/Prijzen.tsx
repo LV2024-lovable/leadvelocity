@@ -1,11 +1,10 @@
 import { Check } from "lucide-react";
 import { home, prijzenPage } from "@/content/pages";
-import { extraWork, formatEuro, managementIncludes, packages, scopeLine, scopeTableLabels } from "@/content/pricing";
+import { extraWork, managementIncludes } from "@/content/pricing";
 import { Seo } from "@/components/site/Seo";
-import { Layout, PageHero, Reveal, SectionHead, Pricing, ChatFaq, ClosingBurst } from "@/components/nx";
-import { cn } from "@/lib/utils";
+import { Layout, PageHero, Reveal, SectionHead, Offer, ChatFaq, ClosingBurst } from "@/components/nx";
 
-/** /prijzen: gratis start, pakketten (schakelaar), vergelijking, wat beheer inhoudt, voorwaarden, vragen. */
+/** /prijzen: gratis start, twee vormen met vanaf-anker, wat de prijs bepaalt, beheer, voorwaarden, vragen. */
 export default function Prijzen() {
   const p = prijzenPage;
   return (
@@ -20,30 +19,21 @@ export default function Prijzen() {
           </div>
         } />
       <div className="mt-2" />
-      <Pricing eyebrow={p.packagesTitle} title="Kies een start die past." freeLine={p.freeLine} />
+      <Offer source="prijzen" link={false} />
 
       <section data-tone="light" className="nx-section">
         <div className="nx-gutter">
-          <SectionHead eyebrow="Vergelijken" title={p.matrixTitle} intro={p.notATool} />
-          <Reveal className="mt-12 overflow-x-auto rounded-tile bg-nx-grey">
-            <table className="w-full min-w-[860px] border-collapse text-left text-[15px]">
-              <caption className="sr-only">{scopeTableLabels.region}</caption>
-              <thead>
-                <tr>
-                  <th scope="col" className="p-5"><span className="sr-only">Onderdeel</span></th>
-                  {packages.map((pk) => <th key={pk.id} scope="col" className={cn("p-5 text-[18px] font-medium tracking-[-0.03em]", pk.badge && "bg-nx-ink text-white")}>{pk.name}{pk.badge && <span className="nx-label ml-2 rounded-full bg-nx-orange px-2 py-1 align-middle text-[10px]">{pk.badge}</span>}</th>)}
-                </tr>
-              </thead>
-              <tbody>
-                <Row label={scopeTableLabels.setup} cells={packages.map((pk) => formatEuro(pk.setupFrom))} strong />
-                <Row label={scopeTableLabels.monthly} cells={packages.map((pk) => formatEuro(pk.monthlyFrom))} strong />
-                <Row label={scopeTableLabels.changes} cells={packages.map((pk) => (pk.changeHoursPerMonth ? `${String(pk.changeHoursPerMonth).replace(".", ",")} ${scopeTableLabels.hours}` : scopeTableLabels.changesInProposal))} />
-                <Row label={scopeTableLabels.includes} cells={packages.map((pk) => pk.includes.join(" · "))} />
-                <Row label={scopeTableLabels.notIncluded} cells={packages.map((pk) => pk.notIncluded.join(" · "))} muted />
-              </tbody>
-            </table>
-          </Reveal>
-          <Reveal><p className="mt-6 text-[15px] text-nx-body">{scopeLine} {extraWork}</p></Reveal>
+          <SectionHead eyebrow="Opbouw" title={p.driversTitle} intro={p.driversIntro} />
+          <div className="mt-12 grid gap-[10px] md:grid-cols-2">
+            {p.drivers.map((d, i) => (
+              <Reveal key={d.title} delay={i * 0.06} className="rounded-tile bg-nx-grey p-[clamp(24px,3vw,40px)]">
+                <p className="nx-label text-nx-orange">{String(i + 1).padStart(2, "0")}</p>
+                <h3 className="nx-h4 mt-4">{d.title}</h3>
+                <p className="mt-3 text-[16px] leading-[1.55] text-nx-body">{d.body}</p>
+              </Reveal>
+            ))}
+          </div>
+          <Reveal><p className="mt-6 max-w-[820px] text-[15px] text-nx-body">{p.notATool} {extraWork}</p></Reveal>
         </div>
       </section>
 
@@ -66,16 +56,5 @@ export default function Prijzen() {
       <ChatFaq eyebrow={p.faqEyebrow} title={p.faqTitle} ids={p.faqIds} />
       <ClosingBurst title={home.closing.h2} body={home.closing.body} source="prijzen_closing" />
     </Layout>
-  );
-}
-
-function Row({ label, cells, strong, muted }: { label: string; cells: string[]; strong?: boolean; muted?: boolean }) {
-  return (
-    <tr className="border-t border-[var(--nx-line)]">
-      <th scope="row" className="nx-label w-[180px] p-5 align-top font-normal text-nx-body">{label}</th>
-      {cells.map((c, i) => (
-        <td key={i} className={cn("p-5 align-top", packages[i].badge && "bg-nx-ink text-white", strong && "text-[24px] font-medium tracking-[-0.04em]", muted && !packages[i].badge && "text-nx-faint", muted && packages[i].badge && "text-white/55")}>{c}</td>
-      ))}
-    </tr>
   );
 }

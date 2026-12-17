@@ -17,7 +17,7 @@ export const categories: Category[] = [
     solutions: [
       { title: "Offerteaanvragen compleet", line: "Artikelen en aantallen uit mail en Excel overgenomen, ontbrekende gegevens gemarkeerd, conceptvraag klaar.", decides: "Product, prijs en levertijd" },
       { title: "Open offertes opvolgen", line: "Overzicht van offertes die nog openstaan, met per offerte een conceptbericht om na te bellen of te mailen.", decides: "Of en wanneer er wordt opgevolgd" },
-      { title: "Productvragen beantwoorden", line: "Antwoorden op terugkerende productvragen uit jullie eigen bronnen, als concept met de bron erbij.", decides: "Wat er naar de klant gaat" },
+      { title: "Productvragen beantwoorden", line: "Antwoorden op terugkerende productvragen uit je eigen bronnen, als concept met de bron erbij.", decides: "Wat er naar de klant gaat" },
       { title: "Artikel- en klantdata op orde", line: "Dubbele, onvolledige of afwijkende gegevens zichtbaar, met een werklijst om ze op te lossen.", decides: "Welke correcties worden doorgevoerd" },
     ],
     name: "Technische groothandels",
@@ -26,7 +26,7 @@ export const categories: Category[] = [
     h1: "Elke offerteaanvraag compleet, voordat je binnendienst begint.",
     sub: "Wij halen artikelen en aantallen uit mails en Excel-lijsten, markeren wat ontbreekt en zetten een conceptvraag klaar. Je binnendienst prijst en verstuurt.",
     situations: [
-      "Artikelen en aantallen uit een mail of Excel-lijst overtypen in jullie systeem.",
+      "Artikelen en aantallen uit een mail of Excel-lijst overtypen in je systeem.",
       "Twee collega's weten welke klant welk artikelnummer bedoelt. Zijn ze ziek of op vakantie, dan blijft het liggen.",
       "Een offerte gaat de deur uit, en daarna belt niemand na.",
     ],
@@ -53,7 +53,7 @@ export const categories: Category[] = [
     id: "importeurs-distributeurs",
     audience: "importeurs en distributeurs",
     solutions: [
-      { title: "Garantieclaims compleet", line: "Serienummer, model en aankoopbewijs gecheckt tegen jullie eisen; wat ontbreekt wordt opgevraagd.", decides: "Garantie en vergoeding" },
+      { title: "Garantieclaims compleet", line: "Serienummer, model en aankoopbewijs gecheckt tegen je eisen; wat ontbreekt wordt opgevraagd.", decides: "Garantie en vergoeding" },
       { title: "Statusvragen van dealers", line: "De bekende status van een claim of order als conceptantwoord klaar.", decides: "Wat er naar de dealer gaat" },
       { title: "Procedures en productinfo doorzoekbaar", line: "De juiste procedure of handleiding bij elke aanvraag, met bronvermelding.", decides: "Hoe de procedure wordt toegepast" },
       { title: "Dealer- en serienummerdata op orde", line: "Ontbrekende en dubbele gegevens zichtbaar in één werklijst.", decides: "Welke correcties worden doorgevoerd" },
@@ -62,7 +62,7 @@ export const categories: Category[] = [
     seoTitle: "Garantieclaims en dealeraanvragen compleet | Lead Velocity",
     seoDescription: "Productgegevens, bewijsstukken en correspondentie samenbrengen, zodat je team garantie- en aftersalesaanvragen beoordeelt met de informatie bij elkaar.",
     h1: "Garantieclaims compleet, zonder heen-en-weer mailen.",
-    sub: "Wij checken serienummer, model en aankoopbewijs tegen jullie eisen en vragen op wat ontbreekt. Je aftersales beslist over garantie.",
+    sub: "Wij checken serienummer, model en aankoopbewijs tegen je eisen en vragen op wat ontbreekt. Je aftersales beslist over garantie.",
     situations: [
       "Een claim komt binnen zonder aankoopbewijs of serienummer.",
       "Drie keer heen en weer mailen voordat iemand de claim kan beoordelen.",
@@ -94,7 +94,7 @@ export const categories: Category[] = [
       { title: "Servicemeldingen compleet", line: "Machine, locatie en klacht verzameld en samengevat voordat de planner begint.", decides: "Diagnose en planning" },
       { title: "Statusvragen voorbereiden", line: "De bekende status van een melding als conceptantwoord, zodat niemand hoeft uit te zoeken waar het staat.", decides: "Wat er naar de klant gaat" },
       { title: "Machinehistorie bij elkaar", line: "Eerdere meldingen en gegevens van dezelfde machine bij de nieuwe melding.", decides: "Technische beoordeling" },
-      { title: "WhatsApp-intake", line: "Een afgebakende flow die meldingsgegevens via WhatsApp verzamelt en doorzet naar jullie team. We toetsen eerst of het past.", decides: "Overdracht en vervolg" },
+      { title: "WhatsApp-intake", line: "Een afgebakende flow die meldingsgegevens via WhatsApp verzamelt en doorzet naar je team. We toetsen eerst of het past.", decides: "Overdracht en vervolg" },
     ],
     name: "Service en onderhoud",
     seoTitle: "Complete servicemeldingen voor je planner | Lead Velocity",
@@ -142,7 +142,7 @@ export const categories: Category[] = [
     situations: [
       "Een aanvraag zonder adres, maten of foto's.",
       "Wensen en bijlagen staan verspreid over drie mails.",
-      "Jullie meten in, en pas ter plekke blijkt dat er nog maten, foto's of wensen ontbraken.",
+      "Je meet in, en pas ter plekke blijkt dat er nog maten, foto's of wensen ontbraken.",
     ],
     primaryCta: "Plan je gratis strategiegesprek",
     closingH2: "Hoeveel aanvragen waren gisteren niet compleet?",

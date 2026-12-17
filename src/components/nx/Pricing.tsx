@@ -91,7 +91,7 @@ function FreeCard({ i }: { i: number }) {
     <article className="flex flex-col rounded-tile bg-white p-[clamp(24px,2.4vw,34px)] motion-safe:animate-[nx-pop_0.7s_var(--nx-ease)_both] lg:col-span-2" style={{ animationDelay: `${i * 0.06}s` }}>
       <span className="nx-label self-start rounded-full bg-nx-blue px-3 py-2 text-white">Gratis</span>
       <h3 className="nx-h3 mt-8 max-w-[18ch]">Niet zeker welk pakket past?</h3>
-      <p className="mt-3 max-w-[560px] text-[16px] text-nx-body">In 20 minuten kijken we welk werk bij jullie steeds terugkomt. Daarna krijgen jullie een kort plan met wat we eerst aanpakken en welk pakket daarbij past.</p>
+      <p className="mt-3 max-w-[560px] text-[16px] text-nx-body">In 20 minuten kijken we welk werk bij jou steeds terugkomt. Daarna krijg je een kort plan met wat we eerst aanpakken en welk pakket daarbij past.</p>
       <div className="mt-auto pt-8"><Button to={checkHref({ source: "pricing_free" })} ctaId="pricing_free" variant="blue">{ctaLabels.primary}</Button></div>
     </article>
   );

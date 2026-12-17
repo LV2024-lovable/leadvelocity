@@ -76,7 +76,7 @@ export type Campaign = {
   seoDescription: string;
   h1: string;
   sub: string;
-  /** Microregel onder de primaire knop, bv. "20 minuten over jullie offertestroom · vrijblijvend". */
+  /** Microregel onder de primaire knop, bv. "20 minuten over je offertestroom · vrijblijvend". */
   ctaMicro: string;
   message: string;
   tasks: [string, string, string];

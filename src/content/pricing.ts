@@ -11,7 +11,7 @@ export const packages: Package[] = [
     name: "Start",
     setupFrom: 2950,
     monthlyFrom: 595,
-    promise: "Past als jullie team vooral tijd verliest aan uitzoeken. Wij zetten de informatie en een concept klaar; jullie team maakt het af.",
+    promise: "Past als je team vooral tijd verliest aan uitzoeken. Wij zetten de informatie en een concept klaar; je team maakt het af.",
     includes: [
       "Eén bestaande standaardoplossing",
       "Eén invoerkanaal en één team",
@@ -85,7 +85,7 @@ export const managementIncludes = [
 ];
 
 export const costMicrocopy =
-  "Prijzen vanaf, exclusief btw. De prijs hangt vooral af van het aantal aanvragen, het aantal bronnen en of er een koppeling met jullie pakket nodig is; dat leggen we vooraf vast, net als het verbruik. Bestaande softwarelicenties en bijzondere data- of berichtkosten kunnen aanvullend zijn.";
+  "Prijzen vanaf, exclusief btw. De prijs hangt vooral af van het aantal aanvragen, het aantal bronnen en of er een koppeling met je pakket nodig is; dat leggen we vooraf vast, net als het verbruik. Bestaande softwarelicenties en bijzondere data- of berichtkosten kunnen aanvullend zijn.";
 
 /** Rij- en kolomlabels van de vergelijking op /prijzen (tabel vanaf md, kaarten op mobiel). */
 export const scopeTableLabels = {
@@ -102,3 +102,6 @@ export const scopeTableLabels = {
 export const scopeLine = "We leggen vooraf vast wat wordt opgeleverd en wanneer de maanddienst start.";
 
 export const extraWork = "Nieuwe processen en connectorontwikkeling zijn meerwerk.";
+
+/** Eén vanaf-anker op de site (besluit Bart 2026-12-17: geen pakkettabellen meer zichtbaar; veel werk is projectbasis). Het laagste pakket. */
+export const priceAnchor = { setupFrom: packages[0].setupFrom, monthlyFrom: packages[0].monthlyFrom };

@@ -52,7 +52,7 @@ for (const d of [...demos, ...nicheDemos]) {
   check(d.evidence === "illustrative", `demo ${d.id}: evidence moet 'illustrative' zijn`);
   check(d.input.fields.some((f) => f.value === null), `demo ${d.id}: moet een ontbrekend veld hebben`);
 }
-check(DEMO_CLOSING === "Dit voorbeeld laat de werkwijze zien. De inrichting en uitkomst hangen af van jullie proces en gegevens.", "DEMO_CLOSING wijkt af van §14");
+check(DEMO_CLOSING === "Dit voorbeeld laat de werkwijze zien. De inrichting en uitkomst hangen af van je proces en gegevens.", "DEMO_CLOSING wijkt af van §14");
 
 // --- tone (§3, §6) over ALLE strings in src/content ---
 const verboden = [
@@ -68,11 +68,10 @@ const walk = (v: unknown, pad: string) => {
 };
 Object.entries(content).forEach(([k, v]) => { if (typeof v !== "function") walk(v, k); });
 for (const { pad, s } of strings) for (const re of verboden) check(!re.test(s), `${pad}: verboden patroon ${re} in "${s.slice(0, 80)}"`);
-// Besluit Bart 2026-11-04: zijn naam mag ook bij het gesprek staan.
-check(!strings.some(({ pad, s }) => /Bart/.test(s) && !/^(over\.|checkPage\.founderLine)/.test(pad)), "naam 'Bart' alleen in over.* en checkPage.founderLine");
-// Bureau, team en adres (besluit Bart 2026-11-08).
-check(!strings.some(({ pad, s }) => /\b(Jeff|Nigel)\b/.test(s) && !/^over\./.test(pad)), "namen 'Jeff' en 'Nigel' alleen in over.*");
-check(over.team.map((t) => t.name).join(",") === "Bart,Jeff,Nigel", "over.team: Bart, Jeff, Nigel (besluit 2026-11-08)");
+// Bureau, geen persoonsnamen in de copy (besluit Bart 2026-12-17; vervangt 2026-11-04 en 2026-11-08).
+check(!strings.some(({ s }) => /\b(Bart|Wilbrink|Jeff|Nigel)\b/.test(s)), "geen persoonsnamen in de copy");
+check(!/Wilbrink|\bBart\b/.test(readFileSync("public/llms.txt", "utf8")), "geen persoonsnamen in llms.txt");
+check(!/Wilbrink/.test(readFileSync("src/content/schema.ts", "utf8")), "geen persoon in de structured data");
 check(contact.address.street === "Dynamostraat 44" && contact.address.city === "Amsterdam" && !("postalCode" in contact.address), "adres: Dynamostraat 44, Amsterdam, zonder verzonnen postcode");
 check(!strings.some(({ s }) => /\bKvK[:\s]*\d/i.test(s)), "geen KvK-nummer in copy tot Bart het aanlevert");
 
@@ -293,7 +292,9 @@ for (const c of categories) check(/^Hoeveel \w+ waren gisteren niet compleet\?$/
 }
 
 // --- Homepage (Task 3, spec §5 en §6) ---
-check(home.hero.h1 === "AI doet het voorwerk. Jullie team beslist.", `home.hero.h1 onjuist: "${home.hero.h1}"`);
+// Besluit Bart 2026-12-17: H1 "Meer gedaan krijgen met hetzelfde team."; de oude tagline staat bij controle (home.whyLV.h2).
+check(home.hero.h1 === "Meer gedaan krijgen met hetzelfde team.", `home.hero.h1 onjuist: "${home.hero.h1}"`);
+check(home.whyLV.h2 === "AI doet het voorwerk. Jullie team beslist.", `home.whyLV.h2 onjuist: "${home.whyLV.h2}"`);
 check(home.recognize.items.length === 4, `home.recognize: verwacht 4 kaarten, kreeg ${home.recognize.items.length}`);
 check(home.steps.items.map((s) => s.title).join("|") === "Gesprek|Plan|Bouwen|Beheer", `home.steps onjuist: ${home.steps.items.map((s) => s.title).join("|")}`);
 check(home.steps.items.map((s) => s.free).join(",") === "true,true,false,false", "home.steps: alleen gesprek en plan zijn gratis");
@@ -349,9 +350,9 @@ for (const { pad, s } of strings) {
 }
 // /aanpak: vier fasen met wat wij en jullie doen; geen analyse.
 check(aanpakPage.phases.map((p) => p.title).join("|") === "Gesprek|Plan|Bouwen|Beheer", `aanpakPage.phases onjuist: ${aanpakPage.phases.map((p) => p.title).join("|")}`);
-check(aanpakPage.phases.every((p) => p.we.length > 0 && p.you.length > 0), "aanpakPage: elke fase heeft 'Wat wij doen' en 'Wat jullie doen'");
+check(aanpakPage.phases.every((p) => p.we.length > 0 && p.you.length > 0), "aanpakPage: elke fase heeft 'Wat wij doen' en 'Wat jij doet'");
 check(aanpakPage.phases.map((p) => !!p.free).join(",") === "true,true,false,false", "aanpakPage: alleen gesprek en plan zijn gratis");
-check(aanpakPage.weLabel === "Wat wij doen" && aanpakPage.youLabel === "Wat jullie doen", "aanpakPage: labels 'Wat wij doen'/'Wat jullie doen'");
+check(aanpakPage.weLabel === "Wat wij doen" && aanpakPage.youLabel === "Wat jij doet", "aanpakPage: labels 'Wat wij doen'/'Wat jij doet'");
 check(aanpakPage.planTitle === "Wat staat er in het plan", `aanpakPage.planTitle onjuist: "${aanpakPage.planTitle}"`);
 // Geen eigendoms- of lock-in-claim (review Task 4): de oplossing is niet "van ons".
 for (const { pad, s } of strings) if (/^aanpakPage\./.test(pad)) check(!/van ons\b/i.test(s), `${pad}: "van ons" klinkt als eigendom of lock-in: "${s}"`);
