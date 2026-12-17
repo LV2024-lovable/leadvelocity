@@ -196,7 +196,8 @@ check(/gratis/i.test(prijzenPage.freeLine) && /strategiegesprek/i.test(prijzenPa
 
 const koppen = strings.filter(({ pad }) => /(^|\.)(h1|h2|seoTitle)$/.test(pad));
 // Uitzondering (besluit 2026-12-17): dienstpagina's (services) mogen "automatisering" in kop en SEO-titel, voor vindbaarheid.
-const koppenZonderDiensten = koppen.filter(({ pad }) => !/^services(Page)?(\[|\.)/.test(pad));
+// Zelfde uitzondering voor de kennisbank (artikelen beantwoorden zoekvragen als "welke processen automatiseren").
+const koppenZonderDiensten = koppen.filter(({ pad }) => !/^(services(Page)?|articles|knowledgePage)(\[|\.)/.test(pad));
 check(!koppenZonderDiensten.some(({ s }) => /automatiser/i.test(s)), `'automatiser' in kop/seoTitle: ${koppenZonderDiensten.filter(({ s }) => /automatiser/i.test(s)).map((k) => k.pad).join(", ")}`);
 // Dienstpagina's tonen geen prijzen (besluit 2026-12-17): alleen een verwijzing naar /prijzen.
 for (const { pad, s } of strings) if (/^services(\[|\.)|^servicesPage\./.test(pad)) check(!/€|\beuro\b|\bvanaf \d/i.test(s), `${pad}: prijs op een dienstpagina: "${s.slice(0, 80)}"`);

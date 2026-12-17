@@ -2,7 +2,10 @@
 // Oude routes → nieuwe structuur (spec 2026-11-04 §5). Querystrings gaan mee via RedirectWithQuery.
 import { readFileSync } from "node:fs";
 import * as content from "../src/content";
+import { allIndexableRoutes } from "../src/content/routes";
 const { redirects, indexableRoutes, archivedRoutes } = content;
+// De sitemap bevat ook routes die uit content volgen (kennisbank, tools): zie src/content/routes.ts.
+const sitemapRoutes: string[] = allIndexableRoutes;
 /** Nichepagina's (Task 5): oude doelgroep- en campagnepagina's, bereikbaar maar noindex. */
 const nicheRoutes: string[] = (content as { nicheRoutes?: string[] }).nicheRoutes ?? [];
 
@@ -58,8 +61,8 @@ if (!app.includes("redirects.map")) fouten.push("App.tsx moet redirects uit src/
 // Sitemap = indexableRoutes (genereer met scripts/generate-sitemap.ts).
 const sitemap = readFileSync("public/sitemap.xml", "utf8");
 const sitemapPaths = new Set([...sitemap.matchAll(/<loc>https?:\/\/[^/<]+([^<]*)<\/loc>/g)].map((m) => m[1] || "/"));
-for (const p of indexableRoutes) if (!sitemapPaths.has(p)) fouten.push(`sitemap.xml mist ${p} (draai npx tsx scripts/generate-sitemap.ts)`);
-for (const p of sitemapPaths) if (!indexableRoutes.includes(p)) fouten.push(`sitemap.xml bevat ${p}, maar dat is geen indexeerbare route`);
+for (const p of sitemapRoutes) if (!sitemapPaths.has(p)) fouten.push(`sitemap.xml mist ${p} (draai npx tsx scripts/generate-sitemap.ts)`);
+for (const p of sitemapPaths) if (!sitemapRoutes.includes(p)) fouten.push(`sitemap.xml bevat ${p}, maar dat is geen indexeerbare route`);
 for (const r of redirects) if (indexableRoutes.some((p) => matches(r.from, p))) fouten.push(`indexeerbare route valt onder redirect ${r.from}`);
 // Gearchiveerde pagina's (noindex) blijven bereikbaar, maar staan niet in de sitemap.
 for (const p of archivedRoutes) {

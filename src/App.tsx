@@ -27,6 +27,12 @@ import Diensten from "./pages/site/Diensten";
 import Dienst from "./pages/site/Dienst";
 import { services, servicePath } from "./content/services";
 import { solutions, solutionPath } from "./content/solutions";
+import Kennisbank from "./pages/site/Kennisbank";
+import KennisbankArtikel from "./pages/site/KennisbankArtikel";
+import RoiCalculator from "./pages/site/RoiCalculator";
+import Lokaal from "./pages/site/Lokaal";
+import { articles, knowledgePath } from "./content/kennisbank";
+import { roiCalculatorPath } from "./content/tools";
 
 const Inzichten = lazy(() => import("./pages/Inzichten"));
 const AiInGroothandel2026 = lazy(() => import("./pages/inzichten/AiInGroothandel2026"));
@@ -72,6 +78,10 @@ export const AppShell = () => (
             {services.map((s) => <Route key={s.slug} path={servicePath(s.slug)} element={<Dienst key={s.slug} slug={s.slug} />} />)}
             <Route path="/oplossingen" element={<Oplossingen />} />
             {solutions.map((s) => <Route key={s.slug} path={solutionPath(s.slug)} element={<Oplossing key={s.slug} slug={s.slug} />} />)}
+            <Route path="/kennisbank" element={<Kennisbank />} />
+            {articles.map((a) => <Route key={a.slug} path={knowledgePath(a.slug)} element={<KennisbankArtikel key={a.slug} slug={a.slug} />} />)}
+            <Route path={roiCalculatorPath} element={<RoiCalculator />} />
+            <Route path="/ai-bureau-amsterdam" element={<Lokaal />} />
             <Route path="/aanpak" element={<Aanpak />} />
             <Route path="/prijzen" element={<Prijzen />} />
             <Route path="/voorbeelden" element={<Voorbeelden />} />

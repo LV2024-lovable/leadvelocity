@@ -1,16 +1,8 @@
-User-agent: Googlebot
-Allow: /
-
-User-agent: Bingbot
-Allow: /
-
-User-agent: Twitterbot
-Allow: /
-
-User-agent: facebookexternalhit
-Allow: /
-
+# Lead Velocity: alle crawlers mogen de publieke site lezen, ook zoek- en AI-zoekcrawlers
+# (Googlebot, Bingbot, OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User, PerplexityBot).
+# Over crawlers voor modeltraining (GPTBot, ClaudeBot, Google-Extended, CCBot) is geen aparte keuze gemaakt:
+# ze vallen onder de algemene regel. Zie docs/seo/AI-SEARCH-STRATEGY.md.
 User-agent: *
 Allow: /
 
-Sitemap: https://www.leadvelocity.nl/sitemap.xml
+Sitemap: https://leadvelocity.nl/sitemap.xml

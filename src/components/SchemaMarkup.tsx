@@ -24,7 +24,7 @@ type OrganizationSchema = {
 
 type SchemaInput = ArticleSchema | WhitepaperSchema | OrganizationSchema;
 
-const BASE_URL = 'https://www.leadvelocity.nl';
+const BASE_URL = 'https://leadvelocity.nl';
 const ORG = {
   '@type': 'Organization',
   name: 'Lead Velocity',

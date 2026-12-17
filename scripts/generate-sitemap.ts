@@ -1,6 +1,7 @@
 // Run: npx tsx scripts/generate-sitemap.ts
 import { writeFileSync } from "node:fs";
-import { indexableRoutes, SITE_URL } from "../src/content";
+import { SITE_URL } from "../src/content";
+import { allIndexableRoutes as indexableRoutes } from "../src/content/routes";
 
 const today = new Date().toISOString().slice(0, 10);
 const xml = `<?xml version="1.0" encoding="UTF-8"?>

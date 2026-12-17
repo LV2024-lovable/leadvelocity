@@ -12,7 +12,7 @@ export type BuildTileId = Extract<ObjectSlotId, "offerte" | "klantvraag" | "opvo
 export type BuildSystemId = "sales" | "werving" | "aanvragen" | "platformen";
 
 export const home = {
-  seoTitle: "AI-partner voor het MKB | Lead Velocity",
+  seoTitle: "AI-implementatiepartner voor het mkb | Lead Velocity",
   seoDescription: "Meer gedaan krijgen met hetzelfde team. Wij bouwen en beheren AI voor het MKB: meer tijd voor verkoop en meer aanvragen verwerken. Gratis strategiegesprek en kort plan.",
   hero: {
     eyebrow: "AI-partner voor het MKB",
@@ -322,6 +322,10 @@ export const humanControl = {
 
 export const prijzenPage = {
   seoTitle: "Prijzen: wat kost AI laten bouwen? | Lead Velocity",
+  moreLinks: [
+    { label: "Reken het door met de ROI-calculator", href: "/ai-roi-calculator" },
+    { label: "Lees: wat kost AI-implementatie?", href: "/kennisbank/wat-kost-ai-implementatie" },
+  ],
   seoDescription: `Projecten vanaf ${formatEuro(packages[0].setupFrom)}, beheer vanaf ${formatEuro(packages[0].monthlyFrom)} per maand, exclusief btw. Elke opdracht krijgt vooraf een vaste prijs. Het strategiegesprek en het plan zijn gratis.`,
   h1: "Een vaste prijs per opdracht, vooraf afgesproken.",
   intro: "Geen twee processen zijn gelijk, dus we werken niet met een prijslijst. Na het gesprek en het plan krijg je een voorstel met vaste scope en prijs. Je betaalt eenmalig voor het bouwen en daarna maandelijks voor het beheer, pas na acceptatie.",
@@ -466,7 +470,7 @@ export const aanpakPage = {
 
 /** /contact: de directe routes; het gratis gesprek blijft de hoofdingang. */
 export const contactPage = {
-  seoTitle: "Contact | Lead Velocity",
+  seoTitle: "Contact: AI-bureau in Amsterdam | Lead Velocity",
   seoDescription: "Bel, mail of stuur een bericht via LinkedIn. Of plan direct een gratis strategiegesprek van 20 minuten.",
   eyebrow: "Contact",
   h1: "Neem contact op.",
@@ -498,7 +502,7 @@ export const veiligheidPage = {
 };
 
 export const over = {
-  seoTitle: "Over Lead Velocity: het team en hoe we werken",
+  seoTitle: "Over Lead Velocity: AI-bureau uit Amsterdam",
   seoDescription: "Lead Velocity is een AI-bureau uit Amsterdam voor het MKB. Strategie, bouw, data en beheer in één team.",
   eyebrow: "Over Lead Velocity",
   h1: "Praktisch gebouwd, samen met de mensen die ermee werken.",

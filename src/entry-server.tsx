@@ -4,9 +4,15 @@ import { StaticRouter } from "react-router-dom/server";
 import { AppShell } from "./App";
 import { branchRoutes } from "./content/branches";
 import { publishedCaseRoutes } from "./content/cases";
-import { indexableRoutes, nicheRoutes } from "./content/site";
+import { redirects } from "./content/redirects";
+import { allIndexableRoutes, sitemapEntries } from "./content/routes";
+import { nicheRoutes, SITE_URL } from "./content/site";
 
-export const routes = [...new Set([...indexableRoutes, ...nicheRoutes, ...branchRoutes, ...publishedCaseRoutes])];
+export const routes = [...new Set([...allIndexableRoutes, ...nicheRoutes, ...branchRoutes, ...publishedCaseRoutes])];
+/** Voor de sitemap, de doorverwijzingen en de canonieke host in scripts/prerender-plugin.ts. */
+export { sitemapEntries };
+export const redirectList = redirects;
+export const siteUrl = SITE_URL;
 
 /** Prerender (scripts/prerender-plugin.ts): HTML en head-tags van één route. */
 export function render(url: string) {

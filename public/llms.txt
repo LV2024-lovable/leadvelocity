@@ -6,27 +6,44 @@ Het gratis strategiegesprek (20 minuten) en het korte plan zijn gratis. Betalen 
 
 ## Pagina's
 
-- [Diensten](https://www.leadvelocity.nl/diensten): alle diensten, per pijler.
-- [Aanpak](https://www.leadvelocity.nl/aanpak): vier stappen van gesprek tot beheer, voor wie het past en een vergelijking met andere opties.
-- [Voorbeelden](https://www.leadvelocity.nl/voorbeelden): vijf gelabelde voorbeelden: offertes en aanvragen, klantvragen, opvolging, rapportages en planning.
-- [Prijzen](https://www.leadvelocity.nl/prijzen): vaste prijs per opdracht, eenmalig voor het bouwen en maandelijks voor het beheer.
-- [Veiligheid en data](https://www.leadvelocity.nl/veiligheid): eigendom, gegevens en wat het systeem zelf mag.
-- [Cases](https://www.leadvelocity.nl/cases): Dome Auctions, Upply Jobs en De Fotomeiden, plus onze eigen platformen Oozy, Hey Nilo en TourDex.
-- [Over](https://www.leadvelocity.nl/over): het team, de werkwijze en waar we goed in zijn.
-- [Strategiegesprek](https://www.leadvelocity.nl/strategiegesprek): een gratis gesprek aanvragen.
+- [Diensten](https://leadvelocity.nl/diensten): alle diensten, per pijler.
+- [Aanpak](https://leadvelocity.nl/aanpak): vier stappen van gesprek tot beheer, voor wie het past en een vergelijking met andere opties.
+- [Voorbeelden](https://leadvelocity.nl/voorbeelden): vijf gelabelde voorbeelden: offertes en aanvragen, klantvragen, opvolging, rapportages en planning.
+- [Prijzen](https://leadvelocity.nl/prijzen): vaste prijs per opdracht, eenmalig voor het bouwen en maandelijks voor het beheer.
+- [Veiligheid en data](https://leadvelocity.nl/veiligheid): eigendom, gegevens en wat het systeem zelf mag.
+- [Cases](https://leadvelocity.nl/cases): Dome Auctions, Upply Jobs en De Fotomeiden, plus onze eigen platformen Oozy, Hey Nilo en TourDex.
+- [Over](https://leadvelocity.nl/over): het team, de werkwijze en waar we goed in zijn.
+- [Strategiegesprek](https://leadvelocity.nl/strategiegesprek): een gratis gesprek aanvragen.
+- [AI-bureau in Amsterdam](https://leadvelocity.nl/ai-bureau-amsterdam): wie we zijn, waar we zitten en voor wie we werken.
+- [AI ROI-calculator](https://leadvelocity.nl/ai-roi-calculator): gratis rekenhulp voor vrijgespeelde uren, capaciteitswaarde, kosten en terugverdientijd.
 
 ## Diensten
 
-- [Procesautomatisering met AI](https://www.leadvelocity.nl/diensten/procesautomatisering): Aanvragen, orders en offertes uit mail en bijlagen verwerkt en klaargezet.
-- [AI-agents](https://www.leadvelocity.nl/diensten/ai-agents): AI die taken uitvoert in je eigen systemen, met een mens bij de beslissing.
-- [AI-telefonist](https://www.leadvelocity.nl/diensten/ai-telefonist): Een voice agent die de telefoon opneemt, vragen beantwoordt en doorzet.
-- [WhatsApp-assistent](https://www.leadvelocity.nl/diensten/whatsapp-assistent): Antwoorden en opvolging via WhatsApp, met overdracht aan je team.
-- [Leadgeneratie en sales intelligence](https://www.leadvelocity.nl/diensten/leadgeneratie): Weten welke bedrijven nu interessant zijn, en waarom.
-- [AI-outreach](https://www.leadvelocity.nl/diensten/ai-outreach): Persoonlijke eerste berichten op schaal, in de taal van de ontvanger.
-- [Dashboards en rapportages](https://www.leadvelocity.nl/diensten/dashboards-rapportages): Cijfers uit ERP, CRM, webshop en Excel in één overzicht.
-- [API-koppelingen en integraties](https://www.leadvelocity.nl/diensten/api-koppelingen): Je systemen verbonden, zodat gegevens niet meer worden overgetypt.
-- [Maatwerk CRM en platformen](https://www.leadvelocity.nl/diensten/maatwerk-software): Een eigen CRM, klantportaal of intern platform dat past bij je werk.
-- [Recruitmentsoftware met AI](https://www.leadvelocity.nl/diensten/recruitment-software): Kandidaten sneller opvolgen, met AI naast of in plaats van je ATS.
+- [Procesautomatisering met AI](https://leadvelocity.nl/diensten/procesautomatisering): Aanvragen, orders en offertes uit mail en bijlagen verwerkt en klaargezet.
+- [AI-agents](https://leadvelocity.nl/diensten/ai-agents): AI die taken uitvoert in je eigen systemen, met een mens bij de beslissing.
+- [AI-telefonist](https://leadvelocity.nl/diensten/ai-telefonist): Een voice agent die de telefoon opneemt, vragen beantwoordt en doorzet.
+- [WhatsApp-assistent](https://leadvelocity.nl/diensten/whatsapp-assistent): Antwoorden en opvolging via WhatsApp, met overdracht aan je team.
+- [Leadgeneratie en sales intelligence](https://leadvelocity.nl/diensten/leadgeneratie): Weten welke bedrijven nu interessant zijn, en waarom.
+- [AI-outreach](https://leadvelocity.nl/diensten/ai-outreach): Persoonlijke eerste berichten op schaal, in de taal van de ontvanger.
+- [Dashboards en rapportages](https://leadvelocity.nl/diensten/dashboards-rapportages): Cijfers uit ERP, CRM, webshop en Excel in één overzicht.
+- [API-koppelingen en integraties](https://leadvelocity.nl/diensten/api-koppelingen): Je systemen verbonden, zodat gegevens niet meer worden overgetypt.
+- [Maatwerk CRM en platformen](https://leadvelocity.nl/diensten/maatwerk-software): Een eigen CRM, klantportaal of intern platform dat past bij je werk.
+- [Recruitmentsoftware met AI](https://leadvelocity.nl/diensten/recruitment-software): Kandidaten sneller opvolgen, met AI naast of in plaats van je ATS.
+- [AI-implementatie](https://leadvelocity.nl/diensten/ai-implementatie): Van eerste gesprek tot een systeem dat elke dag draait, met beheer erna.
+- [AI-consultancy](https://leadvelocity.nl/diensten/ai-consultancy): Weten waar AI loont en waar niet, met een kort plan als uitkomst.
+- [AI-chatbot voor klantenservice](https://leadvelocity.nl/diensten/ai-chatbot): Klantvragen beantwoord uit je eigen informatie, met overdracht aan je team.
+- [Documentverwerking met AI](https://leadvelocity.nl/diensten/documentverwerking): Orders, facturen en formulieren uitgelezen en klaargezet in je eigen systeem.
+- [Offertes maken met AI](https://leadvelocity.nl/diensten/offertes-maken-met-ai): Van aanvraag naar concept-offerte, met prijzen uit je eigen systeem.
+- [Claude en ChatGPT voor bedrijven](https://leadvelocity.nl/diensten/claude-chatgpt-voor-bedrijven): Van losse chats naar AI die werkt met je eigen gegevens en systemen.
+- [n8n-automatisering](https://leadvelocity.nl/diensten/n8n-automatisering): Workflows in n8n gebouwd, getest en beheerd op je eigen omgeving.
+
+## Kennisbank
+
+- [Wat kost AI-implementatie voor een mkb-bedrijf?](https://leadvelocity.nl/kennisbank/wat-kost-ai-implementatie)
+- [Hoe bereken je de ROI van AI?](https://leadvelocity.nl/kennisbank/roi-van-ai-berekenen)
+- [Welke bedrijfsprocessen kun je automatiseren met AI?](https://leadvelocity.nl/kennisbank/welke-bedrijfsprocessen-automatiseren-met-ai)
+- [Wat is een AI-agent? En wanneer is een chatbot genoeg?](https://leadvelocity.nl/kennisbank/wat-is-een-ai-agent)
+- [Zelf AI implementeren of uitbesteden?](https://leadvelocity.nl/kennisbank/ai-implementeren-zelf-of-uitbesteden)
 
 ## Bewijs
 
@@ -37,12 +54,12 @@ Het gratis strategiegesprek (20 minuten) en het korte plan zijn gratis. Betalen 
 
 ## Branches
 
-- [Technische groothandel](https://www.leadvelocity.nl/voorbeelden/technische-groothandel)
-- [Transport en logistiek](https://www.leadvelocity.nl/voorbeelden/transport-logistiek)
-- [Import en distributie](https://www.leadvelocity.nl/voorbeelden/import-distributie)
-- [Service en onderhoud](https://www.leadvelocity.nl/voorbeelden/service-onderhoud)
-- [Maatwerk en montage](https://www.leadvelocity.nl/voorbeelden/maatwerk-montage)
-- [Productie en maakindustrie](https://www.leadvelocity.nl/voorbeelden/productie-maakindustrie)
+- [Technische groothandel](https://leadvelocity.nl/voorbeelden/technische-groothandel)
+- [Transport en logistiek](https://leadvelocity.nl/voorbeelden/transport-logistiek)
+- [Import en distributie](https://leadvelocity.nl/voorbeelden/import-distributie)
+- [Service en onderhoud](https://leadvelocity.nl/voorbeelden/service-onderhoud)
+- [Maatwerk en montage](https://leadvelocity.nl/voorbeelden/maatwerk-montage)
+- [Productie en maakindustrie](https://leadvelocity.nl/voorbeelden/productie-maakindustrie)
 
 ## Pakketten (vanaf, exclusief btw)
 
