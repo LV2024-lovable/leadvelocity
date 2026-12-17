@@ -3,14 +3,15 @@ import { home } from "@/content/pages";
 import { ctaLabels } from "@/content/site";
 import { checkHref, parseCheckContext } from "@/lib/cta";
 import { Seo } from "@/components/site/Seo";
+import { cases } from "@/content/cases";
 import {
-  Layout, HomeHero, ServicesGrid, ProofBlock, WorkDemo, WhyList, Ventures, Steps, Offer, ChatFaq, ClosingBurst, Button,
+  Layout, HomeHero, TrustStrip, Highlights, WhyList, ProofBlock, Steps, WorkRow, ServicesGrid, ClosingBurst, Button,
 } from "@/components/nx";
 
 /**
- * Homepage als reeks kopersvragen (besluit 2026-12-17): wat bouwen jullie (diensten), hebben jullie het gedaan (Dome),
- * waarom jullie (controle), hoe ziet het eruit (demo), hoe werken we samen (aanpak), eigen platformen, wat kost het,
- * vragen, slot. Alle tekst uit content/pages.ts (`home`) en content/services.ts.
+ * Homepage in de volgorde van nexus-ai.nl (besluit Bart 2026-12-17): hero, namenstrook, vier korte kaarten, waarom wij,
+ * één resultaat (Dome), zo werken we samen, resultaten (cases), wat we voor je doen (alle diensten), slot.
+ * Alle tekst uit content/pages.ts (`home`) en content/services.ts.
  */
 export default function Home() {
   // Oude links (bijv. /voor-wie?category=…) komen hier via een redirect binnen; de context gaat mee naar het formulier.
@@ -32,14 +33,14 @@ export default function Home() {
           </>
         }
       />
-      <ServicesGrid />
-      <ProofBlock />
+      <TrustStrip label={home.trust.label} />
+      <Highlights />
       <WhyList eyebrow={home.whyLV.eyebrow} title={home.whyLV.h2} items={home.whyLV.items} />
-      <WorkDemo />
+      <ProofBlock />
       <Steps eyebrow={home.approach.eyebrow} title={home.approach.h2} intro={home.approach.intro} items={home.approach.items} link={{ label: home.approach.link, href: "/aanpak" }} />
-      <Ventures />
-      <Offer />
-      <ChatFaq eyebrow={home.faqEyebrow} title={home.faqTitle} ids={home.faqIds} />
+      <WorkRow eyebrow={home.work.eyebrow} title={home.work.h2} intro={home.work.intro} allLabel={home.work.allLink}
+        items={home.work.slugs.map((s) => cases.find((c) => c.slug === s && c.published)).filter((c): c is NonNullable<typeof c> => !!c)} />
+      <ServicesGrid />
       <ClosingBurst title={home.closing.h2} body={home.closing.body} source="home_closing" />
     </Layout>
   );
