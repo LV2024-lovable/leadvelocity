@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
-import { solutions, solutionPath, solutionsPage } from "@/content/solutions";
+import { solutions, solutionPath, solutionsPage, solutionServices } from "@/content/solutions";
+import { services, servicePath, servicesPage } from "@/content/services";
 import { cases } from "@/content/cases";
 import { home } from "@/content/pages";
 import { ctaLabels } from "@/content/site";
@@ -55,6 +56,23 @@ export default function Oplossing({ slug }: { slug: string }) {
           <p className="nx-label text-white/60">{solutionsPage.decidesLabel}</p>
           <p className="nx-h3 mt-6">{s.decides}</p>
         </Reveal>
+      </section>
+
+      <section data-tone="light" className="nx-section">
+        <div className="nx-gutter">
+          <SectionHead eyebrow={solutionsPage.servicesTitle} title={s.name} action={<TextLink to="/diensten">{servicesPage.labels.allServices}</TextLink>} />
+          <ul className="mt-12 grid gap-[10px] md:grid-cols-2 xl:grid-cols-3">
+            {solutionServices[s.id].map((slug) => services.find((x) => x.slug === slug)!).map((sv, i) => (
+              <Reveal as="li" key={sv.slug} delay={i * 0.06}>
+                <Link to={servicePath(sv.slug)} className="group flex h-full flex-col rounded-tile bg-nx-grey p-7 transition-colors hover:bg-nx-ink hover:text-white">
+                  <span className="nx-h4">{sv.name}</span>
+                  <span className="mt-3 text-[15.5px] text-nx-body transition-colors group-hover:text-white/70">{sv.short}</span>
+                  <ArrowUpRight aria-hidden className="mt-8 h-5 w-5" />
+                </Link>
+              </Reveal>
+            ))}
+          </ul>
+        </div>
       </section>
 
       <section id="cases" data-tone="light" className="nx-section scroll-mt-24">

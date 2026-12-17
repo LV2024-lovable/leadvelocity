@@ -195,7 +195,13 @@ for (const dir of ["src/pages/site", "src/components/site"]) {
 check(/gratis/i.test(prijzenPage.freeLine) && /strategiegesprek/i.test(prijzenPage.freeLine) && /plan/i.test(prijzenPage.freeLine), `prijzenPage.freeLine moet zeggen dat gesprek en plan gratis zijn: "${prijzenPage.freeLine}"`);
 
 const koppen = strings.filter(({ pad }) => /(^|\.)(h1|h2|seoTitle)$/.test(pad));
-check(!koppen.some(({ s }) => /automatiser/i.test(s)), `'automatiser' in kop/seoTitle: ${koppen.filter(({ s }) => /automatiser/i.test(s)).map((k) => k.pad).join(", ")}`);
+// Uitzondering (besluit 2026-12-17): dienstpagina's (services) mogen "automatisering" in kop en SEO-titel, voor vindbaarheid.
+const koppenZonderDiensten = koppen.filter(({ pad }) => !/^services(Page)?(\[|\.)/.test(pad));
+check(!koppenZonderDiensten.some(({ s }) => /automatiser/i.test(s)), `'automatiser' in kop/seoTitle: ${koppenZonderDiensten.filter(({ s }) => /automatiser/i.test(s)).map((k) => k.pad).join(", ")}`);
+// Dienstpagina's tonen geen prijzen (besluit 2026-12-17): alleen een verwijzing naar /prijzen.
+for (const { pad, s } of strings) if (/^services(\[|\.)|^servicesPage\./.test(pad)) check(!/€|\beuro\b|\bvanaf \d/i.test(s), `${pad}: prijs op een dienstpagina: "${s.slice(0, 80)}"`);
+// Elke dienst heeft de vaste opbouw.
+for (const sv of content.services) check(sv.what.length > 120 && sv.benefits.length >= 4 && sv.steps.length >= 3 && sv.faqs.length >= 3 && /\?$/.test(sv.whatTitle), `services ${sv.slug}: opbouw onvolledig`);
 
 // /adviesgesprek: de edge function mailt alleen info@, niet de aanvrager — geen bevestiging beloven (review ronde 3)
 check(checkPage.nextSteps.length === 4, "checkPage.nextSteps moet 4 stappen hebben");

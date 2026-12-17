@@ -6,13 +6,27 @@ Het gratis strategiegesprek (20 minuten) en het korte plan zijn gratis. Betalen 
 
 ## Pagina's
 
+- [Diensten](https://www.leadvelocity.nl/diensten): alle diensten, per pijler.
 - [Aanpak](https://www.leadvelocity.nl/aanpak): vier stappen van gesprek tot beheer, voor wie het past en een vergelijking met andere opties.
 - [Voorbeelden](https://www.leadvelocity.nl/voorbeelden): vijf gelabelde voorbeelden: offertes en aanvragen, klantvragen, opvolging, rapportages en planning.
-- [Prijzen](https://www.leadvelocity.nl/prijzen): pakketten met een eenmalige inrichting en maandelijks beheer.
+- [Prijzen](https://www.leadvelocity.nl/prijzen): vaste prijs per opdracht, eenmalig voor het bouwen en maandelijks voor het beheer.
 - [Veiligheid en data](https://www.leadvelocity.nl/veiligheid): eigendom, gegevens en wat het systeem zelf mag.
 - [Cases](https://www.leadvelocity.nl/cases): Dome Auctions, Upply Jobs en De Fotomeiden, plus onze eigen platformen Oozy, Hey Nilo en TourDex.
 - [Over](https://www.leadvelocity.nl/over): het team, de werkwijze en waar we goed in zijn.
 - [Strategiegesprek](https://www.leadvelocity.nl/strategiegesprek): een gratis gesprek aanvragen.
+
+## Diensten
+
+- [Procesautomatisering met AI](https://www.leadvelocity.nl/diensten/procesautomatisering): Aanvragen, orders en offertes uit mail en bijlagen verwerkt en klaargezet.
+- [AI-agents](https://www.leadvelocity.nl/diensten/ai-agents): AI die taken uitvoert in je eigen systemen, met een mens bij de beslissing.
+- [AI-telefonist](https://www.leadvelocity.nl/diensten/ai-telefonist): Een voice agent die de telefoon opneemt, vragen beantwoordt en doorzet.
+- [WhatsApp-assistent](https://www.leadvelocity.nl/diensten/whatsapp-assistent): Antwoorden en opvolging via WhatsApp, met overdracht aan je team.
+- [Leadgeneratie en sales intelligence](https://www.leadvelocity.nl/diensten/leadgeneratie): Weten welke bedrijven nu interessant zijn, en waarom.
+- [AI-outreach](https://www.leadvelocity.nl/diensten/ai-outreach): Persoonlijke eerste berichten op schaal, in de taal van de ontvanger.
+- [Dashboards en rapportages](https://www.leadvelocity.nl/diensten/dashboards-rapportages): Cijfers uit ERP, CRM, webshop en Excel in één overzicht.
+- [API-koppelingen en integraties](https://www.leadvelocity.nl/diensten/api-koppelingen): Je systemen verbonden, zodat gegevens niet meer worden overgetypt.
+- [Maatwerk CRM en platformen](https://www.leadvelocity.nl/diensten/maatwerk-software): Een eigen CRM, klantportaal of intern platform dat past bij je werk.
+- [Recruitmentsoftware met AI](https://www.leadvelocity.nl/diensten/recruitment-software): Kandidaten sneller opvolgen, met AI naast of in plaats van je ATS.
 
 ## Bewijs
 
