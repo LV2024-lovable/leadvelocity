@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowUpRight, Calendar, Linkedin } from "lucide-react";
 import { addressLine, brand, contact, ctaLabels, footerLegal } from "@/content/site";
 import { solutions, solutionPath } from "@/content/solutions";
-import { services, servicePath } from "@/content/services";
+import { services, servicePath, servicesPage } from "@/content/services";
 import { checkHref } from "@/lib/cta";
 import { scrollToTarget } from "@/hooks/useSmoothScroll";
 import { LogoMark } from "./Logo";
@@ -54,7 +54,7 @@ export function Footer() {
           </div>
 
           <div className="grid gap-12 sm:grid-cols-2 xl:grid-cols-[1fr_1.15fr_0.75fr_0.8fr]">
-            <FooterCol title="Diensten" links={[...services.map((s) => ({ label: s.navLabel, href: servicePath(s.slug) })), { label: "Alle diensten", href: "/diensten" }]} />
+            <FooterCol title="Diensten" links={[...servicesPage.groups.flatMap((g) => services.filter((s) => s.group === g.id)).map((s) => ({ label: s.navLabel, href: servicePath(s.slug) })), { label: "Alle diensten", href: "/diensten" }]} />
             <FooterCol title="Oplossingen" links={solutions.map((s) => ({ label: s.name, href: solutionPath(s.slug) }))} />
             <FooterCol title="Snelle links" links={quickLinks} />
             <div>

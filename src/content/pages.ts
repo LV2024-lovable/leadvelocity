@@ -24,8 +24,8 @@ export const home = {
     /** Onder de primaire knop. */
     note: "20 minuten · vrijblijvend · daarna een kort plan",
     labels: ["Verkoop", "Aanvragen", "Beheer"],
-    secondary: "Bekijk wat we voor Dome bouwden",
-    secondaryHref: "/cases/dome-auctions",
+    secondary: "Bekijk onze diensten",
+    secondaryHref: "/diensten",
   },
   /** Direct bewijs onder de hero: Dome Auctions. Cijfers komen uit cases.ts (metrics), als bereik. */
   proof: {
@@ -42,6 +42,16 @@ export const home = {
   /** Strook onder de hero: alleen echte namen, als tekst (geen logo's zonder akkoord). */
   trust: {
     label: "Gebouwd voor en door",
+  },
+  /** Vier korte kaarten onder de namenstrook: de drie groepen diensten en het gratis plan als onderscheid. */
+  highlights: {
+    srTitle: "Wat we doen, in het kort",
+    items: [
+      { title: "Meer tijd voor verkoop", body: "Leads direct nabellen, offertes opvolgen en weten welke bedrijven je moet benaderen." },
+      { title: "Meer aanvragen verwerken", body: "Mails, bijlagen, telefoon en WhatsApp: verwerkt, bevestigd en klaargezet voor je team." },
+      { title: "Platformen, data en koppelingen", body: "Dashboards, koppelingen en eigen software waar dat werk op draait." },
+      { title: "Eerst een gratis kort plan", body: "Na een gesprek van 20 minuten weet je welk werk eerst kan en wat het oplevert. Betalen begint pas bij het bouwen." },
+    ],
   },
   intro: {
     eyebrow: "Herkenbaar?",
@@ -172,7 +182,7 @@ export const home = {
   },
   /** Controle: de oude tagline verhuist hierheen (brief 2026-12-17). */
   whyLV: {
-    eyebrow: "Controle",
+    eyebrow: "Waarom Lead Velocity",
     h2: "AI doet het voorwerk. Jullie team beslist.",
     items: [
       { title: "Het systeem bereidt voor", body: "Het zoekt, leest en zet klaar. Wat de deur uitgaat, keurt een medewerker goed." },
@@ -184,11 +194,11 @@ export const home = {
     ],
   },
   work: {
-    eyebrow: "Geselecteerd werk",
-    h2: "Wat we bouwden.",
+    eyebrow: "Resultaten",
+    h2: "Wat we bouwden, voor klanten en voor onszelf.",
     intro: "Voor klanten en voor onszelf. Steeds bereidt het systeem voor en beslissen mensen.",
     /** Volgorde op de homepage (brief: commerciële relevantie). */
-    slugs: ["dome-auctions", "upply-jobs", "hey-nilo", "de-fotomeiden"],
+    slugs: ["upply-jobs", "de-fotomeiden", "hey-nilo", "oozy"],
     allLink: "Bekijk alle cases",
   },
   recognize: {

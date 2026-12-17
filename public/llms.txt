@@ -36,6 +36,11 @@ Het gratis strategiegesprek (20 minuten) en het korte plan zijn gratis. Betalen 
 - [Offertes maken met AI](https://leadvelocity.nl/diensten/offertes-maken-met-ai): Van aanvraag naar concept-offerte, met prijzen uit je eigen systeem.
 - [Claude en ChatGPT voor bedrijven](https://leadvelocity.nl/diensten/claude-chatgpt-voor-bedrijven): Van losse chats naar AI die werkt met je eigen gegevens en systemen.
 - [n8n-automatisering](https://leadvelocity.nl/diensten/n8n-automatisering): Workflows in n8n gebouwd, getest en beheerd op je eigen omgeving.
+- [Leads direct nabellen](https://leadvelocity.nl/diensten/leads-nabellen): Nieuwe leads direct gebeld door een AI-belagent, met een afspraak bij je verkoper.
+- [Offertes opvolgen](https://leadvelocity.nl/diensten/offertes-opvolgen): Openstaande offertes bewaakt en opgevolgd per mail of telefoon.
+- [Kopers voor je voorraad](https://leadvelocity.nl/diensten/kopers-voor-voorraad): Per machine of partij de bedrijven die er een koper voor kunnen zijn.
+- [Afspraken bevestigen](https://leadvelocity.nl/diensten/afspraken-bevestigen): Elke afspraak vooraf bevestigd of verzet via WhatsApp, sms of telefoon.
+- [Sollicitanten nabellen](https://leadvelocity.nl/diensten/sollicitanten-nabellen): Nieuwe sollicitanten snel gebeld, voorgekwalificeerd en ingepland.
 
 ## Kennisbank
 
