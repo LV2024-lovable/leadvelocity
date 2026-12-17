@@ -316,7 +316,7 @@ const PromptPackPage: React.FC<Props> = ({ pack }) => {
           <div className="container mx-auto px-4 md:px-6">
             <div className="max-w-3xl mx-auto text-center">
               <h2 className="font-display text-2xl md:text-3xl lg:text-4xl font-700 text-lv-ink mb-5 leading-tight">
-                Wil je dit in jullie eigen systemen ingebouwd zien?
+                Wil je dit in je eigen systemen ingebouwd zien?
               </h2>
               <p className="font-body text-base md:text-lg text-lv-body leading-relaxed mb-8">
                 Wij bouwen deze prompts in als AI-assistenten die naadloos in je binnendienst, planner of shop-floor werken.

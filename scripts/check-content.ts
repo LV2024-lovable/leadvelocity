@@ -52,7 +52,7 @@ for (const d of [...demos, ...nicheDemos]) {
   check(d.evidence === "illustrative", `demo ${d.id}: evidence moet 'illustrative' zijn`);
   check(d.input.fields.some((f) => f.value === null), `demo ${d.id}: moet een ontbrekend veld hebben`);
 }
-check(DEMO_CLOSING === "Dit voorbeeld laat de werkwijze zien. De inrichting en uitkomst hangen af van jullie proces en gegevens.", "DEMO_CLOSING wijkt af van §14");
+check(DEMO_CLOSING === "Dit voorbeeld laat de werkwijze zien. De inrichting en uitkomst hangen af van je proces en gegevens.", "DEMO_CLOSING wijkt af van §14");
 
 // --- tone (§3, §6) over ALLE strings in src/content ---
 const verboden = [
@@ -350,9 +350,9 @@ for (const { pad, s } of strings) {
 }
 // /aanpak: vier fasen met wat wij en jullie doen; geen analyse.
 check(aanpakPage.phases.map((p) => p.title).join("|") === "Gesprek|Plan|Bouwen|Beheer", `aanpakPage.phases onjuist: ${aanpakPage.phases.map((p) => p.title).join("|")}`);
-check(aanpakPage.phases.every((p) => p.we.length > 0 && p.you.length > 0), "aanpakPage: elke fase heeft 'Wat wij doen' en 'Wat jullie doen'");
+check(aanpakPage.phases.every((p) => p.we.length > 0 && p.you.length > 0), "aanpakPage: elke fase heeft 'Wat wij doen' en 'Wat jij doet'");
 check(aanpakPage.phases.map((p) => !!p.free).join(",") === "true,true,false,false", "aanpakPage: alleen gesprek en plan zijn gratis");
-check(aanpakPage.weLabel === "Wat wij doen" && aanpakPage.youLabel === "Wat jullie doen", "aanpakPage: labels 'Wat wij doen'/'Wat jullie doen'");
+check(aanpakPage.weLabel === "Wat wij doen" && aanpakPage.youLabel === "Wat jij doet", "aanpakPage: labels 'Wat wij doen'/'Wat jij doet'");
 check(aanpakPage.planTitle === "Wat staat er in het plan", `aanpakPage.planTitle onjuist: "${aanpakPage.planTitle}"`);
 // Geen eigendoms- of lock-in-claim (review Task 4): de oplossing is niet "van ons".
 for (const { pad, s } of strings) if (/^aanpakPage\./.test(pad)) check(!/van ons\b/i.test(s), `${pad}: "van ons" klinkt als eigendom of lock-in: "${s}"`);

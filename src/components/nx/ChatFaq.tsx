@@ -28,7 +28,7 @@ export function ChatFaq({ eyebrow, title, intro, ids, extra = [], contactHref = 
           <Reveal><Tag>{eyebrow}</Tag></Reveal>
           <SplitHeading text={title} className="nx-h2 mt-6 max-w-[11ch]" />
           <Reveal delay={0.1}>
-            <p className="nx-lead mt-7 max-w-[440px] text-nx-body">{intro ?? "Over kosten, werkwijze en wat er met jullie gegevens gebeurt."} <TextLink to={contactHref} className="text-[inherit]">Vraag het ons</TextLink></p>
+            <p className="nx-lead mt-7 max-w-[440px] text-nx-body">{intro ?? "Over kosten, werkwijze en wat er met je gegevens gebeurt."} <TextLink to={contactHref} className="text-[inherit]">Vraag het ons</TextLink></p>
           </Reveal>
         </div>
         <ul className="flex flex-col gap-3">

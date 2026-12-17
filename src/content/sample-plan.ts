@@ -50,5 +50,5 @@ export const samplePlan: SamplePlan = {
   ],
   nextStepLabel: "Volgende stap",
   nextStep: "De offerte-intake inrichten met een vaste scope en prijs. Als die goed loopt, volgt het nabellen.",
-  footnote: "In jullie plan staat jullie eigen werk.",
+  footnote: "In je plan staat je eigen werk.",
 };

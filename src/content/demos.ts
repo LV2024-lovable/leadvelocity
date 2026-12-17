@@ -13,10 +13,10 @@ export const demoLabels = {
   source: "Bron:",
   status: "Status:",
   teamDecides: "Jullie team beslist",
-  cta: "Bekijk of dit bij jullie past",
+  cta: "Bekijk of dit bij jou past",
 } as const;
 
-export const DEMO_CLOSING = "Dit voorbeeld laat de werkwijze zien. De inrichting en uitkomst hangen af van jullie proces en gegevens.";
+export const DEMO_CLOSING = "Dit voorbeeld laat de werkwijze zien. De inrichting en uitkomst hangen af van je proces en gegevens.";
 
 /**
  * Voorbeelden op /voorbeelden (spec 2026-11-04 §5, §9): breed MKB, één per oplossing in de bento op de homepage.
@@ -39,7 +39,7 @@ export const demos: Demo[] = [
       ],
     },
     prepared: {
-      summary: "Aanvraag van Voorbeeldbedrijf A voor twee artikelen, als conceptofferte klaargezet in jullie systeem.",
+      summary: "Aanvraag van Voorbeeldbedrijf A voor twee artikelen, als conceptofferte klaargezet in je systeem.",
       present: ["Klant herkend in het klantenbestand", "Artikelen en aantallen uit de bijlage overgenomen"],
       missing: ["Gewenste leverdatum"],
     },
@@ -47,7 +47,7 @@ export const demos: Demo[] = [
       conceptTitle: "Conceptvraag aan de klant",
       concept: "Bedankt voor je aanvraag. Op welke datum wil je de artikelen ontvangen? Dan maken we de offerte compleet.",
       status: "Wacht op controle door de binnendienst",
-      teamDecides: "Prijs, alternatieven en leverdatum blijven bij jullie binnendienst.",
+      teamDecides: "Prijs, alternatieven en leverdatum blijven bij je binnendienst.",
     },
     evidence: "illustrative",
   },
@@ -66,16 +66,16 @@ export const demos: Demo[] = [
       ],
     },
     prepared: {
-      summary: "Een vraag die vaker binnenkomt: wat er gebeurt bij een verkeerde levering. Het antwoord komt uit jullie eigen leveringsvoorwaarden.",
+      summary: "Een vraag die vaker binnenkomt: wat er gebeurt bij een verkeerde levering. Het antwoord komt uit je eigen leveringsvoorwaarden.",
       present: ["Klant herkend", "Werkwijze bij verkeerde leveringen gevonden"],
       missing: ["Ordernummer of pakbonnummer"],
-      source: "Leveringsvoorwaarden van jullie bedrijf",
+      source: "Leveringsvoorwaarden van je bedrijf",
     },
     next: {
       conceptTitle: "Conceptantwoord",
       concept: "Vervelend dat er een verkeerd artikel is geleverd. Wil je het ordernummer of pakbonnummer sturen? Dan kijkt onze binnendienst naar een oplossing en laat je weten hoe het verder gaat.",
       status: "Wacht op goedkeuring door de binnendienst",
-      teamDecides: "Omruilen of crediteren, en het contact met de klant, beslist jullie binnendienst.",
+      teamDecides: "Omruilen of crediteren, en het contact met de klant, beslist je binnendienst.",
     },
     evidence: "illustrative",
   },
@@ -103,7 +103,7 @@ export const demos: Demo[] = [
       conceptTitle: "Conceptmail om op te volgen",
       concept: "Twee weken geleden stuurden we je onze offerte. Heb je nog vragen, of wil je dat we iets aanpassen? Bel of mail gerust.",
       status: "Op de lijst van vandaag, wacht op de verkoper",
-      teamDecides: "Of en hoe er wordt opgevolgd, en eventuele aanpassingen in de offerte, beslist jullie verkoper.",
+      teamDecides: "Of en hoe er wordt opgevolgd, en eventuele aanpassingen in de offerte, beslist je verkoper.",
     },
     evidence: "illustrative",
   },
@@ -130,7 +130,7 @@ export const demos: Demo[] = [
       conceptTitle: "Concept van het weekoverzicht",
       concept: "Het overzicht staat klaar, nog zonder de buitendienst. Zodra die lijst binnen is, wordt het aangevuld en kan het naar de directie.",
       status: "Wacht op controle door de administratie",
-      teamDecides: "Welke cijfers meetellen en wat er met het overzicht gebeurt, bepaalt jullie team.",
+      teamDecides: "Welke cijfers meetellen en wat er met het overzicht gebeurt, bepaalt je team.",
     },
     evidence: "illustrative",
   },
@@ -158,7 +158,7 @@ export const demos: Demo[] = [
       conceptTitle: "Voorstel voor de planner",
       concept: "Donderdagochtend inplannen bij de monteur in deze regio. Eerst type en serienummer opvragen, zodat de juiste onderdelen mee kunnen.",
       status: "Wacht op akkoord van de planner",
-      teamDecides: "Prioriteit, monteur en het definitieve moment beslist jullie planner.",
+      teamDecides: "Prioriteit, monteur en het definitieve moment beslist je planner.",
     },
     evidence: "illustrative",
   },

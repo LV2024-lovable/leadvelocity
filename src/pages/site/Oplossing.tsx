@@ -59,7 +59,7 @@ export default function Oplossing({ slug }: { slug: string }) {
 
       <section id="cases" data-tone="light" className="nx-section scroll-mt-24">
         <div className="nx-gutter">
-          <SectionHead eyebrow={solutionsPage.casesTitle} title={related.length ? "Gebouwd en in gebruik." : "Een voorbeeld voor jullie werk."}
+          <SectionHead eyebrow={solutionsPage.casesTitle} title={related.length ? "Gebouwd en in gebruik." : "Een voorbeeld voor je werk."}
             intro={related.length ? undefined : solutionsPage.noCases}
             action={related.length ? <TextLink to="/cases">Alle cases</TextLink> : <TextLink to="/voorbeelden">{solutionsPage.examplesLink}</TextLink>} />
           {related.length > 0 && (

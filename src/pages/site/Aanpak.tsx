@@ -8,7 +8,7 @@ import { Layout, PageHero, Button, Reveal, SectionHead, Tag, ChatFaq, ClosingBur
 import { PlanDoc } from "@/components/nx/PlanDoc";
 import { cn } from "@/lib/utils";
 
-/** /aanpak: vier fasen met wat wij en wat jullie doen, het voorbeeldplan, past-dit-bij-jullie, vergelijking, beheer. */
+/** /aanpak: vier fasen met wat wij en wat jij doet, het voorbeeldplan, past-dit-bij-jou, vergelijking, beheer. */
 export default function Aanpak() {
   const p = aanpakPage;
   return (

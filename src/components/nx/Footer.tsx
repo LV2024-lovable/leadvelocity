@@ -25,7 +25,7 @@ export function Footer() {
         <div className="flex flex-col gap-6 border-b border-[var(--nx-line)] pb-10 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="flex items-center gap-3 text-[clamp(30px,2.6vw,40px)] font-medium tracking-[-0.045em] [--logo-cut:#fff]"><LogoMark className="h-9 w-9" />{brand.name}</p>
-            <p className="mt-3 max-w-[560px] text-[16px] text-nx-body">AI-implementatiepartner voor het MKB. Wij bouwen en beheren systemen die het voorwerk doen; jullie team beslist.</p>
+            <p className="mt-3 max-w-[560px] text-[16px] text-nx-body">AI-implementatiepartner voor het MKB. Wij bouwen en beheren systemen die het voorwerk doen; je team beslist.</p>
           </div>
           <button type="button" onClick={() => scrollToTarget(0)} className="nx-label self-start rounded-full bg-nx-grey px-4 py-3 transition-colors hover:bg-nx-ink hover:text-white md:self-auto">Terug naar boven ↑</button>
         </div>

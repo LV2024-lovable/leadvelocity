@@ -13,7 +13,7 @@ import { SiteLayout, Seo, Section, SectionHead, Reveal, CtaLink, Faq, Eyebrow, C
 
 /**
  * Branchepagina (spec 2026-11-04-branchepaginas): één sjabloon, de inhoud komt uit `branches`. Volgorde: wat speelt
- * er, wat herkennen jullie, wat bouwen we, een uitgewerkt voorbeeld, hoe we het bouwen, waar we op letten, vragen.
+ * er, wat herken je, wat bouwen we, een uitgewerkt voorbeeld, hoe we het bouwen, waar we op letten, vragen.
  */
 export default function BranchPage({ id }: { id: BranchId }) {
   const b = branchById(id)!;

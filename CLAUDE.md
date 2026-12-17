@@ -79,7 +79,7 @@ Vier categorieën (noindex nichepagina's bereikbaar via URL en outreach, geen in
 
 - **Nederlands, zakelijk, direct.** Werkwoord vooraan. Cijfers in de eerste alinea.
 - **Spreek in "wij" en "ons".** Geen persoonsnamen op de site. We zijn Lead Velocity, een bureau.
-- **Tweede persoon naar lezer:** "jouw bedrijf", "jullie sales", "jullie operatie"
+- **Tweede persoon naar lezer: altijd "je"** (besluit Bart 2026-12-17): "je team", "je bedrijf", "bij jou". Geen "jullie" voor de lezer. Uitzondering: vragen die de lezer aan ons stelt ("Wanneer kunnen jullie beginnen?"), daar is "jullie" Lead Velocity. De merkbelofte "AI doet het voorwerk. Jullie team beslist." staat nog op "Jullie" tot Bart anders beslist.
 - **Concreet over pijn en resultaat.** *"Van Excel-chaos naar real-time zicht"* > *"Wij helpen organisaties bij hun digitale reis."*
 - **Sector-jargon waar relevant** (zie per vertical: `docs/outreach/sequence-*.md`)
 - **Benchmarks alleen met bron** — en alleen waar een claim het nodig heeft, niet overal
