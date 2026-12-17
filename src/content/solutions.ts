@@ -125,10 +125,16 @@ export const solutionById = (id: SolutionId) => solutions.find((s) => s.id === i
 
 export const solutionsPage = {
   seoTitle: "Oplossingen: wat we bouwen en beheren | Lead Velocity",
-  seoDescription: "Vier soorten AI-systemen voor het MKB: sales & GTM intelligence, workflow & operations, AI agents & communicatie, en eigen platformen & data.",
+  seoDescription: "AI-systemen voor het MKB op twee plekken: meer tijd voor verkoop en meer aanvragen verwerken. Met eigen platformen en dashboards als basis.",
   eyebrow: "Oplossingen",
   h1: "Systemen die het voorwerk doen.",
-  intro: "Vier soorten systemen, steeds gebouwd rond één proces dat elke week terugkomt. Jullie team houdt de beslissingen.",
+  intro: "We helpen op twee plekken: meer tijd voor verkoop en meer aanvragen verwerken. Daaronder bouwen we de platformen en dashboards die dat werk dragen. Steeds rond één proces dat elke week terugkomt; jullie team houdt de beslissingen.",
+  /** Groepering naar de twee pijlers van de homepage (besluit 2026-12-17); URL's blijven gelijk. */
+  groups: [
+    { id: "verkoop", label: "Pijler 1", title: "Meer tijd voor verkoop", ids: ["sales"] as SolutionId[] },
+    { id: "aanvragen", label: "Pijler 2", title: "Meer aanvragen verwerken", ids: ["operations", "agents"] as SolutionId[] },
+    { id: "basis", label: "Onder beide pijlers", title: "Platformen en data", ids: ["platforms"] as SolutionId[] },
+  ],
   examplesTitle: "Bijvoorbeeld",
   preparesLabel: "Het systeem bereidt voor",
   decidesLabel: "Jullie team beslist",
