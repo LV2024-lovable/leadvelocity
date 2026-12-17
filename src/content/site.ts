@@ -44,6 +44,7 @@ export const ctaLabels = {
 /** Menu (redesign 2026-12-10, akkoord Bart). Oplossingen heeft een uitklapmenu met de vier oplossingen. */
 export const mainNav = [
   { label: "Home", href: "/" },
+  { label: "Diensten", href: "/diensten" },
   { label: "Oplossingen", href: "/oplossingen" },
   { label: "Cases", href: "/cases" },
   { label: "Aanpak", href: "/aanpak" },
@@ -57,7 +58,8 @@ export const footerNav = [
   {
     title: "Lead Velocity",
     links: [
-      { label: "Oplossingen", href: "/oplossingen" },
+      { label: "Diensten", href: "/diensten" },
+  { label: "Oplossingen", href: "/oplossingen" },
       { label: "Aanpak", href: "/aanpak" },
       { label: "Cases", href: "/cases" },
       { label: "Voorbeelden", href: "/voorbeelden" },

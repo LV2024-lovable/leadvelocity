@@ -169,8 +169,8 @@ check(redirects.every((r) => r.from !== r.to && r.to.startsWith("/")), "redirect
 
 // --- Navigatie en knoppen (spec 2026-11-04 §5, §6) ---
 // Menu en knoppen: redesign 2026-12-10 (akkoord Bart).
-check(mainNav.map((l) => l.label).join("|") === "Home|Oplossingen|Cases|Aanpak|Prijzen|Over ons|Contact", `mainNav moet Home|Oplossingen|Cases|Aanpak|Prijzen|Over ons|Contact zijn, kreeg ${mainNav.map((l) => l.label).join("|")}`);
-check(mainNav.map((l) => l.href).join("|") === "/|/oplossingen|/cases|/aanpak|/prijzen|/over|/contact", `mainNav-routes onjuist: ${mainNav.map((l) => l.href).join("|")}`);
+check(mainNav.map((l) => l.label).join("|") === "Home|Diensten|Oplossingen|Cases|Aanpak|Prijzen|Over ons|Contact", `mainNav moet Home|Diensten|Oplossingen|Cases|Aanpak|Prijzen|Over ons|Contact zijn, kreeg ${mainNav.map((l) => l.label).join("|")}`);
+check(mainNav.map((l) => l.href).join("|") === "/|/diensten|/oplossingen|/cases|/aanpak|/prijzen|/over|/contact", `mainNav-routes onjuist: ${mainNav.map((l) => l.href).join("|")}`);
 check(ctaLabels.primary === "Plan een gratis strategiegesprek", `ctaLabels.primary onjuist: "${ctaLabels.primary}"`);
 check(ctaLabels.short === "Plan een gesprek", `ctaLabels.short onjuist: "${ctaLabels.short}"`);
 check(ctaLabels.micro === "Gratis · 20 minuten · daarna een kort plan", `ctaLabels.micro onjuist: "${ctaLabels.micro}"`);
