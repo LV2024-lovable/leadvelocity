@@ -17,13 +17,20 @@ export default {
 				'2xl': '1400px'
 			}
 		},
+		screens: {
+			sm: '640px',
+			md: '761px',
+			lg: '1024px',
+			xl: '1241px',
+			'2xl': '1536px',
+		},
 		extend: {
 			fontFamily: {
-				// Eén schreefloze letter voor koppen en tekst (spec 2026-11-04 §4). `body` blijft als alias voor oude pagina's.
-				sans: ['"Inter Tight"', 'system-ui', '-apple-system', '"Segoe UI"', 'sans-serif'],
-				display: ['"Inter Tight"', 'system-ui', '-apple-system', '"Segoe UI"', 'sans-serif'],
-				body: ['"Inter Tight"', 'system-ui', '-apple-system', '"Segoe UI"', 'sans-serif'],
-				mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+				// Geist voor koppen en tekst, Geist Mono voor labels (redesign 2026-12-10). `display`/`body` blijven als alias.
+				sans: ['Geist', 'ui-sans-serif', 'system-ui', '-apple-system', '"Segoe UI"', 'sans-serif'],
+				display: ['Geist', 'ui-sans-serif', 'system-ui', '-apple-system', '"Segoe UI"', 'sans-serif'],
+				body: ['Geist', 'ui-sans-serif', 'system-ui', '-apple-system', '"Segoe UI"', 'sans-serif'],
+				mono: ['"Geist Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
 			},
 			colors: {
 				border: 'hsl(var(--border))',
@@ -61,6 +68,19 @@ export default {
 				},
 				// Lead Velocity — OrbAI-richting (spec 2026-11-04 §4): wit en lichtgrijs, ink voor contrast,
 				// lime alleen als vlak achter ink-tekst of als accent op ink, nooit als tekst op wit.
+				// Redesign 2026-12-10: tokens uit docs/reference-design-audit.md, zie docs/design-system.md.
+				nx: {
+					ink: '#0E0E0E',
+					night: '#0B0B0D',
+					panel: '#141416',
+					grey: '#F4F4F4',
+					body: '#5D5D5D',
+					'on-dark': '#A3A3A3',
+					faint: '#9A9A9A',
+					blue: '#3A7AF2',
+					'blue-hover': '#4F89F4',
+					orange: '#F04B18',
+				},
 				lv: {
 					bg: '#FFFFFF',
 					surface: '#F4F5F5',
@@ -80,6 +100,14 @@ export default {
 					'lime-ink': '#4D6B00',
 				},
 			},
+			// Beweging (redesign 2026-12-10): curves en duren uit de referentie, als benoemde tokens.
+			transitionTimingFunction: {
+				nx: 'cubic-bezier(0.22, 0.9, 0.26, 1)',
+				expo: 'cubic-bezier(0.16, 1, 0.3, 1)',
+				spring: 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+			},
+			transitionDuration: { '600': '600ms', '900': '900ms', '1100': '1100ms' },
+			transitionDelay: { '120': '120ms' },
 			boxShadow: {
 				// Zwevende kaart: zacht en diep
 				float: '0 1px 2px rgba(17,20,20,0.04), 0 10px 24px -12px rgba(17,20,20,0.14), 0 36px 72px -36px rgba(17,20,20,0.22)',
@@ -89,6 +117,10 @@ export default {
 				'button-light': '0 1px 2px rgba(17,20,20,0.06), 0 6px 14px -6px rgba(17,20,20,0.20)',
 			},
 			borderRadius: {
+				panel: '24px',
+				menu: '26px',
+				tile: '20px',
+				icon: '14px',
 				card: '24px',
 				button: '12px',
 				lg: 'var(--radius)',

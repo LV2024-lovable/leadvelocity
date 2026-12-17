@@ -26,8 +26,8 @@ export const redirects: { from: string; to: string }[] = [
   { from: "/bronnen/ai-readiness-assessment", to: "/strategiegesprek" },
   // Doelgroep-overzicht en procesfamilies vervallen; het verhaal staat op de homepage
   { from: "/voor-wie", to: "/" },
-  { from: "/oplossingen", to: "/" },
-  { from: "/oplossingen/*", to: "/" },
+  // /oplossingen is sinds de redesign van 2026-12-10 weer een echte pagina; onbekende subpaden naar het overzicht.
+  { from: "/oplossingen/*", to: "/oplossingen" },
   { from: "/bronnen", to: "/inzichten" },
   { from: "/bronnen/tips-en-tricks", to: "/inzichten" },
   { from: "/nieuwsbrief", to: "/inzichten" },

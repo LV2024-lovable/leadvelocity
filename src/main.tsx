@@ -6,6 +6,8 @@ import { analytics } from './content/site'
 import { startAnalytics } from './lib/track'
 
 startAnalytics(analytics.plausibleDomain);
+// Bundel draait: de animatie-begintoestanden (html.nx-js) mogen blijven staan.
+(window as unknown as { __nxReady: boolean }).__nxReady = true;
 
 const container = document.getElementById("root")!;
 const app = (

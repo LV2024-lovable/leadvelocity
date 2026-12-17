@@ -1,60 +1,46 @@
 import { Link, useLocation } from "react-router-dom";
-import { ArrowDown, ArrowRight, FileText, Phone } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Phone } from "lucide-react";
 import { checkPage } from "@/content/pages";
 import { contact } from "@/content/site";
 import { parseCheckContext, STRATEGY_PATH } from "@/lib/cta";
-import { SiteLayout, Seo, Section, SectionHead, CheckForm, Card } from "@/components/site";
+import { Seo } from "@/components/site/Seo";
+import { CheckForm } from "@/components/site/CheckForm";
+import { Layout, Reveal, SplitHeading, Tag } from "@/components/nx";
 
-/** Formulier voor het gratis strategiegesprek + kort plan (spec 2026-11-04 §7). */
+/** Formulier voor het gratis strategiegesprek + kort plan: links het donkere paneel met wat er gebeurt, rechts het formulier. */
 export default function Strategiegesprek() {
   const ctx = parseCheckContext(useLocation().search);
   return (
-    <SiteLayout>
+    <Layout>
       <Seo title={checkPage.seoTitle} description={checkPage.seoDescription} path={STRATEGY_PATH} />
-      <Section className="pt-8 md:pt-20">
-        <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-12">
-          {/* Linkerkolom: op desktop sticky naast het formulier, op mobiel compact erboven. */}
-          <div data-aside className="lg:sticky lg:top-24 lg:self-start">
-            <SectionHead as="h1" eyebrow={checkPage.eyebrow} title={checkPage.h1} intro={checkPage.intro} />
-            {/* Mobiel: het formulier staat onder de stappen; deze link springt er direct heen. */}
-            <a data-to-form href="#aanvraag" className="mt-4 inline-flex items-center gap-1.5 text-[15px] font-medium text-lv-ink underline underline-offset-4 lg:hidden">
-              {checkPage.toForm}<ArrowDown aria-hidden className="h-4 w-4" />
-            </a>
-            <div className="mt-6 max-w-xl md:mt-10">
-              <h2 className="text-[14px] font-semibold tracking-[-0.01em] text-lv-ink">{checkPage.nextTitle}</h2>
-              <ol data-next-steps className="mt-2 md:mt-3 md:divide-y md:divide-lv-line md:border-y md:border-lv-line">
+      <section data-tone="dark" className="nx-panel nx-dark relative isolate overflow-clip">
+        <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_50%_at_15%_0%,rgba(58,122,242,0.25),transparent_70%)]" />
+        <div className="nx-gutter relative grid gap-12 pb-[clamp(48px,6vw,96px)] pt-[140px] lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
+          <div className="lg:sticky lg:top-[120px] lg:self-start">
+            <Reveal><Tag tone="light">{checkPage.eyebrow}</Tag></Reveal>
+            <SplitHeading as="h1" text={checkPage.h1} className="nx-h2 mt-7" delay={0.1} />
+            <Reveal delay={0.3}><p className="nx-lead mt-6 max-w-[560px] text-white/75">{checkPage.intro}</p></Reveal>
+            <a href="#aanvraag" className="nx-link mt-6 text-white lg:hidden">{checkPage.toForm}<ArrowDown aria-hidden className="h-4 w-4" /></a>
+            <Reveal delay={0.4} className="mt-10">
+              <h2 className="nx-label text-white/60">{checkPage.nextTitle}</h2>
+              <ol className="mt-4 border-t border-white/[0.12]">
                 {checkPage.nextSteps.map((s, i) => (
-                  <li key={s} className="flex gap-3 py-1 text-[13.5px] leading-snug text-lv-body md:gap-4 md:py-3.5 md:text-[15px] md:leading-relaxed">
-                    <span aria-hidden className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-lv-surface text-[11.5px] font-medium text-lv-ink ring-1 ring-lv-line md:mt-1">{i + 1}</span>{s}
+                  <li key={s} className="flex gap-5 border-b border-white/[0.12] py-4 text-[16px] text-white/85">
+                    <span className="nx-label pt-1 text-nx-orange">{String(i + 1).padStart(2, "0")}</span>{s}
                   </li>
                 ))}
               </ol>
-              <p className="mt-4 text-[14px] font-medium text-lv-ink md:mt-5 md:text-[15px]">{checkPage.founderLine}</p>
-              <p className="mt-1 text-[14px] text-lv-body md:mt-1.5">
-                {checkPage.phoneLabel}{" "}
-                <a href={contact.phoneHref} className="inline-flex items-center gap-1.5 font-medium text-lv-ink underline underline-offset-4">
-                  <Phone aria-hidden className="h-3.5 w-3.5" />{contact.phone}
-                </a>
-              </p>
-              <Link to="/aanpak#plan" className="group mt-3 inline-flex items-center gap-1.5 text-[14px] font-medium text-lv-ink underline-offset-4 hover:underline md:mt-4 md:text-[15px]">
-                <FileText aria-hidden className="h-4 w-4" />{checkPage.samplePlanLink}
-                <ArrowRight aria-hidden className="h-4 w-4 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none" />
-              </Link>
-            </div>
-            {contact.calendarUrl && (
-              <a href={contact.calendarUrl} target="_blank" rel="noopener noreferrer" className="mt-8 inline-flex rounded-button bg-white px-5 py-3 text-[15px] font-medium shadow-button-light ring-1 ring-black/[0.06] hover:bg-lv-surface">
-                {checkPage.calendar} (Europe/Amsterdam)
-              </a>
-            )}
+              <p className="mt-6 text-[16px] font-medium">{checkPage.founderLine}</p>
+              <p className="mt-2 text-[15px] text-white/70">{checkPage.phoneLabel} <a href={contact.phoneHref} className="inline-flex items-center gap-1.5 font-medium text-white underline underline-offset-4"><Phone aria-hidden className="h-3.5 w-3.5" />{contact.phone}</a></p>
+              <Link to="/aanpak#plan" className="nx-link mt-5 text-white">{checkPage.samplePlanLink}<ArrowUpRight aria-hidden className="h-4 w-4" /></Link>
+            </Reveal>
           </div>
-          <div>
-            <Card id="aanvraag" float={false} className="scroll-mt-20 p-6 shadow-float sm:p-8">
-              <h2 className="sr-only">{checkPage.formTitle}</h2>
-              <CheckForm ctx={ctx} />
-            </Card>
+          <div id="aanvraag" data-tone="light" className="scroll-mt-28 rounded-tile bg-white p-[clamp(22px,2.6vw,40px)] text-nx-ink shadow-[0_40px_80px_-40px_rgba(0,0,0,0.6)]">
+            <h2 className="nx-h4">{checkPage.formTitle}</h2>
+            <div className="mt-6"><CheckForm ctx={ctx} /></div>
           </div>
         </div>
-      </Section>
-    </SiteLayout>
+      </section>
+    </Layout>
   );
 }

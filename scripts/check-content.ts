@@ -9,7 +9,7 @@ import {
   packages, formatEuro, categories, demos, nicheDemos, campaigns, faqs,
   nicheDemoById, categoryById, DEMO_CLOSING, DEMO_LABEL, redirects, home,
   mainNav, ctaLabels, aanpakPage, checkPage,
-  prijzenPage, indexableRoutes, archivedRoutes,
+  prijzenPage, indexableRoutes, archivedRoutes, over, contact,
 } from "../src/content";
 import * as content from "../src/content";
 
@@ -70,6 +70,11 @@ Object.entries(content).forEach(([k, v]) => { if (typeof v !== "function") walk(
 for (const { pad, s } of strings) for (const re of verboden) check(!re.test(s), `${pad}: verboden patroon ${re} in "${s.slice(0, 80)}"`);
 // Besluit Bart 2026-11-04: zijn naam mag ook bij het gesprek staan.
 check(!strings.some(({ pad, s }) => /Bart/.test(s) && !/^(over\.|checkPage\.founderLine)/.test(pad)), "naam 'Bart' alleen in over.* en checkPage.founderLine");
+// Bureau, team en adres (besluit Bart 2026-11-08).
+check(!strings.some(({ pad, s }) => /\b(Jeff|Nigel)\b/.test(s) && !/^over\./.test(pad)), "namen 'Jeff' en 'Nigel' alleen in over.*");
+check(over.team.map((t) => t.name).join(",") === "Bart,Jeff,Nigel", "over.team: Bart, Jeff, Nigel (besluit 2026-11-08)");
+check(contact.address.street === "Dynamostraat 44" && contact.address.city === "Amsterdam" && !("postalCode" in contact.address), "adres: Dynamostraat 44, Amsterdam, zonder verzonnen postcode");
+check(!strings.some(({ s }) => /\bKvK[:\s]*\d/i.test(s)), "geen KvK-nummer in copy tot Bart het aanlevert");
 
 // --- llms.txt noemt dezelfde prijzen als pricing.ts ---
 const llms = readFileSync("public/llms.txt", "utf8");
@@ -101,7 +106,6 @@ const ctaVerboden: [RegExp, string][] = [
   [/["'`]\/adviesgesprek\b/, "/adviesgesprek"],
   [/["'`]\/samenwerken\b/, "/samenwerken"],
   [/["'`]\/voor-wie\b/, "/voor-wie"],
-  [/["'`]\/oplossingen\b/, "/oplossingen"],
 ];
 for (const f of scan("src")) {
   const tekst = readFileSync(f, "utf8");
@@ -165,10 +169,11 @@ for (const p of packages) {
 check(redirects.every((r) => r.from !== r.to && r.to.startsWith("/")), "redirect met lege of identieke bestemming");
 
 // --- Navigatie en knoppen (spec 2026-11-04 §5, §6) ---
-check(mainNav.map((l) => l.label).join("|") === "Home|Aanpak|Cases|Industrieën|Prijzen|Over ons|Contact", `mainNav moet Home|Aanpak|Cases|Industrieën|Prijzen|Over ons|Contact zijn, kreeg ${mainNav.map((l) => l.label).join("|")}`);
-check(mainNav.map((l) => l.href).join("|") === "/|/aanpak|/cases|/voorbeelden#branches|/prijzen|/over|/contact", `mainNav-routes onjuist: ${mainNav.map((l) => l.href).join("|")}`);
-check(ctaLabels.primary === "Plan je gratis strategiegesprek", `ctaLabels.primary onjuist: "${ctaLabels.primary}"`);
-check(ctaLabels.short === "Gratis gesprek", `ctaLabels.short onjuist: "${ctaLabels.short}"`);
+// Menu en knoppen: redesign 2026-12-10 (akkoord Bart).
+check(mainNav.map((l) => l.label).join("|") === "Home|Oplossingen|Cases|Aanpak|Prijzen|Over ons|Contact", `mainNav moet Home|Oplossingen|Cases|Aanpak|Prijzen|Over ons|Contact zijn, kreeg ${mainNav.map((l) => l.label).join("|")}`);
+check(mainNav.map((l) => l.href).join("|") === "/|/oplossingen|/cases|/aanpak|/prijzen|/over|/contact", `mainNav-routes onjuist: ${mainNav.map((l) => l.href).join("|")}`);
+check(ctaLabels.primary === "Plan een gratis strategiegesprek", `ctaLabels.primary onjuist: "${ctaLabels.primary}"`);
+check(ctaLabels.short === "Plan een gesprek", `ctaLabels.short onjuist: "${ctaLabels.short}"`);
 check(ctaLabels.micro === "Gratis · 20 minuten · daarna een kort plan", `ctaLabels.micro onjuist: "${ctaLabels.micro}"`);
 
 // --- Geen analyse van €750, verrekening of eerstejaarsregel (spec §3) ---

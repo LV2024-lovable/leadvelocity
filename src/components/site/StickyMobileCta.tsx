@@ -12,7 +12,7 @@ const HIDDEN_ON = [STRATEGY_PATH, "/bedankt"];
 
 /**
  * Vaste onderbalk op mobiel (C2): alleen onder `md`, na de hero, en weg zodra het slotblok
- * of de footer in beeld is, zodat hij die knoppen en links niet afdekt.
+ * of de footer in beeld is, zodat hij die knoppen en links niet afdekt. Slank (≈64px): alleen de knop, de microregel staat al in de hero en het slotblok.
  */
 export function StickyMobileCta() {
   const { pathname, search } = useLocation();
@@ -46,6 +46,14 @@ export function StickyMobileCta() {
 
   const visible = !hiddenRoute && pastHero && !blocked;
 
+  // De header verbergt zijn eigen knop zolang de balk staat (zie `[data-header-cta]` in index.css): één CTA tegelijk.
+  useEffect(() => {
+    const root = document.documentElement;
+    if (visible) root.dataset.mobileBar = "visible";
+    else delete root.dataset.mobileBar;
+    return () => { delete root.dataset.mobileBar; };
+  }, [visible]);
+
   // WCAG 2.4.11: zolang de balk zichtbaar is (onder md), houdt de pagina bij scrollen naar een anker of focus rekening met zijn hoogte.
   useEffect(() => {
     const root = document.documentElement;
@@ -72,8 +80,8 @@ export function StickyMobileCta() {
       data-sticky-cta
       data-visible={visible}
       className={cn(
-        "fixed inset-x-0 bottom-0 z-30 border-t border-lv-line/80 bg-white/90 px-4 pt-3 shadow-[0_-12px_32px_-20px_rgba(17,20,20,0.25)] backdrop-blur-xl md:hidden",
-        "pb-[calc(0.75rem+env(safe-area-inset-bottom))] transition-[transform,visibility] duration-300 motion-reduce:transition-none",
+        "fixed inset-x-0 bottom-0 z-30 border-t border-lv-line/80 bg-white/90 px-4 pt-2 shadow-[0_-12px_32px_-20px_rgba(17,20,20,0.25)] backdrop-blur-xl md:hidden",
+        "pb-[calc(0.5rem+env(safe-area-inset-bottom))] transition-[transform,visibility] duration-300 motion-reduce:transition-none",
         visible ? "visible translate-y-0" : "invisible translate-y-full",
       )}
     >
@@ -81,11 +89,10 @@ export function StickyMobileCta() {
         to={checkHref({ source: "sticky-mobile", category: category?.id, process: category?.processKey })}
         ctaId="sticky-mobile"
         trackParams={category ? { category: category.id, process: category.processKey } : undefined}
-        className="w-full"
+        className="h-12 w-full py-0"
       >
         {ctaLabels.primary}
       </CtaLink>
-      <p className="mt-1.5 text-center text-[12px] text-lv-muted">{ctaLabels.micro}</p>
     </div>
   );
 }

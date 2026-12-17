@@ -27,7 +27,7 @@ export interface SamplePlan {
 
 export const samplePlan: SamplePlan = {
   label: "Voorbeeld",
-  title: "Kort AI-plan",
+  title: "Kort plan",
   company: "Voorbeeldbedrijf · technische groothandel",
   columns: { werk: "Werk dat terugkomt", aanpak: "Wat we bouwen" },
   firstLabel: "Eerst",

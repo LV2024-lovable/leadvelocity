@@ -17,7 +17,12 @@ export const contact = {
   phoneHref: "tel:+31625471528",
   linkedin: "https://www.linkedin.com/company/leadvelocity-2/",
   calendarUrl: null as string | null,
+  /** Adres (besluit Bart 2026-11-08). Geen postcode en geen KvK tot Bart ze aanlevert; niet verzinnen. */
+  address: { street: "Dynamostraat 44", city: "Amsterdam", country: "NL" },
 };
+
+/** Adres op één regel, voor /contact en de footer. */
+export const addressLine = `${contact.address.street}, ${contact.address.city}`;
 
 /** Plausible staat aan zodra hier het domein van het account staat (zie ook de tekst in content/privacy.ts). */
 export const analytics = {
@@ -26,20 +31,22 @@ export const analytics = {
 
 /** Hoofd-CTA overal op de site (spec 2026-11-04 §3, §6): één conversie, het gratis strategiegesprek. */
 export const ctaLabels = {
-  primary: "Plan je gratis strategiegesprek",
+  primary: "Plan een gratis strategiegesprek",
   /** Headerknop (desktop en mobiel). */
-  short: "Gratis gesprek",
+  short: "Plan een gesprek",
   micro: "Gratis · 20 minuten · daarna een kort plan",
+  /** Onder de afsluitende knop: wat er na de aanvraag gebeurt. Geen termijn (zie CLAUDE.md §3). */
+  next: "Je beschrijft kort welk werk steeds terugkomt. Wij nemen contact op per mail of telefoon, zoals jij kiest, en plannen samen de 20 minuten.",
   /** Risico-omkering onder de primaire knoppen in hero's (C7). Geen garantie, geen termijn. */
   reassure: "20 minuten, gratis. Past het niet, dan zeggen we dat, en stopt het daar.",
 };
 
-/** Menu (besluit Bart 2026-11-04). Industrieën springt naar het brancheoverzicht op /voorbeelden. */
+/** Menu (redesign 2026-12-10, akkoord Bart). Oplossingen heeft een uitklapmenu met de vier oplossingen. */
 export const mainNav = [
   { label: "Home", href: "/" },
-  { label: "Aanpak", href: "/aanpak" },
+  { label: "Oplossingen", href: "/oplossingen" },
   { label: "Cases", href: "/cases" },
-  { label: "Industrieën", href: "/voorbeelden#branches" },
+  { label: "Aanpak", href: "/aanpak" },
   { label: "Prijzen", href: "/prijzen" },
   { label: "Over ons", href: "/over" },
   { label: "Contact", href: "/contact" },
@@ -50,6 +57,7 @@ export const footerNav = [
   {
     title: "Lead Velocity",
     links: [
+      { label: "Oplossingen", href: "/oplossingen" },
       { label: "Aanpak", href: "/aanpak" },
       { label: "Cases", href: "/cases" },
       { label: "Voorbeelden", href: "/voorbeelden" },
@@ -113,7 +121,7 @@ export const hubArticleRoute = "/inzichten/ai-in-nederlandse-technische-groothan
 
 /** Voor de sitemap — alleen publiceerbare, indexeerbare pagina's. */
 export const indexableRoutes = [
-  "/", "/aanpak", "/voorbeelden", "/prijzen", "/over", "/contact", "/veiligheid", "/cases", "/cases/dome-auctions", "/cases/upply-jobs", "/cases/de-fotomeiden", "/cases/oozy", "/cases/hey-nilo", "/cases/tourdex", "/strategiegesprek", "/privacy",
+  "/", "/oplossingen", "/oplossingen/sales-gtm-intelligence", "/oplossingen/workflow-operations", "/oplossingen/ai-agents-communicatie", "/oplossingen/platformen-data", "/aanpak", "/voorbeelden", "/prijzen", "/over", "/contact", "/veiligheid", "/cases", "/cases/dome-auctions", "/cases/upply-jobs", "/cases/de-fotomeiden", "/cases/oozy", "/cases/hey-nilo", "/cases/tourdex", "/strategiegesprek", "/privacy",
   "/voorbeelden/technische-groothandel", "/voorbeelden/transport-logistiek", "/voorbeelden/import-distributie", "/voorbeelden/service-onderhoud", "/voorbeelden/maatwerk-montage", "/voorbeelden/productie-maakindustrie",
 ];
 

@@ -1,29 +1,27 @@
-import { veiligheidPage as V } from "@/content/pages";
-import { SiteLayout, Seo, Section, SectionHead, Card, Reveal, Faq, ClosingCta } from "@/components/site";
+import { home, veiligheidPage } from "@/content/pages";
+import { Seo } from "@/components/site/Seo";
+import { Layout, PageHero, Reveal, ChatFaq, ClosingBurst } from "@/components/nx";
 
-/** /veiligheid: eigendom, gegevens en controle als één leesbaar document, daarna de vragen. */
+/** /veiligheid: alleen wat we waar kunnen maken; ook wat we niet hebben. */
 export default function Veiligheid() {
+  const p = veiligheidPage;
   return (
-    <SiteLayout>
-      <Seo title={V.seoTitle} description={V.seoDescription} path="/veiligheid" />
-      <Section tone="surface" className="pt-14 md:pt-20">
-        <SectionHead as="h1" eyebrow={V.eyebrow} title={V.h1} intro={V.intro} />
-        <Card float={false} className="mt-10 max-w-3xl divide-y divide-lv-line px-6 shadow-float sm:px-10">
-          {V.sections.map((s) => (
-            <section key={s.title} className="py-7">
-              <h2 className="text-[20px] font-semibold tracking-[-0.025em]">{s.title}</h2>
-              <p className="mt-2 text-[16px] leading-relaxed text-lv-body">{s.body}</p>
-            </section>
+    <Layout>
+      <Seo title={p.seoTitle} description={p.seoDescription} path="/veiligheid" />
+      <PageHero compact eyebrow={p.eyebrow} title={p.h1} intro={p.intro} />
+      <section data-tone="light" className="nx-section">
+        <ol className="nx-gutter grid gap-[10px] md:grid-cols-2 xl:grid-cols-3">
+          {p.sections.map((s, i) => (
+            <Reveal as="li" key={s.title} delay={(i % 3) * 0.06} className={i === p.sections.length - 1 ? "rounded-tile bg-nx-ink p-8 text-white" : "rounded-tile bg-nx-grey p-8"}>
+              <span className={i === p.sections.length - 1 ? "nx-label text-white/50" : "nx-label text-nx-faint"}>{String(i + 1).padStart(2, "0")}</span>
+              <h2 className="nx-h4 mt-8">{s.title}</h2>
+              <p className={i === p.sections.length - 1 ? "mt-3 text-[16px] text-white/75" : "mt-3 text-[16px] text-nx-body"}>{s.body}</p>
+            </Reveal>
           ))}
-        </Card>
-      </Section>
-      <Section name="vragen">
-        <div className="grid gap-8 lg:grid-cols-[0.75fr_1.25fr] lg:gap-16">
-          <SectionHead title={V.faqTitle} className="lg:sticky lg:top-28 lg:self-start" />
-          <Reveal><Faq ids={V.faqIds} /></Reveal>
-        </div>
-      </Section>
-      <ClosingCta source="veiligheid" />
-    </SiteLayout>
+        </ol>
+      </section>
+      <ChatFaq eyebrow="Vragen" title={p.faqTitle} ids={p.faqIds} />
+      <ClosingBurst title={home.closing.h2} body={home.closing.body} source="veiligheid_closing" />
+    </Layout>
   );
 }

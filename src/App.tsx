@@ -21,6 +21,9 @@ import CasePage from "./pages/site/CasePage";
 import Cases from "./pages/site/Cases";
 import { branches, branchPath } from "./content/branches";
 import NotFound from "./pages/NotFound";
+import Oplossingen from "./pages/site/Oplossingen";
+import Oplossing from "./pages/site/Oplossing";
+import { solutions, solutionPath } from "./content/solutions";
 
 const Inzichten = lazy(() => import("./pages/Inzichten"));
 const AiInGroothandel2026 = lazy(() => import("./pages/inzichten/AiInGroothandel2026"));
@@ -52,6 +55,8 @@ export const AppShell = () => (
             <Route path="/importeurs-distributeurs" element={<CategoryPage key="importeurs-distributeurs" id="importeurs-distributeurs" />} />
             <Route path="/service-onderhoud" element={<CategoryPage key="service-onderhoud" id="service-onderhoud" />} />
             <Route path="/maatwerk-montage" element={<CategoryPage key="maatwerk-montage" id="maatwerk-montage" />} />
+            <Route path="/oplossingen" element={<Oplossingen />} />
+            {solutions.map((s) => <Route key={s.slug} path={solutionPath(s.slug)} element={<Oplossing key={s.slug} slug={s.slug} />} />)}
             <Route path="/aanpak" element={<Aanpak />} />
             <Route path="/prijzen" element={<Prijzen />} />
             <Route path="/voorbeelden" element={<Voorbeelden />} />

@@ -31,6 +31,7 @@ export function ClosingCta({ source, title = home.closing.h2, body = home.closin
           {body && <p className="mx-auto mt-5 max-w-lg text-[17px] leading-relaxed text-white/80">{body}</p>}
           <CtaLink to={checkHref({ source, category, process, campaign })} ctaId={source} trackParams={campaign ? { campaign_id: campaign } : category ? { category, process } : undefined} variant="lime" className="mt-9">{label}</CtaLink>
           <p className="mt-4 text-[13px] text-white/70">{ctaLabels.micro}</p>
+          <p className="mx-auto mt-6 max-w-md text-pretty border-t border-white/15 pt-6 text-[14px] leading-relaxed text-white/70">{ctaLabels.next}</p>
           {children}
         </div>
       </div>
