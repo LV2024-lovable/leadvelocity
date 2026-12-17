@@ -63,7 +63,33 @@ export function ProofBlock() {
   );
 }
 
-/** Twee ingangen in plaats van vier gelijkwaardige oplossingen. */
+/** Vier korte kaarten onder de namenstrook (volgorde naar nexus-ai.nl): drie groepen diensten en het gratis plan. */
+export function Highlights() {
+  const h = home.highlights;
+  return (
+    <section data-tone="light" aria-labelledby="highlights-title" className="nx-section pt-0">
+      <h2 id="highlights-title" className="sr-only">{h.srTitle}</h2>
+      <div className="nx-gutter grid gap-[10px] sm:grid-cols-2 xl:grid-cols-4">
+        {h.items.map((it, i) => {
+          const last = i === h.items.length - 1;
+          return (
+            <Reveal key={it.title} delay={i * 0.06} className={cn("flex flex-col rounded-tile p-[clamp(24px,2.4vw,32px)]", last ? "bg-nx-ink text-white" : "bg-nx-grey")}>
+              <span className={cn("nx-label", last ? "text-white/60" : "text-nx-orange")}>{String(i + 1).padStart(2, "0")}</span>
+              <h3 className="nx-h4 mt-4">{it.title}</h3>
+              <p className={cn("mt-3 text-[15.5px] leading-[1.55]", last ? "text-white/75" : "text-nx-body")}>{it.body}</p>
+              {last && (
+                <div className="mt-auto pt-8">
+                  <Button to={checkHref({ source: "home_highlights" })} ctaId="home_highlights" variant="light" size="sm">{ctaLabels.primary}</Button>
+                </div>
+              )}
+            </Reveal>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
 /** "Wat we bouwen": alle diensten in drie groepen (twee pijlers plus de basis), elk met een link naar de dienstpagina. */
 export function ServicesGrid() {
   const h = home.services;
