@@ -640,4 +640,8 @@ export const bedanktPage = {
   planTitle: "Na het gesprek: een kort plan",
   planBody: "Benieuwd hoe dat eruitziet? Bekijk alvast een voorbeeld.",
   planLink: "Bekijk een voorbeeldplan",
+  /** Eén klantcase om alvast te lezen; naam en samenvatting komen uit cases.ts. */
+  caseSlug: "dome-auctions",
+  caseLabel: "Klantcase",
+  caseLink: "Lees de case",
 };
