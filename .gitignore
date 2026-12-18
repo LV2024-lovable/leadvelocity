@@ -32,5 +32,6 @@ dist-ssr
 supabase/.temp/
 
 # Prospect data (contains personal data — don't commit)
-data/prospects/*.csv
+data/prospects/*
+!data/prospects/.gitkeep
 
