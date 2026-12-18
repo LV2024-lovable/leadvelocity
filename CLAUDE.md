@@ -121,7 +121,7 @@ Vraag jezelf voor elk blok af:
 - **Resend** via Supabase Edge Functions (`werkstroomcheck`, `email-notify`) → `info@leadvelocity.nl`
 - **Font:** Geist (koppen en tekst, koppen op 500) en Geist Mono (labels van 12px in hoofdletters), zelf gehost in `public/fonts`. Ontwerpsysteem: `docs/design-system.md`; componenten in `src/components/nx/*`
 - **Structured data:** `src/content/schema.ts`, via de `schema`-prop van `Seo`. Adres (Dynamostraat 44, Amsterdam) staat erin; postcode en KvK pas na aanlevering door Bart
-- **Meting:** Plausible via `src/lib/track.ts`; staat uit tot `analytics.plausibleDomain` in `src/content/site.ts` is ingevuld (privacytekst volgt automatisch)
+- **Meting:** Plausible via `src/lib/track.ts`; staat aan via `analytics.plausibleScript` in `src/content/site.ts` (script van Bart, 2026-12-18; leeg = uit, privacytekst volgt automatisch). Gebeurtenissen: cta_click (cta_id, ook agenda_bedankt en agenda_strategiegesprek), form_start, form_submit_success, form_submit_error, contact_click. Agenda: `contact.calendarUrl` (Google Agenda) op /bedankt en /strategiegesprek. Vanaf een dienstpagina vult het formulier de dienst alvast in (`checkPage.form.servicePrefill`)
 - **Hosting:** Lovable (via GitHub → Lovable auto-deploy bij push naar `main`)
 
 ### Routes (fase 1)

@@ -5,7 +5,7 @@ import './index.css'
 import { analytics } from './content/site'
 import { startAnalytics } from './lib/track'
 
-startAnalytics(analytics.plausibleDomain);
+startAnalytics(analytics.plausibleScript);
 // Bundel draait: de animatie-begintoestanden (html.nx-js) mogen blijven staan.
 (window as unknown as { __nxReady: boolean }).__nxReady = true;
 

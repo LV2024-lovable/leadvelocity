@@ -10,8 +10,10 @@ export type ButtonVariant = "ink" | "blue" | "light" | "outline" | "outline-dark
  * Knop uit de referentie: bij hover rolt het label omhoog en komt een kopie van onder, de pijl schuift (2px, -2px)
  * en de knop komt 2px omhoog (.55s). Schaduw in de knopkleur. Interne links via de router, de rest als <a>.
  */
-export function Button({ to, children, variant = "ink", size, ctaId, trackParams, arrow = true, className, onClick, type, ...rest }: {
+export function Button({ to, children, variant = "ink", size, ctaId, trackParams, arrow = true, className, onClick, type, newTab, ...rest }: {
   to?: string;
+  /** Externe link in een nieuw tabblad (bijv. de agenda). */
+  newTab?: boolean;
   children: React.ReactNode;
   variant?: ButtonVariant;
   size?: "sm";
@@ -45,7 +47,7 @@ export function Button({ to, children, variant = "ink", size, ctaId, trackParams
     ...rest,
   };
   if (!to) return <button type={type ?? "button"} {...props}>{inner}</button>;
-  if (/^(https?:|mailto:|tel:|#)/.test(to)) return <a href={to} {...props}>{inner}</a>;
+  if (/^(https?:|mailto:|tel:|#)/.test(to)) return <a href={to} {...(newTab && { target: "_blank", rel: "noopener" })} {...props}>{inner}</a>;
   return <Link to={to} {...props}>{inner}</Link>;
 }
 

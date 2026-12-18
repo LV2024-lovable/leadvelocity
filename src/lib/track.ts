@@ -21,22 +21,26 @@ declare global {
   interface Window { plausible?: Plausible }
 }
 
-/** Stuurt een gebeurtenis naar Plausible; doet niets zolang `analytics.plausibleDomain` leeg is. */
+/** Stuurt een gebeurtenis naar Plausible; doet niets zolang `analytics.plausibleScript` leeg is. */
 export function track(event: TrackEvent, params: TrackParams = {}): void {
   if (import.meta.env.DEV) console.debug("[track]", event, params);
   const props = Object.fromEntries(Object.entries(params).filter(([, v]) => v !== undefined)) as Record<string, string | number>;
   window.plausible?.(event, { props });
 }
 
-/** Laadt Plausible (zonder cookies) en telt klikken op telefoon en mail. Aanzetten: `analytics.plausibleDomain` in content/site.ts. */
-export function startAnalytics(domain: string | null): void {
-  if (!domain || import.meta.env.DEV) return;
-  const queue: Plausible = (...args) => { (queue.q ??= []).push(args); };
-  window.plausible = queue;
+type PlausibleInit = Plausible & { init?: (o?: unknown) => void; o?: unknown };
+
+/** Laadt Plausible (zonder cookies) en telt klikken op telefoon en mail. Aanzetten: `analytics.plausibleScript` in content/site.ts. */
+export function startAnalytics(src: string | null): void {
+  if (!src || import.meta.env.DEV) return;
+  // Wachtrij en init zoals in de snippet van Plausible: gebeurtenissen voor het laden gaan niet verloren.
+  const queue: PlausibleInit = (...args) => { (queue.q ??= []).push(args); };
+  queue.init = (o) => { queue.o = o ?? {}; };
+  window.plausible = window.plausible ?? queue;
+  (window.plausible as PlausibleInit).init?.();
   const script = document.createElement("script");
-  script.defer = true;
-  script.dataset.domain = domain;
-  script.src = "https://plausible.io/js/script.js";
+  script.async = true;
+  script.src = src;
   document.head.appendChild(script);
   document.addEventListener("click", (e) => {
     const link = (e.target as Element).closest?.('a[href^="tel:"], a[href^="mailto:"]');

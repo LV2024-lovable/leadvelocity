@@ -4,6 +4,7 @@ import { checkPage } from "@/content/pages";
 import { contact } from "@/content/site";
 import { parseCheckContext, STRATEGY_PATH } from "@/lib/cta";
 import { Seo } from "@/components/site/Seo";
+import { track } from "@/lib/track";
 import { CheckForm } from "@/components/site/CheckForm";
 import { Layout, Reveal, SplitHeading, Tag } from "@/components/nx";
 
@@ -32,6 +33,9 @@ export default function Strategiegesprek() {
               </ol>
               <p className="mt-6 text-[16px] font-medium">{checkPage.founderLine}</p>
               <p className="mt-2 text-[15px] text-white/70">{checkPage.phoneLabel} <a href={contact.phoneHref} className="inline-flex items-center gap-1.5 font-medium text-white underline underline-offset-4"><Phone aria-hidden className="h-3.5 w-3.5" />{contact.phone}</a></p>
+              {contact.calendarUrl && (
+                <p className="mt-2 text-[15px] text-white/70">{checkPage.calendarLine} <a href={contact.calendarUrl} target="_blank" rel="noopener" onClick={() => track("cta_click", { cta_id: "agenda_strategiegesprek" })} className="font-medium text-white underline underline-offset-4">{checkPage.calendarLink}</a></p>
+              )}
               <Link to="/aanpak#plan" className="nx-link mt-5 text-white">{checkPage.samplePlanLink}<ArrowUpRight aria-hidden className="h-4 w-4" /></Link>
             </Reveal>
           </div>

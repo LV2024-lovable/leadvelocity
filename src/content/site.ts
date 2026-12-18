@@ -17,7 +17,8 @@ export const contact = {
   phone: "+31 6 25 47 15 28",
   phoneHref: "tel:+31625471528",
   linkedin: "https://www.linkedin.com/company/leadvelocity-2/",
-  calendarUrl: null as string | null,
+  /** Afspraakpagina in Google Agenda (aangeleverd door Bart 2026-12-18). */
+  calendarUrl: "https://calendar.app.google/9ixF1FviwEDbPi866" as string | null,
   /** Adres (besluit Bart 2026-11-08). Geen postcode en geen KvK tot Bart ze aanlevert; niet verzinnen. */
   address: { street: "Dynamostraat 44", city: "Amsterdam", country: "NL" },
 };
@@ -27,7 +28,8 @@ export const addressLine = `${contact.address.street}, ${contact.address.city}`;
 
 /** Plausible staat aan zodra hier het domein van het account staat (zie ook de tekst in content/privacy.ts). */
 export const analytics = {
-  plausibleDomain: null as string | null,
+  /** Script van de site in Plausible (aangeleverd door Bart 2026-12-18). Leeg = geen meting. */
+  plausibleScript: "https://plausible.io/js/pa-hunkYCJ0Pj4C0P2PyC3jm.js" as string | null,
 };
 
 /** Hoofd-CTA overal op de site (spec 2026-11-04 §3, §6): één conversie, het gratis strategiegesprek. */
