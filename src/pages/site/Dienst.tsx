@@ -6,6 +6,7 @@ import { home } from "@/content/pages";
 import { ctaLabels } from "@/content/site";
 import { checkHref } from "@/lib/cta";
 import { Seo } from "@/components/site/Seo";
+import { serviceSchema } from "@/content/schema";
 import { Layout, PageHero, Button, Reveal, SectionHead, Steps, WorkCard, ChatFaq, ClosingBurst, TextLink } from "@/components/nx";
 
 /**
@@ -19,14 +20,10 @@ export default function Dienst({ slug }: { slug: string }) {
   const related = s.caseSlugs.map((c) => cases.find((x) => x.slug === c)).filter((c): c is NonNullable<typeof c> => !!c && c.published);
   const siblings = services.filter((x) => x.slug !== s.slug && x.group === s.group).concat(services.filter((x) => x.slug !== s.slug && x.group !== s.group)).slice(0, 3);
   const source = `dienst_${s.slug.replace(/-/g, "_")}`;
-  const schema = {
-    "@context": "https://schema.org", "@type": "Service", name: s.name, description: s.seoDescription, serviceType: s.name,
-    provider: { "@type": "Organization", name: "Lead Velocity", url: "https://leadvelocity.nl" }, areaServed: "NL",
-  };
 
   return (
     <Layout>
-      <Seo title={s.seoTitle} description={s.seoDescription} path={servicePath(s.slug)} schema={[schema]} />
+      <Seo title={s.seoTitle} description={s.seoDescription} path={servicePath(s.slug)} schema={serviceSchema(s)} />
       <PageHero
         eyebrow={servicesPage.eyebrow}
         title={s.h1}
@@ -115,6 +112,31 @@ export default function Dienst({ slug }: { slug: string }) {
           </div>
         </div>
       </section>
+
+      {/* Aansluiten op bestaande systemen + verder lezen (optioneel per dienst) */}
+      {(s.integrations || s.readMore) && (
+        <section data-tone="light" className="nx-gutter pb-[var(--nx-section)]">
+          <div className="grid gap-[10px] md:grid-cols-2">
+            {s.integrations && (
+              <Reveal className="rounded-tile bg-nx-grey p-[clamp(28px,3vw,44px)]">
+                <p className="nx-label text-nx-orange">{L.integrations}</p>
+                <h2 className="nx-h4 mt-4">{L.integrationsTitle}</h2>
+                <ul className="mt-6 flex flex-wrap gap-2">
+                  {s.integrations.map((it) => <li key={it} className="rounded-full bg-white px-4 py-2 text-[15px]">{it}</li>)}
+                </ul>
+              </Reveal>
+            )}
+            {s.readMore && (
+              <Reveal delay={0.06} className="rounded-tile bg-nx-grey p-[clamp(28px,3vw,44px)]">
+                <p className="nx-label text-nx-orange">{L.readMore}</p>
+                <ul className="mt-5 divide-y divide-[var(--nx-line)]">
+                  {s.readMore.map((r) => <li key={r.href} className="py-3.5"><TextLink to={r.href}>{r.label}</TextLink></li>)}
+                </ul>
+              </Reveal>
+            )}
+          </div>
+        </section>
+      )}
 
       {/* Cases */}
       <section id="cases" data-tone="light" className="nx-panel nx-grey nx-section scroll-mt-24">

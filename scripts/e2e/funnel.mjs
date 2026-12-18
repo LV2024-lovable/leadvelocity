@@ -1250,13 +1250,13 @@ await t("linkpreview: ruwe index.html en Seo-tags kloppen, og-image 1200×630", 
   expect(raw.includes(`<title>${title}</title>`) || raw.includes(`<title data-rh="true">${title}</title>`), "ruwe <title> onjuist");
   expect(meta('property="og:title"') === title && meta('name="twitter:title"') === title, "og/twitter-titel onjuist in de ruwe html");
   expect(/^Wij bouwen en beheren/.test(meta('property="og:description"') ?? ""), "og:description onjuist in de ruwe html");
-  expect(meta('property="og:image"') === "https://www.leadvelocity.nl/og-image.jpg" && meta('name="twitter:image"') === "https://www.leadvelocity.nl/og-image.jpg", "og/twitter-image ontbreekt in de ruwe html");
+  expect(meta('property="og:image"') === "https://leadvelocity.nl/og-image.jpg" && meta('name="twitter:image"') === "https://leadvelocity.nl/og-image.jpg", "og/twitter-image ontbreekt in de ruwe html");
   expect(/^https:\/\/www\.leadvelocity\.nl\/?$/.test(meta('property="og:url"') ?? ""), "og:url ontbreekt in de ruwe html");
   await page.goto(BASE + "/aanpak", { waitUntil: "networkidle" });
   for (const q of ['meta[property="og:image"]', 'meta[name="twitter:image"]', 'meta[property="og:url"]', 'meta[property="og:title"]']) {
     expect(await page.locator(q).count() === 1, `${q}: ${await page.locator(q).count()}× op /aanpak`);
   }
-  expect((await page.locator('meta[property="og:url"]').getAttribute("content")) === "https://www.leadvelocity.nl/aanpak", "og:url volgt de pagina niet");
+  expect((await page.locator('meta[property="og:url"]').getAttribute("content")) === "https://leadvelocity.nl/aanpak", "og:url volgt de pagina niet");
   expect((await page.locator('meta[property="og:image"]').getAttribute("content")).endsWith("/og-image.jpg"), "og:image op /aanpak onjuist");
   const size = await page.evaluate(async () => { const i = new Image(); i.src = "/og-image.jpg"; await i.decode(); return [i.naturalWidth, i.naturalHeight]; });
   expect(size.join("x") === "1200x630", `og-image ${size.join("x")}`);

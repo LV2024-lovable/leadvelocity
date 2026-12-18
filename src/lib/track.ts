@@ -1,5 +1,6 @@
 export type TrackEvent =
   | "cta_click" | "demo_open" | "demo_step" | "form_start"
+  | "calculator_start" | "calculator_result"
   | "form_submit_success" | "form_submit_error" | "meeting_booked" | "contact_click";
 
 /** Alleen niet-persoonlijke parameters (handover §18). */

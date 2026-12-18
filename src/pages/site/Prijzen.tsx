@@ -2,7 +2,7 @@ import { Check } from "lucide-react";
 import { home, prijzenPage } from "@/content/pages";
 import { extraWork, managementIncludes } from "@/content/pricing";
 import { Seo } from "@/components/site/Seo";
-import { Layout, PageHero, Reveal, SectionHead, Offer, ChatFaq, ClosingBurst } from "@/components/nx";
+import { Layout, PageHero, Reveal, SectionHead, Offer, ChatFaq, ClosingBurst, TextLink } from "@/components/nx";
 
 /** /prijzen: gratis start, twee vormen met vanaf-anker, wat de prijs bepaalt, beheer, voorwaarden, vragen. */
 export default function Prijzen() {
@@ -34,6 +34,7 @@ export default function Prijzen() {
             ))}
           </div>
           <Reveal><p className="mt-6 max-w-[820px] text-[15px] text-nx-body">{p.notATool} {extraWork}</p></Reveal>
+          <Reveal><p className="mt-6 flex flex-wrap gap-x-8 gap-y-3">{p.moreLinks.map((l) => <TextLink key={l.href} to={l.href}>{l.label}</TextLink>)}</p></Reveal>
         </div>
       </section>
 

@@ -14,11 +14,11 @@ export function HomeHero({ eyebrow, lines, sub, aside, actions, labels, note }: 
 }) {
   const ref = useScrollProgress<HTMLElement>({ start: 0, end: 0 });
   return (
-    <section ref={ref} data-tone="dark" className="nx-panel nx-dark relative isolate flex min-h-[640px] flex-col lg:min-h-[max(640px,calc(100svh-16px))]">
+    <section ref={ref} data-tone="dark" className="nx-hero nx-panel nx-dark relative isolate flex min-h-[640px] flex-col lg:min-h-[max(640px,calc(100svh-16px))]">
       <HeroBackdrop />
       <div className="nx-gutter relative z-10 flex flex-1 flex-col pb-10 pt-[clamp(130px,20svh,190px)] lg:pb-12">
         <Reveal><Tag tone="light">{eyebrow}</Tag></Reveal>
-        <SplitHeading as="h1" lines={lines} className="nx-h1 mt-7 max-w-[13ch] lg:max-w-none" delay={0.15} />
+        <SplitHeading as="h1" lines={lines} className="nx-h1 mt-7 max-w-[8em] sm:max-w-[8.75em] lg:max-w-none" delay={0.15} />
         <Reveal delay={0.55}><p className="nx-lead mt-8 max-w-[520px] text-white/80">{sub}</p></Reveal>
         <div className="mt-auto flex flex-col gap-10 pt-14 lg:flex-row lg:items-end lg:justify-between">
           <Reveal delay={0.8} margin="0px" className="hidden gap-[clamp(40px,10vw,170px)] lg:flex">
@@ -74,7 +74,7 @@ export function PageHero({ eyebrow, title, intro, actions, aside, compact }: {
   eyebrow: string; title: string; intro?: React.ReactNode; actions?: React.ReactNode; aside?: React.ReactNode; compact?: boolean;
 }) {
   return (
-    <section data-tone="dark" className={cn("nx-panel nx-dark relative isolate", compact ? "min-h-[clamp(460px,62svh,640px)]" : "min-h-[clamp(520px,78svh,760px)]")}>
+    <section data-tone="dark" className={cn("nx-hero nx-panel nx-dark relative isolate", compact ? "min-h-[clamp(460px,62svh,640px)]" : "min-h-[clamp(520px,78svh,760px)]")}>
       <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_70%_at_85%_20%,rgba(58,122,242,0.22),transparent_70%)]" />
       <div className="nx-gutter relative flex h-full min-h-[inherit] flex-col justify-end gap-12 pb-[clamp(40px,5vw,64px)] pt-[150px] lg:flex-row lg:items-end lg:justify-between">
         <div className="max-w-[900px]">

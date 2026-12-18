@@ -1,6 +1,9 @@
 import type { Branch } from "./types";
 import { branchPath } from "./branches";
 import type { CaseStudy } from "./cases";
+import type { Article } from "./kennisbank";
+import { articles, knowledgePath } from "./kennisbank";
+import type { Service } from "./services";
 import { casePath } from "./cases";
 import { packages } from "./pricing";
 import { brand, contact, OG_IMAGE_URL, SITE_URL } from "./site";
@@ -33,14 +36,14 @@ export const siteSchema: JsonLd = {
       telephone: contact.phoneHref.replace("tel:", ""),
       address: { "@type": "PostalAddress", streetAddress: contact.address.street, addressLocality: contact.address.city, addressCountry: contact.address.country },
       areaServed: { "@type": "Country", name: "Nederland" },
-      knowsAbout: ["AI-implementatie", "AI-assistenten op WhatsApp", "Werving en selectie", "Sales en outreach"],
+      knowsAbout: ["AI-implementatie", "AI-consultancy", "Procesautomatisering", "AI-agents", "Voice agents", "AI-assistenten op WhatsApp", "B2B-leadgeneratie", "Sales en outreach", "Dashboards en rapportages", "API-koppelingen", "Maatwerk software", "Werving en selectie"],
       sameAs: [contact.linkedin],
     },
     { "@type": "WebSite", "@id": `${SITE_URL}/#website`, name: brand.name, url: `${SITE_URL}/`, inLanguage: "nl-NL", publisher: org },
   ],
 };
 
-const breadcrumb = (items: { name: string; path: string }[]): JsonLd => ({
+export const breadcrumb = (items: { name: string; path: string }[]): JsonLd => ({
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   itemListElement: items.map((item, i) => ({ "@type": "ListItem", position: i + 1, name: item.name, item: `${SITE_URL}${item.path}` })),
@@ -104,3 +107,84 @@ export const pricingSchema: JsonLd = {
     })),
   },
 };
+
+/** Dienstpagina: de dienst, gekoppeld aan dezelfde organisatie als de rest van de site. */
+export const serviceSchema = (s: Service): JsonLd[] => [
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: s.name,
+    serviceType: s.name,
+    description: s.seoDescription,
+    url: `${SITE_URL}/diensten/${s.slug}`,
+    areaServed: { "@type": "Country", name: "Nederland" },
+    audience: { "@type": "BusinessAudience", name: "MKB" },
+    provider: org,
+  },
+  breadcrumb([{ name: "Diensten", path: "/diensten" }, { name: s.name, path: `/diensten/${s.slug}` }]),
+];
+
+/** Kennisbankartikel. Auteur is de organisatie: er staan geen persoonsnamen op de site (besluit 2026-12-17). */
+export const articleSchema = (a: Article): JsonLd[] => [
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: a.title,
+    description: a.seoDescription,
+    image: OG_IMAGE_URL,
+    datePublished: a.published,
+    dateModified: a.updated,
+    inLanguage: "nl-NL",
+    mainEntityOfPage: `${SITE_URL}${knowledgePath(a.slug)}`,
+    author: org,
+    publisher: org,
+  },
+  breadcrumb([{ name: "Kennisbank", path: "/kennisbank" }, { name: a.title, path: knowledgePath(a.slug) }]),
+];
+
+export const knowledgeIndexSchema: JsonLd[] = [
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "Kennisbank",
+    url: `${SITE_URL}/kennisbank`,
+    inLanguage: "nl-NL",
+    publisher: org,
+    hasPart: articles.map((a) => ({ "@type": "Article", headline: a.title, url: `${SITE_URL}${knowledgePath(a.slug)}` })),
+  },
+];
+
+/** Gratis rekenhulp: een webapplicatie zonder prijs. */
+export const calculatorSchema = (name: string, description: string, path: string): JsonLd[] => [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name,
+    description,
+    url: `${SITE_URL}${path}`,
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Web",
+    inLanguage: "nl-NL",
+    offers: { "@type": "Offer", price: 0, priceCurrency: "EUR" },
+    provider: org,
+  },
+];
+
+/** Vestigingspagina: de organisatie als zakelijke dienstverlener op het echte adres. Geen openingstijden of reviews: die zijn er niet. */
+export const localSchema = (name: string, description: string, path: string): JsonLd[] => [
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "@id": `${SITE_URL}/#vestiging-amsterdam`,
+    name: brand.name,
+    description,
+    url: `${SITE_URL}${path}`,
+    image: OG_IMAGE_URL,
+    email: contact.email,
+    telephone: contact.phoneHref.replace("tel:", ""),
+    address: { "@type": "PostalAddress", streetAddress: contact.address.street, addressLocality: contact.address.city, addressCountry: contact.address.country },
+    areaServed: [{ "@type": "City", name: "Amsterdam" }, { "@type": "Country", name: "Nederland" }],
+    parentOrganization: org,
+  },
+  breadcrumb([{ name, path }]),
+];

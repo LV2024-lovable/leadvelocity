@@ -1,0 +1,67 @@
+// Run na `npm run build`: node scripts/check-seo.mjs
+// Controleert de prerender in dist/: titel, description, canonical, robots, H1, JSON-LD, interne links, sitemap en weespagina's.
+import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
+import { join, relative } from "node:path";
+
+const DIST = "dist";
+const HOST = "https://leadvelocity.nl";
+const walk = (d) => readdirSync(d).flatMap((f) => { const p = join(d, f); return statSync(p).isDirectory() ? walk(p) : f === "index.html" ? [p] : []; });
+const pages = walk(DIST).map((file) => {
+  const html = readFileSync(file, "utf8");
+  const path = "/" + relative(DIST, file).replace(/index\.html$/, "").replace(/\/$/, "");
+  const pick = (re) => (html.match(re) || [])[1];
+  const decode = (s) => s?.replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#x27;/g, "'");
+  return {
+    path: path === "/" ? "/" : path, html,
+    stub: /http-equiv="refresh"/.test(html),
+    title: decode(pick(/<title[^>]*>([^<]*)<\/title>/)),
+    description: decode(pick(/<meta[^>]*name="description"[^>]*content="([^"]*)"/)),
+    canonical: pick(/<link[^>]*rel="canonical"[^>]*href="([^"]*)"/),
+    noindex: /name="robots"[^>]*noindex/.test(html),
+    h1: (html.match(/<h1[\s>]/g) || []).length,
+    ld: [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1]),
+    links: [...new Set([...html.matchAll(/<a[^>]*href="(\/[^"#?]*)[^"]*"/g)].map((m) => m[1].replace(/\/$/, "") || "/"))],
+  };
+});
+const real = pages.filter((p) => !p.stub);
+const byPath = new Map(pages.map((p) => [p.path, p]));
+const errors = [], warnings = [];
+const sitemap = existsSync(join(DIST, "sitemap.xml")) ? [...readFileSync(join(DIST, "sitemap.xml"), "utf8").matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]) : [];
+if (!sitemap.length) errors.push("sitemap.xml ontbreekt of is leeg");
+const sitemapPaths = new Set(sitemap.map((u) => u.replace(HOST, "").replace(/\/$/, "") || "/"));
+for (const u of sitemap) if (!u.startsWith(HOST + "/")) errors.push(`sitemap: verkeerde host ${u}`);
+
+const seen = { title: new Map(), description: new Map() };
+const inbound = new Map(real.map((p) => [p.path, 0]));
+for (const p of real) {
+  const want = HOST + (p.path === "/" ? "" : p.path);
+  if (!p.title) errors.push(`${p.path}: geen title`);
+  if (p.canonical !== want) errors.push(`${p.path}: canonical ${p.canonical} ≠ ${want}`);
+  if (p.h1 !== 1) errors.push(`${p.path}: ${p.h1} H1's`);
+  for (const raw of p.ld) { try { JSON.parse(raw); } catch { errors.push(`${p.path}: ongeldige JSON-LD`); } }
+  if (/www\.leadvelocity\.nl/.test(p.html)) errors.push(`${p.path}: bevat nog www.leadvelocity.nl`);
+  if (!p.noindex) {
+    if (!p.description) errors.push(`${p.path}: geen description`);
+    if (!sitemapPaths.has(p.path)) errors.push(`${p.path}: indexeerbaar maar niet in sitemap`);
+    if (p.title && p.title.length > 65) warnings.push(`${p.path}: title ${p.title.length} tekens`);
+    if (p.description && (p.description.length > 165 || p.description.length < 70)) warnings.push(`${p.path}: description ${p.description.length} tekens`);
+    for (const k of ["title", "description"]) { if (p[k]) { if (seen[k].has(p[k])) errors.push(`${p.path}: zelfde ${k} als ${seen[k].get(p[k])}`); else seen[k].set(p[k], p.path); } }
+    if (!p.ld.length) warnings.push(`${p.path}: geen structured data`);
+  } else if (sitemapPaths.has(p.path)) errors.push(`${p.path}: noindex maar wel in sitemap`);
+  for (const l of p.links) {
+    if (/\.[a-z0-9]+$/i.test(l)) { if (!existsSync(join(DIST, l))) errors.push(`${p.path}: dood bestand ${l}`); continue; }
+    const t = byPath.get(l);
+    if (!t) { warnings.push(`${p.path}: link naar ${l} zonder prerender (SPA-route of dood)`); continue; }
+    if (t.stub) warnings.push(`${p.path}: link naar doorverwijzing ${l}`);
+    if (l !== p.path && inbound.has(l)) inbound.set(l, inbound.get(l) + 1);
+  }
+}
+for (const s of sitemapPaths) if (!byPath.has(s)) errors.push(`sitemap: ${s} heeft geen pagina`);
+for (const [path, n] of inbound) { const pg = byPath.get(path); if (!pg.noindex && n === 0) errors.push(`${path}: weespagina (geen interne links)`); else if (!pg.noindex && n < 3) warnings.push(`${path}: maar ${n} pagina('s) linken hierheen`); }
+
+console.log(`${real.length} pagina's (${real.filter((p) => !p.noindex).length} indexeerbaar), ${pages.length - real.length} doorverwijzingen, ${sitemap.length} URL's in de sitemap`);
+if (process.argv.includes("--table")) for (const p of real.filter((p) => !p.noindex)) console.log(`${p.path}\t${p.title?.length}\t${p.description?.length}\t${inbound.get(p.path)}\t${p.title}`);
+for (const w of warnings) console.log("⚠", w);
+for (const e of errors) console.log("✗", e);
+console.log(errors.length ? `✗ ${errors.length} fout(en), ${warnings.length} waarschuwing(en)` : `✓ geen fouten, ${warnings.length} waarschuwing(en)`);
+process.exit(errors.length ? 1 : 0);

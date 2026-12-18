@@ -13,3 +13,6 @@ export * from "./sample-plan";
 export * from "./branches";
 export * from "./cases";
 export * from "./services";
+export * from "./kennisbank";
+export * from "./tools";
+export * from "./local";

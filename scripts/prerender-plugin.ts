@@ -1,3 +1,4 @@
+import { execSync } from "node:child_process";
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
@@ -7,7 +8,41 @@ import { build, type Plugin } from "vite";
 /**
  * Schrijft na `vite build` per route een eigen index.html met tekst en head-tags, zodat crawlers
  * zonder JavaScript de pagina kunnen lezen. Faalt dit, dan blijft de gewone SPA-build staan.
+ * Daarnaast, uit dezelfde routelijst (dus nooit verouderd):
+ * - dist/sitemap.xml met alleen indexeerbare routes en een lastmod per pagina;
+ * - dist/404.html (noindex) voor hosts die bij een onbekend pad een 404-pagina uitserveren;
+ * - per oude URL uit content/redirects.ts een klein HTML-bestand dat direct doorverwijst (canonical + meta refresh),
+ *   zodat zoekmachines de verhuizing ook zonder JavaScript zien. De host kent geen 301-regels.
  */
+
+/** Datum van de laatste wijziging aan de site-inhoud (git), als lastmod voor pagina's zonder eigen datum. */
+function contentDate(root: string): string {
+  try {
+    const d = execSync("git log -1 --format=%cs -- src/content src/pages src/components", { cwd: root, stdio: ["ignore", "pipe", "ignore"] }).toString().trim();
+    if (/^\d{4}-\d{2}-\d{2}$/.test(d)) return d;
+  } catch { /* geen git in de build-omgeving */ }
+  return new Date().toISOString().slice(0, 10);
+}
+
+const escapeHtml = (v: string) => v.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+
+function redirectStub(siteUrl: string, to: string): string {
+  const [pathPart, hash = ""] = to.split("#");
+  const target = escapeHtml(to);
+  const js = `location.replace(${JSON.stringify(pathPart)}+location.search+(location.hash||${JSON.stringify(hash ? `#${hash}` : "")}))`;
+  return `<!DOCTYPE html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Deze pagina is verhuisd | Lead Velocity</title>
+    <link rel="canonical" href="${escapeHtml(siteUrl + (pathPart === "/" ? "/" : pathPart))}" />
+    <script>${js}</script>
+    <meta http-equiv="refresh" content="0; url=${target}" />
+  </head>
+  <body><p>Deze pagina is verhuisd. <a href="${target}">Ga verder</a>.</p></body>
+</html>
+`;
+}
 export function prerender(): Plugin {
   let root = "";
   return {
@@ -29,7 +64,7 @@ export function prerender(): Plugin {
           ssr: { noExternal: ["react-helmet-async"] },
           build: { ssr: "src/entry-server.tsx", outDir, emptyOutDir: true },
         });
-        const { render, routes } = await import(pathToFileURL(path.join(outDir, "entry-server.js")).href);
+        const { render, routes, sitemapEntries, redirectList, siteUrl } = await import(pathToFileURL(path.join(outDir, "entry-server.js")).href);
         const template = readFileSync(path.join(root, "dist/index.html"), "utf8")
           .replace(/<title>.*?<\/title>\s*/s, "")
           .replace(/<meta data-rh="true"[^>]*>\s*/g, "");
@@ -42,7 +77,29 @@ export function prerender(): Plugin {
           mkdirSync(dir, { recursive: true });
           writeFileSync(path.join(dir, "index.html"), page);
         }
-        console.log(`✓ prerender: ${routes.length} routes`);
+        // 404-pagina (noindex), voor hosts die 404.html met status 404 uitserveren.
+        {
+          const { html, head } = render("/404");
+          writeFileSync(path.join(root, "dist/404.html"), template.replace("</head>", `${head}\n  </head>`).replace('<div id="root"></div>', `<div id="root">${html}</div>`));
+        }
+        // Sitemap uit dezelfde lijst als de prerender.
+        const fallbackDate = contentDate(root);
+        const entries = sitemapEntries as { path: string; lastmod?: string }[];
+        const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries
+          .map((e) => `  <url><loc>${siteUrl}${e.path === "/" ? "/" : e.path}</loc><lastmod>${e.lastmod ?? fallbackDate}</lastmod></url>`)
+          .join("\n")}\n</urlset>\n`;
+        writeFileSync(path.join(root, "dist/sitemap.xml"), xml);
+        // Oude URL's: statische doorverwijzing. Jokerpaden ("/*") en paden die al een echte pagina zijn, slaan we over.
+        const known = new Set(routes as string[]);
+        let stubs = 0;
+        for (const r of redirectList as { from: string; to: string }[]) {
+          if (r.from.includes("*") || known.has(r.from)) continue;
+          const dir = path.join(root, "dist", r.from);
+          mkdirSync(dir, { recursive: true });
+          writeFileSync(path.join(dir, "index.html"), redirectStub(siteUrl, r.to));
+          stubs++;
+        }
+        console.log(`✓ prerender: ${routes.length} routes, sitemap met ${entries.length} URL's, ${stubs} doorverwijzingen, 404.html`);
       } catch (error) {
         console.warn("⚠ prerender overgeslagen, de build blijft een SPA:", error);
       } finally {

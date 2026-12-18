@@ -1,6 +1,7 @@
 import type { CategoryId, CtaProcess } from "./types";
 
-export const SITE_URL = "https://www.leadvelocity.nl";
+/** Canonieke host: zonder www, gelijk aan wat de hosting uitserveert (www verwijst met een 301 hierheen). */
+export const SITE_URL = "https://leadvelocity.nl";
 
 /** Vaste linkpreview (1200×630), gebaseerd op het hero-beeld; staat ook in index.html. */
 export const OG_IMAGE_URL = `${SITE_URL}/og-image.jpg`;
@@ -123,7 +124,7 @@ export const hubArticleRoute = "/inzichten/ai-in-nederlandse-technische-groothan
 
 /** Voor de sitemap — alleen publiceerbare, indexeerbare pagina's. */
 export const indexableRoutes = [
-  "/", "/oplossingen", "/oplossingen/sales-gtm-intelligence", "/oplossingen/workflow-operations", "/oplossingen/ai-agents-communicatie", "/oplossingen/platformen-data", "/diensten", "/diensten/procesautomatisering", "/diensten/ai-agents", "/diensten/ai-telefonist", "/diensten/whatsapp-assistent", "/diensten/leadgeneratie", "/diensten/ai-outreach", "/diensten/dashboards-rapportages", "/diensten/api-koppelingen", "/diensten/maatwerk-software", "/diensten/recruitment-software", "/diensten/leads-nabellen", "/diensten/offertes-opvolgen", "/diensten/kopers-voor-voorraad", "/diensten/afspraken-bevestigen", "/diensten/sollicitanten-nabellen", "/aanpak", "/voorbeelden", "/prijzen", "/over", "/contact", "/veiligheid", "/cases", "/cases/dome-auctions", "/cases/upply-jobs", "/cases/de-fotomeiden", "/cases/oozy", "/cases/hey-nilo", "/cases/tourdex", "/strategiegesprek", "/privacy",
+  "/", "/oplossingen", "/oplossingen/sales-gtm-intelligence", "/oplossingen/workflow-operations", "/oplossingen/ai-agents-communicatie", "/oplossingen/platformen-data", "/diensten", "/diensten/procesautomatisering", "/diensten/ai-agents", "/diensten/ai-telefonist", "/diensten/whatsapp-assistent", "/diensten/leadgeneratie", "/diensten/ai-outreach", "/diensten/dashboards-rapportages", "/diensten/api-koppelingen", "/diensten/maatwerk-software", "/diensten/recruitment-software", "/diensten/leads-nabellen", "/diensten/offertes-opvolgen", "/diensten/kopers-voor-voorraad", "/diensten/afspraken-bevestigen", "/diensten/sollicitanten-nabellen", "/diensten/ai-implementatie", "/diensten/ai-consultancy", "/diensten/ai-chatbot", "/diensten/documentverwerking", "/diensten/offertes-maken-met-ai", "/diensten/claude-chatgpt-voor-bedrijven", "/diensten/n8n-automatisering", "/ai-bureau-amsterdam", "/aanpak", "/voorbeelden", "/prijzen", "/over", "/contact", "/veiligheid", "/cases", "/cases/dome-auctions", "/cases/upply-jobs", "/cases/de-fotomeiden", "/cases/oozy", "/cases/hey-nilo", "/cases/tourdex", "/strategiegesprek", "/privacy",
   "/voorbeelden/technische-groothandel", "/voorbeelden/transport-logistiek", "/voorbeelden/import-distributie", "/voorbeelden/service-onderhoud", "/voorbeelden/maatwerk-montage", "/voorbeelden/productie-maakindustrie",
 ];
 

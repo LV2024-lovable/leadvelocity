@@ -1,0 +1,83 @@
+# Technische SEO
+
+Datum: 2026-12-17. Beschrijft de stand in branch `seo-groei`.
+
+## Opbouw
+
+- Vite 5, React 18, TypeScript. De site is een SPA met prerender bij de build.
+- `scripts/prerender-plugin.ts` rendert elke route uit `allIndexableRoutes` (`src/content/routes.ts`) en `nicheRoutes` naar `dist/<pad>/index.html`, met tekst en head-tags.
+- De browser neemt de HTML over (hydration) als `#root[data-route]` gelijk is aan het pad.
+- Hosting: Lovable achter Cloudflare. Geen eigen serverregels: geen 301's, geen eigen statuscodes, geen cache-instellingen vanuit de repo.
+
+## Host en canonical
+
+- Canonieke host: `https://leadvelocity.nl` (zonder `www`). `www` verwijst op hostingniveau met een 301 door.
+- `SITE_URL` in `src/content/site.ts` is de enige plek. Canonicals, Open Graph, structured data, sitemap en `llms.txt` volgen.
+- Canonical staat in de vooraf gerenderde HTML, zonder slash aan het eind.
+
+## Routes
+
+| Lijst | Bestand | Betekenis |
+|---|---|---|
+| `indexableRoutes` | `src/content/site.ts` | Vaste pagina's en dienstpagina's |
+| `knowledgeRoutes` | `src/content/kennisbank.ts` | `/kennisbank` plus artikelen, afgeleid van `articles` |
+| `toolRoutes` | `src/content/tools.ts` | `/ai-roi-calculator` |
+| `allIndexableRoutes` | `src/content/routes.ts` | Alles hierboven; bron voor prerender en sitemap |
+| `nicheRoutes` | `src/content/site.ts` | Prerender, maar noindex en niet in de sitemap |
+| `archivedRoutes` | `src/content/site.ts` | Alleen SPA, noindex |
+
+Stand: 68 vooraf gerenderde pagina's, 58 indexeerbaar.
+
+## Sitemap en robots
+
+- `dist/sitemap.xml` wordt bij de build geschreven uit `sitemapEntries`. `lastmod`: de datum `updated` van een artikel, anders de datum van de laatste commit in `src/content`.
+- `public/sitemap.xml` bestaat nog voor de ontwikkelserver en voor `check-redirects.ts`; bijwerken met `npx tsx scripts/generate-sitemap.ts`. De build overschrijft hem in `dist`.
+- `public/robots.txt`: alles toegestaan, verwijzing naar de sitemap.
+
+## Doorverwijzingen en 404
+
+- `src/content/redirects.ts` bevat de oude adressen. In de browser regelt React Router de doorverwijzing.
+- Voor crawlers schrijft de build per oud adres een HTML-bestand met een canonical naar het nieuwe adres, een directe doorverwijzing in een klein script en een meta refresh. Querystring en hash blijven behouden. 22 stuks.
+- `dist/404.html`: de foutpagina, met noindex.
+
+**Open op hostingniveau:** een echte 301 en een echte 404-status kunnen alleen bij Lovable of Cloudflare worden ingesteld. Tot dan geeft een onbekend adres status 200. Nagaan na de eerste deploy van deze branch: `curl -I https://leadvelocity.nl/bestaat-niet`.
+
+## Structured data
+
+Alles in `src/content/schema.ts`, als JSON-LD in de vooraf gerenderde HTML.
+
+| Pagina | Typen |
+|---|---|
+| Alle | Organization (`/#organization`), WebSite |
+| Dienstpagina | Service (provider: organisatie), BreadcrumbList, FAQPage |
+| Kennisbank | CollectionPage met de artikelen |
+| Artikel | Article (datePublished, dateModified, auteur en uitgever: organisatie), BreadcrumbList, FAQPage |
+| Calculator | WebApplication (gratis), FAQPage |
+| `/ai-bureau-amsterdam` | ProfessionalService (onderdeel van de organisatie), BreadcrumbList |
+
+Niet opgenomen, bewust: personen, beoordelingen, sterren, prijzen per dienst, postcode, KvK. Die gegevens zijn er niet of mogen niet op de site.
+
+Nog te doen na livegang: de belangrijkste paginasoorten door de Rich Results Test van Google halen. Lokaal is de JSON-LD alleen op geldige JSON en aanwezigheid gecontroleerd.
+
+## Snelheid
+
+Labmetingen staan in `SEO-AUDIT.md`. Velddata zijn er niet.
+
+Wat is aangepast:
+- Eerste scherm animeert met CSS (`.nx-hero`), niet meer afhankelijk van de JavaScript-bundel.
+- Reservelettertype "Geist Fallback" (Arial met de maten van Geist) in de inline stijl van `index.html`, per gewicht afgesteld. Staat in de fontstack in `tailwind.config.ts`.
+- Homepage-kop: breedte in `em` in plaats van `ch`, zodat de regelafbreking niet van het lettertype afhangt. Gevolg: op telefoons van 412 px en breder breekt de kop nu in vier regels af, zoals al op smallere telefoons.
+
+Wat open staat:
+- Eén bundel van ongeveer 848 kB (247 kB gzip). Voorstel: content per route laden met `React.lazy` voor paginasjablonen, of de contentmodules splitsen.
+- Cachetijd van lettertypen en bestanden met een hash in de naam: instelling van de hosting.
+- Op enkele schermbreedtes (360, 390 px) breekt op drie pagina's één regel anders af tussen reserve- en definitief lettertype.
+
+## Controles
+
+| Commando | Wat |
+|---|---|
+| `npx tsx scripts/check-content.ts` | Copyregels uit `CLAUDE.md` |
+| `npm run build` | Build en prerender |
+| `node scripts/check-seo.mjs` | Na de build: titel, description, canonical, H1, JSON-LD, host, sitemap, interne links, weespagina's. `--table` geeft een overzicht per pagina |
+| `npx tsx scripts/check-redirects.ts` | Verouderd: meldt dienstroutes en `/oplossingen` ten onrechte als fout. Stond al zo op main |

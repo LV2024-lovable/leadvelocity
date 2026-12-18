@@ -12,6 +12,8 @@ const quickLinks = [
   { label: "Aanpak", href: "/aanpak" },
   { label: "Prijzen", href: "/prijzen" },
   { label: "Voorbeelden", href: "/voorbeelden" },
+  { label: "Kennisbank", href: "/kennisbank" },
+  { label: "ROI-calculator", href: "/ai-roi-calculator" },
   { label: "Over ons", href: "/over" },
   { label: "Veiligheid en data", href: "/veiligheid" },
   { label: "Contact", href: "/contact" },
@@ -62,6 +64,7 @@ export function Footer() {
               </ul>
               <h2 className="mt-12 text-[14px] font-medium tracking-normal text-nx-body">Adres</h2>
               <p className="mt-4 text-[18px] tracking-[-0.02em]">{addressLine}</p>
+              <p className="mt-3"><Link to="/ai-bureau-amsterdam" className="text-[15px] text-nx-body underline underline-offset-4 hover:text-nx-blue">AI-bureau in Amsterdam</Link></p>
             </div>
           </div>
         </div>
