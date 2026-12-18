@@ -1,5 +1,5 @@
-import { Link, useLocation } from "react-router-dom";
-import { ArrowDown, ArrowUpRight, Phone } from "lucide-react";
+import { useLocation } from "react-router-dom";
+import { ArrowDown, Phone } from "lucide-react";
 import { checkPage } from "@/content/pages";
 import { contact } from "@/content/site";
 import { parseCheckContext, STRATEGY_PATH } from "@/lib/cta";
@@ -7,8 +7,9 @@ import { Seo } from "@/components/site/Seo";
 import { track } from "@/lib/track";
 import { CheckForm } from "@/components/site/CheckForm";
 import { Layout, Reveal, SplitHeading, Tag } from "@/components/nx";
+import { PlanSection } from "@/components/nx/PlanDoc";
 
-/** Formulier voor het gratis strategiegesprek + kort plan: links het donkere paneel met wat er gebeurt, rechts het formulier. */
+/** Formulier voor het gratis strategiegesprek + kort plan: links het donkere paneel met wat er gebeurt, rechts het formulier, daaronder wat er in het plan staat. */
 export default function Strategiegesprek() {
   const ctx = parseCheckContext(useLocation().search);
   return (
@@ -36,7 +37,7 @@ export default function Strategiegesprek() {
               {contact.calendarUrl && (
                 <p className="mt-2 text-[15px] text-white/70">{checkPage.calendarLine} <a href={contact.calendarUrl} target="_blank" rel="noopener" onClick={() => track("cta_click", { cta_id: "agenda_strategiegesprek" })} className="font-medium text-white underline underline-offset-4">{checkPage.calendarLink}</a></p>
               )}
-              <Link to="/aanpak#plan" className="nx-link mt-5 text-white">{checkPage.samplePlanLink}<ArrowUpRight aria-hidden className="h-4 w-4" /></Link>
+              <a href="#plan" onClick={() => track("cta_click", { cta_id: "plan_strategiegesprek" })} className="nx-link mt-5 text-white">{checkPage.samplePlanLink}<ArrowDown aria-hidden className="h-4 w-4" /></a>
             </Reveal>
           </div>
           <div id="aanvraag" data-tone="light" className="scroll-mt-28 rounded-tile bg-white p-[clamp(22px,2.6vw,40px)] text-nx-ink shadow-[0_40px_80px_-40px_rgba(0,0,0,0.6)]">
@@ -45,6 +46,7 @@ export default function Strategiegesprek() {
           </div>
         </div>
       </section>
+      <PlanSection />
     </Layout>
   );
 }

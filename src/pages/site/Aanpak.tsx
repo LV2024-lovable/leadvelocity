@@ -5,7 +5,7 @@ import { ctaLabels } from "@/content/site";
 import { checkHref } from "@/lib/cta";
 import { Seo } from "@/components/site/Seo";
 import { Layout, PageHero, Button, Reveal, SectionHead, Tag, ChatFaq, ClosingBurst, TextLink } from "@/components/nx";
-import { PlanDoc } from "@/components/nx/PlanDoc";
+import { PlanSection } from "@/components/nx/PlanDoc";
 import { cn } from "@/lib/utils";
 
 /** /aanpak: vier fasen met wat wij en wat jij doet, het voorbeeldplan, past-dit-bij-jou, vergelijking, beheer. */
@@ -43,23 +43,7 @@ export default function Aanpak() {
         </div>
       </section>
 
-      <section id="plan" data-tone="light" className="nx-panel nx-grey nx-section scroll-mt-20">
-        <div className="nx-gutter grid gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
-          <div>
-            <SectionHead eyebrow="Het plan" title={p.planTitle} intro={p.planIntro} className="lg:flex-col lg:items-start lg:gap-8" />
-            <ul className="mt-10 space-y-[10px]">
-              {p.planPoints.map((pt, i) => (
-                <Reveal as="li" key={pt.title} delay={i * 0.05} className="rounded-tile bg-white p-6">
-                  <p className="nx-h4">{pt.title}</p>
-                  <p className="mt-2 text-[16px] text-nx-body">{pt.body}</p>
-                </Reveal>
-              ))}
-            </ul>
-            <Reveal><p className="mt-6 text-[15px] text-nx-body">{p.planNote}</p></Reveal>
-          </div>
-          <Reveal delay={0.1} className="lg:sticky lg:top-[110px] lg:self-start"><PlanDoc /></Reveal>
-        </div>
-      </section>
+      <PlanSection />
 
       <section data-tone="light" className="nx-section">
         <div className="nx-gutter">

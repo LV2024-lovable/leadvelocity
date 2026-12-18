@@ -432,6 +432,7 @@ export const aanpakPage = {
     { title: "Welk werk we eerst aanpakken", body: "Het werk dat het vaakst terugkomt en waar de gegevens al digitaal binnenkomen." },
     { title: "Wat het oplevert", body: "In woorden: wat je team niet meer hoeft te doen en wat het nog wel controleert." },
     { title: "Wat de volgende stap is", body: "Wat we zouden bouwen en in welke orde van grootte de prijs ligt. Of dat we het afraden." },
+    { title: "Het plan is van jou", body: "Ook als je niet met ons verdergaat. Gebruik het intern of leg het voor aan je eigen IT-partner." },
   ],
   planNote: "Het plan is gratis. Je beslist zelf of je verder gaat.",
   managementTitle: "Wat beheer inhoudt",
@@ -638,7 +639,7 @@ export const bedanktPage = {
   cta: "Bekijk een passend voorbeeld",
   /** Verwijzing naar het voorbeeldplan (Task 4): zo ziet het plan na het gesprek eruit. */
   planTitle: "Na het gesprek: een kort plan",
-  planBody: "Benieuwd hoe dat eruitziet? Bekijk alvast een voorbeeld.",
+  planBody: "Het plan is van jou, ook als je niet met ons verdergaat. Bekijk alvast een voorbeeld.",
   planLink: "Bekijk een voorbeeldplan",
   /** Eén klantcase om alvast te lezen; naam en samenvatting komen uit cases.ts. */
   caseSlug: "dome-auctions",
