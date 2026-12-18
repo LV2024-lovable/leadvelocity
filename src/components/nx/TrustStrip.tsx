@@ -4,20 +4,20 @@ import { cn } from "@/lib/utils";
 
 /**
  * Strook onder de hero: draaiende ster met label, daarna een lopende band (40s per ronde) met de echte namen als
- * woordmerk. Geen logo's zonder akkoord; bij elke naam staat of het een klant of eigen werk is.
+ * woordmerk. Geen logo's zonder akkoord. Het label klant of eigen staat niet meer bij de naam (besluit Bart 2026-12-18);
+ * dat onderscheid staat op de casepagina's en in het overzicht.
  */
 export function TrustStrip({ label }: { label: string }) {
   const items = publishedCases;
   const row = (hidden: boolean) => (
     <ul aria-hidden={hidden || undefined} className="flex shrink-0 items-center gap-[clamp(40px,5vw,80px)] pr-[clamp(40px,5vw,80px)]">
       {items.map((c) => (
-        <li key={c.slug} className="flex items-baseline gap-3 whitespace-nowrap">
+        <li key={c.slug} className="whitespace-nowrap">
           {hidden ? (
             <span className="text-[clamp(22px,2vw,30px)] font-medium tracking-[-0.045em] text-nx-ink/80">{c.client}</span>
           ) : (
             <Link to={casePath(c.slug)} className="text-[clamp(22px,2vw,30px)] font-medium tracking-[-0.045em] text-nx-ink/80 transition-colors hover:text-nx-ink">{c.client}</Link>
           )}
-          <span className="nx-label text-[10px] text-nx-faint">{c.kind === "Klant" ? "klant" : "eigen"}</span>
         </li>
       ))}
     </ul>
