@@ -5,7 +5,7 @@ import { checkHref, parseCheckContext } from "@/lib/cta";
 import { Seo } from "@/components/site/Seo";
 import { cases } from "@/content/cases";
 import {
-  Layout, HomeHero, TrustStrip, Highlights, WhyList, ProofBlock, Steps, WorkRow, ServicesGrid, ClosingBurst, Button,
+  Layout, HomeHero, TrustStrip, Highlights, WhyChoose, WhyList, ProofBlock, Steps, WorkRow, ServicesGrid, ClosingBurst, Button,
 } from "@/components/nx";
 
 /**
@@ -35,9 +35,10 @@ export default function Home() {
       />
       <TrustStrip label={home.trust.label} />
       <Highlights />
-      <WhyList eyebrow={home.whyLV.eyebrow} title={home.whyLV.h2} items={home.whyLV.items} />
+      <WhyChoose />
       <ProofBlock />
       <Steps eyebrow={home.approach.eyebrow} title={home.approach.h2} intro={home.approach.intro} items={home.approach.items} link={{ label: home.approach.link, href: "/aanpak" }} />
+      <WhyList eyebrow={home.whyLV.eyebrow} title={home.whyLV.h2} items={home.whyLV.items} />
       <WorkRow eyebrow={home.work.eyebrow} title={home.work.h2} intro={home.work.intro} allLabel={home.work.allLink}
         items={home.work.slugs.map((s) => cases.find((c) => c.slug === s && c.published)).filter((c): c is NonNullable<typeof c> => !!c)} />
       <ServicesGrid />

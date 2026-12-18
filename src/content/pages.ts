@@ -67,7 +67,7 @@ export const home = {
   /** Twee ingangen (vervangt de vier gelijkwaardige oplossingen op de homepage; detailpagina's blijven). */
   /** "Wat we bouwen": de diensten per pijler, direct onder de hero (besluit 2026-12-17, storyline in kopersvragen). */
   services: {
-    eyebrow: "Wat we bouwen",
+    eyebrow: "Wat we voor je doen",
     h2: "AI-systemen voor het werk dat elke week terugkomt.",
     intro: "Elke dienst bouwen we rond één proces, testen we met je team en beheren we daarna. Kies waar je wilt beginnen.",
     link: "Alle diensten",
@@ -182,15 +182,12 @@ export const home = {
   },
   /** Controle: de oude tagline verhuist hierheen (brief 2026-12-17). */
   whyLV: {
-    eyebrow: "Waarom Lead Velocity",
+    eyebrow: "Je houdt de controle",
     h2: "AI doet het voorwerk. Jullie team beslist.",
     items: [
       { title: "Het systeem bereidt voor", body: "Het zoekt, leest en zet klaar. Wat de deur uitgaat, keurt een medewerker goed." },
       { title: "Vooraf afgesproken wat zelfstandig mag", body: "Wil je dat een stap zonder controle doorgaat, dan spreken we dat per stap af en testen we het eerst." },
       { title: "Wat onbekend is, blijft een vraag", body: "Ontbreekt er informatie, dan vraagt het systeem erom. Het vult niets zelf in." },
-      { title: "Werkt met je bestaande software", body: "CRM, ERP, mailbox of planningssysteem: we bouwen eromheen en koppelen waar het kan." },
-      { title: "Vaste prijs vooraf", body: "Scope en prijs liggen vast voordat we bouwen. Pas na acceptatie starten de maandkosten." },
-      { title: "Code en data blijven van jou", body: "Stop je met het beheer, dan dragen we alles over met de uitleg die nodig is." },
     ],
   },
   work: {
@@ -253,14 +250,21 @@ export const home = {
     otherTitle: "Staat je werk er niet tussen?",
     otherBody: "Vaak lijkt het op een van deze voorbeelden. In het gesprek kijken we naar je eigen werk.",
   },
+  /** Waarom bedrijven voor ons kiezen (naar de opbouw van nexus-ai.nl): vier redenen plus wat je altijd krijgt. Alleen claims die elders op de site staan. */
   why: {
-    h2: "Waarom wij?",
+    eyebrow: "Waarom Lead Velocity",
+    h2: "Waarom bedrijven voor Lead Velocity kiezen.",
+    intro: "Geen lang adviestraject vooraf, maar één proces dat werkt. Met een vaste prijs, en een team dat het daarna beheert.",
     points: [
-      { title: "Wij bouwen ook voor onszelf", body: "Oozy, Hey Nilo en TourDex zijn onze eigen platformen. Daardoor weten we wat er nodig is om zoiets na de demo overeind te houden." },
-      { title: "Gebouwd en in gebruik", body: "Outreach voor Dome Auctions, een laag bovenop Bullhorn voor Upply Jobs en ons recruitmentplatform Oozy draaien elke dag. Hetzelfde patroon past op aanvragen, klantvragen en opvolging." },
-      { title: "Jullie team beslist", body: "Het systeem doet het voorwerk. Wat de deur uitgaat, keurt jullie medewerker goed, tenzij we samen iets anders afspreken en testen." },
-      { title: "Vaste prijs, en alles blijft van jou", body: "Scope en prijs liggen vast voordat we bouwen. Daarna beheren wij het, maar de code en je data blijven jouw eigendom." },
+      { title: "Eerst een plan, dan pas kosten", body: "Het strategiegesprek en het korte plan zijn gratis. Je weet welk werk eerst gaat en wat het oplevert, voordat je iets betaalt." },
+      { title: "We bouwen ook voor onszelf", body: "Oozy, Hey Nilo en TourDex zijn onze eigen platformen. Daardoor weten we wat er nodig is om zoiets na de demo elke dag te laten draaien." },
+      { title: "Gebouwd en in gebruik", body: "Outreach voor Dome Auctions, een laag bovenop Bullhorn voor Upply Jobs en ons recruitmentplatform Oozy draaien elke dag." },
+      { title: "Bouwt op wat je al hebt", body: "CRM, ERP, mailbox of planningssysteem: we koppelen aan je bestaande software in plaats van alles te vervangen." },
     ],
+    always: {
+      title: "Wat je altijd krijgt",
+      items: ["Vaste scope en prijs voordat we bouwen", "Testen met je eigen team vóór de oplevering", "Beheer en bijsturing na de livegang", "Code en data blijven van jou"],
+    },
   },
   pricing: {
     eyebrow: "Samenwerken",
