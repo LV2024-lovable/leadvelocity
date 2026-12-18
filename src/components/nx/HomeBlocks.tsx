@@ -90,28 +90,58 @@ export function Highlights() {
   );
 }
 
-/** "Wat we bouwen": alle diensten in drie groepen (twee pijlers plus de basis), elk met een link naar de dienstpagina. */
+/** "Waarom bedrijven voor ons kiezen" (opbouw nexus-ai.nl): vier redenen in een raster, rechts een donker paneel met wat je altijd krijgt. */
+export function WhyChoose() {
+  const w = home.why;
+  return (
+    <section data-tone="light" className="nx-panel nx-grey nx-section">
+      <div className="nx-gutter">
+        <SectionHead eyebrow={w.eyebrow} title={w.h2} intro={w.intro} />
+        <div className="mt-[clamp(48px,5vw,80px)] grid gap-[10px] lg:grid-cols-3">
+          <div className="grid gap-[10px] sm:grid-cols-2 lg:col-span-2">
+            {w.points.map((pt, i) => (
+              <Reveal key={pt.title} delay={i * 0.06} className="flex flex-col rounded-tile bg-white p-[clamp(24px,2.6vw,36px)]">
+                <span className="nx-label text-nx-orange">{String(i + 1).padStart(2, "0")}</span>
+                <h3 className="nx-h4 mt-6">{pt.title}</h3>
+                <p className="mt-3 text-[16px] text-nx-body">{pt.body}</p>
+              </Reveal>
+            ))}
+          </div>
+          <Reveal delay={0.2} className="flex flex-col rounded-tile bg-nx-ink p-[clamp(24px,2.6vw,36px)] text-white">
+            <h3 className="nx-h3">{w.always.title}</h3>
+            <ul className="mt-8 border-t border-white/10">
+              {w.always.items.map((it) => (
+                <li key={it} className="flex gap-3 border-b border-white/10 py-4 text-[16px]"><Check aria-hidden className="mt-1 h-4 w-4 flex-none text-nx-blue" />{it}</li>
+              ))}
+            </ul>
+            <div className="mt-auto pt-10">
+              <Button to={checkHref({ source: "home_why" })} ctaId="home_why" variant="light" size="sm">{ctaLabels.primary}</Button>
+            </div>
+          </Reveal>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** "Wat we voor je doen": vier pijlers in een 2x2-raster, elk met de diensten als compacte links naar de dienstpagina. */
 export function ServicesGrid() {
   const h = home.services;
   return (
     <section id="diensten" data-tone="dark" className="nx-panel nx-dark nx-section scroll-mt-24">
       <div className="nx-gutter">
         <SectionHead dark eyebrow={h.eyebrow} title={h.h2} intro={h.intro} action={<TextLink dark to="/diensten">{h.link}</TextLink>} />
-        <div className="mt-[clamp(48px,5vw,80px)] grid gap-[10px] lg:grid-cols-3">
+        <div className="mt-[clamp(48px,5vw,80px)] grid gap-[10px] md:grid-cols-2">
           {servicesPage.groups.map((g, gi) => (
-            <Reveal key={g.id} delay={gi * 0.08} className="flex flex-col rounded-tile bg-white/[0.05] p-[clamp(24px,2.6vw,36px)] ring-1 ring-white/10">
+            <Reveal key={g.id} delay={gi * 0.06} className="flex flex-col rounded-tile bg-white/[0.05] p-[clamp(24px,3vw,44px)] ring-1 ring-white/10">
               <span className="nx-label text-nx-orange">{String(gi + 1).padStart(2, "0")}</span>
-              <h3 className="nx-h4 mt-4">{g.label}</h3>
-              <p className="mt-2 text-[15px] text-white/60">{g.intro}</p>
-              <ul className="mt-6 border-t border-white/10">
+              <h3 className="nx-h3 mt-5">{g.label}</h3>
+              <p className="nx-lead mt-3 text-white/70">{g.intro}</p>
+              <ul className="mt-auto flex flex-wrap gap-2 pt-10">
                 {services.filter((s) => s.group === g.id).map((s) => (
-                  <li key={s.slug} className="border-b border-white/10">
-                    <Link to={servicePath(s.slug)} className="group flex items-start justify-between gap-4 py-4">
-                      <span>
-                        <span className="block text-[17px] font-medium tracking-[-0.02em] transition-colors group-hover:text-nx-blue">{s.name}</span>
-                        <span className="mt-1 block text-[14.5px] leading-[1.5] text-white/60">{s.short}</span>
-                      </span>
-                      <ArrowUpRight aria-hidden className="mt-1 h-4 w-4 flex-none transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  <li key={s.slug}>
+                    <Link to={servicePath(s.slug)} className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3.5 py-2 text-[14px] transition-colors hover:bg-white/20">
+                      {s.name}<ArrowUpRight aria-hidden className="h-3.5 w-3.5" />
                     </Link>
                   </li>
                 ))}

@@ -308,7 +308,9 @@ check(home.steps.items.map((s) => s.free).join(",") === "true,true,false,false",
 check(home.build.tiles.map((t) => t.id).join(",") === "offerte,klantvraag,opvolging,rapportage,planning", `home.build.tiles onjuist: ${home.build.tiles.map((t) => t.id).join(",")}`);
 check(home.build.systems.map((t) => t.id).join(",") === "sales,werving,aanvragen,platformen", `home.build.systems onjuist: ${home.build.systems.map((t) => t.id).join(",")}`);
 check(home.why.points.length === 4, "home.why: verwacht 4 punten (spec §5.6)");
-check(home.why.h2 === "Waarom wij?", `home.why.h2 onjuist: "${home.why.h2}"`);
+// Besluit Bart 2026-12-18: apart blok "waarom bedrijven voor ons kiezen", naar de opbouw van nexus-ai.nl.
+check(home.why.h2 === "Waarom bedrijven voor Lead Velocity kiezen.", `home.why.h2 onjuist: "${home.why.h2}"`);
+check(home.why.always.items.length === 4, "home.why.always: verwacht 4 punten");
 // Geen "fictief"-taal (besluit Bart 2026-10-18): alleen het label "Voorbeeld".
 for (const { pad, s } of strings) if (/^(home|samplePlan)\./.test(pad)) check(!/fictie/i.test(s), `${pad}: "fictief" — gebruik alleen het label "Voorbeeld"`);
 check(home.pricing.freeLine === "Het strategiegesprek en het plan zijn gratis.", `home.pricing.freeLine onjuist: "${home.pricing.freeLine}"`);
