@@ -41,3 +41,16 @@ Samengevoegd met `main` tot en met c3789fe (vijf dienstpagina's en nieuwe homepa
 
 ### Niet gewijzigd
 - Prijzen, pakketten, menu, formulier, Supabase-functies, crawlerbeleid, noindex-pagina's, bestaande cases en copy.
+
+## 2026-12-18. Kennisbank, reeks 2
+
+### Nieuw
+- Vijf artikelen in `src/content/kennisbank.ts`: `ai-toepassingen-mkb-voorbeelden`, `ai-bureau-kiezen`, `wat-is-n8n`, `claude-of-chatgpt-voor-je-bedrijf`, `ai-agent-maken`.
+- `public/llms.txt`, `CONTENT-ROADMAP.md` en `KEYWORD-MAPPING.csv` bijgewerkt.
+
+### Bronnen
+- Feiten over n8n (licentie, hosting, prijsmodel), Zapier en Make (prijsmodel) en over het gebruik van gegevens bij Anthropic en OpenAI zijn op 2026-12-18 nagelezen op de pagina's van de leveranciers; de links staan onder de artikelen. Bij een wijziging van die voorwaarden de artikelen en `updated` aanpassen.
+
+### Niet gedaan
+- Zoekresultaten per hoofdterm zijn niet opnieuw nagekeken (stap 1 van de werkwijze); volumes komen uit het onderzoek van 2026-12-17.
+

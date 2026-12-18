@@ -49,6 +49,11 @@ Het gratis strategiegesprek (20 minuten) en het korte plan zijn gratis. Betalen 
 - [Welke bedrijfsprocessen kun je automatiseren met AI?](https://leadvelocity.nl/kennisbank/welke-bedrijfsprocessen-automatiseren-met-ai)
 - [Wat is een AI-agent? En wanneer is een chatbot genoeg?](https://leadvelocity.nl/kennisbank/wat-is-een-ai-agent)
 - [Zelf AI implementeren of uitbesteden?](https://leadvelocity.nl/kennisbank/ai-implementeren-zelf-of-uitbesteden)
+- [AI-toepassingen in het mkb: twaalf voorbeelden](https://leadvelocity.nl/kennisbank/ai-toepassingen-mkb-voorbeelden)
+- [Zo kies je een AI-bureau: tien vragen om te stellen](https://leadvelocity.nl/kennisbank/ai-bureau-kiezen)
+- [Wat is n8n en wanneer kies je ervoor?](https://leadvelocity.nl/kennisbank/wat-is-n8n)
+- [Claude of ChatGPT voor je bedrijf?](https://leadvelocity.nl/kennisbank/claude-of-chatgpt-voor-je-bedrijf)
+- [Een AI-agent maken: wat komt erbij kijken?](https://leadvelocity.nl/kennisbank/ai-agent-maken)
 
 ## Bewijs
 
