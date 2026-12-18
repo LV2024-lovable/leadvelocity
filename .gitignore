@@ -35,3 +35,8 @@ supabase/.temp/
 data/prospects/*
 !data/prospects/.gitkeep
 
+
+# Lokale omgevingsvariabelen (nooit committen; sleutels horen in Supabase-secrets)
+.env
+.env.*
+!.env.example

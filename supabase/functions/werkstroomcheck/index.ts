@@ -8,6 +8,7 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 import { Resend } from "npm:resend@2.0.0";
 import { z } from "npm:zod@3.23.8";
 import { makeSchema } from "./schema.ts";
+import { allow } from "../_shared/guard.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -74,6 +75,11 @@ serve(async (req) => {
   if (!url || !key) { console.error("Supabase env ontbreekt"); return json(500, { ok: false }); }
   const db = createClient(url, key);
 
+  // Grens per afzender en in totaal. Bij een storing in de controle gaat de
+  // aanvraag door: liever een aanvraag te veel dan een gemiste klant.
+  const gate = await allow(db, "werkstroomcheck", req, null, { perIp: [6, 1], global: [200, 24] });
+  if (gate === "limited") return json(429, { ok: false });
+
   const row = {
     request_id: v.request_id, name: v.name, company: v.company, email: v.email,
     category: v.category ?? null, process: v.process ?? null, work: v.work,
@@ -119,7 +125,11 @@ serve(async (req) => {
   await db.from("werkstroomcheck_requests").update({ notify_status: notify }).eq("request_id", v.request_id);
 
   // Bevestiging aan de aanvrager; een fout hier blokkeert de aanvraag niet.
+  // Hooguit twee per adres per dag, en alleen als de controle slaagt: deze mail
+  // gaat naar een adres uit de aanvraag.
   try {
+    const confirmGate = await allow(db, "werkstroomcheck-bevestiging", req, v.email, { perEmail: [2, 24], global: [200, 24] });
+    if (confirmGate !== "ok") throw new Error(`limiet (${confirmGate})`);
     const apiKey = Deno.env.get("RESEND_API_KEY");
     if (!apiKey) throw new Error("RESEND_API_KEY ontbreekt");
     const c = confirmation(v.name, v.contact_preference);
