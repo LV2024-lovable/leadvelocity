@@ -1,129 +1,69 @@
+// Melding van een formulier (whitepaper, promptpack, content-upgrade, nieuwsbrief)
+// naar ons eigen postvak. Mailt nooit naar een adres uit de aanvraag.
+// Env: RESEND_API_KEY, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY (limieten).
 
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { Resend } from "npm:resend@2.0.0";
+import { allow, EMAIL_RE, esc, line, serviceClient } from "../_shared/guard.ts";
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
 };
+const json = (status: number, body: unknown) =>
+  new Response(JSON.stringify(body), { status, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
 
 serve(async (req) => {
-  // Handle CORS preflight requests
-  if (req.method === 'OPTIONS') {
-    console.log("Email notify: handling OPTIONS request");
-    return new Response(null, { headers: corsHeaders });
-  }
+  if (req.method === 'OPTIONS') return new Response(null, { headers: corsHeaders });
+  if (req.method !== 'POST') return json(405, { error: 'Method not allowed' });
 
   try {
-    console.log("Email notification function called");
-
-    // Log the available environment variables (without revealing values)
     const resendApiKey = Deno.env.get("RESEND_API_KEY");
-    console.log("RESEND_API_KEY exists:", !!resendApiKey);
-    console.log("RESEND_API_KEY first 5 chars:", resendApiKey ? resendApiKey.substring(0, 5) : "not set");
-    
     if (!resendApiKey) {
-      console.error("RESEND_API_KEY environment variable is not set");
-      return new Response(
-        JSON.stringify({ error: 'Resend API key not configured' }),
-        {
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-          status: 500,
-        }
-      );
-    }
-    
-    if (!resendApiKey.startsWith("re_")) {
-      console.error("RESEND_API_KEY does not appear to be in the correct format. Should start with 're_'");
-      return new Response(
-        JSON.stringify({ error: 'Resend API key appears to be invalid. It should start with "re_"' }),
-        {
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-          status: 500,
-        }
-      );
-    }
-    
-    console.log("RESEND_API_KEY is set, initializing Resend client");
-    
-    const resend = new Resend(resendApiKey);
-    
-    const requestBody = await req.json();
-    console.log("Request body:", JSON.stringify(requestBody));
-    
-    const { name, company, email, phone, message } = requestBody;
-
-    // Check if required data is present
-    if (!name || !email || !message) {
-      console.error("Missing required fields in request");
-      return new Response(
-        JSON.stringify({ error: 'Missing required fields' }),
-        {
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-          status: 400,
-        }
-      );
+      console.error("RESEND_API_KEY ontbreekt");
+      return json(500, { error: 'Email is not configured' });
     }
 
-    console.log("Preparing to send email with Resend");
-    console.log("Sending from: LeadVelocity <info@leadvelocity.nl>");
-    console.log("Sending to: info@leadvelocity.nl");
+    let body: Record<string, unknown>;
+    try { body = await req.json(); } catch { return json(400, { error: 'Invalid JSON' }); }
 
-    try {
-      const emailResult = await resend.emails.send({
-        from: "LeadVelocity <info@leadvelocity.nl>",
-        to: ["info@leadvelocity.nl"],
-        subject: "New Contact Form Submission",
-        html: `
-          <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto;">
-            <h1 style="color: #1d4ed8;">New Contact Form Submission</h1>
-            <p><strong>Name:</strong> ${name}</p>
-            ${company ? `<p><strong>Company:</strong> ${company}</p>` : ''}
-            <p><strong>Email:</strong> ${email}</p>
-            ${phone ? `<p><strong>Phone:</strong> ${phone}</p>` : ''}
-            <p><strong>Message:</strong></p>
-            <p style="white-space: pre-wrap;">${message}</p>
-          </div>
-        `,
-      });
+    const name = line(body.name, 120);
+    const company = line(body.company, 160);
+    const email = line(body.email, 200);
+    const phone = line(body.phone, 40);
+    const message = String(body.message ?? "").trim().slice(0, 4000);
 
-      console.log("Resend API response:", JSON.stringify(emailResult));
+    if (!name || !message || !EMAIL_RE.test(email)) return json(400, { error: 'Missing required fields' });
 
-      if (emailResult.error) {
-        console.error("Resend API error:", emailResult.error);
-        return new Response(
-          JSON.stringify({ error: 'Failed to send email', details: emailResult.error }),
-          {
-            headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-            status: 500,
-          }
-        );
-      }
+    // De melding gaat naar ons eigen postvak: bij een storing in de controle gaat hij door.
+    const verdict = await allow(serviceClient(), "email-notify", req, null, { perIp: [10, 1], global: [300, 24] });
+    if (verdict === "limited") return json(429, { error: 'Too many requests' });
 
-      console.log("Email sent successfully:", emailResult.data);
-      
-      return new Response(JSON.stringify({ success: true, data: emailResult.data }), {
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        status: 200,
-      });
-    } catch (resendError) {
-      console.error("Error when calling Resend API:", resendError);
-      return new Response(
-        JSON.stringify({ error: 'Resend API error', details: resendError.message }),
-        {
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-          status: 500,
-        }
-      );
+    const { data, error } = await new Resend(resendApiKey).emails.send({
+      from: "LeadVelocity <info@leadvelocity.nl>",
+      to: ["info@leadvelocity.nl"],
+      reply_to: email,
+      subject: "New Contact Form Submission",
+      html: `
+        <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto;">
+          <h1 style="color: #1d4ed8;">New Contact Form Submission</h1>
+          <p><strong>Name:</strong> ${esc(name)}</p>
+          ${company ? `<p><strong>Company:</strong> ${esc(company)}</p>` : ''}
+          <p><strong>Email:</strong> ${esc(email)}</p>
+          ${phone ? `<p><strong>Phone:</strong> ${esc(phone)}</p>` : ''}
+          <p><strong>Message:</strong></p>
+          <p style="white-space: pre-wrap;">${esc(message)}</p>
+        </div>
+      `,
+    });
+
+    if (error) {
+      console.error("Resend-fout:", error.message);
+      return json(500, { error: 'Failed to send email' });
     }
+    return json(200, { success: true, data });
   } catch (error) {
-    console.error('Error in email-notify function:', error);
-    return new Response(
-      JSON.stringify({ error: 'Failed to send email notification', details: error.message }),
-      {
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        status: 500,
-      }
-    );
+    console.error('Fout in email-notify:', (error as Error).message);
+    return json(500, { error: 'Failed to send email notification' });
   }
 });

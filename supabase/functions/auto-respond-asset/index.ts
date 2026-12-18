@@ -7,6 +7,7 @@
 
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { Resend } from "npm:resend@2.0.0";
+import { allow, EMAIL_RE, line, serviceClient } from "../_shared/guard.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -342,6 +343,26 @@ function esc(s: string | undefined): string {
     .replace(/'/g, "&#039;");
 }
 
+// De naam en de extra velden komen uit de aanvraag en belanden in een mail aan
+// een derde. Daarom: kort, één regel, en geen links.
+const LINK_RE = /(:\/\/|www\.|\.[a-z]{2,}\/)/i;
+
+function cleanName(value: unknown): string {
+  const name = line(value, 60);
+  return !name || LINK_RE.test(name) ? "daar" : name;
+}
+
+function cleanExtra(value: unknown): Record<string, string> {
+  const out: Record<string, string> = {};
+  if (!value || typeof value !== "object") return out;
+  for (const [key, raw] of Object.entries(value as Record<string, unknown>).slice(0, 12)) {
+    const text = line(raw, 160);
+    if (text && !LINK_RE.test(text)) out[key] = text;
+  }
+  if (out.score !== undefined && !/^(100|[0-9]{1,2})$/.test(out.score)) delete out.score;
+  return out;
+}
+
 function wrap(content: string): string {
   return `
 <!DOCTYPE html>
@@ -371,12 +392,18 @@ serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
   }
+  if (req.method !== "POST") {
+    return new Response(JSON.stringify({ error: "Method not allowed" }), {
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
+      status: 405,
+    });
+  }
 
   try {
     const resendApiKey = Deno.env.get("RESEND_API_KEY");
     if (!resendApiKey) {
       return new Response(
-        JSON.stringify({ error: "RESEND_API_KEY not configured" }),
+        JSON.stringify({ error: "Email is not configured" }),
         {
           headers: { ...corsHeaders, "Content-Type": "application/json" },
           status: 500,
@@ -384,15 +411,12 @@ serve(async (req) => {
       );
     }
 
-    const body = await req.json();
-    const { name, email, assetType, extra } = body as {
-      name: string;
-      email: string;
-      assetType: AssetType;
-      extra?: Record<string, string>;
-    };
+    let body: Record<string, unknown>;
+    try { body = await req.json(); } catch { body = {}; }
 
-    if (!email || !assetType) {
+    const email = line(body.email, 200).toLowerCase();
+    const assetType = line(body.assetType, 60) as AssetType;
+    if (!EMAIL_RE.test(email) || !assetType) {
       return new Response(
         JSON.stringify({ error: "Missing required fields: email, assetType" }),
         {
@@ -402,10 +426,10 @@ serve(async (req) => {
       );
     }
 
-    const template = templates[assetType];
+    const template = Object.hasOwn(templates, assetType) ? templates[assetType] : undefined;
     if (!template) {
       return new Response(
-        JSON.stringify({ error: `Unknown assetType: ${assetType}` }),
+        JSON.stringify({ error: "Unknown assetType" }),
         {
           headers: { ...corsHeaders, "Content-Type": "application/json" },
           status: 400,
@@ -413,10 +437,27 @@ serve(async (req) => {
       );
     }
 
+    // Deze mail gaat naar een adres uit de aanvraag. Zonder geslaagde controle
+    // versturen we niets, zodat de functie niet te misbruiken is om anderen te mailen.
+    const verdict = await allow(serviceClient(), "auto-respond-asset", req, email, {
+      perEmail: [3, 24],
+      perIp: [8, 1],
+      global: [150, 24],
+    });
+    if (verdict !== "ok") {
+      return new Response(
+        JSON.stringify({ error: verdict === "limited" ? "Too many requests" : "Temporarily unavailable" }),
+        {
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+          status: verdict === "limited" ? 429 : 503,
+        },
+      );
+    }
+
     const { subject, html, text } = template({
-      name: name || "daar",
+      name: cleanName(body.name),
       email,
-      extra,
+      extra: cleanExtra(body.extra),
     });
 
     const resend = new Resend(resendApiKey);
@@ -429,10 +470,7 @@ serve(async (req) => {
       text,
     });
 
-    console.log(
-      `Auto-response sent to ${email} for asset ${assetType}:`,
-      result,
-    );
+    if (result.error) console.error("Resend-fout:", result.error.message);
 
     return new Response(
       JSON.stringify({ success: true, messageId: result.data?.id }),
@@ -444,9 +482,7 @@ serve(async (req) => {
   } catch (err) {
     console.error("auto-respond-asset error:", err);
     return new Response(
-      JSON.stringify({
-        error: err instanceof Error ? err.message : "Unknown error",
-      }),
+      JSON.stringify({ error: "Failed to send" }),
       {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
         status: 500,

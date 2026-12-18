@@ -155,6 +155,8 @@ Het aanvraagformulier (`/strategiegesprek`; `/adviesgesprek` verwijst door, `src
 
 Als een formulier niet werkt → check eerst de deploy en deze twee.
 
+**Beveiliging van de formulierfuncties (2026-12-18):** de functies draaien zonder login, dus iedereen kan ze aanroepen. `supabase/functions/_shared/guard.ts` begrenst daarom het aantal aanroepen per afzender, per ontvanger en in totaal, via de tabel `mail_events` (migratie `20261218120000_mail_events.sql`; alleen hashes, alleen service role). Een mail naar een adres uit de aanvraag gaat alleen de deur uit als die controle slaagt. Nieuwe tabellen krijgen RLS zonder policy voor `anon`; nooit `USING (true)`. De drie oude migraties met open policies (demo-tabellen, nooit live) zijn verwijderd; `supabase db push` past nu alleen `werkstroomcheck_requests` en `mail_events` toe. Volgorde bij deploy: eerst `supabase db push`, dan de functies. Sleutels staan alleen in Supabase-secrets; `.env` staat in `.gitignore`.
+
 ### Do's & Don'ts bij code
 
 - **Copy en prijzen in `src/content/*`.** Componenten en paginasjablonen (`src/components/site/*`, `src/pages/site/*`) lezen daaruit; geen euro-literals of losse copy in de sjablonen.
