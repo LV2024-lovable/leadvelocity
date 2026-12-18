@@ -1,6 +1,6 @@
 # Contentroadmap kennisbank
 
-Datum: 2026-12-17. 45 onderwerpen in zes clusters. Vijf zijn geschreven en staan in `src/content/kennisbank.ts`.
+Datum: 2026-12-17, bijgewerkt 2026-12-18. 45 onderwerpen in zes clusters. Tien zijn geschreven en staan in `src/content/kennisbank.ts`.
 
 **Volume** is het maandelijkse zoekvolume in Nederland uit `KEYWORD-RESEARCH.csv` (Google Ads-bandbreedte). "Geen" betekent: opgevraagd, geen meetbaar volume. "Niet gemeten" betekent: niet opgevraagd; eerst nakijken voor het schrijven. Onderwerpen zonder volume staan er alleen in als ze een verkoopgesprek ondersteunen of bij een concurrent ontbreken.
 
@@ -25,9 +25,9 @@ Regels voor elk artikel: antwoord in de eerste alinea, één hoofdvraag, datum, 
 |---|---|---|---|---|---|---|---|---|
 | 7 | Welke bedrijfsprocessen kun je automatiseren met AI? | bedrijfsprocessen automatiseren | 140 | informatief | /diensten/procesautomatisering | voorbeelden | 1 | Geschreven |
 | 8 | Zelf AI implementeren of uitbesteden? | ai implementatie | 140 | commercieel | /diensten/ai-implementatie | gesprek | 1 | Geschreven |
-| 9 | AI-toepassingen in het mkb: twaalf voorbeelden uit de praktijk | ai toepassingen / ai voor mkb | 90 / 50 | informatief | /voorbeelden, /cases | voorbeelden | 1 | Gepland |
+| 9 | AI-toepassingen in het mkb: twaalf voorbeelden uit de praktijk | ai toepassingen / ai voor mkb | 90 / 50 | informatief | /voorbeelden, /cases | voorbeelden | 1 | Geschreven (2026-12-18) |
 | 10 | Een AI-strategie voor een bedrijf van 30 mensen | ai strategie | 70 | informatief | /diensten/ai-consultancy | gesprek | 2 | Gepland |
-| 11 | Zo kies je een AI-bureau: tien vragen om te stellen | ai bureau | 140 | commercieel | /ai-bureau-amsterdam, /over | gesprek | 1 | Gepland |
+| 11 | Zo kies je een AI-bureau: tien vragen om te stellen | ai bureau | 140 | commercieel | /ai-bureau-amsterdam, /over | gesprek | 1 | Geschreven (2026-12-18) |
 | 12 | AI-beleid voor je team: wat mag wel en niet | ai beleid | 170 | informatief | /veiligheid | gesprek | 2 | Gepland |
 | 13 | Waarom AI-projecten vastlopen, en hoe je dat voorkomt | geen eigen term | niet gemeten | informatief | /aanpak | gesprek | 3 | Gepland |
 | 14 | Van eerste gesprek tot werkend systeem: wat gebeurt er per week | geen eigen term | niet gemeten | commercieel | /aanpak | gesprek | 2 | Gepland |
@@ -37,14 +37,14 @@ Regels voor elk artikel: antwoord in de eerste alinea, één hoofdvraag, datum, 
 | # | Werktitel | Hoofdterm | Volume | Intentie | Verwijst naar | CTA | Prio | Status |
 |---|---|---|---|---|---|---|---|---|
 | 15 | Wat is een AI-agent? Verschil met een chatbot | wat is een ai agent | 880 | informatief | /diensten/ai-agents, /diensten/ai-chatbot | voorbeelden | 1 | Geschreven |
-| 16 | Wat is n8n en wanneer kies je ervoor? | wat is n8n | 210 | informatief | /diensten/n8n-automatisering | gesprek | 1 | Gepland |
+| 16 | Wat is n8n en wanneer kies je ervoor? | wat is n8n | 210 | informatief | /diensten/n8n-automatisering | gesprek | 1 | Geschreven (2026-12-18) |
 | 17 | n8n, Make of Zapier: welke past bij je bedrijf? | n8n vs zapier / n8n vs make | 40 / 30 | vergelijkend | /diensten/n8n-automatisering | gesprek | 1 | Gepland |
-| 18 | Claude of ChatGPT voor je bedrijf? | claude vs chatgpt | 2.400 | vergelijkend | /diensten/claude-chatgpt-voor-bedrijven | gesprek | 1 | Gepland |
+| 18 | Claude of ChatGPT voor je bedrijf? | claude vs chatgpt | 2.400 | vergelijkend | /diensten/claude-chatgpt-voor-bedrijven | gesprek | 1 | Geschreven (2026-12-18) |
 | 19 | Copilot of ChatGPT: wat past bij een kantoor op Microsoft 365? | copilot vs chatgpt | 480 | vergelijkend | /diensten/claude-chatgpt-voor-bedrijven | gesprek | 2 | Gepland |
 | 20 | Wat is een MCP-server, uitgelegd voor niet-technici | mcp server | 4.400 | informatief | /diensten/ai-agents, /diensten/api-koppelingen | voorbeelden | 2 | Gepland; brede term, vooral ontwikkelaars |
 | 21 | RPA of AI: wat is het verschil? | wat is rpa | 140 | informatief | /diensten/procesautomatisering | voorbeelden | 2 | Gepland |
 | 22 | ChatGPT Business of Enterprise: wat heb je nodig? | chatgpt business / chatgpt enterprise | 1.600 / 390 | vergelijkend | /diensten/claude-chatgpt-voor-bedrijven | gesprek | 2 | Gepland; prijzen van derden alleen met link naar de bron |
-| 23 | Een AI-agent maken: wat komt erbij kijken | ai agent maken | 320 | informatief | /diensten/ai-agents | gesprek | 1 | Gepland |
+| 23 | Een AI-agent maken: wat komt erbij kijken | ai agent maken | 320 | informatief | /diensten/ai-agents | gesprek | 1 | Geschreven (2026-12-18) |
 | 24 | n8n zelf hosten of in de cloud? | n8n hosting | 90 | informatief | /diensten/n8n-automatisering | gesprek | 3 | Gepland |
 
 ## Cluster 4. Verkoop en klantcontact

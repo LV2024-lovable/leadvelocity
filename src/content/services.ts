@@ -342,6 +342,10 @@ export const services: Service[] = [
       { q: "Gebruiken jullie onze data om modellen te trainen?", a: "Nee. Je data wordt alleen gebruikt om de taak uit te voeren. Op /veiligheid staat hoe we daarmee omgaan." },
     ],
     closingTitle: "Welke taak zou een agent morgen kunnen overnemen?",
+    readMore: [
+      { label: "Wat is een AI-agent, en wanneer is een chatbot genoeg?", href: "/kennisbank/wat-is-een-ai-agent" },
+      { label: "Een AI-agent maken: wat komt erbij kijken?", href: "/kennisbank/ai-agent-maken" },
+    ],
   },
   {
     slug: "ai-telefonist",
@@ -810,6 +814,7 @@ export const services: Service[] = [
       { label: "Wat kost AI-implementatie voor een mkb-bedrijf?", href: "/kennisbank/wat-kost-ai-implementatie" },
       { label: "Zelf AI implementeren of uitbesteden?", href: "/kennisbank/ai-implementeren-zelf-of-uitbesteden" },
       { label: "Reken het door met de ROI-calculator", href: "/ai-roi-calculator" },
+      { label: "AI-toepassingen in het mkb: twaalf voorbeelden", href: "/kennisbank/ai-toepassingen-mkb-voorbeelden" },
     ],
   },
   {
@@ -868,6 +873,7 @@ export const services: Service[] = [
       { label: "Welke bedrijfsprocessen kun je automatiseren met AI?", href: "/kennisbank/welke-bedrijfsprocessen-automatiseren-met-ai" },
       { label: "Zelf AI implementeren of uitbesteden?", href: "/kennisbank/ai-implementeren-zelf-of-uitbesteden" },
       { label: "AI-bureau in Amsterdam", href: "/ai-bureau-amsterdam" },
+      { label: "Zo kies je een AI-bureau: tien vragen", href: "/kennisbank/ai-bureau-kiezen" },
     ],
   },
   {
@@ -1102,6 +1108,7 @@ export const services: Service[] = [
     integrations: ["Claude (Anthropic)", "ChatGPT (OpenAI)", "Microsoft 365 Copilot", "Je documenten, CRM en ERP via koppelingen"],
     readMore: [
       { label: "Wat is een AI-agent?", href: "/kennisbank/wat-is-een-ai-agent" },
+      { label: "Claude of ChatGPT voor je bedrijf?", href: "/kennisbank/claude-of-chatgpt-voor-je-bedrijf" },
       { label: "AI-agents laten bouwen", href: "/diensten/ai-agents" },
       { label: "Veiligheid en data", href: "/veiligheid" },
     ],
@@ -1161,6 +1168,7 @@ export const services: Service[] = [
     integrations: ["n8n, op eigen server of in de cloud", "Claude en andere AI-modellen", "CRM, ERP en boekhouding met een API", "Supabase en andere databases", "Mail, WhatsApp Business en telefonie"],
     readMore: [
       { label: "API-koppelingen en integraties", href: "/diensten/api-koppelingen" },
+      { label: "Wat is n8n en wanneer kies je ervoor?", href: "/kennisbank/wat-is-n8n" },
       { label: "AI-agents laten bouwen", href: "/diensten/ai-agents" },
       { label: "Zelf AI implementeren of uitbesteden?", href: "/kennisbank/ai-implementeren-zelf-of-uitbesteden" },
     ],
