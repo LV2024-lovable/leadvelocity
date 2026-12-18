@@ -577,6 +577,9 @@ export const checkPage = {
     "Geen vervolgverplichting. Het gesprek en het plan zijn gratis; je beslist zelf of je verder gaat.",
   ] as [string, string, string, string],
   founderLine: "Je spreekt een strateeg van Lead Velocity.",
+  /** Alternatief voor het formulier: direct een moment kiezen (contact.calendarUrl). */
+  calendarLine: "Liever meteen een moment kiezen?",
+  calendarLink: "Open de agenda",
   /** Op mobiel: springlink van de intro naar het formulier (D9). */
   toForm: "Naar het formulier",
   formTitle: "Je aanvraag",
@@ -600,6 +603,8 @@ export const checkPage = {
       offerte: "Offerteaanvragen komen per mail binnen met een lijst in de bijlage, en we typen alles over.",
       signaal: "Ons verkoopteam zoekt zelf uit welke bedrijven nu interessant zijn om te bellen.",
     } as Record<string, string>,
+    /** Invulhulp vanaf een dienstpagina; {dienst} = naam van de dienst. */
+    servicePrefill: "Interesse in: {dienst}. Bij ons gaat het om ",
     workHelp: "Eén of twee zinnen is genoeg. De rest bespreken we in het gesprek.",
     preference: "Contactvoorkeur",
     preferenceEmail: "E-mail",
@@ -625,8 +630,9 @@ export const checkPage = {
 export const bedanktPage = {
   seoTitle: "Bedankt | Lead Velocity",
   h1: "Bedankt, je aanvraag is ontvangen.",
-  body: "We nemen contact op via je gekozen contactvoorkeur om een passend moment af te spreken.",
-  /** Direct na een gratis aanvraag vragen we niets dat op bouwen slaat (geen mailboxtoegang, geen beslisser). Geen termijn, geen agenda. */
+  body: "Kies hieronder direct een moment in onze agenda. Doe je dat niet, dan nemen we contact op via je gekozen contactvoorkeur.",
+  /** Agendaknop (contact.calendarUrl); geen termijn op de site. */
+  calendarCta: "Kies direct een moment",
   prepare: "Handig, niet verplicht: één voorbeeld van het werk dat steeds terugkomt.",
   phoneLabel: "Liever direct bellen?",
   cta: "Bekijk een passend voorbeeld",

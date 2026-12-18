@@ -7,7 +7,7 @@ import { Seo } from "@/components/site/Seo";
 import { Layout, PageHero, Button, Reveal } from "@/components/nx";
 import { PlanDoc } from "@/components/nx/PlanDoc";
 
-/** /bedankt: bevestiging, wat handig is om klaar te hebben, en het voorbeeldplan. Geen termijn, geen agenda. */
+/** /bedankt: bevestiging, direct een moment kiezen in de agenda, wat handig is om klaar te hebben, en het voorbeeldplan. Geen termijn. */
 export default function Bedankt() {
   const demo = (useLocation().state as { demo?: CheckContext["demo"] } | null)?.demo;
   return (
@@ -16,7 +16,9 @@ export default function Bedankt() {
       <PageHero compact eyebrow="Aanvraag ontvangen" title={bedanktPage.h1} intro={bedanktPage.body}
         actions={
           <>
-            <Button to={demoHref(demo, "bedankt")} ctaId="bedankt-demo" variant="light">{bedanktPage.cta}</Button>
+            {contact.calendarUrl
+              ? <Button to={contact.calendarUrl} ctaId="agenda_bedankt" variant="blue" newTab>{bedanktPage.calendarCta}</Button>
+              : <Button to={demoHref(demo, "bedankt")} ctaId="bedankt-demo" variant="light">{bedanktPage.cta}</Button>}
             <a href={contact.phoneHref} className="nx-btn" data-variant="outline-dark"><Phone aria-hidden className="h-4 w-4" />{contact.phone}</a>
           </>
         } />

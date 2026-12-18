@@ -8,6 +8,7 @@ import { makeSchema } from "../../../supabase/functions/werkstroomcheck/schema";
 import { checkPage } from "@/content/pages";
 import { frequencyOptions, contact } from "@/content/site";
 import { packages } from "@/content/pricing";
+import { services } from "@/content/services";
 import type { CheckContext } from "@/lib/cta";
 import { readUtm } from "@/lib/utm";
 import { track } from "@/lib/track";
@@ -18,6 +19,13 @@ type Values = z.input<typeof schema>;
 
 const field = "w-full rounded-xl border border-lv-line bg-white px-4 py-3 text-[15.5px] shadow-[0_1px_2px_rgba(17,20,20,0.04)] outline-none transition-colors focus:border-lv-ink";
 const label = "mb-1.5 block text-[14px] font-medium";
+
+/** Vanaf een dienstpagina (source dienst_<slug>, ook _closing): de dienst als begin van het werkveld, om zelf af te maken. */
+function servicePrefill(source?: string): string {
+  const slug = source?.match(/^dienst_(.+?)(_closing)?$/)?.[1]?.replace(/_/g, "-");
+  const s = slug ? services.find((x) => x.slug === slug) : undefined;
+  return s ? checkPage.form.servicePrefill.replace("{dienst}", s.name) : "";
+}
 
 export function CheckForm({ ctx }: { ctx: CheckContext }) {
   const navigate = useNavigate();
@@ -32,7 +40,7 @@ export function CheckForm({ ctx }: { ctx: CheckContext }) {
       category: ctx.category ?? "",
       process: ctx.process ?? "",
       // Vanuit een demo op de homepage: het voorbeeld als bewerkbare invulhulp.
-      work: checkPage.form.demoPrefill[ctx.source?.replace(/^demo_/, "") ?? ""] ?? "",
+      work: checkPage.form.demoPrefill[ctx.source?.replace(/^demo_/, "") ?? ""] ?? servicePrefill(ctx.source),
       contact_preference: "email",
       context: {},
     },
