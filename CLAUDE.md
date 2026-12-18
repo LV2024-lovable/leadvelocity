@@ -145,7 +145,7 @@ Canonieke host is `https://leadvelocity.nl` zonder `www` (`SITE_URL`). Eén rout
 
 ### Formulier-integratie
 
-Het aanvraagformulier (`/strategiegesprek`; `/adviesgesprek` verwijst door, `src/components/site/CheckForm.tsx`) post naar de Edge Function `supabase/functions/werkstroomcheck`. Die valideert, slaat de aanvraag op in tabel `werkstroomcheck_requests` (migratie `supabase/migrations/20261009120000_werkstroomcheck_requests.sql`, met defaults voor eigenaar en volgende actie) en mailt via Resend naar `info@leadvelocity.nl`. **Functie en migratie moeten nog gedeployed worden** (`supabase db push`, `supabase functions deploy werkstroomcheck`) — alleen met akkoord van Bart; zie `docs/superpowers/2026-10-09-livegang.md`.
+Het aanvraagformulier (`/strategiegesprek`; `/adviesgesprek` verwijst door, `src/components/site/CheckForm.tsx`) post naar de Edge Function `supabase/functions/werkstroomcheck`. Die valideert, slaat de aanvraag op in tabel `werkstroomcheck_requests` (migratie `supabase/migrations/20261009120000_werkstroomcheck_requests.sql`, met defaults voor eigenaar en volgende actie) en mailt via Resend naar `info@leadvelocity.nl`. Functie en migratie zijn gedeployed (functie versie 2 op 2026-12-18); een nieuwe deploy alleen met akkoord van Bart.
 
 `supabase/functions/email-notify/` bedient alleen nog de behouden formulieren buiten de check: whitepaper-, promptpack-, content-upgrade- en nieuwsbriefaanvragen.
 
@@ -216,7 +216,7 @@ Zie `docs/superpowers/2026-10-09-livegang.md` voor livegang-afhankelijkheden (pr
 - Reactietermijn na een aanvraag: bewust niet op de site; leg vast of we er een noemen.
 - Agenda-URL (`contact.calendarUrl` in `src/content/site.ts`); nu alleen de aanvraagflow.
 - Contracttermen (acceptatie, garantie, opzegging): tot die er zijn staat er niets over op de site.
-- De bevestigingsmail van de Edge Function `werkstroomcheck` spreekt nog van "adviesgesprek"; de tekst moet naar "strategiegesprek" (functie ongewijzigd gelaten, deploy alleen met akkoord van Bart).
+- Edge Function `werkstroomcheck` (versie 2, gedeployed 2026-12-18 met akkoord van Bart): melding naar info@ met onderwerp "Strategiegesprek: <bedrijf>", en een bevestiging aan de aanvrager met de agendalink (zonder de ingevulde tekst). Agenda-URL en telefoon staan daar ook hard in; gelijk houden met `src/content/site.ts`. Nog doen: één echte proefaanvraag.
 - AI-beelden voor de objectslots (Task 7) en akkoord daarop.
 
 ---
