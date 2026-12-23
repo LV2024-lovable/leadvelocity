@@ -12,6 +12,10 @@
 - Kruimelpad: `src/content/breadcrumbs.ts` is de enige bron. `Seo` zet een BreadcrumbList (vanaf Home) op elke indexeerbare pagina behalve de homepage; detailpagina's geven hun naam mee met `crumb`. De losse BreadcrumbLists in `schema.ts` zijn weg. Zichtbaar pad boven de H1 op dienst-, oplossing-, kennisbank- en casepagina's (vervangt de terugknop op cases).
 - Snelheid: `src/main.tsx` laadt alleen de CSS en start de app (`src/boot.tsx`) na de eerste weergave; `cssCodeSplit: false` houdt alle CSS in één stylesheet in de head. Lokaal gemeten (Lighthouse mobiel, gecomprimeerd geserveerd, mediaan van 3): homepage 86 naar 98, LCP 3,4 naar 2,0 s; dienstpagina 88 naar 99, LCP 3,2 naar 1,8 s. Knoppen en menu werken zodra de bundel binnen is.
 
+### Gemeten na livegang (PR #37, gepubliceerd in Lovable op 2026-12-23)
+- Live gecontroleerd: nieuwe titels op `/aanpak`, `/contact` en `/over`; BreadcrumbList vanaf Home op o.a. `/diensten/ai-implementatie`, `/cases/dome-auctions` en `/prijzen`; de site laadt de nieuwe `style-*.css` en de kleine `index-*.js`.
+- Lighthouse 12 mobiel op https://leadvelocity.nl, mediaan van 3: homepage 83 naar 99, LCP 3,8 naar 1,9 s (FCP 1,5 s); `/diensten/ai-implementatie` 92 naar 99, LCP 2,9 naar 1,6 s (FCP 1,1 s). Beide onder de 2,5 s die Google goed noemt.
+
 ## 2026-12-22 · branch `seo-404-titels`
 
 ### Gemeten op de live site
