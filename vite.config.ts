@@ -20,6 +20,8 @@ export default defineConfig(({ mode }) => ({
     componentTagger(),
     prerender(),
   ].filter(Boolean),
+  // Eén stylesheet in de <head>: anders komt CSS uit de app-chunk (src/boot.tsx, geladen na de eerste weergave) te laat binnen.
+  build: { cssCodeSplit: false },
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),
