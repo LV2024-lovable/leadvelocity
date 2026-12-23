@@ -7,8 +7,11 @@ import { publishedCaseRoutes } from "./content/cases";
 import { redirects } from "./content/redirects";
 import { allIndexableRoutes, sitemapEntries } from "./content/routes";
 import { nicheRoutes, SITE_URL } from "./content/site";
+import { nicheEngineRoutes } from "./content/niches";
 
-export const routes = [...new Set([...allIndexableRoutes, ...nicheRoutes, ...branchRoutes, ...publishedCaseRoutes])];
+export const routes = [...new Set([...allIndexableRoutes, ...nicheRoutes, ...branchRoutes, ...publishedCaseRoutes, ...nicheEngineRoutes])];
+/** Routes die de prerender móét schrijven; ontbreekt er één, dan faalt de build (brief §13). */
+export const requiredRoutes = nicheEngineRoutes;
 /** Voor de sitemap, de doorverwijzingen en de canonieke host in scripts/prerender-plugin.ts. */
 export { sitemapEntries };
 export const redirectList = redirects;
