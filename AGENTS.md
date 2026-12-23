@@ -16,11 +16,11 @@
 ## Werkafspraken
 
 1. Eén afgebakende taak per Issue; link elke PR aan de Issue en benoem scope, out-of-scope en acceptatie.
-2. Werk op een aparte branch, controleer bestaande wijzigingen, behoud designsysteem, routes, redirects en huidige werkende functionaliteit. Geen directe wijziging aan main, geen auto-merge en geen ongeautoriseerde deploy. Uitzondering, de **merge-delegatie** (besluit eigenaar 2026-12-23, vastgelegd in #27): de Engineering & Execution-agent mag een PR zelf mergen als **alle** voorwaarden gelden:
-   - de diff raakt alleen documentatie (`*.md`, `docs/`, `.github/pull_request_template.md`) of workflowbestanden in `.github/workflows/`, zonder wijziging aan `permissions`, secrets, triggers (`on:`) of nieuwe externe actions;
-   - de Claude-review op de actuele head commit geeft PASS;
-   - de PR wijzigt de merge-delegatie zelf niet.
-   Twijfel of een voorwaarde geldt: de eigenaar beslist. De Claude-review draait als aparte run met een eigen prompt, los van de sessie die de wijziging schreef, maar het is hetzelfde model; de eigenaar heeft die beperkte onafhankelijkheid voor deze categorie bewust geaccepteerd. Website, content, prijzen, database of Supabase, livegang en alles wat kosten of externe acties veroorzaakt blijven altijd bij de eigenaar.
+2. Werk op een aparte branch, controleer bestaande wijzigingen, behoud designsysteem, routes, redirects en huidige werkende functionaliteit. Geen directe wijziging aan main, geen automatische merge door een workflow en geen ongeautoriseerde deploy. Een agent merget alleen binnen de **merge-delegatie** (besluit eigenaar 2026-12-23, vastgelegd in #27), als **alle** voorwaarden gelden:
+   - de diff raakt uitsluitend Markdown-bestanden onder `docs/`, **niet** `docs/strategy/` en **niet** `docs/ai-collaboration-protocol.md`;
+   - de diff raakt dus nooit `AGENTS.md`, `CLAUDE.md`, `.github/` (workflows, PR-template), code, content of configuratie;
+   - de Claude-review op de actuele head commit geeft PASS.
+   Twijfel of een voorwaarde geldt: de eigenaar beslist. De Claude-review is een aparte run met een eigen prompt, maar wel hetzelfde model als de schrijvende agent; de eigenaar accepteert die beperkte onafhankelijkheid alleen voor deze categorie. Regels, reviewgates, workflows, strategie, website, content, prijzen, database of Supabase, livegang en alles wat kosten of externe acties veroorzaakt blijven altijd bij de eigenaar.
 3. Maak kleine, reviewbare wijzigingen. Bewijs uitvoering met concrete tests en eerlijke resultaten. Meld niet-geteste delen en bestaande fouten. Geen fictieve preview, workflowresultaten, klantcases of metrics.
 4. Houd documenten, content-configuratie en implementatie consistent. Gebruik bestaande architectuur waar mogelijk; geen nieuw platform zonder reden en goedkeuring.
 5. Scheid demo/sandbox en productie. Geen echte mails, betaalde API-calls, scraping/enrichment credits, CRM-updates, productie-databasewerk of nieuwe integraties zonder afzonderlijk akkoord.
@@ -41,4 +41,4 @@
 - Contactbasis, huidige adresvalidatie, wereldwijde suppressie en menselijke goedkeuring zijn afzonderlijke gates voor outreach; een researchstatus of openbare contactinformatie is geen toestemming. Geen persoonsgebonden analytics-events, tracking-ID's in publieke links of persoonsgegevens in fixtures.
 
 ### Review-uitkomst
-- Concludeer: **PASS**, **CHANGES REQUIRED** of **BLOCKED**. Benoem expliciet de bekeken commit, uitgevoerde checks en niet-geteste onderdelen. Een PASS geldt uitsluitend voor de gecontroleerde commit en is geen toestemming voor release.
+- Concludeer: **PASS**, **CHANGES REQUIRED** of **BLOCKED**. Benoem expliciet de bekeken commit, uitgevoerde checks en niet-geteste onderdelen. Een PASS geldt uitsluitend voor de gecontroleerde commit en is geen toestemming voor release of livegang; binnen de merge-delegatie is een PASS wel een voorwaarde voor merge.
