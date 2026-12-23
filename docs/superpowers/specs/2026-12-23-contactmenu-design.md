@@ -4,7 +4,7 @@
 
 ## Waarom
 
-Bezoekers komen via outreach eerst op een landingspagina voor hun niche en controleren daarna de homepage. Converteren moet op elke pagina zo makkelijk mogelijk zijn. Nu gaan de knop in de header en de onderbalk op mobiel naar een formulier (`/strategiegesprek`). De agenda verschijnt pas na het versturen, op `/bedankt`. Bellen en WhatsApp staan nergens in die route, en op `/campagnes/*` staat de onderbalk uit.
+Bezoekers komen via outreach eerst op een landingspagina voor hun niche en controleren daarna de homepage. Converteren moet op elke pagina zo makkelijk mogelijk zijn. Nu gaat de knop in de header (`src/components/nx/Header.tsx`) naar een formulier (`/strategiegesprek`). De agenda verschijnt pas na het versturen, op `/bedankt`. Onder 640px is die headerknop verborgen, en de mobiele onderbalk (`StickyMobileCta`) wordt nergens geladen: op een telefoon staat er dus geen knop in beeld. Bellen en WhatsApp staan nergens in die route.
 
 ## Doel
 
@@ -34,8 +34,8 @@ De eigenaar koos het keuzemenu met boeken, bellen en WhatsApp. Daarmee blijft el
 
 ## Ontwerp
 
-- **Plaats.** Een zwevende knop rechtsonder op elke pagina, op desktop en mobiel, ook op `/campagnes/*` en de nichepagina's. Op mobiel vervangt hij `StickyMobileCta`, zodat er één knop tegelijk in beeld is. De knop verdwijnt op `/bedankt` en op `/strategiegesprek`, zodat hij het formulier daar niet afdekt. Hij blijft ook weg zolang het slotblok in beeld is, net als de huidige onderbalk.
-- **Header.** De knop "Plan een gesprek" opent hetzelfde menu. Zonder JavaScript blijft het een gewone link naar `/strategiegesprek`.
+- **Plaats.** Een zwevende knop rechtsonder op elke pagina, op desktop en mobiel, ook op `/campagnes/*` en de nichepagina's. Hij vervangt de ongebruikte `StickyMobileCta`, die verdwijnt. De knop verdwijnt op `/bedankt` en op `/strategiegesprek`, zodat hij het formulier daar niet afdekt. Hij blijft ook weg zolang het slotblok in beeld is, net als de oude onderbalk deed.
+- **Header.** De knop "Plan een gesprek" in de nx-header (ook in het uitklapmenu en het mobiele menu) opent hetzelfde menu. De eigen header van `/campagnes/*` blijft naar het formulier gaan. Zonder JavaScript blijft het een gewone link naar `/strategiegesprek`.
 - **Teksten** komen uit `src/content/site.ts`:
   - kop: "Plan een gratis gesprek";
   - regel eronder: `ctaLabels.micro`;
