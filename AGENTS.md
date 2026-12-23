@@ -17,8 +17,13 @@
 
 1. Eén afgebakende taak per Issue; link elke PR aan de Issue en benoem scope, out-of-scope en acceptatie.
 2. Werk op een aparte branch, controleer bestaande wijzigingen, behoud designsysteem, routes, redirects en huidige werkende functionaliteit. Geen directe wijziging aan main, geen automatische merge door een workflow en geen ongeautoriseerde deploy. Een agent merget alleen binnen de **merge-delegatie** (besluit eigenaar 2026-12-23, vastgelegd in #27), als **alle** voorwaarden gelden:
-   - de diff raakt uitsluitend Markdown-bestanden onder `docs/`, **niet** `docs/strategy/` en **niet** `docs/ai-collaboration-protocol.md`;
-   - de diff raakt dus nooit `AGENTS.md`, `CLAUDE.md`, `.github/` (workflows, PR-template), code, content of configuratie;
+   - de diff raakt uitsluitend deze paden (vaste lijst; de review-workflow controleert dezelfde lijst, houd ze gelijk):
+     - `docs/design-system.md`
+     - `docs/redesign-qa-report.md`
+     - `docs/reference-design-audit.md`
+     - `docs/superpowers/plans/**/*.md`
+     - `docs/superpowers/audits/**/*.md`
+   - alles daarbuiten valt niet onder de delegatie, onder meer `AGENTS.md`, `CLAUDE.md`, `.github/`, `docs/ai-collaboration-protocol.md`, `docs/strategy/`, `docs/superpowers/specs/` (besluiten), `docs/DEPLOYMENT.md` en `docs/niches/` (deploy en livegang), `docs/outreach/`, `docs/lv-outreach/`, `docs/content-briefs/` en `docs/seo/` (copy, claims en prospectcontact), code, content en configuratie;
    - de Claude-review op de actuele head commit geeft PASS.
    Twijfel of een voorwaarde geldt: de eigenaar beslist. De Claude-review is een aparte run met een eigen prompt, maar wel hetzelfde model als de schrijvende agent; de eigenaar accepteert die beperkte onafhankelijkheid alleen voor deze categorie. Regels, reviewgates, workflows, strategie, website, content, prijzen, database of Supabase, livegang en alles wat kosten of externe acties veroorzaakt blijven altijd bij de eigenaar.
 3. Maak kleine, reviewbare wijzigingen. Bewijs uitvoering met concrete tests en eerlijke resultaten. Meld niet-geteste delen en bestaande fouten. Geen fictieve preview, workflowresultaten, klantcases of metrics.
