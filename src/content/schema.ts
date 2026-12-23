@@ -43,6 +43,7 @@ export const siteSchema: JsonLd = {
   ],
 };
 
+/** BreadcrumbList; Seo voegt hem op elke indexeerbare pagina toe op basis van het pad. */
 export const breadcrumb = (items: { name: string; path: string }[]): JsonLd => ({
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
@@ -63,7 +64,6 @@ export const caseSchema = (c: CaseStudy): JsonLd[] => [
     author: org,
     publisher: org,
   },
-  breadcrumb([{ name: "Cases", path: "/cases" }, { name: c.client, path: casePath(c.slug) }]),
 ];
 
 export const branchSchema = (b: Branch): JsonLd[] => [
@@ -77,7 +77,6 @@ export const branchSchema = (b: Branch): JsonLd[] => [
     areaServed: { "@type": "Country", name: "Nederland" },
     provider: org,
   },
-  breadcrumb([{ name: "Voorbeelden", path: "/voorbeelden" }, { name: b.name, path: branchPath(b.id) }]),
 ];
 
 const priceFrom = (amount: number, unitText?: string) => ({
@@ -121,7 +120,6 @@ export const serviceSchema = (s: Service): JsonLd[] => [
     audience: { "@type": "BusinessAudience", name: "MKB" },
     provider: org,
   },
-  breadcrumb([{ name: "Diensten", path: "/diensten" }, { name: s.name, path: `/diensten/${s.slug}` }]),
 ];
 
 /** Kennisbankartikel. Auteur is de organisatie: er staan geen persoonsnamen op de site (besluit 2026-12-17). */
@@ -139,7 +137,6 @@ export const articleSchema = (a: Article): JsonLd[] => [
     author: org,
     publisher: org,
   },
-  breadcrumb([{ name: "Kennisbank", path: "/kennisbank" }, { name: a.title, path: knowledgePath(a.slug) }]),
 ];
 
 export const knowledgeIndexSchema: JsonLd[] = [
@@ -171,7 +168,7 @@ export const calculatorSchema = (name: string, description: string, path: string
 ];
 
 /** Vestigingspagina: de organisatie als zakelijke dienstverlener op het echte adres. Geen openingstijden of reviews: die zijn er niet. */
-export const localSchema = (name: string, description: string, path: string): JsonLd[] => [
+export const localSchema = (description: string, path: string): JsonLd[] => [
   {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
@@ -186,5 +183,4 @@ export const localSchema = (name: string, description: string, path: string): Js
     areaServed: [{ "@type": "City", name: "Amsterdam" }, { "@type": "Country", name: "Nederland" }],
     parentOrganization: org,
   },
-  breadcrumb([{ name, path }]),
 ];

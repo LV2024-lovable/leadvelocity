@@ -24,7 +24,7 @@ export default function BranchPage({ id }: { id: BranchId }) {
 
   return (
     <SiteLayout>
-      <Seo title={b.seoTitle} description={b.seoDescription} path={branchPath(b.id)} noindex={!b.indexable} schema={branchSchema(b)} />
+      <Seo title={b.seoTitle} description={b.seoDescription} path={branchPath(b.id)} noindex={!b.indexable} schema={branchSchema(b)} crumb={b.name} />
 
       <Section tone="surface" className="pb-12 pt-10 md:pb-16 md:pt-14">
         <Link to="/voorbeelden" className="text-[14px] font-medium text-lv-muted underline-offset-4 hover:underline">{L.backLink}</Link>

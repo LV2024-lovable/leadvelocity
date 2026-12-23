@@ -1,5 +1,7 @@
 import { Link } from "react-router-dom";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { crumbsFor } from "@/content/breadcrumbs";
+import { Breadcrumbs } from "@/components/nx/Breadcrumbs";
+import { ArrowUpRight } from "lucide-react";
 import { casePage, casePath, cases, publishedCases } from "@/content/cases";
 import { home } from "@/content/pages";
 import { ctaLabels } from "@/content/site";
@@ -21,12 +23,12 @@ export default function CasePage({ slug }: { slug: string }) {
   ];
   return (
     <Layout>
-      <Seo title={c.seoTitle} description={c.seoDescription} path={casePath(c.slug)} noindex={!c.published} />
+      <Seo title={c.seoTitle} description={c.seoDescription} path={casePath(c.slug)} noindex={!c.published} crumb={c.client} />
       <section data-tone="dark" className="nx-panel nx-dark relative isolate">
         <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_70%_at_85%_10%,rgba(58,122,242,0.22),transparent_70%)]" />
         <div className="nx-gutter relative pb-[clamp(40px,5vw,64px)] pt-[150px]">
-          <Reveal><Link to="/cases" className="nx-label inline-flex items-center gap-2 text-white/60 hover:text-white"><ArrowLeft aria-hidden className="h-3.5 w-3.5" />{casePage.backLink}</Link></Reveal>
-          <div className="mt-10 flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
+          <Breadcrumbs crumbs={crumbsFor(casePath(c.slug), c.client) ?? []} />
+          <div className="mt-4 flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-[980px]">
               <Reveal><Tag tone="light">{c.client} · {c.kind}</Tag></Reveal>
               <SplitHeading as="h1" text={c.title} className="nx-h1 mt-7" delay={0.1} />

@@ -13,7 +13,7 @@ export default function Lokaal() {
   const related = p.caseSlugs.map((c) => cases.find((x) => x.slug === c)).filter((c): c is NonNullable<typeof c> => !!c && c.published);
   return (
     <Layout>
-      <Seo title={p.seoTitle} description={p.seoDescription} path={p.path} schema={localSchema(p.eyebrow, p.seoDescription, p.path)} />
+      <Seo title={p.seoTitle} description={p.seoDescription} path={p.path} schema={localSchema(p.seoDescription, p.path)} />
       <PageHero eyebrow={p.eyebrow} title={p.title} intro={p.intro}
         actions={<><Button to={checkHref({ source: "ai_bureau_amsterdam" })} ctaId="ai_bureau_amsterdam" variant="blue">{ctaLabels.primary}</Button><Button to="/cases" variant="light" arrow={false}>{L.allCases}</Button></>} />
 

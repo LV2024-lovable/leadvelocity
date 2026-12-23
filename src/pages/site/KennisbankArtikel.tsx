@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { crumbsFor } from "@/content/breadcrumbs";
 import { ArrowUpRight } from "lucide-react";
 import { articles, knowledgePage, knowledgePath, type Block } from "@/content/kennisbank";
 import { articleSchema } from "@/content/schema";
@@ -54,8 +55,8 @@ export default function KennisbankArtikel({ slug }: { slug: string }) {
   const toc = a.blocks.filter((b): b is Extract<Block, { type: "h2" }> => b.type === "h2");
   return (
     <Layout>
-      <Seo title={a.seoTitle} description={a.seoDescription} path={knowledgePath(a.slug)} schema={articleSchema(a)} />
-      <PageHero compact eyebrow={`${L.breadcrumb} · ${cluster.label}`} title={a.title}
+      <Seo title={a.seoTitle} description={a.seoDescription} path={knowledgePath(a.slug)} schema={articleSchema(a)} crumb={a.title} />
+      <PageHero compact crumbs={crumbsFor(knowledgePath(a.slug), a.title) ?? undefined} eyebrow={`${L.breadcrumb} · ${cluster.label}`} title={a.title}
         intro={<span className="nx-label text-white/60">{L.by} · {L.published} <time dateTime={a.published}>{fmt(a.published)}</time>{a.updated !== a.published && <> · {L.updated} <time dateTime={a.updated}>{fmt(a.updated)}</time></>}</span>} />
 
       <article data-tone="light" className="nx-section">

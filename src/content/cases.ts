@@ -33,7 +33,6 @@ export const casePage = {
   h1: "Wat we bouwden.",
   intro: "Voor klanten en voor onszelf. Steeds met hetzelfde uitgangspunt: het systeem bereidt voor, mensen beslissen.",
   allLink: "Bekijk alle cases",
-  backLink: "Alle cases",
   readLink: "Bekijk de case",
   /** Blok op /voorbeelden. */
   overviewTitle: "Bij klanten",
