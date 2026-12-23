@@ -243,6 +243,7 @@ export const articles: Article[] = [
       { label: "Documentverwerking met AI", href: "/diensten/documentverwerking" },
       { label: "Wat is een AI-agent?", href: "/kennisbank/wat-is-een-ai-agent" },
       { label: "Hoe bereken je de ROI van AI?", href: "/kennisbank/roi-van-ai-berekenen" },
+      { label: "AI-toepassingen in het mkb: twaalf voorbeelden", href: "/kennisbank/ai-toepassingen-mkb-voorbeelden" },
     ],
     cta: "voorbeelden",
     sources: [
@@ -306,6 +307,7 @@ export const articles: Article[] = [
       { label: "AI-chatbot voor klantvragen", href: "/diensten/ai-chatbot" },
       { label: "Case Dome Auctions: outreach per veiling", href: "/cases/dome-auctions" },
       { label: "Welke bedrijfsprocessen kun je automatiseren met AI?", href: "/kennisbank/welke-bedrijfsprocessen-automatiseren-met-ai" },
+      { label: "Claude of ChatGPT voor je bedrijf?", href: "/kennisbank/claude-of-chatgpt-voor-je-bedrijf" },
       { label: "Prijzen", href: "/prijzen" },
     ],
     cta: "voorbeelden",
@@ -358,6 +360,7 @@ export const articles: Article[] = [
       { label: "AI-implementatie voor het mkb", href: "/diensten/ai-implementatie" },
       { label: "AI-consultancy: eerst weten waar je begint", href: "/diensten/ai-consultancy" },
       { label: "AI-bureau in Amsterdam", href: "/ai-bureau-amsterdam" },
+      { label: "Zo kies je een AI-bureau: tien vragen", href: "/kennisbank/ai-bureau-kiezen" },
       { label: "Wat kost AI-implementatie voor een mkb-bedrijf?", href: "/kennisbank/wat-kost-ai-implementatie" },
       { label: "Aanpak: vier stappen van gesprek tot beheer", href: "/aanpak" },
     ],

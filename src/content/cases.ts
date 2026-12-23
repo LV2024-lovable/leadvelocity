@@ -111,7 +111,7 @@ export const cases: CaseStudy[] = [
     summary: "De Belgische markt in kaart: welke bedrijven passen, en voor elk een eigen eerste zin.",
     sector: "Events",
     seoTitle: "Case De Fotomeiden: de Belgische markt in kaart | Lead Velocity",
-    seoDescription: "Hoe we voor De Fotomeiden de Belgische eventmarkt in kaart brachten: per bedrijf beoordeeld of het past, met een persoonlijke eerste zin op basis van de eigen website.",
+    seoDescription: "Hoe we voor De Fotomeiden de Belgische eventmarkt in kaart brachten: per bedrijf beoordeeld of het past, met een persoonlijke eerste zin.",
     title: "De Belgische markt in kaart gebracht, bedrijf voor bedrijf.",
     intro: "De Fotomeiden sturen fotografen naar events, waar gasten ter plekke een gebrandede polaroid krijgen. Om voet aan de grond te krijgen in België moest de juiste groep bedrijven snel in beeld komen, zonder bekende naam in die markt.",
     period: null,

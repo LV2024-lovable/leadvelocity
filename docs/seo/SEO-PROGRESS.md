@@ -45,12 +45,11 @@ Niet getest: gedrag op de echte hosting (statuscodes, cache), Rich Results Test 
 | Wat | Wie | Prio |
 |---|---|---|
 | Branch beoordelen en live zetten | Bart | 1 |
-| Search Console en Bing Webmaster Tools koppelen, sitemap indienen | Bart (DNS) | 1 |
+| Search Console en Bing Webmaster Tools koppelen, sitemap indienen; op 2026-12-22 kende Google maar 4 oude pagina's | Bart (DNS) | 1 |
 | Plausible aanzetten | Bart | 1 |
 | Echte 404 en 301 op de hosting | Bart / Lovable | 1 |
 | Rich Results Test na livegang | Na deploy | 1 |
 | Oudere dienstpagina's en cases onderling linken (`INTERNAL-LINKING.md`) | Vervolg | 2 |
-| Titels en descriptions die te lang zijn (23) | Vervolg | 2 |
 | Bundel opsplitsen | Vervolg | 2 |
 | Artikelen 6–45 uit de roadmap | Vervolg | 2 |
 | `check-redirects.ts` herstellen | Vervolg | 3 |

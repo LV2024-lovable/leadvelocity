@@ -13,7 +13,7 @@ export type BuildSystemId = "sales" | "werving" | "aanvragen" | "platformen";
 
 export const home = {
   seoTitle: "AI-implementatiepartner voor het mkb | Lead Velocity",
-  seoDescription: "Meer gedaan krijgen met hetzelfde team. Wij bouwen en beheren AI voor het MKB: meer tijd voor verkoop en meer aanvragen verwerken. Gratis strategiegesprek en kort plan.",
+  seoDescription: "Meer gedaan krijgen met hetzelfde team: wij bouwen en beheren AI voor het MKB, van verkoop tot aanvragen. Gratis strategiegesprek en kort plan.",
   hero: {
     eyebrow: "AI-partner voor het MKB",
     h1: "Meer gedaan krijgen met hetzelfde team.",
@@ -319,7 +319,7 @@ export const categoryPage = {
 /** /voorbeelden (spec 2026-11-04 §5, §9): vijf voorbeelden voor het brede MKB, elk gelabeld "Voorbeeld". */
 export const voorbeeldenPage = {
   seoTitle: "Voorbeelden van AI in het MKB | Lead Velocity",
-  seoDescription: "Vijf voorbeelden van wat we voor het MKB bouwen: offertes en aanvragen, klantvragen, opvolging, rapportages en planning. Van binnengekomen werk naar een voorbereide volgende stap.",
+  seoDescription: "Vijf voorbeelden van wat we voor het MKB bouwen: offertes en aanvragen, klantvragen, opvolging, rapportages en planning. Steeds met een volgende stap klaar.",
   h1: "Zo ziet het werk eruit als het voorwerk al gedaan is.",
   intro: "Vijf voorbeelden, steeds in drie stappen: wat binnenkomt, wat wij voorbereiden en wat je team beslist.",
   /** Toegankelijke naam van de springbalk naar de vijf voorbeelden. */
