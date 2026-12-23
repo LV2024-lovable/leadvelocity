@@ -36,9 +36,10 @@ Elke regel hieronder geldt pas als bewezen na een test met resultaat, commit en 
 
 | Regel | Test | Verwacht resultaat | Status |
 |---|---|---|---|
-| Zelfde head SHA | Trigger een review twee keer zonder nieuwe commit | Tweede trigger levert geen nieuwe review op (of een verwijzing naar de bestaande) | Nog niet getest |
-| Nieuwe head SHA | Push een commit en trigger opnieuw | Nieuwe review die de nieuwe SHA noemt | Nog niet getest |
-| Max. twee correctierondes | Tel rondes in de PR (template: `Correctieronde: n/2`) | Na ronde 2 geen automatische ronde meer; escalatie naar de eigenaar in een comment | Lopend op PR #20 (ronde 2/2) |
+| Zelfde head SHA | Trigger een review twee keer zonder nieuwe commit | Tweede trigger levert geen nieuwe review op (of een verwijzing naar de bestaande) | ✅ Test-PR #29, commit `4eb5f95`: label → geen Claude-run, verwijzing door `github-actions[bot]`, label weggehaald (run 51308227877) |
+| Nieuwe head SHA | Push een commit en trigger opnieuw | Nieuwe review die de nieuwe SHA noemt | ✅ Test-PR #29, commit `1e14c95`: nieuwe review met nieuwe SHA (run 51308356042, $0,11) |
+| Automatische review bij openen | Open een niet-draft PR | Review door `claude[bot]` zonder label | ✅ Test-PR #29, commit `4eb5f95`: PASS (run 51308013863, $0,11) |
+| Max. twee correctierondes | Tel rondes in de PR (template: `Correctieronde: n/2`) | Na ronde 2 geen automatische ronde meer; escalatie naar de eigenaar in een comment | Handmatig toegepast op PR #20 (2/2, daarna besluit eigenaar). Er is geen automatische correctieloop; besluit over handhaving open in #27 |
 | Alleen de eigenaar start Claude | `@claude`-comment door de eigenaar | Run start en `claude[bot]` reageert | ✅ PR #20, commit `2793afe`, run 51303408473 |
 | Geen botlussen | Laat een botcomment op de PR achter | Geen nieuwe agentrun door die comment | ✅ Codex-comment op PR #23: run 51303073400 overgeslagen |
 | Merge ≠ livegang | Na merge: controleer of productie wijzigt vóór publicatie in Lovable | Productie wijzigt pas na publicatie door de eigenaar | ✅ Waargenomen bij PR #17 (live pas na publiceren in Lovable) |

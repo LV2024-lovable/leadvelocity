@@ -16,7 +16,7 @@
 ## Werkafspraken
 
 1. Eén afgebakende taak per Issue; link elke PR aan de Issue en benoem scope, out-of-scope en acceptatie.
-2. Werk op een aparte branch, controleer bestaande wijzigingen, behoud designsysteem, routes, redirects en huidige werkende functionaliteit. Geen directe wijziging aan main, geen auto-merge en geen ongeautoriseerde deploy.
+2. Werk op een aparte branch, controleer bestaande wijzigingen, behoud designsysteem, routes, redirects en huidige werkende functionaliteit. Geen directe wijziging aan main, geen auto-merge en geen ongeautoriseerde deploy. Uitzondering (besluit eigenaar 2026-12-23): de Engineering & Execution-agent mag een PR zelf mergen als die alleen workflows (`.github/`) of documentatie wijzigt en de Claude-review op de actuele head commit PASS geeft. Wijzigingen aan de website, content, prijzen, database of Supabase, livegang en alles wat kosten of externe acties veroorzaakt blijven bij de eigenaar.
 3. Maak kleine, reviewbare wijzigingen. Bewijs uitvoering met concrete tests en eerlijke resultaten. Meld niet-geteste delen en bestaande fouten. Geen fictieve preview, workflowresultaten, klantcases of metrics.
 4. Houd documenten, content-configuratie en implementatie consistent. Gebruik bestaande architectuur waar mogelijk; geen nieuw platform zonder reden en goedkeuring.
 5. Scheid demo/sandbox en productie. Geen echte mails, betaalde API-calls, scraping/enrichment credits, CRM-updates, productie-databasewerk of nieuwe integraties zonder afzonderlijk akkoord.
