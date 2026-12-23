@@ -37,7 +37,7 @@ export function WorkflowDemo({ niche, onFitClick }: { niche: Niche; onFitClick: 
       <div className="nx-gutter">
         <SectionHead eyebrow={nicheLabels.demoEyebrow} title={nicheLabels.demoTitle} intro={nicheLabels.demoIntro} />
         <Reveal className="mt-12">
-          <p className="nx-label inline-flex rounded-full bg-white px-3 py-2 text-nx-body">{nicheLabels.demoLabel}</p>
+          <p className="nx-label inline-flex rounded-xl bg-white px-3 py-2 leading-[1.6] text-nx-body sm:rounded-full">{nicheLabels.demoLabel}</p>
         </Reveal>
 
         <div className="mt-6 grid gap-[10px] lg:grid-cols-[minmax(0,0.42fr)_minmax(0,1fr)]">
