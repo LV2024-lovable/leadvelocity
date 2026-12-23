@@ -91,7 +91,7 @@ Er gaat geen PII naar analytics. Events: `niche_view`, `demo_open/step/complete`
 
 ## Deploy en rollback (alleen met akkoord van Bart)
 
-Stap 1 tot en met 3 zijn gedaan op 2026-12-23, met akkoord van Bart: de migratie is toegepast, `niche-intake` draait als versie 1 in testmodus en één fictieve proefaanvraag is opgeslagen met `utm_source=proef` en de jobs op `skipped_testmode`. De volgorde:
+Stap 1 tot en met 3 zijn gedaan op 2026-12-23, met akkoord van Bart: de migratie is toegepast, `niche-intake` draait als versie 1 in testmodus en één fictieve proefaanvraag is opgeslagen met `utm_source=proef` en de jobs op `skipped_testmode`. Stap 4 is gedaan op 2026-12-23, met akkoord van Bart: `NICHE_MAIL_MODE=live`, één proefmail naar info@ (beide mails `sent`), en de proefaanvragen zijn verwijderd. De volgorde:
 
 1. `supabase db push`: past de migratie `20261223120000_niche_requests.sql` toe.
 2. `supabase functions deploy niche-intake`, met `NICHE_MAIL_MODE` op `off` of niet gezet.
