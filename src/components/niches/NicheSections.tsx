@@ -18,7 +18,7 @@ export function NicheHero({ niche, onCheck, onDemo }: { niche: Niche; onCheck: (
           <Reveal delay={0.5}>
             <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3">
               <Button variant="blue" onClick={onCheck} ctaId={`niche_${niche.slug}_hero`} trackParams={{ niche_slug: niche.slug, offer_version: OFFER_VERSION }}>{L.heroPrimary}</Button>
-              <button type="button" onClick={onDemo} className="nx-link text-[16px] text-white">{L.heroSecondary}</button>
+              <button type="button" onClick={onDemo} className="nx-link nx-hit text-[16px] text-white">{L.heroSecondary}</button>
             </div>
             {showPilot(niche) && <p className="mt-5 max-w-[560px] text-[14.5px] leading-[1.5] text-white/70">{pilotOffer.heroLine}</p>}
           </Reveal>
@@ -109,7 +109,7 @@ export function GuideSection({ niche, onMail }: { niche: Niche; onMail: () => vo
           <Reveal delay={0.12}>
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
               <a href={href} download onClick={() => track("guide_download", { niche_slug: niche.slug, offer_version: OFFER_VERSION })} className="nx-btn" data-variant="blue"><Download aria-hidden className="h-4 w-4" />{L.guideDownload}</a>
-              <button type="button" onClick={onMail} className="nx-link text-[16px]">{L.guideMail}</button>
+              <button type="button" onClick={onMail} className="nx-link nx-hit text-[16px]">{L.guideMail}</button>
             </div>
             <p className="mt-4 text-[14px] text-nx-body">{L.guideNote}</p>
           </Reveal>
@@ -132,12 +132,14 @@ export function Collaboration() {
     <section data-tone="light" className="nx-section">
       <div className="nx-gutter">
         <SectionHead eyebrow={L.howEyebrow} title={L.howTitle} intro={L.noChanges} />
-        <ol className="mt-12 grid gap-[10px] sm:grid-cols-2 xl:grid-cols-3">
+        {/* Mobiel een compacte tijdlijn met een lijn die meeloopt; vanaf sm kaarten in een raster. */}
+        <ol className="mt-10 sm:mt-12 sm:grid sm:grid-cols-2 sm:gap-[10px] xl:grid-cols-3">
           {collaborationSteps.map((s, i) => (
-            <Reveal as="li" key={s.title} delay={Math.min(i, 5) * 0.05} className="rounded-tile p-7 ring-1 ring-[var(--nx-line)]">
-              <p className="nx-label text-nx-orange">{String(i + 1).padStart(2, "0")}</p>
-              <h3 className="nx-h4 mt-4">{s.title}</h3>
-              <p className="mt-2.5 text-[15.5px] leading-[1.55] text-nx-body">{s.body}</p>
+            <Reveal as="li" key={s.title} delay={Math.min(i, 5) * 0.05} className="relative pb-8 pl-14 last:pb-0 sm:rounded-tile sm:p-7 sm:ring-1 sm:ring-[var(--nx-line)]">
+              {i < collaborationSteps.length - 1 && <span aria-hidden className="nx-tl-line absolute bottom-0 left-[17px] top-10 w-px bg-[var(--nx-line)] sm:hidden" />}
+              <p className="nx-label absolute left-0 top-0 flex h-9 w-9 items-center justify-center rounded-full bg-nx-grey text-nx-orange sm:static sm:block sm:h-auto sm:w-auto sm:bg-transparent">{String(i + 1).padStart(2, "0")}</p>
+              <h3 className="nx-h4 pt-1 sm:mt-4 sm:pt-0">{s.title}</h3>
+              <p className="mt-2 text-[15.5px] leading-[1.55] text-nx-body sm:mt-2.5">{s.body}</p>
             </Reveal>
           ))}
         </ol>

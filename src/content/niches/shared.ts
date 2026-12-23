@@ -61,6 +61,7 @@ export const nicheLabels = {
   useCasesEyebrow: "Wat we nog meer kunnen inrichten",
   useCasesTitle: "Zeven processen die je kunt automatiseren",
   useCasesIntro: "Klik een proces open voor de stappen, wat je nodig hebt en wat je team zelf blijft beslissen.",
+  useCasesSwipe: "Veeg voor meer",
   useCaseProblem: "Wat er nu gebeurt",
   useCaseSolution: "Wat het systeem voorbereidt",
   useCaseOutcome: "Wat er klaarligt",
