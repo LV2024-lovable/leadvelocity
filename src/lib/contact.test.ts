@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { contact, contactMenu } from "@/content/site";
-import { whatsappHref, contactOptions, isDockHiddenOn, shouldInterceptClick } from "./contact";
+import { whatsappHref, contactOptions, isDockHiddenOn, shouldInterceptClick, returnFocusTarget } from "./contact";
 
 test("whatsappHref: alleen cijfers en gecodeerde tekst", () => {
   assert.equal(whatsappHref("+31 6 25 47 15 28", "Hallo Lead Velocity, ik wil"), "https://wa.me/31625471528?text=Hallo%20Lead%20Velocity%2C%20ik%20wil");
@@ -44,4 +44,10 @@ test("contactMenu-teksten volgens de spec", () => {
   assert.equal(contactMenu.title, "Plan een gratis gesprek");
   assert.deepEqual(contactMenu.options, { agenda: "Kies direct een moment", telefoon: "Bel ons", whatsapp: "WhatsApp" });
   assert.equal(contactMenu.whatsappText, "Hallo Lead Velocity, ik wil graag een gesprek plannen over ");
+});
+
+test("returnFocusTarget: eerst de knop die het menu opende, dan de dockknop, anders de hoofdinhoud", () => {
+  assert.equal(returnFocusTarget({ openerUsable: true, dockStaysVisible: false }), "opener");
+  assert.equal(returnFocusTarget({ openerUsable: false, dockStaysVisible: true }), "dock");
+  assert.equal(returnFocusTarget({ openerUsable: false, dockStaysVisible: false }), "main");
 });

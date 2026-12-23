@@ -1,10 +1,10 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
 import * as Popover from "@radix-ui/react-popover";
 import { CalendarDays, Phone, MessageCircle, ArrowUpRight } from "lucide-react";
 import { contact, contactMenu, ctaLabels } from "@/content/site";
 import { STRATEGY_PATH } from "@/lib/cta";
-import { contactOptions, isDockHiddenOn, shouldInterceptClick, DOCK_SCROLL_THRESHOLD, type ContactChannel } from "@/lib/contact";
+import { contactOptions, isDockHiddenOn, shouldInterceptClick, returnFocusTarget, DOCK_SCROLL_THRESHOLD, type ContactChannel } from "@/lib/contact";
 import { track } from "@/lib/track";
 import { cn } from "@/lib/utils";
 import { TextLink } from "./Button";
@@ -22,6 +22,8 @@ export function ContactDock() {
   const [open, setOpen] = useState(false);
   const [pastHero, setPastHero] = useState(false);
   const [blocked, setBlocked] = useState(false);
+  /** Knop buiten de dock die het menu opende (header, uitklapmenu, mobiel menu); daar gaat de focus terug. */
+  const opener = useRef<HTMLElement | null>(null);
 
   // Bij een routewissel dicht.
   useEffect(() => { setOpen(false); }, [pathname]);
@@ -58,6 +60,8 @@ export function ContactDock() {
       const trigger = (e.target as Element | null)?.closest?.("[data-contact-menu]");
       if (!trigger || !shouldInterceptClick(e)) return;
       e.preventDefault();
+      opener.current = trigger as HTMLElement;
+      track("cta_click", { cta_id: "contact_menu" });
       setOpen(true);
     };
     document.addEventListener("click", onClick, true);
@@ -81,7 +85,7 @@ export function ContactDock() {
             type="button"
             className="nx-btn shadow-[0_20px_40px_-16px_rgba(58,122,242,0.6)]"
             data-variant="blue"
-            onClick={() => { if (!open) track("cta_click", { cta_id: "contact_menu" }); }}
+            onClick={() => { if (!open) { opener.current = null; track("cta_click", { cta_id: "contact_menu" }); } }}
           >
             <span className="nx-btn-roll"><span>{ctaLabels.short}</span><span aria-hidden>{ctaLabels.short}</span></span>
           </button>
@@ -94,6 +98,15 @@ export function ContactDock() {
             collisionPadding={12}
             data-self-tracked
             aria-label={contactMenu.title}
+            onCloseAutoFocus={(e) => {
+              const el = opener.current;
+              opener.current = null;
+              const openerUsable = !!el && el.isConnected && el.offsetParent !== null && getComputedStyle(el).visibility !== "hidden";
+              const target = returnFocusTarget({ openerUsable, dockStaysVisible: pastHero && !blocked });
+              if (target === "dock") return; // Radix zet de focus terug op de dockknop
+              e.preventDefault();
+              (target === "opener" ? el! : document.getElementById("main"))?.focus();
+            }}
             className="z-50 w-[min(340px,calc(100vw-24px))] rounded-[22px] bg-white p-5 text-nx-ink shadow-[0_30px_60px_-24px_rgba(0,0,0,0.45)] ring-1 ring-black/[0.06] focus:outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:slide-in-from-bottom-2 motion-reduce:animate-none"
           >
             <p className="text-[19px] font-medium leading-tight">{contactMenu.title}</p>

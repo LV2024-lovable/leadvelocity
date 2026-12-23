@@ -34,3 +34,9 @@ export function isDockHiddenOn(pathname: string): boolean {
 export function shouldInterceptClick(e: { button: number; metaKey: boolean; ctrlKey: boolean; shiftKey: boolean; altKey: boolean }): boolean {
   return e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey;
 }
+
+/** Waar de focus heen gaat als het menu sluit: de knop die het opende, anders de dockknop als die blijft staan, anders de hoofdinhoud. */
+export function returnFocusTarget(s: { openerUsable: boolean; dockStaysVisible: boolean }): "opener" | "dock" | "main" {
+  if (s.openerUsable) return "opener";
+  return s.dockStaysVisible ? "dock" : "main";
+}
