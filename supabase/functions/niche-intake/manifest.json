@@ -1,0 +1,740 @@
+{
+  "niches": [
+    {
+      "slug": "restaurants",
+      "contentVersion": 1,
+      "heroUseCaseId": "group-booking-intake",
+      "useCases": [
+        {
+          "id": "group-booking-intake",
+          "family": "intake",
+          "standardPilotCandidate": true,
+          "needsSystemAccess": false,
+          "safetyCritical": false
+        },
+        {
+          "id": "booking-reminders",
+          "family": "schedule",
+          "standardPilotCandidate": true,
+          "needsSystemAccess": true,
+          "safetyCritical": false
+        },
+        {
+          "id": "cancellation-waitlist",
+          "family": "schedule",
+          "standardPilotCandidate": false,
+          "needsSystemAccess": true,
+          "safetyCritical": false
+        },
+        {
+          "id": "event-follow-up",
+          "family": "follow_up",
+          "standardPilotCandidate": true,
+          "needsSystemAccess": true,
+          "safetyCritical": false
+        },
+        {
+          "id": "guest-questions",
+          "family": "triage",
+          "standardPilotCandidate": true,
+          "needsSystemAccess": false,
+          "safetyCritical": false
+        },
+        {
+          "id": "review-request",
+          "family": "follow_up",
+          "standardPilotCandidate": false,
+          "needsSystemAccess": true,
+          "safetyCritical": false
+        },
+        {
+          "id": "manager-summary",
+          "family": "report",
+          "standardPilotCandidate": true,
+          "needsSystemAccess": false,
+          "safetyCritical": false
+        }
+      ],
+      "options": {
+        "channels": [
+          "email",
+          "form",
+          "phone",
+          "booking_system",
+          "other"
+        ],
+        "frequency": [
+          "0-5",
+          "6-20",
+          "21-50",
+          "51+",
+          "onbekend"
+        ],
+        "system": [
+          "booking_tool",
+          "spreadsheet",
+          "none",
+          "unknown"
+        ],
+        "access": [
+          "yes",
+          "no",
+          "unknown"
+        ],
+        "goals": [
+          "faster",
+          "complete",
+          "less_admin",
+          "more_confirmed",
+          "fewer_noshows"
+        ]
+      },
+      "matching": {
+        "channels": {
+          "email": [
+            "group-booking-intake",
+            "guest-questions",
+            "event-follow-up",
+            "manager-summary"
+          ],
+          "form": [
+            "group-booking-intake",
+            "guest-questions"
+          ],
+          "phone": [
+            "manager-summary",
+            "group-booking-intake"
+          ],
+          "booking_system": [
+            "booking-reminders",
+            "cancellation-waitlist",
+            "review-request"
+          ],
+          "other": [
+            "manager-summary"
+          ]
+        },
+        "goals": {
+          "faster": [
+            "group-booking-intake",
+            "guest-questions",
+            "manager-summary"
+          ],
+          "complete": [
+            "group-booking-intake"
+          ],
+          "less_admin": [
+            "manager-summary",
+            "guest-questions",
+            "group-booking-intake"
+          ],
+          "more_confirmed": [
+            "event-follow-up",
+            "group-booking-intake"
+          ],
+          "fewer_noshows": [
+            "booking-reminders",
+            "cancellation-waitlist"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "keukenzaken",
+      "contentVersion": 1,
+      "heroUseCaseId": "quote-follow-up",
+      "useCases": [
+        {
+          "id": "quote-follow-up",
+          "family": "follow_up",
+          "standardPilotCandidate": true,
+          "needsSystemAccess": true,
+          "safetyCritical": false
+        },
+        {
+          "id": "showroom-intake",
+          "family": "intake",
+          "standardPilotCandidate": true,
+          "needsSystemAccess": false,
+          "safetyCritical": false
+        },
+        {
+          "id": "appointment-reminder",
+          "family": "schedule",
+          "standardPilotCandidate": true,
+          "needsSystemAccess": true,
+          "safetyCritical": false
+        },
+        {
+          "id": "missing-specs",
+          "family": "triage",
+          "standardPilotCandidate": false,
+          "needsSystemAccess": false,
+          "safetyCritical": false
+        },
+        {
+          "id": "project-status",
+          "family": "status",
+          "standardPilotCandidate": true,
+          "needsSystemAccess": true,
+          "safetyCritical": false
+        },
+        {
+          "id": "aftercare",
+          "family": "intake",
+          "standardPilotCandidate": true,
+          "needsSystemAccess": false,
+          "safetyCritical": false
+        },
+        {
+          "id": "sales-summary",
+          "family": "report",
+          "standardPilotCandidate": true,
+          "needsSystemAccess": true,
+          "safetyCritical": false
+        }
+      ],
+      "options": {
+        "channels": [
+          "email",
+          "form",
+          "phone",
+          "walk_in",
+          "other"
+        ],
+        "frequency": [
+          "0-5",
+          "6-20",
+          "21-50",
+          "51+",
+          "onbekend"
+        ],
+        "system": [
+          "quote_software",
+          "crm",
+          "spreadsheet",
+          "none",
+          "unknown"
+        ],
+        "access": [
+          "yes",
+          "no",
+          "unknown"
+        ],
+        "goals": [
+          "follow_up",
+          "better_meetings",
+          "fewer_questions",
+          "overview"
+        ]
+      },
+      "matching": {
+        "channels": {
+          "email": [
+            "quote-follow-up",
+            "aftercare",
+            "showroom-intake"
+          ],
+          "form": [
+            "showroom-intake",
+            "aftercare"
+          ],
+          "phone": [
+            "appointment-reminder",
+            "project-status"
+          ],
+          "walk_in": [
+            "showroom-intake",
+            "appointment-reminder"
+          ],
+          "other": [
+            "sales-summary"
+          ]
+        },
+        "goals": {
+          "follow_up": [
+            "quote-follow-up",
+            "sales-summary"
+          ],
+          "better_meetings": [
+            "showroom-intake",
+            "missing-specs",
+            "appointment-reminder"
+          ],
+          "fewer_questions": [
+            "project-status",
+            "aftercare"
+          ],
+          "overview": [
+            "sales-summary",
+            "quote-follow-up"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "garages",
+      "contentVersion": 1,
+      "heroUseCaseId": "workshop-intake",
+      "useCases": [
+        {
+          "id": "workshop-intake",
+          "family": "intake",
+          "standardPilotCandidate": true,
+          "needsSystemAccess": false,
+          "safetyCritical": false
+        },
+        {
+          "id": "service-reminder",
+          "family": "schedule",
+          "standardPilotCandidate": true,
+          "needsSystemAccess": true,
+          "safetyCritical": false
+        },
+        {
+          "id": "repair-status",
+          "family": "status",
+          "standardPilotCandidate": true,
+          "needsSystemAccess": true,
+          "safetyCritical": false
+        },
+        {
+          "id": "quote-approval",
+          "family": "follow_up",
+          "standardPilotCandidate": true,
+          "needsSystemAccess": false,
+          "safetyCritical": false
+        },
+        {
+          "id": "parts-follow-up",
+          "family": "triage",
+          "standardPilotCandidate": false,
+          "needsSystemAccess": false,
+          "safetyCritical": false
+        },
+        {
+          "id": "pickup-reminder",
+          "family": "follow_up",
+          "standardPilotCandidate": true,
+          "needsSystemAccess": true,
+          "safetyCritical": false
+        },
+        {
+          "id": "workshop-summary",
+          "family": "report",
+          "standardPilotCandidate": true,
+          "needsSystemAccess": false,
+          "safetyCritical": false
+        }
+      ],
+      "options": {
+        "channels": [
+          "phone",
+          "form",
+          "email",
+          "online_booking",
+          "other"
+        ],
+        "frequency": [
+          "0-5",
+          "6-20",
+          "21-50",
+          "51+",
+          "onbekend"
+        ],
+        "system": [
+          "dms",
+          "planner",
+          "spreadsheet",
+          "unknown"
+        ],
+        "access": [
+          "yes",
+          "no",
+          "unknown"
+        ],
+        "goals": [
+          "less_phone",
+          "complete",
+          "faster",
+          "repeat"
+        ]
+      },
+      "matching": {
+        "channels": {
+          "phone": [
+            "repair-status",
+            "workshop-summary",
+            "workshop-intake"
+          ],
+          "form": [
+            "workshop-intake"
+          ],
+          "email": [
+            "workshop-intake",
+            "quote-approval"
+          ],
+          "online_booking": [
+            "repair-status",
+            "service-reminder",
+            "pickup-reminder"
+          ],
+          "other": [
+            "workshop-summary"
+          ]
+        },
+        "goals": {
+          "less_phone": [
+            "repair-status",
+            "pickup-reminder",
+            "workshop-intake"
+          ],
+          "complete": [
+            "workshop-intake"
+          ],
+          "faster": [
+            "workshop-summary",
+            "quote-approval",
+            "parts-follow-up"
+          ],
+          "repeat": [
+            "service-reminder"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "verhuisbedrijven",
+      "contentVersion": 1,
+      "heroUseCaseId": "move-intake",
+      "useCases": [
+        {
+          "id": "move-intake",
+          "family": "intake",
+          "standardPilotCandidate": true,
+          "needsSystemAccess": false,
+          "safetyCritical": false
+        },
+        {
+          "id": "quote-follow-up",
+          "family": "follow_up",
+          "standardPilotCandidate": true,
+          "needsSystemAccess": true,
+          "safetyCritical": false
+        },
+        {
+          "id": "site-survey",
+          "family": "schedule",
+          "standardPilotCandidate": false,
+          "needsSystemAccess": false,
+          "safetyCritical": false
+        },
+        {
+          "id": "documents-checklist",
+          "family": "triage",
+          "standardPilotCandidate": true,
+          "needsSystemAccess": false,
+          "safetyCritical": false
+        },
+        {
+          "id": "job-brief",
+          "family": "report",
+          "standardPilotCandidate": true,
+          "needsSystemAccess": false,
+          "safetyCritical": false
+        },
+        {
+          "id": "change-status",
+          "family": "status",
+          "standardPilotCandidate": false,
+          "needsSystemAccess": false,
+          "safetyCritical": false
+        },
+        {
+          "id": "feedback-summary",
+          "family": "follow_up",
+          "standardPilotCandidate": true,
+          "needsSystemAccess": false,
+          "safetyCritical": false
+        }
+      ],
+      "options": {
+        "channels": [
+          "form",
+          "email",
+          "phone",
+          "platform",
+          "other"
+        ],
+        "frequency": [
+          "0-5",
+          "6-20",
+          "21-50",
+          "51+",
+          "onbekend"
+        ],
+        "system": [
+          "moving_software",
+          "crm",
+          "spreadsheet",
+          "none",
+          "unknown"
+        ],
+        "access": [
+          "yes",
+          "no",
+          "unknown"
+        ],
+        "goals": [
+          "faster_quote",
+          "less_back_forth",
+          "planning",
+          "more_accepted"
+        ]
+      },
+      "matching": {
+        "channels": {
+          "form": [
+            "move-intake"
+          ],
+          "email": [
+            "move-intake",
+            "change-status",
+            "quote-follow-up"
+          ],
+          "phone": [
+            "move-intake",
+            "site-survey"
+          ],
+          "platform": [
+            "move-intake",
+            "quote-follow-up"
+          ],
+          "other": [
+            "job-brief"
+          ]
+        },
+        "goals": {
+          "faster_quote": [
+            "move-intake",
+            "site-survey"
+          ],
+          "less_back_forth": [
+            "move-intake",
+            "documents-checklist",
+            "change-status"
+          ],
+          "planning": [
+            "job-brief",
+            "change-status",
+            "site-survey"
+          ],
+          "more_accepted": [
+            "quote-follow-up"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "vve-beheer",
+      "contentVersion": 1,
+      "heroUseCaseId": "maintenance-intake",
+      "useCases": [
+        {
+          "id": "maintenance-intake",
+          "family": "intake",
+          "standardPilotCandidate": true,
+          "needsSystemAccess": false,
+          "safetyCritical": true
+        },
+        {
+          "id": "tenant-status",
+          "family": "status",
+          "standardPilotCandidate": true,
+          "needsSystemAccess": true,
+          "safetyCritical": false
+        },
+        {
+          "id": "contractor-follow-up",
+          "family": "follow_up",
+          "standardPilotCandidate": true,
+          "needsSystemAccess": true,
+          "safetyCritical": false
+        },
+        {
+          "id": "invoice-review",
+          "family": "triage",
+          "standardPilotCandidate": false,
+          "needsSystemAccess": true,
+          "safetyCritical": false
+        },
+        {
+          "id": "document-questions",
+          "family": "triage",
+          "standardPilotCandidate": true,
+          "needsSystemAccess": false,
+          "safetyCritical": false
+        },
+        {
+          "id": "meeting-prep",
+          "family": "report",
+          "standardPilotCandidate": false,
+          "needsSystemAccess": false,
+          "safetyCritical": false
+        },
+        {
+          "id": "portfolio-summary",
+          "family": "report",
+          "standardPilotCandidate": true,
+          "needsSystemAccess": true,
+          "safetyCritical": false
+        }
+      ],
+      "options": {
+        "channels": [
+          "email",
+          "form",
+          "portal",
+          "phone",
+          "other"
+        ],
+        "frequency": [
+          "0-5",
+          "6-20",
+          "21-50",
+          "51+",
+          "onbekend"
+        ],
+        "system": [
+          "property_software",
+          "spreadsheet",
+          "none",
+          "unknown"
+        ],
+        "access": [
+          "yes",
+          "no",
+          "unknown"
+        ],
+        "goals": [
+          "faster_assessment",
+          "fewer_questions",
+          "track_open",
+          "admin"
+        ]
+      },
+      "matching": {
+        "channels": {
+          "email": [
+            "maintenance-intake",
+            "document-questions",
+            "invoice-review"
+          ],
+          "form": [
+            "maintenance-intake"
+          ],
+          "portal": [
+            "tenant-status",
+            "contractor-follow-up"
+          ],
+          "phone": [
+            "maintenance-intake",
+            "tenant-status"
+          ],
+          "other": [
+            "portfolio-summary"
+          ]
+        },
+        "goals": {
+          "faster_assessment": [
+            "maintenance-intake"
+          ],
+          "fewer_questions": [
+            "tenant-status",
+            "document-questions"
+          ],
+          "track_open": [
+            "contractor-follow-up",
+            "portfolio-summary"
+          ],
+          "admin": [
+            "invoice-review",
+            "meeting-prep"
+          ]
+        }
+      }
+    }
+  ],
+  "meta": {
+    "restaurants": {
+      "name": "Restaurants",
+      "guidePath": "/gidsen/restaurants-v1.pdf",
+      "guideTitle": "7 processen die je als restaurant kunt automatiseren — van groepsaanvraag tot gastfeedback",
+      "useCaseTitles": {
+        "group-booking-intake": "Groepsaanvragen compleet",
+        "booking-reminders": "Reserveringen herinneren",
+        "cancellation-waitlist": "Wachtlijst bij annulering",
+        "event-follow-up": "Opvolging van groepsvoorstellen",
+        "guest-questions": "Vragen over menu en locatie",
+        "review-request": "Gastfeedback ophalen",
+        "manager-summary": "Dagoverzicht voor de manager"
+      }
+    },
+    "keukenzaken": {
+      "name": "Keukenzaken",
+      "guidePath": "/gidsen/keukenzaken-v1.pdf",
+      "guideTitle": "7 processen die je als keukenzaak kunt automatiseren — van ontwerpgesprek tot montage",
+      "useCaseTitles": {
+        "quote-follow-up": "Open offertes opvolgen",
+        "showroom-intake": "Ontwerpgesprek voorbereiden",
+        "appointment-reminder": "Afspraak herinneren",
+        "missing-specs": "Ontbrekende keuzes bijhouden",
+        "project-status": "Levering en montage opvolgen",
+        "aftercare": "Nazorgverzoeken ordenen",
+        "sales-summary": "Verkoopoverzicht"
+      }
+    },
+    "garages": {
+      "name": "Garages",
+      "guidePath": "/gidsen/garages-v1.pdf",
+      "guideTitle": "7 processen die je als garage kunt automatiseren — van werkplaatsaanvraag tot ophalen",
+      "useCaseTitles": {
+        "workshop-intake": "Werkplaatsaanvragen compleet",
+        "service-reminder": "Onderhoudsherinneringen",
+        "repair-status": "Status van de reparatie",
+        "quote-approval": "Akkoord op de reparatie vastleggen",
+        "parts-follow-up": "Onderdelen volgen",
+        "pickup-reminder": "Auto ophalen",
+        "workshop-summary": "Dagoverzicht werkplaats"
+      }
+    },
+    "verhuisbedrijven": {
+      "name": "Verhuisbedrijven",
+      "guidePath": "/gidsen/verhuisbedrijven-v1.pdf",
+      "guideTitle": "7 processen die je als verhuisbedrijf kunt automatiseren — van offerte tot verhuisdag",
+      "useCaseTitles": {
+        "move-intake": "Verhuisaanvragen compleet",
+        "quote-follow-up": "Verhuisoffertes opvolgen",
+        "site-survey": "Inventarisatie inplannen",
+        "documents-checklist": "Voorbereiding voor de klant",
+        "job-brief": "Werkbrief voor de ploeg",
+        "change-status": "Wijzigingen bundelen",
+        "feedback-summary": "Afronding en feedback"
+      }
+    },
+    "vve-beheer": {
+      "name": "VvE-beheer",
+      "guidePath": "/gidsen/vve-beheer-v1.pdf",
+      "guideTitle": "7 processen die je als VvE-beheerder kunt automatiseren — van melding tot afhandeling",
+      "useCaseTitles": {
+        "maintenance-intake": "Reparatieverzoeken compleet",
+        "tenant-status": "Status voor bewoners",
+        "contractor-follow-up": "Leveranciers opvolgen",
+        "invoice-review": "Facturen voorbereiden",
+        "document-questions": "Vragen over documenten",
+        "meeting-prep": "Vergadering voorbereiden",
+        "portfolio-summary": "Open onderhoud per portefeuille"
+      }
+    }
+  }
+}
