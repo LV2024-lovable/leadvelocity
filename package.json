@@ -11,7 +11,7 @@
     "preview": "vite preview",
     "enrich": "tsx scripts/enrich-prospects.ts",
     "seed:lead-os": "tsx scripts/seed-lead-os.ts",
-    "test": "tsx --test src/lib/niches/*.test.ts",
+    "test": "tsx --test src/lib/niches/*.test.ts src/lib/*.test.ts",
     "check:niches": "tsx scripts/check-niches.ts",
     "niches:manifest": "tsx scripts/niches-manifest.ts",
     "niches:guides": "tsx scripts/generate-niche-guides.ts"
