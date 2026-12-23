@@ -22,9 +22,11 @@ const field = "w-full rounded-xl border border-[var(--nx-line)] bg-white px-4 py
  * gids downloaden (anoniem), gids per mail of een gesprek. Geen opslag in localStorage; contactgegevens pas na de
  * uitkomst. Succes alleen als de server de aanvraag echt heeft opgeslagen.
  */
+type CheckAnswers = Omit<Answers, "pain"> & { pain: string[]; system_name?: string };
+
 export function NicheCheck({ niche, preselect, preselectNonce }: { niche: Niche; preselect?: string; preselectNonce: number }) {
   const [step, setStep] = useState<Step>("channels");
-  const [answers, setAnswers] = useState<Answers & { system_name?: string }>(() => emptyAnswers(preselect ?? "unknown"));
+  const [answers, setAnswers] = useState<CheckAnswers>(() => emptyAnswers(preselect ? [preselect] : []) as CheckAnswers);
   const [touchedPain, setTouchedPain] = useState(!!preselect);
   const [intent, setIntent] = useState<Intent | null>(null);
   const [form, setForm] = useState({ email: "", name: "", company: "", phone: "", pref: "email" as "email" | "bel", marketing: false, honeypot: "" });
@@ -39,7 +41,8 @@ export function NicheCheck({ niche, preselect, preselectNonce }: { niche: Niche;
 
   // Kaart aangeklikt: proces invullen (bewerkbaar).
   useEffect(() => {
-    if (preselect) { setAnswers((a) => ({ ...a, pain: preselect })); setTouchedPain(true); }
+    // Kaart aangeklikt: dat proces aanvinken, eerdere keuzes blijven staan ("weet ik niet" vervalt).
+    if (preselect) { setAnswers((a) => ({ ...a, pain: [...new Set([...a.pain.filter((p) => p !== "unknown"), preselect])] })); setTouchedPain(true); }
   }, [preselect, preselectNonce]);
 
   // Focus naar de kop van de nieuwe stap; niet bij het laden (ook niet bij dubbele effecten in StrictMode).
@@ -56,7 +59,7 @@ export function NicheCheck({ niche, preselect, preselectNonce }: { niche: Niche;
   const markStart = () => {
     if (!started.current) { started.current = true; track("check_start", base); }
   };
-  const update = (patch: Partial<Answers & { system_name?: string }>) => { markStart(); setAnswers((a) => ({ ...a, ...patch })); };
+  const update = (patch: Partial<CheckAnswers>) => { markStart(); setAnswers((a) => ({ ...a, ...patch })); };
 
   const stepNo = step === "results" ? 6 : step === "contact" || step === "done" ? 7 : QUESTION_STEPS.indexOf(step) + 1;
   const goNext = () => {
@@ -74,14 +77,21 @@ export function NicheCheck({ niche, preselect, preselectNonce }: { niche: Niche;
     if (i > 0) setStep(QUESTION_STEPS[i - 1]);
   };
   const restart = () => {
-    setAnswers(emptyAnswers()); setTouchedPain(false); setIntent(null); setResult(null); setErrors({}); requestId.current = null; setStep("channels");
+    setAnswers(emptyAnswers() as CheckAnswers); setTouchedPain(false); setIntent(null); setResult(null); setErrors({}); requestId.current = null; setStep("channels");
   };
 
+  // Meerdere processen mogen; "weet ik niet" sluit de rest uit.
+  const togglePain = (value: string) => {
+    if (value === "unknown") return update({ pain: answers.pain.includes("unknown") ? [] : ["unknown"] });
+    setTouchedPain(true);
+    const cur = answers.pain.filter((p) => p !== "unknown");
+    update({ pain: cur.includes(value) ? cur.filter((p) => p !== value) : [...cur, value] });
+  };
   const toggle = (key: "channels" | "goals", value: string, max?: number) => {
     const cur = answers[key];
-    if (cur.includes(value)) return update({ [key]: cur.filter((v) => v !== value) } as Partial<Answers>);
+    if (cur.includes(value)) return update({ [key]: cur.filter((v) => v !== value) } as Partial<CheckAnswers>);
     if (max && cur.length >= max) return;
-    update({ [key]: [...cur, value] } as Partial<Answers>);
+    update({ [key]: [...cur, value] } as Partial<CheckAnswers>);
   };
 
   const downloadHref = guidePath(niche);
@@ -127,7 +137,7 @@ export function NicheCheck({ niche, preselect, preselectNonce }: { niche: Niche;
 
   const canNext =
     step === "channels" ? answers.channels.length > 0 :
-    step === "pain" ? !!answers.pain :
+    step === "pain" ? answers.pain.length > 0 :
     step === "frequency" ? !!answers.frequency :
     step === "system" ? !!answers.system :
     step === "goals" ? answers.goals.length > 0 : true;
@@ -177,10 +187,10 @@ export function NicheCheck({ niche, preselect, preselectNonce }: { niche: Niche;
           {/* 2. Proces */}
           {step === "pain" && (
             <fieldset className="mt-5">
-              <legend className="text-[14.5px] text-nx-body">{touchedPain && answers.pain !== "unknown" ? L.painPreselected : q.pain.help}</legend>
+              <legend className="text-[14.5px] text-nx-body">{touchedPain && preselect && answers.pain.includes(preselect) ? L.painPreselected : q.pain.help}</legend>
               <div className="mt-4 grid gap-2">
-                {niche.useCases.map((u) => <Choice key={u.id} type="radio" name="pain" checked={answers.pain === u.id} onChange={() => { setTouchedPain(true); update({ pain: u.id }); }} label={u.title} />)}
-                <Choice type="radio" name="pain" checked={answers.pain === "unknown"} onChange={() => update({ pain: "unknown" })} label={L.unknown} />
+                {niche.useCases.map((u) => <Choice key={u.id} type="checkbox" name="pain" checked={answers.pain.includes(u.id)} onChange={() => togglePain(u.id)} label={u.title} />)}
+                <Choice type="checkbox" name="pain" checked={answers.pain.includes("unknown")} onChange={() => togglePain("unknown")} label={L.unknown} />
               </div>
             </fieldset>
           )}

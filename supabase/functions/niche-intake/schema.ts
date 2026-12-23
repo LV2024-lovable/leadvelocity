@@ -22,7 +22,8 @@ export function makeNicheSchema(z: any, manifest: ManifestNiche[]) {
       intent: z.enum(INTENTS),
       answers: z.object({
         channels: z.array(token(40)).max(8),
-        pain: token(60),
+        // Meerdere keuzes; een losse string (versie van vóór 2026-12-23) wordt omgezet naar een lijst.
+        pain: z.preprocess((x: unknown) => (typeof x === "string" ? [x] : x), z.array(token(60)).min(1, "Kies minstens één taak").max(8)),
         frequency: token(20),
         system: token(40),
         system_name: opt(80),
@@ -50,7 +51,7 @@ export function makeNicheSchema(z: any, manifest: ManifestNiche[]) {
     .strict()
     .superRefine((v: {
       niche_slug: string; usecase_id?: string; intent: Intent; contact_preference: string;
-      answers: { channels: string[]; pain: string; frequency: string; system: string; access: string; goals: string[] };
+      answers: { channels: string[]; pain: string[]; frequency: string; system: string; access: string; goals: string[] };
       contact: { name?: string; company?: string; phone?: string };
     }, ctx: { addIssue: (i: unknown) => void }) => {
       const n = bySlug.get(v.niche_slug);
@@ -59,7 +60,7 @@ export function makeNicheSchema(z: any, manifest: ManifestNiche[]) {
       const bad = (path: (string | number)[]) => ctx.addIssue({ code: "custom", path, message: "Onbekende keuze" });
       if (v.usecase_id && !ids.has(v.usecase_id)) bad(["usecase_id"]);
       v.answers.channels.forEach((c, i) => { if (!n.options.channels.includes(c)) bad(["answers", "channels", i]); });
-      if (v.answers.pain !== "unknown" && !ids.has(v.answers.pain)) bad(["answers", "pain"]);
+      v.answers.pain.forEach((p, i) => { if (p !== "unknown" && !ids.has(p)) bad(["answers", "pain", i]); });
       if (!n.options.frequency.includes(v.answers.frequency)) bad(["answers", "frequency"]);
       if (!n.options.system.includes(v.answers.system)) bad(["answers", "system"]);
       if (!n.options.access.includes(v.answers.access)) bad(["answers", "access"]);

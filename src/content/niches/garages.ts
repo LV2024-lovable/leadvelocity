@@ -189,7 +189,7 @@ export const garages: Niche = {
         { value: "other", label: "Anders" },
       ],
     },
-    pain: { title: "Welke taak komt het vaakst terug?", help: "Kies het proces dat het meeste tijd kost." },
+    pain: { title: "Welke taken kosten het meeste terugkerende werk?", help: "Kies alles wat van toepassing is." },
     frequency: { title: "Hoeveel werkplaatsaanvragen komen er per week binnen?", options: [] },
     system: {
       title: "Welke planning of welk DMS gebruik je?",

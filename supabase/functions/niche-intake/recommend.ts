@@ -26,8 +26,8 @@ export type ManifestNiche = {
 
 export type Answers = {
   channels: string[];
-  /** Toepassing-id of "unknown". */
-  pain: string;
+  /** Gekozen toepassing-id's; leeg of ["unknown"] = weet ik niet. Een losse string (oude versie) mag ook. */
+  pain: string[] | string;
   frequency: string;
   system: string;
   access: string;
@@ -56,7 +56,7 @@ export function recommend(n: ManifestNiche, raw: Answers, limit = 3): Recommenda
   const known = <T extends string>(v: T, list: string[]) => list.includes(v);
   const a: Answers = {
     channels: [...new Set(raw.channels)].filter((c) => known(c, n.options.channels) && c !== "other"),
-    pain: n.useCases.some((u) => u.id === raw.pain) ? raw.pain : "unknown",
+    pain: [...new Set(Array.isArray(raw.pain) ? raw.pain : [raw.pain])].filter((p) => n.useCases.some((u) => u.id === p)),
     frequency: known(raw.frequency, n.options.frequency) ? raw.frequency : "onbekend",
     system: known(raw.system, n.options.system) ? raw.system : "unknown",
     access: known(raw.access, n.options.access) ? raw.access : "unknown",
@@ -66,7 +66,7 @@ export function recommend(n: ManifestNiche, raw: Answers, limit = 3): Recommenda
   const scored = n.useCases.map((uc, order) => {
     const reasons: ReasonCode[] = [];
     let score = 0;
-    if (a.pain === uc.id) { score += 5; reasons.push("pain"); }
+    if ((a.pain as string[]).includes(uc.id)) { score += 5; reasons.push("pain"); }
     if (a.goals.some((g) => (n.matching.goals[g] ?? []).includes(uc.id))) { score += 3; reasons.push("goal"); }
     if (a.channels.some((c) => (n.matching.channels[c] ?? []).includes(uc.id))) { score += 2; reasons.push("channel"); }
     if (HIGH_FREQUENCY.has(a.frequency) && REPETITIVE.has(uc.family) && score > 0) { score += 1; reasons.push("frequency"); }
@@ -76,7 +76,7 @@ export function recommend(n: ManifestNiche, raw: Answers, limit = 3): Recommenda
 
   scored.sort((x, y) => y.score - x.score || Number(y.hero) - Number(x.hero) || x.order - y.order);
 
-  const signals = (a.pain !== "unknown" ? 1 : 0) + (a.goals.length ? 1 : 0) + (a.channels.length ? 1 : 0);
+  const signals = (a.pain.length ? 1 : 0) + (a.goals.length ? 1 : 0) + (a.channels.length ? 1 : 0);
   return {
     tentative: signals < 2,
     items: scored.slice(0, limit).map(({ useCaseId, score, fit, reasons }) => ({ useCaseId, score, fit, reasons })),

@@ -193,7 +193,7 @@ export const verhuisbedrijven: Niche = {
         { value: "other", label: "Anders" },
       ],
     },
-    pain: { title: "Wat kost het meeste werk?", help: "Kies het proces dat het meeste tijd kost." },
+    pain: { title: "Welke taken kosten het meeste terugkerende werk?", help: "Kies alles wat van toepassing is." },
     frequency: { title: "Hoeveel offerteaanvragen komen er per week binnen?", options: [] },
     system: {
       title: "Welke software gebruik je voor intake of planning?",

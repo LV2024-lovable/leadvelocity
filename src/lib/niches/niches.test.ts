@@ -70,25 +70,25 @@ test("demo-reducer: onbekende fixture wordt genegeerd", () => {
 
 // --- aanbevelingen (brief §8, testgevallen) ------------------------------------------------------------------------
 test("restaurant: groepsaanvragen + e-mail → groepsintake bovenaan", () => {
-  const r = recommendFor(R, { ...emptyAnswers("group-booking-intake"), channels: ["email"], goals: ["complete"] });
+  const r = recommendFor(R, { ...emptyAnswers(["group-booking-intake"]), channels: ["email"], goals: ["complete"] });
   assert.equal(r.items[0].useCaseId, "group-booking-intake");
   assert.equal(r.items.length, 3);
   assert.equal(r.tentative, false);
 });
 
 test("restaurant: opvolging + meer bevestigingen → opvolging bovenaan", () => {
-  const r = recommendFor(R, { ...emptyAnswers("event-follow-up"), channels: ["email"], goals: ["faster", "less_admin"] });
+  const r = recommendFor(R, { ...emptyAnswers(["event-follow-up"]), channels: ["email"], goals: ["faster", "less_admin"] });
   assert.equal(r.items[0].useCaseId, "event-follow-up");
 });
 
 test("andere antwoorden geven een andere top drie", () => {
-  const a = recommendFor(R, { ...emptyAnswers("group-booking-intake"), channels: ["email"], goals: ["complete"] });
-  const b = recommendFor(R, { ...emptyAnswers("booking-reminders"), channels: ["booking_system"], goals: ["fewer_noshows"], system: "booking_tool", access: "yes" });
+  const a = recommendFor(R, { ...emptyAnswers(["group-booking-intake"]), channels: ["email"], goals: ["complete"] });
+  const b = recommendFor(R, { ...emptyAnswers(["booking-reminders"]), channels: ["booking_system"], goals: ["fewer_noshows"], system: "booking_tool", access: "yes" });
   assert.notDeepEqual(a.items.map((i) => i.useCaseId), b.items.map((i) => i.useCaseId));
 });
 
 test("zelfde invoer = zelfde uitvoer", () => {
-  const ans = { ...emptyAnswers("guest-questions"), channels: ["email", "form"], goals: ["faster"], frequency: "21-50" };
+  const ans = { ...emptyAnswers(["guest-questions"]), channels: ["email", "form"], goals: ["faster"], frequency: "21-50" };
   assert.deepEqual(recommendFor(R, ans), recommendFor(R, structuredClone(ans)));
 });
 
@@ -105,7 +105,7 @@ test("onbekende waarden worden genegeerd, niet als feit gebruikt", () => {
 });
 
 test("koppeling: onbekende toegang → koppeling controleren; geen toegang → maatwerk", () => {
-  const base = { ...emptyAnswers("booking-reminders"), channels: ["booking_system"] };
+  const base = { ...emptyAnswers(["booking-reminders"]), channels: ["booking_system"] };
   const unknown = recommendFor(R, { ...base, system: "booking_tool", access: "unknown" }).items.find((i) => i.useCaseId === "booking-reminders")!;
   assert.equal(unknown.fit, "check_integration");
   const none = recommendFor(R, { ...base, system: "booking_tool", access: "no" }).items.find((i) => i.useCaseId === "booking-reminders")!;
@@ -129,4 +129,16 @@ test("usecase-parameter: alleen allowlist", () => {
 test("bron voor het strategiegesprek is veilig", () => {
   assert.equal(nicheSource("restaurants", "group-booking-intake", "hero"), "niche_restaurants_group-booking-intake_hero");
   assert.match(nicheSource("x".repeat(100)), /^[a-z0-9_-]{1,64}$/);
+});
+
+test("meerdere taken: elk gekozen proces telt volledig mee", () => {
+  const r = recommendFor(R, { ...emptyAnswers(["booking-reminders", "review-request"]) });
+  const top = r.items.map((i) => i.useCaseId);
+  assert.ok(top.includes("booking-reminders") && top.includes("review-request"));
+  for (const i of r.items.filter((x) => x.useCaseId !== "group-booking-intake")) assert.ok(i.reasons.includes("pain"));
+});
+
+test("weet ik niet en een losse string (oude versie) worden goed gelezen", () => {
+  assert.deepEqual(recommendFor(R, emptyAnswers(["unknown"])), recommendFor(R, emptyAnswers()));
+  assert.deepEqual(recommendFor(R, { ...emptyAnswers(), pain: "event-follow-up" }), recommendFor(R, emptyAnswers(["event-follow-up"])));
 });

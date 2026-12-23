@@ -170,7 +170,7 @@ export const checkLabels = {
   systemName: "Naam van het pakket (optioneel)",
   systemNameHelp: "Alleen de naam, nooit inloggegevens.",
   access: "Is er een export of koppeling beschikbaar?",
-  painPreselected: "Ingevuld vanuit de kaart die je aanklikte. Je kunt het aanpassen.",
+  painPreselected: "Aangevinkt vanuit de kaart die je aanklikte. Vink gerust meer aan.",
   resultsTitle: "Jouw drie aanbevelingen",
   resultsTitleTentative: "Voorlopige suggesties",
   resultsIntro: "Op basis van je antwoorden. Dit is een eerste inschatting, geen toezegging; in een gesprek kijken we naar je echte proces.",

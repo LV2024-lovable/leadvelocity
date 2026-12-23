@@ -191,7 +191,7 @@ export const restaurants: Niche = {
         { value: "other", label: "Anders" },
       ],
     },
-    pain: { title: "Wat kost het meeste terugkerende werk?", help: "Kies het proces dat het meeste tijd kost." },
+    pain: { title: "Welke taken kosten het meeste terugkerende werk?", help: "Kies alles wat van toepassing is." },
     frequency: { title: "Hoeveel groepsaanvragen komen er per week binnen?", options: [] },
     system: {
       title: "Welke reserveringssoftware gebruik je?",

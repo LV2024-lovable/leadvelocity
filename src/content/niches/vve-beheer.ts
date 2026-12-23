@@ -189,7 +189,7 @@ export const vveBeheer: Niche = {
         { value: "other", label: "Anders" },
       ],
     },
-    pain: { title: "Wat kost het meeste werk?", help: "Kies het proces dat het meeste tijd kost." },
+    pain: { title: "Welke taken kosten het meeste terugkerende werk?", help: "Kies alles wat van toepassing is." },
     frequency: { title: "Hoeveel meldingen komen er per week binnen?", options: [] },
     system: {
       title: "Welk beheerpakket gebruik je?",
