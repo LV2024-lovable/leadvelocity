@@ -1,5 +1,16 @@
 # Wijzigingen SEO
 
+## 2026-12-22 · branch `seo-404-titels`
+
+### Gemeten op de live site
+- `site:leadvelocity.nl` (Serper via o11, USD 0,01): Google kent 4 pagina's, allemaal oud (www-homepage, `/voor-wie`, `/service-onderhoud`, `/privacy`). De sitemap heeft 63 URL's. Op negen kerntermen (o.a. ai bureau, ai implementatie, ai agent laten maken) staan we niet in de top 10; op "lead velocity" op 1.
+- Onbekend pad: Lovable geeft status 200 met de homepage-HTML. Na renderen zet de app `noindex, follow`, de 404-tekst en een eigen canonical (gecontroleerd in Chromium). `/404.html` staat online maar wordt niet gebruikt voor onbekende paden. Een echte 404-status kan alleen via de hosting.
+
+### Aangepast
+- 23 te lange titels en descriptions ingekort (diensten, oplossingen, branchepagina's, voorbeelden, homepage, case De Fotomeiden); `index.html` volgt de nieuwe homepage-description.
+- Interne links naar drie artikelen met maar twee verwijzingen: AI-bureau kiezen, AI-toepassingen, Claude of ChatGPT. Procesautomatisering kreeg een blok "Verder lezen".
+- `check-seo.mjs`: 0 waarschuwingen (was 26).
+
 ## 2026-12-17 · branch `seo-groei` (niet live)
 
 Samengevoegd met `main` tot en met c3789fe (vijf dienstpagina's en nieuwe homepage-volgorde van die dag).
