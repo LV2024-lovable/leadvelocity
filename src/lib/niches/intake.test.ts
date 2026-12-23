@@ -35,7 +35,7 @@ const body = (over: Record<string, unknown> = {}) => ({
   niche_slug: "restaurants",
   usecase_id: "group-booking-intake",
   intent: "guide_email",
-  answers: { channels: ["email"], pain: "group-booking-intake", frequency: "6-20", system: "unknown", access: "unknown", goals: ["complete"] },
+  answers: { channels: ["email"], pain: ["group-booking-intake", "guest-questions"], frequency: "6-20", system: "unknown", access: "unknown", goals: ["complete"] },
   contact: { email: "demo@example.invalid", name: "Voorbeeld <b>Naam</b>", company: "Voorbeeldbedrijf" },
   contact_preference: "email",
   marketing_opt_in: false,
@@ -81,7 +81,8 @@ test("ongeldige invoer → 400", async () => {
   const f = fakeDeps();
   for (const b of [
     body({ niche_slug: "bestaat-niet" }),
-    body({ answers: { ...body().answers as object, pain: "verzonnen" } }),
+    body({ answers: { ...body().answers as object, pain: ["group-booking-intake", "verzonnen"] } }),
+    body({ answers: { ...body().answers as object, pain: [] } }),
     body({ answers: { ...body().answers as object, goals: ["complete", "faster", "less_admin"] } }),
     body({ contact: { email: "geen-mail" } }),
     body({ intent: "session_request", contact: { email: "demo@example.invalid" } }),
@@ -161,4 +162,11 @@ test("interne melding: onderwerp zonder regeleinden uit de invoer", async () => 
   const f = fakeDeps();
   await handle(body({ contact: { email: "demo@example.invalid", company: "Bedrijf\r\nBcc: x@example.invalid" } }), f.deps);
   assert.ok(!/[\r\n]/.test(f.sent[0].subject));
+});
+
+test("oude versie van de site: pain als losse string wordt nog geaccepteerd", async () => {
+  const { deps, rows } = fakeDeps();
+  const res = await makeHandler(manifest, z)(body({ request_id: "0b7a3c3e-2f7e-4c1a-9a63-6a6b8f6b9a77", answers: { ...body().answers as object, pain: "group-booking-intake" } }), deps);
+  assert.equal(res.status, 201);
+  assert.deepEqual((rows.get("0b7a3c3e-2f7e-4c1a-9a63-6a6b8f6b9a77")!.answers as { pain: string[] }).pain, ["group-booking-intake"]);
 });

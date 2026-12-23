@@ -4,7 +4,7 @@ import { toManifest, type Niche, type UseCase } from "@/content/niches";
 export type { Answers, RecommendationResult, ReasonCode };
 export { fitFor } from "../../../supabase/functions/niche-intake/recommend";
 
-export const emptyAnswers = (pain = "unknown"): Answers => ({ channels: [], pain, frequency: "onbekend", system: "unknown", access: "unknown", goals: [] });
+export const emptyAnswers = (pain: string[] = []): Answers => ({ channels: [], pain, frequency: "onbekend", system: "unknown", access: "unknown", goals: [] });
 
 /** Zelfde engine als de server (supabase/functions/niche-intake/recommend.ts). */
 export function recommendFor(n: Niche, answers: Answers): RecommendationResult {
@@ -12,7 +12,7 @@ export function recommendFor(n: Niche, answers: Answers): RecommendationResult {
 }
 
 const REASON_TEXT: Record<ReasonCode, (n: Niche, uc: UseCase) => string> = {
-  pain: () => "je koos dit als het werk dat de meeste tijd kost",
+  pain: () => "je koos dit als werk dat veel tijd kost",
   goal: () => "het past bij wat je wilt bereiken",
   channel: () => "het sluit aan op het kanaal waar je aanvragen binnenkomen",
   frequency: () => "het gebeurt vaak genoeg om tijd te schelen",
