@@ -1,5 +1,17 @@
 # Wijzigingen SEO
 
+## 2026-12-23 · branch `seo-titels-kruimels-snelheid`
+
+### Gemeten vooraf
+- Live (Lighthouse mobiel): homepage prestaties 83, LCP 3,8 s; `/diensten/ai-implementatie` 92, LCP 2,9 s. Oorzaak: de app-bundel (~290 KB gzip) werd vóór de eerste weergave opgehaald en uitgevoerd, terwijl de HTML al vooraf gerenderd klaarstaat.
+- Build: 63 pagina's, elk één H1, geen overgeslagen kopniveaus, geen pagina's zonder interne links, geen kapotte interne links, niets onder 400 woorden, titels en descriptions uniek. BreadcrumbList op 39 van 63 pagina's; nergens een zichtbaar kruimelpad.
+- Drie titels concurreerden met eigen pagina's: `/over` en `/contact` ("AI-bureau Amsterdam", hoort bij `/ai-bureau-amsterdam`) en `/aanpak` ("AI implementeren in het MKB", hoort bij `/diensten/ai-implementatie`).
+
+### Aangepast
+- Titels: `/aanpak` "Onze aanpak: van gesprek en plan tot beheer", `/contact` "Contact: telefoon, e-mail en adres", `/over` "Over ons: wie we zijn en hoe we werken".
+- Kruimelpad: `src/content/breadcrumbs.ts` is de enige bron. `Seo` zet een BreadcrumbList (vanaf Home) op elke indexeerbare pagina behalve de homepage; detailpagina's geven hun naam mee met `crumb`. De losse BreadcrumbLists in `schema.ts` zijn weg. Zichtbaar pad boven de H1 op dienst-, oplossing-, kennisbank- en casepagina's (vervangt de terugknop op cases).
+- Snelheid: `src/main.tsx` laadt alleen de CSS en start de app (`src/boot.tsx`) na de eerste weergave; `cssCodeSplit: false` houdt alle CSS in één stylesheet in de head. Lokaal gemeten (Lighthouse mobiel, gecomprimeerd geserveerd, mediaan van 3): homepage 86 naar 98, LCP 3,4 naar 2,0 s; dienstpagina 88 naar 99, LCP 3,2 naar 1,8 s. Knoppen en menu werken zodra de bundel binnen is.
+
 ## 2026-12-22 · branch `seo-404-titels`
 
 ### Gemeten op de live site

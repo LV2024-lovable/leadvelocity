@@ -385,7 +385,7 @@ export const prijzenPage = {
  * /aanpak (spec 2026-11-04 §5): gesprek → plan → bouwen → beheer, met per fase wat wij en wat jij doet.
  */
 export const aanpakPage = {
-  seoTitle: "AI implementeren in het MKB: onze aanpak | Lead Velocity",
+  seoTitle: "Onze aanpak: van gesprek en plan tot beheer | Lead Velocity",
   seoDescription: "Van gratis strategiegesprek en kort plan naar bouwen en beheer: per stap wat wij doen en wat jij doet. Betalen begint pas bij het bouwen.",
   eyebrow: "Aanpak",
   h1: "Eerst een plan. Daarna bouwen en beheren we het.",
@@ -485,7 +485,7 @@ export const aanpakPage = {
 
 /** /contact: de directe routes; het gratis gesprek blijft de hoofdingang. */
 export const contactPage = {
-  seoTitle: "Contact: AI-bureau in Amsterdam | Lead Velocity",
+  seoTitle: "Contact: telefoon, e-mail en adres | Lead Velocity",
   seoDescription: "Bel, mail of stuur een bericht via LinkedIn. Of plan direct een gratis strategiegesprek van 20 minuten.",
   eyebrow: "Contact",
   h1: "Neem contact op.",
@@ -517,7 +517,7 @@ export const veiligheidPage = {
 };
 
 export const over = {
-  seoTitle: "Over Lead Velocity: AI-bureau uit Amsterdam",
+  seoTitle: "Over ons: wie we zijn en hoe we werken | Lead Velocity",
   seoDescription: "Lead Velocity is een AI-bureau uit Amsterdam voor het MKB. Strategie, bouw, data en beheer in één team.",
   eyebrow: "Over Lead Velocity",
   h1: "Praktisch gebouwd, samen met de mensen die ermee werken.",

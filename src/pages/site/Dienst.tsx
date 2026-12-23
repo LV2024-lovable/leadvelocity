@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { crumbsFor } from "@/content/breadcrumbs";
 import { ArrowUpRight, Check, Minus } from "lucide-react";
 import { services, servicePath, servicesPage } from "@/content/services";
 import { cases } from "@/content/cases";
@@ -23,8 +24,9 @@ export default function Dienst({ slug }: { slug: string }) {
 
   return (
     <Layout>
-      <Seo title={s.seoTitle} description={s.seoDescription} path={servicePath(s.slug)} schema={serviceSchema(s)} />
+      <Seo title={s.seoTitle} description={s.seoDescription} path={servicePath(s.slug)} schema={serviceSchema(s)} crumb={s.name} />
       <PageHero
+        crumbs={crumbsFor(servicePath(s.slug), s.name) ?? undefined}
         eyebrow={servicesPage.eyebrow}
         title={s.h1}
         intro={s.intro}

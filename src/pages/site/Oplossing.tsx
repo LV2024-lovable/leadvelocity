@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { crumbsFor } from "@/content/breadcrumbs";
 import { ArrowUpRight } from "lucide-react";
 import { solutions, solutionPath, solutionsPage, solutionServices } from "@/content/solutions";
 import { services, servicePath, servicesPage } from "@/content/services";
@@ -16,8 +17,9 @@ export default function Oplossing({ slug }: { slug: string }) {
   const others = solutions.filter((x) => x.id !== s.id);
   return (
     <Layout>
-      <Seo title={s.seoTitle} description={s.seoDescription} path={solutionPath(s.slug)} />
+      <Seo title={s.seoTitle} description={s.seoDescription} path={solutionPath(s.slug)} crumb={s.name} />
       <PageHero
+        crumbs={crumbsFor(solutionPath(s.slug), s.name) ?? undefined}
         eyebrow={`${solutionsPage.eyebrow} · ${s.index}`}
         title={s.h1}
         intro={s.intro}

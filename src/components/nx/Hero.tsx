@@ -1,4 +1,6 @@
 import React from "react";
+import { Breadcrumbs } from "./Breadcrumbs";
+import type { Crumb } from "@/content/breadcrumbs";
 import { Check, Mail, Paperclip, Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useScrollProgress } from "@/hooks/useScrollProgress";
@@ -70,14 +72,15 @@ function Layer({ children, className, style }: { children: React.ReactNode; clas
 }
 
 /** Kop voor binnenpagina's: donker paneel, label, H1, intro en optionele knoppen/beeld. */
-export function PageHero({ eyebrow, title, intro, actions, aside, compact }: {
-  eyebrow: string; title: string; intro?: React.ReactNode; actions?: React.ReactNode; aside?: React.ReactNode; compact?: boolean;
+export function PageHero({ eyebrow, title, intro, actions, aside, compact, crumbs }: {
+  crumbs?: Crumb[]; eyebrow: string; title: string; intro?: React.ReactNode; actions?: React.ReactNode; aside?: React.ReactNode; compact?: boolean;
 }) {
   return (
     <section data-tone="dark" className={cn("nx-hero nx-panel nx-dark relative isolate", compact ? "min-h-[clamp(460px,62svh,640px)]" : "min-h-[clamp(520px,78svh,760px)]")}>
       <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_70%_at_85%_20%,rgba(58,122,242,0.22),transparent_70%)]" />
       <div className="nx-gutter relative flex h-full min-h-[inherit] flex-col justify-end gap-12 pb-[clamp(40px,5vw,64px)] pt-[150px] lg:flex-row lg:items-end lg:justify-between">
         <div className="max-w-[900px]">
+          {crumbs && <Breadcrumbs crumbs={crumbs} />}
           <Reveal><Tag tone="light">{eyebrow}</Tag></Reveal>
           <SplitHeading as="h1" text={title} className="nx-h1 mt-7" delay={0.1} />
           {intro && <Reveal delay={0.4}><div className="nx-lead mt-7 max-w-[620px] text-white/75">{intro}</div></Reveal>}
