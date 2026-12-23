@@ -1,4 +1,5 @@
 import { Toaster as Sonner } from "@/components/ui/sonner";
+import { ContactDock } from "@/components/nx/ContactDock";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import React, { lazy, Suspense } from "react";
 import { cases, casePath } from "./content/cases";
@@ -124,6 +125,8 @@ export const AppShell = () => (
             <Route path="*" element={<NotFound />} />
           </Routes>
           </Suspense>
+          {/* Zwevende contactknop op elke route, ook campagnepagina's (spec 2026-12-23-contactmenu) */}
+          <ContactDock />
           <Sonner />
   </>
 );
