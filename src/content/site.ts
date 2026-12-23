@@ -44,6 +44,16 @@ export const ctaLabels = {
   reassure: "20 minuten, gratis. Past het niet, dan zeggen we dat, en stopt het daar.",
 };
 
+/** Contactmenu achter de zwevende knop en de headerknop (spec 2026-12-23-contactmenu). Geen namen, geen termijnen. */
+export const contactMenu = {
+  title: "Plan een gratis gesprek",
+  sub: ctaLabels.micro,
+  options: { agenda: "Kies direct een moment", telefoon: "Bel ons", whatsapp: "WhatsApp" },
+  /** Begintekst in WhatsApp; de bezoeker vult zelf aan waar het over gaat. */
+  whatsappText: "Hallo Lead Velocity, ik wil graag een gesprek plannen over ",
+  formLink: "of vul het formulier in",
+};
+
 /** Menu (redesign 2026-12-10, akkoord Bart). Oplossingen heeft een uitklapmenu met de vier oplossingen. */
 export const mainNav = [
   { label: "Home", href: "/" },

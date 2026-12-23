@@ -16,7 +16,7 @@ export type TrackParams = {
   cta_id?: string;
   demo_id?: string;
   step?: number;
-  channel?: "telefoon" | "mail";
+  channel?: "telefoon" | "mail" | "agenda" | "whatsapp";
   /** Niche-engine: alleen slugs, ids en versies uit de content. Nooit antwoorden, namen, e-mail of bedrijf. */
   niche_slug?: string;
   usecase_id?: string;
@@ -54,6 +54,7 @@ export function startAnalytics(src: string | null): void {
   document.head.appendChild(script);
   document.addEventListener("click", (e) => {
     const link = (e.target as Element).closest?.('a[href^="tel:"], a[href^="mailto:"]');
-    if (link) track("contact_click", { channel: link.getAttribute("href")!.startsWith("tel:") ? "telefoon" : "mail" });
+    // Links in het contactmenu tellen zichzelf (data-self-tracked), anders telt een klik dubbel.
+    if (link && !link.closest("[data-self-tracked]")) track("contact_click", { channel: link.getAttribute("href")!.startsWith("tel:") ? "telefoon" : "mail" });
   });
 }

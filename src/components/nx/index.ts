@@ -17,3 +17,4 @@ export * from "./ClosingBurst";
 export * from "./Visuals";
 export * from "./ViewCursor";
 export * from "./HomeBlocks";
+export * from "./ContactDock";

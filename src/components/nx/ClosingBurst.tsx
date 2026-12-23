@@ -61,7 +61,7 @@ export function ClosingBurst({ title, body, source = "closing", eyebrow = "Grati
 
   if (!rich) {
     return (
-      <section data-tone="dark" className="nx-panel nx-dark relative mt-[var(--nx-section)] overflow-hidden py-[clamp(90px,12vw,160px)]">
+      <section data-closing-cta data-tone="dark" className="nx-panel nx-dark relative mt-[var(--nx-section)] overflow-hidden py-[clamp(90px,12vw,160px)]">
         <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_60%_at_50%_100%,rgba(58,122,242,0.35),transparent_70%)]" />
         {content}
       </section>
@@ -69,7 +69,7 @@ export function ClosingBurst({ title, body, source = "closing", eyebrow = "Grati
   }
 
   return (
-    <section ref={track} className="relative mt-[var(--nx-section)] h-[230svh]">
+    <section ref={track} data-closing-cta className="relative mt-[var(--nx-section)] h-[230svh]">
       <div ref={stage} data-tone="dark" className="nx-panel nx-dark sticky top-2 flex h-[calc(100svh-16px)] items-center justify-center overflow-hidden">
         <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(50%_50%_at_50%_50%,rgba(58,122,242,0.28),transparent_70%)]" />
         <div aria-hidden className="pointer-events-none absolute inset-0 [mask-image:radial-gradient(closest-side_at_50%_50%,transparent_42%,#000_62%)]">

@@ -150,6 +150,7 @@ export function Header() {
             <Button
               to={checkHref({ source: "header" })}
               ctaId="header"
+              data-contact-menu
               size="sm"
               arrow={false}
               variant={whiteText ? "light" : "ink"}
@@ -207,7 +208,7 @@ export function Header() {
               <p className="text-[15px] text-nx-body">{solutionsPage.intro}</p>
               <div className="flex gap-2">
                 <Button to="/oplossingen" size="sm" arrow={false}>Alle oplossingen</Button>
-                <Button to={checkHref({ source: "menu" })} ctaId="menu" size="sm" arrow={false} variant="blue">{ctaLabels.short}</Button>
+                <Button to={checkHref({ source: "menu" })} ctaId="menu" data-contact-menu size="sm" arrow={false} variant="blue">{ctaLabels.short}</Button>
               </div>
             </div>
           </div>
@@ -271,7 +272,7 @@ function MobileMenu({ open, onClose, pathname }: { open: boolean; onClose: () =>
         </nav>
         <p className="mt-6 text-[14px] text-nx-body">{contact.email} · {contact.phone}</p>
         <div className="mt-4 flex flex-wrap gap-2">
-          <Button to={checkHref({ source: "mobile_menu" })} ctaId="mobile_menu" arrow={false} onClick={onClose}>{ctaLabels.short}</Button>
+          <Button to={checkHref({ source: "mobile_menu" })} ctaId="mobile_menu" data-contact-menu arrow={false} onClick={onClose}>{ctaLabels.short}</Button>
           <Button to={contact.phoneHref} variant="blue" arrow={false}>Bellen</Button>
         </div>
       </div>
