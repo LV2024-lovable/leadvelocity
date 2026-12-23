@@ -1,5 +1,7 @@
 # Lead Velocity — Project Context voor Claude
 
+> **Gezamenlijke reviewafspraken:** lees vóór iedere nieuwe taak ook [AGENTS.md](AGENTS.md) en [docs/ai-collaboration-protocol.md](docs/ai-collaboration-protocol.md). Deze documenten regelen samenwerking, taakoverdracht, wederzijdse reviews en releasegates. De bestaande inhoudelijke projectcontext hieronder blijft gelden; leg conflicten expliciet voor aan de eigenaar.
+
 **Laatst bijgewerkt:** 2026-11-08
 
 Dit document bevat alle context die Claude nodig heeft om zinvol mee te werken aan Lead Velocity. Lees het in z'n geheel voordat je begint met taken — positionering, product, tone-of-voice en do-not's staan hier allemaal.
