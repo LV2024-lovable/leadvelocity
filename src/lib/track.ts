@@ -1,7 +1,10 @@
 export type TrackEvent =
   | "cta_click" | "demo_open" | "demo_step" | "form_start"
   | "calculator_start" | "calculator_result"
-  | "form_submit_success" | "form_submit_error" | "meeting_booked" | "contact_click";
+  | "form_submit_success" | "form_submit_error" | "meeting_booked" | "contact_click"
+  // Niche-engine (brief §12). calendar_click is een klik, geen boeking; guide_download is een download, niet "gelezen".
+  | "niche_view" | "demo_complete" | "check_start" | "check_complete" | "guide_download"
+  | "guide_request_success" | "session_request_success" | "calendar_click";
 
 /** Alleen niet-persoonlijke parameters (handover §18). */
 export type TrackParams = {
@@ -14,6 +17,13 @@ export type TrackParams = {
   demo_id?: string;
   step?: number;
   channel?: "telefoon" | "mail";
+  /** Niche-engine: alleen slugs, ids en versies uit de content. Nooit antwoorden, namen, e-mail of bedrijf. */
+  niche_slug?: string;
+  usecase_id?: string;
+  offer_version?: string;
+  variant?: string;
+  scenario?: string;
+  fit?: string;
 };
 
 type Plausible = ((event: string, options?: { props: Record<string, string | number> }) => void) & { q?: unknown[] };

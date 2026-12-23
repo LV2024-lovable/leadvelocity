@@ -7,7 +7,8 @@ import { build, type Plugin } from "vite";
 
 /**
  * Schrijft na `vite build` per route een eigen index.html met tekst en head-tags, zodat crawlers
- * zonder JavaScript de pagina kunnen lezen. Faalt dit, dan blijft de gewone SPA-build staan.
+ * zonder JavaScript de pagina kunnen lezen. Faalt dit, dan faalt de build (build brief 2026-12-23 §13: niet stil
+ * slagen). Routes uit `requiredRoutes` moeten een H1 bevatten.
  * Daarnaast, uit dezelfde routelijst (dus nooit verouderd):
  * - dist/sitemap.xml met alleen indexeerbare routes en een lastmod per pagina;
  * - dist/404.html (noindex) voor hosts die bij een onbekend pad een 404-pagina uitserveren;
@@ -45,11 +46,13 @@ function redirectStub(siteUrl: string, to: string): string {
 }
 export function prerender(): Plugin {
   let root = "";
+  let define: Record<string, unknown> | undefined;
   return {
     name: "lv-prerender",
     apply: "build",
     configResolved(config) {
       root = config.root;
+      define = config.define; // o.a. __LV_PILOT_PREVIEW__, zodat de prerender dezelfde vlag ziet als de bundel
     },
     async closeBundle() {
       const outDir = path.join(root, "node_modules/.lv-prerender");
@@ -58,13 +61,14 @@ export function prerender(): Plugin {
           root,
           configFile: false,
           logLevel: "error",
+          define,
           plugins: [react()],
           publicDir: false,
           resolve: { alias: { "@": path.join(root, "src") } },
           ssr: { noExternal: ["react-helmet-async"] },
           build: { ssr: "src/entry-server.tsx", outDir, emptyOutDir: true },
         });
-        const { render, routes, sitemapEntries, redirectList, siteUrl } = await import(pathToFileURL(path.join(outDir, "entry-server.js")).href);
+        const { render, routes, requiredRoutes, sitemapEntries, redirectList, siteUrl } = await import(pathToFileURL(path.join(outDir, "entry-server.js")).href);
         const template = readFileSync(path.join(root, "dist/index.html"), "utf8")
           .replace(/<title>.*?<\/title>\s*/s, "")
           .replace(/<meta data-rh="true"[^>]*>\s*/g, "");
@@ -76,7 +80,9 @@ export function prerender(): Plugin {
           const dir = path.join(root, "dist", route);
           mkdirSync(dir, { recursive: true });
           writeFileSync(path.join(dir, "index.html"), page);
+          if ((requiredRoutes as string[]).includes(route) && !/<h1[\s>]/.test(html)) throw new Error(`prerender: ${route} heeft geen H1`);
         }
+        for (const r of requiredRoutes as string[]) if (!(routes as string[]).includes(r)) throw new Error(`prerender: vereiste route ${r} ontbreekt`);
         // 404-pagina (noindex), voor hosts die 404.html met status 404 uitserveren.
         {
           const { html, head } = render("/404");
@@ -101,7 +107,8 @@ export function prerender(): Plugin {
         }
         console.log(`✓ prerender: ${routes.length} routes, sitemap met ${entries.length} URL's, ${stubs} doorverwijzingen, 404.html`);
       } catch (error) {
-        console.warn("⚠ prerender overgeslagen, de build blijft een SPA:", error);
+        console.error("✗ prerender mislukt:", error);
+        throw error;
       } finally {
         rmSync(outDir, { recursive: true, force: true });
       }
