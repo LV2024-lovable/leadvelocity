@@ -27,6 +27,6 @@
 - [ ] Geen geheimen of persoonsgegevens in de diff, logs of fixtures.
 - [ ] Geen fictieve claims of testresultaten.
 - [ ] Geen live verzending, betaalde acties, productie-DB-wijziging of release zonder expliciet akkoord.
-- [ ] De eigenaar beoordeelt en beslist over merge/livegang.
+- [ ] De eigenaar beslist over merge en livegang. Uitzondering: merge binnen de merge-delegatie in AGENTS.md (documentatie en beperkte workflowwijzigingen, na Claude-review PASS). Livegang altijd de eigenaar.
 
 <!-- Gebruik review:commercial voor een gerichte onafhankelijke groeireview zodra die workflow is geconfigureerd. -->
