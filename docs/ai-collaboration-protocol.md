@@ -17,9 +17,10 @@ Deze openbare documentatie bevat uitsluitend generieke samenwerkingsafspraken. V
 ### Gates
 
 - De eigenaar keurt scope of een change in scope goed; ontbrekende cruciale informatie blokkeert uitvoering.
-- Nieuwe opdracht = nieuwe Issue; PR linkt Issue. Statussen: triage / ready / in-progress / review / changes-required / owner-approval / done / blocked.
+- Nieuwe opdracht = nieuwe Issue; PR linkt Issue. Statussen (voorgenomen; nog geen GitHub-labels, tot dan in de PR-tekst bijhouden): triage / ready / in-progress / review / changes-required / owner-approval / done / blocked.
 - Een review geldt voor de specifieke head commit; bij inhoudelijke wijziging is herreview nodig. Een reviewer schrijft geen eigen goedkeuring op onaf werk. GitHub-botreview of een afgehandelde taak staat niet gelijk aan toestemming voor release.
 - Maximaal twee automatische correctierondes, per Issue/PR. Daarna escaleren naar eigenaar; geen door botcomments veroorzaakte oneindige triggers. Gebruik idempotency op repository, PR-nummer, head SHA en reviewtype; alleen nieuwe, opt-in commits. Stel limieten aan agentruns, runtime en kosten.
+- Merge en livegang zijn twee aparte besluiten. Een merge op `main` zet de site niet vanzelf live: publiceren in Lovable is een losse handeling van de eigenaar, daarna wordt live gecontroleerd. Mocht een merge ooit wel automatisch deployen, dan vraagt de merge vooraf het akkoord van de eigenaar voor die deployment.
 - Volg het beginsel van minimale rechten. Alleen vertrouwde gebruikers mogen een agent activeren. GitHub Actions en webhooks moeten expliciete filters hebben; onbetrouwbare publieke comments/PR's zijn geen autorisatie. Publiceer nooit privé-reviewinformatie in een openbare comment.
 
 ## Review checklist
@@ -29,9 +30,21 @@ Deze openbare documentatie bevat uitsluitend generieke samenwerkingsafspraken. V
 3. **Technisch:** correctness, regressies, data, veiligheid, accessibility, performance en tests zoals relevant; geen claims over ongeteste routes.
 4. **Review-output:** head SHA, link naar Issue/PR, samenvatting, P0/P1-blockers met onderbouwing, P2-verbeteringen, checks/uitkomsten en onbekenden, PASS/CHANGES REQUIRED/BLOCKED. Geef terug wat opgelost of opnieuw getest moet worden.
 
+## Toetsbaarheid van de gates
+
+Elke regel hieronder geldt pas als bewezen na een test met resultaat, commit en link in de Issue/PR.
+
+| Regel | Test | Verwacht resultaat |
+|---|---|---|
+| Zelfde head SHA | Trigger een review twee keer zonder nieuwe commit | Tweede trigger levert geen nieuwe review op (of een verwijzing naar de bestaande) |
+| Nieuwe head SHA | Push een commit en trigger opnieuw | Nieuwe review die de nieuwe SHA noemt |
+| Max. twee correctierondes | Tel rondes in de PR (template: `Correctieronde: n/2`) | Na ronde 2 geen automatische ronde meer; escalatie naar de eigenaar in een comment |
+| Geen botlussen | Laat een botcomment op de PR achter | Geen nieuwe agentrun door die comment |
+| Merge ≠ livegang | Na merge: controleer of productie wijzigt vóór publicatie in Lovable | Productie wijzigt pas na publicatie door de eigenaar |
+
 ## Automatisering — voorgenomen, te installeren en te testen
 
-- Claude GitHub Actions: uitvoering vanaf expliciet geautoriseerde GitHub-opdrachten. Verifieer app, workflowfiles, actoren, secretsconfig en daadwerkelijke testrun; geen automatisering activeren die externe acties of kosten veroorzaakt zonder akkoord.
+- Claude GitHub Actions: uitvoering vanaf expliciet geautoriseerde GitHub-opdrachten. Status: nog niet geïnstalleerd (geen workflowbestand in `.github/workflows/`); een `@claude`-comment doet nu niets. Tot de installatie loopt Claude-review via een lokale sessie van de eigenaar. Verifieer app, workflowfiles, actoren, secretsconfig en daadwerkelijke testrun; geen automatisering activeren die externe acties of kosten veroorzaakt zonder akkoord.
 - Codex Automatic Review: onafhankelijke technische review van relevante pull requests. Gebruik Code Review Rules uit AGENTS.md; verifieer op een documentatie- of kleine test-PR.
 - Commerciële review: opt-in trigger `review:commercial` op een ready-for-review PR. Lees de werkelijke Issue, diff, testbewijs en recente reviewhistorie. Rapporteer privé aan eigenaar zolang de repo openbaar is, geen persoonsgegevens of commerciële strategie in openbare comments. Review opnieuw alleen na nieuwe head SHA en expliciete reviewbehoefte. Geen automatische merge.
 - Start met één gecontroleerde docs-PR. Test ieder onderdeel afzonderlijk. Voeg pas na bewijs een begrensde automatische correctieloop toe. Status van daadwerkelijke installatie en werking wordt in de Issue/PR vastgelegd; dit document pretendeert geen live koppeling.
