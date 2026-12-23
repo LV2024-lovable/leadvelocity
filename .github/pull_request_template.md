@@ -29,4 +29,4 @@
 - [ ] Geen live verzending, betaalde acties, productie-DB-wijziging of release zonder expliciet akkoord.
 - [ ] De eigenaar beslist over merge en livegang. Uitzondering: merge binnen de merge-delegatie in AGENTS.md (alleen de vaste lijst documentatiepaden in AGENTS.md, na Claude-review PASS). Livegang altijd de eigenaar.
 
-<!-- Gebruik review:commercial voor een gerichte onafhankelijke groeireview zodra die workflow is geconfigureerd. -->
+<!-- Zet het label review:commercial als een commerciële review van de eigenaar gewenst is (handmatig, geen workflow). -->
