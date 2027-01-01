@@ -88,7 +88,7 @@ export type FaqItem = { id: FaqId; q: string; a: string };
 
 export type BranchId =
   | "technische-groothandel" | "transport-logistiek" | "import-distributie" | "service-onderhoud"
-  | "maatwerk-montage" | "productie-maakindustrie" | "werving-selectie" | "zakelijke-dienstverlening";
+  | "maatwerk-montage" | "productie-maakindustrie" | "werving-selectie" | "zakelijke-dienstverlening" | "bouw-afbouw";
 
 /** Dossier van één branche op /voorbeelden/<id>; de volgorde van de velden volgt de pagina. */
 export type Branch = {
