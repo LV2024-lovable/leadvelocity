@@ -10,7 +10,7 @@ npm run build
 node scripts/check-seo.mjs
 ```
 
-Alle drie zonder fouten. `check-seo.mjs --table` toont per pagina de lengte van titel en description en het aantal inkomende links.
+Alle drie zonder fouten. Meldt de build "lastmod: N pagina('s) gewijzigd", draai dan `npm run seo:lastmod` en commit `src/content/lastmod.json`; zo krijgt alleen een gewijzigde pagina een nieuwe datum in de sitemap. `check-seo.mjs --table` toont per pagina de lengte van titel en description en het aantal inkomende links.
 
 Lokaal bekijken: `npx vite preview` en adressen openen **met een slash aan het eind** (`/diensten/ai-agents/`). Zonder slash geeft de previewserver de homepage-HTML terug; dat is een eigenschap van de previewserver, niet van de site.
 
@@ -44,6 +44,12 @@ Tekst aanpassen en `updated` op vandaag zetten. Alleen bij een inhoudelijke wijz
 1. Regel toevoegen in `src/content/redirects.ts` (oud → nieuw).
 2. Het oude pad uit `indexableRoutes` halen.
 3. De build schrijft een doorverwijspagina. Interne links naar het oude adres aanpassen; `check-seo.mjs` meldt ze.
+
+## Na een publicatie
+
+1. Live nakijken: `curl -s https://leadvelocity.nl/sitemap.xml | grep -c "<loc>"` en één gewijzigde pagina.
+2. Bing en andere IndexNow-deelnemers op de hoogte brengen, met akkoord van Bart: `npm run seo:indexnow -- --send` (alles) of met paden erachter (`-- --send /prijzen`). Zonder `--send` zie je alleen wat er verstuurd zou worden.
+3. Google kent geen IndexNow: daar de sitemap in Search Console laten staan en voor een belangrijke nieuwe pagina "Indexering aanvragen".
 
 ## Maandelijks
 

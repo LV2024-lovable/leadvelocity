@@ -1,6 +1,6 @@
 # SEO-voortgang
 
-Laatst bijgewerkt: 2026-12-17. Branch `seo-groei`, lokale commits, niet gepusht, niet live.
+Laatst bijgewerkt: 2027-01-02. De branches `seo-groei`, `seo-404-titels` en `seo-titels-kruimels-snelheid` staan live; `seo-indexering` (2027-01-02) nog niet. Zie `CHANGELOG.md` voor de laatste meting.
 
 ## Onderzocht
 
@@ -45,7 +45,8 @@ Niet getest: gedrag op de echte hosting (statuscodes, cache), Rich Results Test 
 | Wat | Wie | Prio |
 |---|---|---|
 | Branch beoordelen en live zetten | Bart | 1 |
-| Search Console en Bing Webmaster Tools koppelen, sitemap indienen; op 2026-12-22 kende Google maar 4 oude pagina's | Bart (DNS) | 1 |
+| Search Console en Bing Webmaster Tools koppelen, sitemap indienen; op 2027-01-02 toont Google de nieuwe pagina's, het aantal is zonder Search Console niet te bepalen | Bart (DNS) | 1 |
+| Na publicatie van `seo-indexering`: IndexNow-melding versturen (`npm run seo:indexnow -- --send`) | Bart (akkoord) | 1 |
 | Plausible aanzetten | Bart | 1 |
 | Echte 404 en 301 op de hosting | Bart / Lovable | 1 |
 | Rich Results Test na livegang | Na deploy | 1 |

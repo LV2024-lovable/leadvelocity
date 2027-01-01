@@ -149,7 +149,7 @@ Canonieke host is `https://leadvelocity.nl` zonder `www` (`SITE_URL`). Eén rout
 
 ### Prerender
 
-`vite build` schrijft via `scripts/prerender-plugin.ts` per route uit `indexableRoutes` en `nicheRoutes` een eigen `index.html` met tekst en head-tags; lazy routes (archief) blijven SPA. Nieuwe pagina's hoeven alleen in die lijsten. `public/llms.txt` noemt de prijzen; de check bewaakt dat.
+`vite build` schrijft via `scripts/prerender-plugin.ts` per route uit `indexableRoutes` en `nicheRoutes` een eigen `index.html` met tekst en head-tags; lazy routes (archief), `/brand` en `/bedankt` krijgen een lege pagina met noindex en een eigen canonical (`shellRoutes` in `src/entry-server.tsx`), omdat de host anders de homepage-HTML teruggeeft. Lastmod in de sitemap komt per pagina uit `src/content/lastmod.json`; na een inhoudelijke wijziging `npm run seo:lastmod` draaien en het bestand committen. IndexNow voor Bing: `npm run seo:indexnow` (proefrun; `-- --send` alleen na publicatie en met akkoord van Bart). Nieuwe pagina's hoeven alleen in die lijsten. `public/llms.txt` noemt de prijzen; de check bewaakt dat.
 
 ### Formulier-integratie
 

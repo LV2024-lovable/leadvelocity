@@ -1,0 +1,254 @@
+{
+  "/": {
+    "hash": "5eaae1757f932aee",
+    "date": "2027-01-01"
+  },
+  "/oplossingen": {
+    "hash": "6c8c9b4c547581e4",
+    "date": "2027-01-01"
+  },
+  "/oplossingen/sales-gtm-intelligence": {
+    "hash": "e44821c30b8c0b4c",
+    "date": "2027-01-01"
+  },
+  "/oplossingen/workflow-operations": {
+    "hash": "1d1bdd2e41c007df",
+    "date": "2027-01-01"
+  },
+  "/oplossingen/ai-agents-communicatie": {
+    "hash": "c5b87c697ae661b2",
+    "date": "2027-01-01"
+  },
+  "/oplossingen/platformen-data": {
+    "hash": "92ee33ecbc88618b",
+    "date": "2027-01-01"
+  },
+  "/diensten": {
+    "hash": "7ac4bf83a66ae8a5",
+    "date": "2027-01-01"
+  },
+  "/diensten/procesautomatisering": {
+    "hash": "ab206dbd2f8e7a37",
+    "date": "2027-01-01"
+  },
+  "/diensten/ai-agents": {
+    "hash": "1920ff2ab518ef7d",
+    "date": "2027-01-01"
+  },
+  "/diensten/ai-telefonist": {
+    "hash": "5d3cc907e4c3f6f5",
+    "date": "2027-01-01"
+  },
+  "/diensten/whatsapp-assistent": {
+    "hash": "a0c2cb504c650a4f",
+    "date": "2027-01-01"
+  },
+  "/diensten/leadgeneratie": {
+    "hash": "b07807da7f6edb0c",
+    "date": "2027-01-01"
+  },
+  "/diensten/ai-outreach": {
+    "hash": "6314a9123185a227",
+    "date": "2027-01-01"
+  },
+  "/diensten/dashboards-rapportages": {
+    "hash": "c24f5c78add05d17",
+    "date": "2027-01-01"
+  },
+  "/diensten/api-koppelingen": {
+    "hash": "be258bc66800df36",
+    "date": "2027-01-01"
+  },
+  "/diensten/maatwerk-software": {
+    "hash": "f59c6bff362a6a6b",
+    "date": "2027-01-01"
+  },
+  "/diensten/recruitment-software": {
+    "hash": "a32412e738989034",
+    "date": "2027-01-01"
+  },
+  "/diensten/leads-nabellen": {
+    "hash": "a194f5a5f55aa30a",
+    "date": "2027-01-01"
+  },
+  "/diensten/offertes-opvolgen": {
+    "hash": "d822bfc2cabb5b97",
+    "date": "2027-01-01"
+  },
+  "/diensten/kopers-voor-voorraad": {
+    "hash": "cd6fe43f4d285940",
+    "date": "2027-01-01"
+  },
+  "/diensten/afspraken-bevestigen": {
+    "hash": "6c6fa473479c3ee3",
+    "date": "2027-01-01"
+  },
+  "/diensten/sollicitanten-nabellen": {
+    "hash": "e681c9d27726bcd4",
+    "date": "2027-01-01"
+  },
+  "/diensten/ai-implementatie": {
+    "hash": "e6e39cd480ea7ad5",
+    "date": "2027-01-01"
+  },
+  "/diensten/ai-consultancy": {
+    "hash": "6324a0cd4142e123",
+    "date": "2027-01-01"
+  },
+  "/diensten/ai-chatbot": {
+    "hash": "bf3d6cc164eaebed",
+    "date": "2027-01-01"
+  },
+  "/diensten/documentverwerking": {
+    "hash": "9baa3161d6f6bcd9",
+    "date": "2027-01-01"
+  },
+  "/diensten/offertes-maken-met-ai": {
+    "hash": "240b823535fa81f3",
+    "date": "2027-01-01"
+  },
+  "/diensten/claude-chatgpt-voor-bedrijven": {
+    "hash": "c5c4ee55eb525b12",
+    "date": "2027-01-01"
+  },
+  "/diensten/n8n-automatisering": {
+    "hash": "593e90c92efabe26",
+    "date": "2027-01-01"
+  },
+  "/ai-bureau-amsterdam": {
+    "hash": "06d0220dd6da96d6",
+    "date": "2027-01-01"
+  },
+  "/aanpak": {
+    "hash": "8ca6dcb8be9fd65c",
+    "date": "2027-01-01"
+  },
+  "/voorbeelden": {
+    "hash": "9d5f3633ff038a32",
+    "date": "2027-01-01"
+  },
+  "/prijzen": {
+    "hash": "ec5c3e339ddc683b",
+    "date": "2027-01-01"
+  },
+  "/over": {
+    "hash": "6817a2acc0308c98",
+    "date": "2027-01-01"
+  },
+  "/contact": {
+    "hash": "b7d7e9667c969596",
+    "date": "2027-01-01"
+  },
+  "/veiligheid": {
+    "hash": "9c1f07203d92f7e2",
+    "date": "2027-01-01"
+  },
+  "/cases": {
+    "hash": "11d6d77b219b149d",
+    "date": "2027-01-01"
+  },
+  "/cases/dome-auctions": {
+    "hash": "0ac963af686cf66b",
+    "date": "2027-01-01"
+  },
+  "/cases/upply-jobs": {
+    "hash": "6f19578b58e0b0aa",
+    "date": "2027-01-01"
+  },
+  "/cases/de-fotomeiden": {
+    "hash": "d145c0a70e1c3c5a",
+    "date": "2027-01-01"
+  },
+  "/cases/oozy": {
+    "hash": "d7d91955938eedb0",
+    "date": "2027-01-01"
+  },
+  "/cases/hey-nilo": {
+    "hash": "08cdcfdd5c326a7a",
+    "date": "2027-01-01"
+  },
+  "/cases/tourdex": {
+    "hash": "e168b2d99e39ee1e",
+    "date": "2027-01-01"
+  },
+  "/strategiegesprek": {
+    "hash": "a089185f3c1ce538",
+    "date": "2027-01-01"
+  },
+  "/privacy": {
+    "hash": "f6ab2e76d39c8990",
+    "date": "2027-01-01"
+  },
+  "/voorbeelden/technische-groothandel": {
+    "hash": "ba71cc894edca58f",
+    "date": "2027-01-01"
+  },
+  "/voorbeelden/transport-logistiek": {
+    "hash": "b8a5064bbab2b959",
+    "date": "2027-01-01"
+  },
+  "/voorbeelden/import-distributie": {
+    "hash": "a92fefbc63b65f61",
+    "date": "2027-01-01"
+  },
+  "/voorbeelden/service-onderhoud": {
+    "hash": "3080d037d95c6a2f",
+    "date": "2027-01-01"
+  },
+  "/voorbeelden/maatwerk-montage": {
+    "hash": "d57f3fb0f3e4e960",
+    "date": "2027-01-01"
+  },
+  "/voorbeelden/productie-maakindustrie": {
+    "hash": "2118baef27434561",
+    "date": "2027-01-01"
+  },
+  "/kennisbank": {
+    "hash": "6d247a552c97c4e5",
+    "date": "2027-01-01"
+  },
+  "/kennisbank/wat-kost-ai-implementatie": {
+    "hash": "2224ec0bab2237c0",
+    "date": "2027-01-01"
+  },
+  "/kennisbank/roi-van-ai-berekenen": {
+    "hash": "593ebc68c9ae1c40",
+    "date": "2027-01-01"
+  },
+  "/kennisbank/welke-bedrijfsprocessen-automatiseren-met-ai": {
+    "hash": "abec9a9fbce69991",
+    "date": "2027-01-01"
+  },
+  "/kennisbank/wat-is-een-ai-agent": {
+    "hash": "a05da82a31f84dd1",
+    "date": "2027-01-01"
+  },
+  "/kennisbank/ai-implementeren-zelf-of-uitbesteden": {
+    "hash": "6d63602165d542ca",
+    "date": "2027-01-01"
+  },
+  "/kennisbank/ai-toepassingen-mkb-voorbeelden": {
+    "hash": "bc4689437cc05246",
+    "date": "2027-01-01"
+  },
+  "/kennisbank/ai-bureau-kiezen": {
+    "hash": "e97c1a42f8f2e429",
+    "date": "2027-01-01"
+  },
+  "/kennisbank/wat-is-n8n": {
+    "hash": "a6f3abfa03f6e38e",
+    "date": "2027-01-01"
+  },
+  "/kennisbank/claude-of-chatgpt-voor-je-bedrijf": {
+    "hash": "6d862200bfa97c68",
+    "date": "2027-01-01"
+  },
+  "/kennisbank/ai-agent-maken": {
+    "hash": "8820b0001446b324",
+    "date": "2027-01-01"
+  },
+  "/ai-roi-calculator": {
+    "hash": "1951ecf785fa69be",
+    "date": "2027-01-01"
+  }
+}

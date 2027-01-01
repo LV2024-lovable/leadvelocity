@@ -1,5 +1,6 @@
 import { execSync } from "node:child_process";
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import react from "@vitejs/plugin-react-swc";
@@ -10,7 +11,9 @@ import { build, type Plugin } from "vite";
  * zonder JavaScript de pagina kunnen lezen. Faalt dit, dan faalt de build (build brief 2026-12-23 §13: niet stil
  * slagen). Routes uit `requiredRoutes` moeten een H1 bevatten.
  * Daarnaast, uit dezelfde routelijst (dus nooit verouderd):
- * - dist/sitemap.xml met alleen indexeerbare routes en een lastmod per pagina;
+ * - dist/sitemap.xml met alleen indexeerbare routes en een lastmod per pagina (zie LASTMOD_FILE);
+ * - per route die pas in de browser laadt (archief, /brand, /bedankt) een lege pagina met noindex en een eigen canonical,
+ *   zodat de host daar niet de homepage-HTML voor teruggeeft;
  * - dist/404.html (noindex) voor hosts die bij een onbekend pad een 404-pagina uitserveren;
  * - per oude URL uit content/redirects.ts een klein HTML-bestand dat direct doorverwijst (canonical + meta refresh),
  *   zodat zoekmachines de verhuizing ook zonder JavaScript zien. De host kent geen 301-regels.
@@ -23,6 +26,22 @@ function contentDate(root: string): string {
     if (/^\d{4}-\d{2}-\d{2}$/.test(d)) return d;
   } catch { /* geen git in de build-omgeving */ }
   return new Date().toISOString().slice(0, 10);
+}
+
+/**
+ * Wijzigingsdatum per pagina voor de sitemap. Per route staat hier een vingerafdruk van de zichtbare tekst, de titel
+ * en de description, met de datum waarop die voor het laatst veranderde. Zo krijgt alleen een pagina die echt is
+ * gewijzigd een nieuwe lastmod; zoekmachines negeren lastmod als elke pagina bij elke build een nieuwe datum krijgt.
+ * Bijwerken na een inhoudelijke wijziging: `npm run seo:lastmod`. Is de lijst niet bijgewerkt, dan krijgt een
+ * gewijzigde pagina de datum van de laatste contentwijziging (de build faalt daar niet op).
+ */
+const LASTMOD_FILE = "src/content/lastmod.json";
+type LastmodList = Record<string, { hash: string; date: string }>;
+
+function fingerprint(html: string, head: string): string {
+  const pick = (re: RegExp) => head.match(re)?.[1] ?? "";
+  const text = html.replace(/<(script|style)[\s\S]*?<\/\1>/g, " ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+  return createHash("sha256").update([pick(/<title[^>]*>([^<]*)</), pick(/name="description" content="([^"]*)"/), text].join("\n")).digest("hex").slice(0, 16);
 }
 
 const escapeHtml = (v: string) => v.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
@@ -68,12 +87,14 @@ export function prerender(): Plugin {
           ssr: { noExternal: ["react-helmet-async"] },
           build: { ssr: "src/entry-server.tsx", outDir, emptyOutDir: true },
         });
-        const { render, routes, requiredRoutes, sitemapEntries, redirectList, siteUrl } = await import(pathToFileURL(path.join(outDir, "entry-server.js")).href);
+        const { render, routes, requiredRoutes, shellRoutes, sitemapEntries, redirectList, siteUrl } = await import(pathToFileURL(path.join(outDir, "entry-server.js")).href);
         const template = readFileSync(path.join(root, "dist/index.html"), "utf8")
           .replace(/<title>.*?<\/title>\s*/s, "")
           .replace(/<meta data-rh="true"[^>]*>\s*/g, "");
+        const hashes = new Map<string, string>();
         for (const route of routes as string[]) {
           const { html, head } = render(route);
+          hashes.set(route, fingerprint(html, head));
           const page = template
             .replace("</head>", `${head}\n  </head>`)
             .replace('<div id="root"></div>', `<div id="root" data-route="${route}">${html}</div>`);
@@ -88,24 +109,47 @@ export function prerender(): Plugin {
           const { html, head } = render("/404");
           writeFileSync(path.join(root, "dist/404.html"), template.replace("</head>", `${head}\n  </head>`).replace('<div id="root"></div>', `<div id="root">${html}</div>`));
         }
-        // Sitemap uit dezelfde lijst als de prerender.
+        // Routes die pas in de browser laden: lege pagina met noindex en een eigen canonical (geen data-route, dus een schone render).
+        for (const route of shellRoutes as string[]) {
+          const head = `<title data-rh="true">Lead Velocity</title><meta data-rh="true" name="robots" content="noindex, follow" /><link data-rh="true" rel="canonical" href="${escapeHtml(siteUrl + route)}" />`;
+          const dir = path.join(root, "dist", route);
+          mkdirSync(dir, { recursive: true });
+          writeFileSync(path.join(dir, "index.html"), template.replace("</head>", `${head}\n  </head>`));
+        }
+        // Sitemap uit dezelfde lijst als de prerender. Lastmod: eigen datum van een artikel, anders de datum uit LASTMOD_FILE.
         const fallbackDate = contentDate(root);
         const entries = sitemapEntries as { path: string; lastmod?: string }[];
+        const lastmodPath = path.join(root, LASTMOD_FILE);
+        const known: LastmodList = existsSync(lastmodPath) ? JSON.parse(readFileSync(lastmodPath, "utf8")) : {};
+        const next: LastmodList = {};
+        let stale = 0;
+        for (const e of entries) {
+          const hash = hashes.get(e.path) ?? "";
+          const prev = known[e.path];
+          if (prev?.hash === hash) next[e.path] = prev;
+          else { next[e.path] = { hash, date: fallbackDate }; stale++; }
+        }
+        if (process.env.LV_UPDATE_LASTMOD === "1") {
+          writeFileSync(lastmodPath, `${JSON.stringify(next, null, 2)}\n`);
+          console.log(`✓ ${LASTMOD_FILE}: ${stale} pagina('s) bijgewerkt naar ${fallbackDate}`);
+        } else if (stale) {
+          console.warn(`⚠ lastmod: ${stale} pagina('s) gewijzigd sinds ${LASTMOD_FILE}; draai \`npm run seo:lastmod\` en commit het bestand`);
+        }
         const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries
-          .map((e) => `  <url><loc>${siteUrl}${e.path === "/" ? "/" : e.path}</loc><lastmod>${e.lastmod ?? fallbackDate}</lastmod></url>`)
+          .map((e) => `  <url><loc>${siteUrl}${e.path === "/" ? "/" : e.path}</loc><lastmod>${e.lastmod ?? next[e.path].date}</lastmod></url>`)
           .join("\n")}\n</urlset>\n`;
         writeFileSync(path.join(root, "dist/sitemap.xml"), xml);
         // Oude URL's: statische doorverwijzing. Jokerpaden ("/*") en paden die al een echte pagina zijn, slaan we over.
-        const known = new Set(routes as string[]);
+        const written = new Set([...(routes as string[]), ...(shellRoutes as string[])]);
         let stubs = 0;
         for (const r of redirectList as { from: string; to: string }[]) {
-          if (r.from.includes("*") || known.has(r.from)) continue;
+          if (r.from.includes("*") || written.has(r.from)) continue;
           const dir = path.join(root, "dist", r.from);
           mkdirSync(dir, { recursive: true });
           writeFileSync(path.join(dir, "index.html"), redirectStub(siteUrl, r.to));
           stubs++;
         }
-        console.log(`✓ prerender: ${routes.length} routes, sitemap met ${entries.length} URL's, ${stubs} doorverwijzingen, 404.html`);
+        console.log(`✓ prerender: ${routes.length} routes, ${shellRoutes.length} lege noindex-pagina's, sitemap met ${entries.length} URL's, ${stubs} doorverwijzingen, 404.html`);
       } catch (error) {
         console.error("✗ prerender mislukt:", error);
         throw error;

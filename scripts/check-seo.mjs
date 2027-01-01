@@ -18,6 +18,8 @@ const pages = walk(DIST).map((file) => {
     description: decode(pick(/<meta[^>]*name="description"[^>]*content="([^"]*)"/)),
     canonical: pick(/<link[^>]*rel="canonical"[^>]*href="([^"]*)"/),
     noindex: /name="robots"[^>]*noindex/.test(html),
+    // Lege pagina voor een route die pas in de browser laadt (archief, /brand): alleen head-tags, geen tekst.
+    shell: /<div id="root"><\/div>/.test(html),
     h1: (html.match(/<h1[\s>]/g) || []).length,
     ld: [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1]),
     links: [...new Set([...html.matchAll(/<a[^>]*href="(\/[^"#?]*)[^"]*"/g)].map((m) => m[1].replace(/\/$/, "") || "/"))],
@@ -37,7 +39,8 @@ for (const p of real) {
   const want = HOST + (p.path === "/" ? "" : p.path);
   if (!p.title) errors.push(`${p.path}: geen title`);
   if (p.canonical !== want) errors.push(`${p.path}: canonical ${p.canonical} ≠ ${want}`);
-  if (p.h1 !== 1) errors.push(`${p.path}: ${p.h1} H1's`);
+  if (p.shell) { if (!p.noindex) errors.push(`${p.path}: lege pagina zonder noindex`); }
+  else if (p.h1 !== 1) errors.push(`${p.path}: ${p.h1} H1's`);
   for (const raw of p.ld) { try { JSON.parse(raw); } catch { errors.push(`${p.path}: ongeldige JSON-LD`); } }
   if (/www\.leadvelocity\.nl/.test(p.html)) errors.push(`${p.path}: bevat nog www.leadvelocity.nl`);
   if (!p.noindex) {
@@ -56,10 +59,16 @@ for (const p of real) {
     if (l !== p.path && inbound.has(l)) inbound.set(l, inbound.get(l) + 1);
   }
 }
+// De host geeft bij een onbekend pad dist/index.html terug. Elke route uit de app hoort dus een eigen bestand te hebben;
+// een link naar een pad zonder bestand valt hierboven al op als waarschuwing.
+const lastmods = existsSync(join(DIST, "sitemap.xml")) ? [...readFileSync(join(DIST, "sitemap.xml"), "utf8").matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map((m) => m[1]) : [];
+const today = new Date().toISOString().slice(0, 10);
+for (const d of lastmods) if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || d > today) errors.push(`sitemap: ongeldige of toekomstige lastmod ${d}`);
+if (lastmods.length !== sitemap.length) errors.push("sitemap: niet elke URL heeft een lastmod");
 for (const s of sitemapPaths) if (!byPath.has(s)) errors.push(`sitemap: ${s} heeft geen pagina`);
 for (const [path, n] of inbound) { const pg = byPath.get(path); if (!pg.noindex && n === 0) errors.push(`${path}: weespagina (geen interne links)`); else if (!pg.noindex && n < 3) warnings.push(`${path}: maar ${n} pagina('s) linken hierheen`); }
 
-console.log(`${real.length} pagina's (${real.filter((p) => !p.noindex).length} indexeerbaar), ${pages.length - real.length} doorverwijzingen, ${sitemap.length} URL's in de sitemap`);
+console.log(`${real.length} pagina's (${real.filter((p) => !p.noindex).length} indexeerbaar, ${real.filter((p) => p.shell).length} leeg met noindex), ${pages.length - real.length} doorverwijzingen, ${sitemap.length} URL's in de sitemap`);
 if (process.argv.includes("--table")) for (const p of real.filter((p) => !p.noindex)) console.log(`${p.path}\t${p.title?.length}\t${p.description?.length}\t${inbound.get(p.path)}\t${p.title}`);
 for (const w of warnings) console.log("⚠", w);
 for (const e of errors) console.log("✗", e);
