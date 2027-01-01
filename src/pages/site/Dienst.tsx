@@ -3,6 +3,7 @@ import { crumbsFor } from "@/content/breadcrumbs";
 import { ArrowUpRight, Check, Minus } from "lucide-react";
 import { services, servicePath, servicesPage } from "@/content/services";
 import { cases } from "@/content/cases";
+import { branchesForService, branchPage, branchPath } from "@/content/branches";
 import { home } from "@/content/pages";
 import { ctaLabels } from "@/content/site";
 import { checkHref } from "@/lib/cta";
@@ -20,6 +21,7 @@ export default function Dienst({ slug }: { slug: string }) {
   const L = servicesPage.labels;
   const related = s.caseSlugs.map((c) => cases.find((x) => x.slug === c)).filter((c): c is NonNullable<typeof c> => !!c && c.published);
   const siblings = services.filter((x) => x.slug !== s.slug && x.group === s.group).concat(services.filter((x) => x.slug !== s.slug && x.group !== s.group)).slice(0, 3);
+  const inBranches = branchesForService(s.slug);
   const source = `dienst_${s.slug.replace(/-/g, "_")}`;
 
   return (
@@ -137,6 +139,18 @@ export default function Dienst({ slug }: { slug: string }) {
               </Reveal>
             )}
           </div>
+        </section>
+      )}
+
+      {/* Dezelfde dienst, uitgewerkt per branche (volgt vanzelf uit `service` in branches.ts) */}
+      {inBranches.length > 0 && (
+        <section data-tone="light" className="nx-gutter pb-[var(--nx-section)]">
+          <Reveal className="rounded-tile bg-nx-grey p-[clamp(28px,3vw,44px)]">
+            <p className="nx-label text-nx-orange">{branchPage.serviceBacklinks}</p>
+            <ul data-service-branches className="mt-5 flex flex-wrap gap-2">
+              {inBranches.map((b) => <li key={b.id}><Link to={branchPath(b.id)} className="inline-flex min-h-[44px] items-center rounded-full bg-white px-4 text-[15px] hover:bg-[#e9e9e9]">{b.name}</Link></li>)}
+            </ul>
+          </Reveal>
         </section>
       )}
 

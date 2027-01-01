@@ -32,6 +32,11 @@ export const verhuisbedrijven: Niche = {
     include: ["Regionaal verhuisbedrijf", "Offerte op aanvraag of intakeformulier", "Team dat offertes opstelt"],
     exclude: ["Alleen leadbroker", "Geen offerteproces", "Volledig geïntegreerde calculator zonder aanvullende behoefte"],
   },
+  beyond: [
+    { service: "leads-nabellen", title: "Offerteaanvragen snel gebeld", body: "Wie een offerte aanvraagt, wordt kort daarna gebeld. De eerste vragen zijn dan al gesteld en je planner krijgt een samenvatting." },
+    { service: "offertes-opvolgen", title: "Offertes opvolgen", body: "Een overzicht van offertes die nog openstaan, met per offerte een conceptbericht. Je team beslist wie er wordt gebeld." },
+    { service: "leadgeneratie", title: "Zakelijke verhuizingen in beeld", body: "Bedrijven in je werkgebied die gaan verhuizen of uitbreiden, op een korte lijst met de reden erbij." },
+  ],
   heroUseCaseId: "move-intake",
   useCases: [
     {

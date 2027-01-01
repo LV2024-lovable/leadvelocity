@@ -1,224 +1,232 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Check, X } from "lucide-react";
+import { ArrowUpRight, Check, X } from "lucide-react";
 import { branchById, branchPage as L, branches, branchPath } from "@/content/branches";
-import { DEMO_CLOSING, DEMO_LABEL } from "@/content/demos";
+import { crumbsFor } from "@/content/breadcrumbs";
+import { cases } from "@/content/cases";
 import { home } from "@/content/pages";
 import { packages } from "@/content/pricing";
 import { branchSchema } from "@/content/schema";
+import { services, servicePath } from "@/content/services";
 import { ctaLabels } from "@/content/site";
 import type { BranchId } from "@/content/types";
-import { checkHref, demoHref } from "@/lib/cta";
+import { checkHref } from "@/lib/cta";
 import { cn } from "@/lib/utils";
-import { SiteLayout, Seo, Section, SectionHead, Reveal, CtaLink, Faq, Eyebrow, Card, ClosingCta } from "@/components/site";
+import { Seo } from "@/components/site/Seo";
+import { Layout, PageHero, Button, Reveal, SectionHead, WorkCard, ChatFaq, ClosingBurst, TextLink } from "@/components/nx";
+import { SolutionExplorer } from "@/components/branches/SolutionExplorer";
 
 /**
- * Branchepagina (spec 2026-11-04-branchepaginas): één sjabloon, de inhoud komt uit `branches`. Volgorde: wat speelt
- * er, wat herken je, wat bouwen we, een uitgewerkt voorbeeld, hoe we het bouwen, waar we op letten, vragen.
+ * Branchepagina (docs/branches/README.md): één sjabloon, de inhoud komt uit `branches`. Volgorde: hero → wat er speelt
+ * en wat je herkent → toepassingen per onderdeel van het bedrijf → één uitgewerkt voorbeeld → aansluiting op systemen
+ * en aanpak → waar we op letten → cases (als die er zijn) → eerste stap → vragen → verder kijken → slot.
  */
 export default function BranchPage({ id }: { id: BranchId }) {
   const b = branchById(id)!;
   const source = `branche-${b.id}`;
   const ctx = { category: b.categoryId, process: b.process };
   const pkg = packages.find((p) => p.id === b.firstStep.packageId)!;
-  const others = branches.filter((x) => x.id !== b.id);
+  const others = branches.filter((x) => x.id !== b.id && (x.indexable || !b.indexable));
+  const related = (b.caseSlugs ?? []).map((s) => cases.find((c) => c.slug === s)).filter((c): c is NonNullable<typeof c> => !!c && c.published);
+  const linked = [...new Set(b.solutions.map((s) => s.service).filter((s): s is string => !!s))].map((slug) => services.find((x) => x.slug === slug)!);
 
   return (
-    <SiteLayout>
+    <Layout>
       <Seo title={b.seoTitle} description={b.seoDescription} path={branchPath(b.id)} noindex={!b.indexable} schema={branchSchema(b)} crumb={b.name} />
+      <PageHero
+        crumbs={crumbsFor(branchPath(b.id), b.name) ?? undefined}
+        eyebrow={b.name}
+        title={b.h1}
+        intro={b.sub}
+        actions={
+          <>
+            <Button to={checkHref({ ...ctx, source })} ctaId={`${source}-hero`} variant="blue">{ctaLabels.primary}</Button>
+            <Button to="#toepassingen" variant="light" arrow={false}>{L.heroSecondary}</Button>
+          </>
+        }
+      />
 
-      <Section tone="surface" className="pb-12 pt-10 md:pb-16 md:pt-14">
-        <Link to="/voorbeelden" className="text-[14px] font-medium text-lv-muted underline-offset-4 hover:underline">{L.backLink}</Link>
-        <div className="mt-6 grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
-          <div>
-            <Eyebrow>{b.name}</Eyebrow>
-            <SectionHead as="h1" compact title={b.h1} intro={b.sub} />
-            <Reveal delay={0.1} className="mt-8">
-              <CtaLink to={checkHref({ ...ctx, source })} ctaId={`${source}-hero`}>{ctaLabels.primary}</CtaLink>
+      {/* Wat er speelt + wat je herkent */}
+      <section id="herkenbaar" data-tone="light" className="nx-section scroll-mt-24">
+        <div className="nx-gutter grid gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
+          <div data-branch-context className="lg:sticky lg:top-[120px] lg:self-start">
+            <SectionHead eyebrow={L.contextEyebrow} title={b.context.title} />
+            <Reveal delay={0.06}><p className="nx-lead mt-7 max-w-[560px] text-nx-body">{b.context.body}</p></Reveal>
+            <Reveal delay={0.1}>
+              <ul className="mt-7 flex flex-wrap gap-2">
+                {b.subsegments.map((s) => <li key={s} className="rounded-full bg-nx-grey px-3.5 py-1.5 text-[14px] text-nx-body">{s}</li>)}
+              </ul>
             </Reveal>
-            <p className="mt-4 text-[13px] leading-relaxed text-lv-muted">{ctaLabels.reassure}</p>
           </div>
-          <Reveal delay={0.1}>
-            <div data-branch-context className="rounded-[32px] bg-lv-ink p-7 text-white shadow-float-lg sm:p-9">
-              <h2 className="text-[21px] font-medium leading-tight tracking-[-0.025em]">{b.context.title}</h2>
-              <p className="mt-4 text-[15.5px] leading-relaxed text-white/75">{b.context.body}</p>
-              <p className="mt-5 text-[13px] leading-relaxed text-white/60">{b.subsegments.join(" · ")}</p>
-            </div>
-          </Reveal>
-        </div>
-      </Section>
-
-      <div>
-        <nav data-jump-bar aria-label={L.jumpLabel} className="sticky top-[61px] z-30 border-b border-lv-line bg-white/85 px-5 py-3 backdrop-blur-xl sm:px-6">
-          <div className="relative mx-auto max-w-6xl">
-            <ul className="flex gap-2 overflow-x-auto pr-10 [scrollbar-width:none] sm:pr-0">
-              {Object.entries(L.jump).map(([anchor, label]) => (
-                <li key={anchor} className="shrink-0">
-                  <a href={`#${anchor}`} className="inline-flex items-center rounded-full bg-white px-3.5 py-1.5 text-[14px] font-medium text-lv-ink shadow-button-light ring-1 ring-black/[0.05] transition-colors hover:bg-lv-surface">{label}</a>
-                </li>
+          <div>
+            <Reveal><h2 className="nx-h4">{L.painsTitle}</h2></Reveal>
+            <ul className="mt-6 divide-y divide-[var(--nx-line)] border-y border-[var(--nx-line)]">
+              {b.pains.map((p, i) => (
+                <Reveal as="li" key={p.title} delay={Math.min(i, 5) * 0.04} className="grid gap-2 py-6 sm:grid-cols-[auto_1fr] sm:gap-6">
+                  <span aria-hidden className="nx-label pt-1 text-nx-orange">{String(i + 1).padStart(2, "0")}</span>
+                  <div>
+                    <h3 className="text-[19px] font-medium leading-snug tracking-[-0.02em]">{p.title}</h3>
+                    <p className="mt-2 text-[16px] leading-[1.55] text-nx-body">{p.body}</p>
+                  </div>
+                </Reveal>
               ))}
             </ul>
-            <span aria-hidden className="pointer-events-none absolute inset-y-0 right-0 w-12 bg-gradient-to-l from-white to-white/0 sm:hidden" />
           </div>
-        </nav>
+        </div>
+      </section>
 
-        <Section id="herkenbaar" name="herkenbaar" className="scroll-mt-28">
-          <SectionHead title={L.painsTitle} />
-          <ul className="mt-10 grid gap-4 md:mt-12 md:grid-cols-2 lg:grid-cols-3">
-            {b.pains.map((p, i) => (
-              <li key={p.title} className="h-full">
-                <Reveal delay={i * 0.04} className="h-full">
-                  <Card className="h-full p-6 sm:p-7">
-                    <h3 className="text-[19px] font-semibold leading-snug tracking-[-0.02em]">{p.title}</h3>
-                    <p className="mt-3 text-[15.5px] leading-relaxed text-lv-body">{p.body}</p>
-                  </Card>
-                </Reveal>
-              </li>
-            ))}
-          </ul>
-        </Section>
+      {/* Toepassingen, te filteren per onderdeel van het bedrijf */}
+      <section id="toepassingen" data-tone="light" className="nx-panel nx-grey nx-section scroll-mt-24">
+        <div className="nx-gutter">
+          <SectionHead eyebrow={L.solutionsEyebrow} title={L.solutionsTitle} intro={L.solutionsIntro} />
+          <div className="mt-12"><SolutionExplorer branch={b} source={source} /></div>
+        </div>
+      </section>
 
-        <Section id="oplossingen" name="oplossingen" tone="surface" className="scroll-mt-28">
-          <SectionHead title={L.solutionsTitle} intro={L.solutionsIntro} />
-          <ol className="mt-10 space-y-4 md:mt-12">
-            {b.solutions.map((s, i) => (
-              <li key={s.id} id={s.id} data-branch-solution className="scroll-mt-36">
-                <Reveal>
-                  <Card float={false} className="grid gap-6 p-6 shadow-float sm:p-8 lg:grid-cols-[1fr_1fr] lg:gap-10">
-                    <div>
-                      <p className="text-[14px] font-medium text-lv-muted">{String(i + 1).padStart(2, "0")}</p>
-                      <h3 className="mt-1 text-[24px] font-semibold leading-tight tracking-[-0.025em]">{s.title}</h3>
-                      <p className="mt-4 text-[15.5px] leading-relaxed text-lv-body"><span className="font-medium text-lv-ink">{L.problemLabel}: </span>{s.problem}</p>
-                      <p className="mt-3 text-[15.5px] leading-relaxed text-lv-body"><span className="font-medium text-lv-ink">{L.buildLabel}: </span>{s.build}</p>
-                    </div>
-                    <dl className="space-y-4 rounded-[20px] bg-lv-surface p-5 text-[14.5px] leading-relaxed sm:p-6">
-                      <div><dt className="font-medium">{L.sourcesLabel}</dt><dd className="mt-1 text-lv-body">{s.sources.join(" · ")}</dd></div>
-                      <div><dt className="font-medium">{L.decidesLabel}</dt><dd className="mt-1 text-lv-body">{s.decides}</dd></div>
-                      <div><dt className="font-medium">{L.measuresLabel}</dt><dd className="mt-1 text-lv-body">{s.measures.join(" · ")}</dd></div>
-                      <div><dt className="font-medium">{L.packagesLabel}</dt><dd className="mt-1 text-lv-body">{s.packageIds.map((id) => packages.find((p) => p.id === id)!.name).join(" of ")}</dd></div>
-                    </dl>
-                  </Card>
-                </Reveal>
-              </li>
-            ))}
-          </ol>
-        </Section>
-
-        <Section id="voorbeeld" name="voorbeeld" className="scroll-mt-28">
-          <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
-          <div className="lg:sticky lg:top-40 lg:self-start">
-            <SectionHead eyebrow={DEMO_LABEL} title={b.example.title} intro={b.example.intro} />
-            <p className="mt-6 text-[13.5px] leading-relaxed text-lv-muted">{DEMO_CLOSING}</p>
-            {b.relatedDemo && (
-              <Link to={demoHref(b.relatedDemo, source)} className="group mt-5 inline-flex items-center gap-1.5 text-[15px] font-medium underline-offset-4 hover:underline">
-                {home.showcase.allLink} <ArrowRight aria-hidden className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-              </Link>
-            )}
+      {/* Eén uitgewerkt voorbeeld: wat het systeem doet en wat het team beslist */}
+      <section id="voorbeeld" data-tone="dark" className="nx-panel nx-dark nx-section mt-[10px] scroll-mt-24">
+        <div className="nx-gutter grid gap-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
+          <div className="lg:sticky lg:top-[120px] lg:self-start">
+            <SectionHead dark eyebrow={L.exampleEyebrow} title={b.example.title} />
+            <Reveal delay={0.06}><p className="nx-lead mt-7 max-w-[480px] text-nx-on-dark">{b.example.intro}</p></Reveal>
+            <Reveal delay={0.1}><p className="mt-6 max-w-[480px] text-[14px] leading-[1.55] text-white/50">{L.exampleNote}</p></Reveal>
           </div>
           <ol data-branch-example>
             {b.example.steps.map((s, i) => (
-              <li key={s.title} className="relative flex gap-5 pb-8 last:pb-0">
-                {i < b.example.steps.length - 1 && <span aria-hidden className="absolute bottom-0 left-[15px] top-9 w-px bg-lv-line" />}
-                <span aria-hidden className={cn("flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[13px] font-semibold", s.actor === "team" ? "bg-lv-lime text-lv-ink" : "bg-lv-surface text-lv-ink ring-1 ring-black/[0.05]")}>{i + 1}</span>
+              <Reveal as="li" key={s.title} delay={Math.min(i, 5) * 0.05} className="relative flex gap-5 pb-9 last:pb-0">
+                {i < b.example.steps.length - 1 && <span aria-hidden className="absolute bottom-0 left-[17px] top-11 w-px bg-white/15" />}
+                <span aria-hidden className={cn("flex h-9 w-9 flex-none items-center justify-center rounded-full text-[13px] font-medium", s.actor === "team" ? "bg-nx-blue text-white" : "bg-white/10 text-white")}>{i + 1}</span>
                 <div>
-                  <p className="text-[13.5px] font-medium text-lv-muted">{L.actorLabels[s.actor]}</p>
-                  <h3 className="mt-0.5 text-[19px] font-semibold tracking-[-0.02em]">{s.title}</h3>
-                  <p className="mt-1.5 text-[15.5px] leading-relaxed text-lv-body">{s.body}</p>
+                  <p className={cn("nx-label", s.actor === "team" ? "text-nx-blue" : "text-white/50")}>{L.actorLabels[s.actor]}</p>
+                  <h3 className="nx-h4 mt-2">{s.title}</h3>
+                  <p className="mt-2 max-w-[560px] text-[16px] leading-[1.55] text-nx-on-dark">{s.body}</p>
                 </div>
-              </li>
+              </Reveal>
             ))}
           </ol>
-          </div>
-        </Section>
+        </div>
+      </section>
 
-        <Section id="bouwen" name="bouwen" tone="surface" className="scroll-mt-28">
-          <SectionHead title={L.buildTitle} intro={L.buildIntro} />
-          <ol data-branch-layers className="mt-10 grid gap-3 md:mt-12 md:grid-cols-2 lg:grid-cols-4">
-            {b.build.layers.map((l, i) => (
-              <li key={l.title} className="rounded-[20px] bg-white p-6 shadow-button-light ring-1 ring-black/[0.04]">
-                <p className="text-[12.5px] font-medium text-lv-muted">{String(i + 1).padStart(2, "0")}</p>
-                <h3 className="mt-1 text-[19px] font-semibold tracking-[-0.02em]">{l.title}</h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-lv-body">{l.body}</p>
-              </li>
-            ))}
-          </ol>
-          <div className="mt-12 grid gap-10 lg:grid-cols-2">
-            <div>
-              <h3 className="text-[21px] font-semibold tracking-[-0.025em]">{b.build.systems.title}</h3>
-              <ul className="mt-4 flex flex-wrap gap-2">
-                {b.build.systems.items.map((s) => <li key={s} className="rounded-full bg-white px-3.5 py-1.5 text-[14px] ring-1 ring-black/[0.06]">{s}</li>)}
+      {/* Aansluiting op systemen + van gesprek tot beheer */}
+      <section id="aanpak" data-tone="light" className="nx-section scroll-mt-24">
+        <div className="nx-gutter">
+          <SectionHead eyebrow={L.buildEyebrow} title={L.buildTitle} intro={L.buildIntro} action={<TextLink to="/aanpak">{L.approachLink}</TextLink>} />
+          <div className="mt-12 grid gap-[10px] lg:grid-cols-2">
+            <Reveal className="rounded-tile bg-nx-grey p-[clamp(28px,3vw,44px)]">
+              <h3 className="nx-h4">{b.build.systems.title}</h3>
+              <ul className="mt-6 flex flex-wrap gap-2">
+                {b.build.systems.items.map((s) => <li key={s} className="rounded-full bg-white px-4 py-2 text-[15px]">{s}</li>)}
               </ul>
-              <p className="mt-4 text-[14px] leading-relaxed text-lv-muted">{b.build.systems.note}</p>
-            </div>
-            <div>
-              <h3 className="text-[21px] font-semibold tracking-[-0.025em]">{L.phasesTitle}</h3>
-              <ol className="mt-4 space-y-3">
-                {b.build.phases.map((p) => (
-                  <li key={p.title} className="text-[15.5px] leading-relaxed text-lv-body"><span className="font-medium text-lv-ink">{p.title}: </span>{p.body}</li>
+              <p className="mt-6 text-[14.5px] leading-[1.55] text-nx-body">{b.build.systems.note}</p>
+            </Reveal>
+            <Reveal delay={0.06} className="rounded-tile bg-nx-grey p-[clamp(28px,3vw,44px)]">
+              <h3 className="nx-h4">{L.phasesTitle}</h3>
+              <ol className="mt-5 divide-y divide-[var(--nx-line)]">
+                {b.build.phases.map((p, i) => (
+                  <li key={p.title} className="grid grid-cols-[auto_1fr] gap-4 py-3.5 text-[15.5px] leading-[1.55]">
+                    <span aria-hidden className="nx-label pt-1 text-nx-orange">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="text-nx-body"><span className="font-medium text-nx-ink">{p.title}. </span>{p.body}</span>
+                  </li>
                 ))}
               </ol>
+            </Reveal>
+          </div>
+
+          <div className="mt-[clamp(56px,6vw,96px)] grid gap-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
+            <div>
+              <SectionHead eyebrow={L.practicesEyebrow} title={L.practicesTitle} />
+              <Reveal delay={0.06}><p className="nx-lead mt-7 max-w-[440px] text-nx-body">{L.practicesIntro}</p></Reveal>
+            </div>
+            <div>
+              <ul data-branch-practices className="divide-y divide-[var(--nx-line)] border-y border-[var(--nx-line)]">
+                {b.practices.map((p) => (
+                  <Reveal as="li" key={p.title} className="flex gap-4 py-5">
+                    <Check aria-hidden className="mt-1 h-5 w-5 flex-none text-nx-blue" strokeWidth={2.5} />
+                    <div>
+                      <h3 className="text-[18px] font-medium leading-snug tracking-[-0.02em]">{p.title}</h3>
+                      <p className="mt-1.5 text-[16px] leading-[1.55] text-nx-body">{p.body}</p>
+                    </div>
+                  </Reveal>
+                ))}
+              </ul>
+              <Reveal className="mt-8 rounded-tile bg-nx-grey p-7">
+                <h3 className="text-[17px] font-medium">{L.notDoingTitle}</h3>
+                <ul className="mt-4 space-y-2.5 text-[15.5px] text-nx-body">
+                  {b.notDoing.map((x) => <li key={x} className="flex gap-2.5"><X aria-hidden className="mt-1 h-4 w-4 flex-none" />{x}</li>)}
+                </ul>
+              </Reveal>
             </div>
           </div>
-        </Section>
+        </div>
+      </section>
 
-        <Section id="aanpak" name="aanpak" className="scroll-mt-28">
-          <SectionHead title={L.practicesTitle} intro={L.practicesIntro} />
-          <ul data-branch-practices className="mt-10 grid gap-x-10 gap-y-7 md:mt-12 md:grid-cols-2">
-            {b.practices.map((p) => (
-              <li key={p.title} className="flex gap-3">
-                <Check aria-hidden className="mt-1 h-5 w-5 shrink-0" />
-                <div>
-                  <h3 className="text-[18px] font-semibold tracking-[-0.02em]">{p.title}</h3>
-                  <p className="mt-1.5 text-[15.5px] leading-relaxed text-lv-body">{p.body}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
-          <div className="mt-12 rounded-card p-7 ring-1 ring-lv-line sm:p-8">
-            <h3 className="text-[19px] font-semibold tracking-[-0.02em]">{L.notDoingTitle}</h3>
-            <ul className="mt-4 grid gap-3 text-[15.5px] text-lv-body md:grid-cols-3">
-              {b.notDoing.map((x) => <li key={x} className="flex gap-2.5"><X aria-hidden className="mt-1 h-4 w-4 shrink-0" />{x}</li>)}
-            </ul>
-          </div>
-        </Section>
-
-        <section data-section="eerste-stap" className="px-4 py-6 sm:px-6 md:py-10">
-          <Reveal className="mx-auto max-w-5xl">
-            <div className="flex flex-col gap-8 rounded-[32px] bg-lv-ink px-6 py-10 text-white shadow-float-lg sm:px-10 md:flex-row md:items-center md:justify-between md:px-14 md:py-12">
-              <div className="max-w-xl">
-                <h2 className="text-balance text-[clamp(1.6rem,3.2vw,2.4rem)] font-medium leading-[1.08] tracking-[-0.03em]">{b.firstStep.title}</h2>
-                <p className="mt-3 text-[16px] leading-relaxed text-white/75">{b.firstStep.body}</p>
-                <p className="mt-3 text-[14px] text-white/60">{L.packagePrefix} {pkg.name}. <Link to="/prijzen" className="underline underline-offset-4">{L.pricingLink}</Link></p>
-              </div>
-              <CtaLink to={checkHref({ ...ctx, source: `${source}-eerste-stap` })} ctaId={`${source}-eerste-stap`} variant="lime" className="shrink-0 self-start md:self-center">{ctaLabels.primary}</CtaLink>
+      {/* Cases met dezelfde techniek, alleen als ze er zijn */}
+      {related.length > 0 && (
+        <section id="cases" data-tone="light" className="nx-panel nx-grey nx-section scroll-mt-24">
+          <div className="nx-gutter">
+            <SectionHead eyebrow={L.casesEyebrow} title={L.casesTitle} intro={L.casesIntro} action={<TextLink to="/cases">{L.allCases}</TextLink>} />
+            <div className="mt-12 grid gap-10 md:grid-cols-2 xl:grid-cols-3">
+              {related.map((c, i) => <Reveal key={c.slug} delay={i * 0.06}><WorkCard c={c} index={i} /></Reveal>)}
             </div>
-          </Reveal>
+          </div>
         </section>
+      )}
 
-        <Section id="vragen" name="vragen" className="scroll-mt-28">
-          <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
-            <SectionHead title={L.faqTitle} />
-            <Faq extra={b.faqs} ids={b.faqIds} />
+      {/* Eerste stap */}
+      <section data-section="eerste-stap" data-tone="dark" className={cn("nx-panel nx-dark", related.length > 0 && "mt-[10px]")}>
+        <div className="nx-gutter flex flex-col gap-10 py-[clamp(48px,6vw,88px)] lg:flex-row lg:items-end lg:justify-between lg:gap-16">
+          <div className="max-w-[720px]">
+            <Reveal><p className="nx-label text-nx-orange">{L.firstStepEyebrow}</p></Reveal>
+            <Reveal delay={0.05}><h2 className="nx-h3 mt-5">{b.firstStep.title}</h2></Reveal>
+            <Reveal delay={0.1}><p className="nx-lead mt-5 text-nx-on-dark">{b.firstStep.body}</p></Reveal>
+            <Reveal delay={0.12}><p className="mt-5 text-[15px] text-white/60">{L.packagePrefix} {pkg.name}. <Link to="/prijzen" className="text-white underline underline-offset-4">{L.pricingLink}</Link></p></Reveal>
           </div>
-          {b.sources.length > 0 && (
-            <div data-branch-sources className="mt-14 border-t border-lv-line pt-6">
-              <h2 className="text-[14px] font-medium">{L.sourcesTitle}</h2>
-              <ul className="mt-2 space-y-1 text-[13.5px] text-lv-muted">
-                {b.sources.map((s) => <li key={s.url}><a href={s.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">{s.label}</a></li>)}
-              </ul>
-            </div>
-          )}
-          {others.length > 0 && (
-            <div className="mt-10">
-              <h2 className="text-[14px] font-medium">{L.otherTitle}</h2>
-              <ul className="mt-2 flex flex-wrap gap-2">
-                {others.map((o) => <li key={o.id}><Link to={branchPath(o.id)} className="inline-flex rounded-full bg-white px-3.5 py-1.5 text-[14px] font-medium ring-1 ring-black/[0.06] hover:bg-lv-surface">{o.name}</Link></li>)}
-              </ul>
-            </div>
-          )}
-        </Section>
-      </div>
+          <Reveal delay={0.15} className="flex-none">
+            <Button to={checkHref({ ...ctx, source: `${source}-eerste-stap` })} ctaId={`${source}-eerste-stap`} variant="blue">{ctaLabels.primary}</Button>
+            <p className="mt-4 max-w-[300px] text-[13.5px] leading-[1.5] text-white/55">{ctaLabels.micro}</p>
+          </Reveal>
+        </div>
+      </section>
 
-      <ClosingCta source={`${source}-bottom`} title={b.closingH2} category={b.categoryId} process={b.process} />
-    </SiteLayout>
+      <ChatFaq eyebrow={L.faqEyebrow} title={L.faqTitle} ids={b.faqIds} extra={b.faqs} />
+
+      {/* Verder kijken: diensten achter de toepassingen, andere branches, bronnen */}
+      <section data-tone="light" className="nx-gutter pb-[var(--nx-section)]">
+        <div className="grid gap-[10px] md:grid-cols-2">
+          {linked.length > 0 && (
+            <Reveal className="rounded-tile bg-nx-grey p-[clamp(28px,3vw,44px)]">
+              <p className="nx-label text-nx-orange">{L.relatedEyebrow}</p>
+              <h2 className="nx-h4 mt-4">{L.servicesTitle}</h2>
+              <ul data-branch-services className="mt-5 divide-y divide-[var(--nx-line)]">
+                {linked.map((s) => (
+                  <li key={s.slug}>
+                    <Link to={servicePath(s.slug)} className="group flex min-h-[48px] items-center justify-between gap-4 py-3 text-[16px]">
+                      {s.name}<ArrowUpRight aria-hidden className="h-4 w-4 flex-none text-nx-faint transition-colors group-hover:text-nx-ink" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          )}
+          <Reveal delay={0.06} className="rounded-tile bg-nx-grey p-[clamp(28px,3vw,44px)]">
+            <p className="nx-label text-nx-orange">{L.relatedEyebrow}</p>
+            <h2 className="nx-h4 mt-4">{L.otherTitle}</h2>
+            <ul className="mt-6 flex flex-wrap gap-2">
+              {others.map((o) => <li key={o.id}><Link to={branchPath(o.id)} className="inline-flex min-h-[44px] items-center rounded-full bg-white px-4 text-[15px] hover:bg-[#e9e9e9]">{o.name}</Link></li>)}
+            </ul>
+            <p className="mt-6"><TextLink to="/voorbeelden#branches">{L.backLink}</TextLink></p>
+            {b.sources.length > 0 && (
+              <div data-branch-sources className="mt-8 border-t border-[var(--nx-line)] pt-5">
+                <h3 className="text-[14px] font-medium">{L.sourcesTitle}</h3>
+                <ul className="mt-2 space-y-1 text-[14px] text-nx-body">
+                  {b.sources.map((s) => <li key={s.url}><a href={s.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">{s.label}</a></li>)}
+                </ul>
+              </div>
+            )}
+          </Reveal>
+        </div>
+      </section>
+
+      <ClosingBurst title={b.closingH2} body={home.closing.body} source={`${source}-bottom`} />
+    </Layout>
   );
 }

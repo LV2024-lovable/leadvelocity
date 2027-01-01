@@ -88,7 +88,10 @@ export type FaqItem = { id: FaqId; q: string; a: string };
 
 export type BranchId =
   | "technische-groothandel" | "transport-logistiek" | "import-distributie" | "service-onderhoud"
-  | "maatwerk-montage" | "productie-maakindustrie" | "werving-selectie" | "zakelijke-dienstverlening" | "bouw-afbouw";
+  | "maatwerk-montage" | "installatietechniek" | "productie-maakindustrie" | "werving-selectie" | "zakelijke-dienstverlening" | "bouw-afbouw";
+
+/** Domeinen waarin we toepassingen bouwen; de filter op de branchepagina en de breedtecheck gebruiken ze. */
+export type BranchDomain = "verkoop" | "aanvragen" | "klantcontact" | "operatie" | "inzicht" | "kennis";
 
 /** Dossier van één branche op /voorbeelden/<id>; de volgorde van de velden volgt de pagina. */
 export type Branch = {
@@ -109,10 +112,20 @@ export type Branch = {
   subsegments: string[];
   context: { title: string; body: string };
   pains: { title: string; body: string }[];
-  solutions: { id: string; /** Eerste indicatie, de scope ligt vast in het voorstel. */ packageIds: PackageId[]; title: string; problem: string; build: string; sources: string[]; decides: string; measures: string[] }[];
+  /** Minstens vier domeinen per branche, waaronder verkoop: de pagina draait nooit om één toepassing (check-content). */
+  solutions: {
+    id: string;
+    domain: BranchDomain;
+    /** Dienstpagina (`/diensten/<slug>`) die deze toepassing uitdiept. De dienstpagina linkt vanzelf terug. */
+    service?: string;
+    /** Eerste indicatie, de scope ligt vast in het voorstel. */
+    packageIds: PackageId[];
+    title: string; problem: string; build: string; sources: string[]; decides: string; measures: string[];
+  }[];
+  /** Gepubliceerde cases met dezelfde techniek, ook uit een andere branche. Leeg = geen caseblok. */
+  caseSlugs?: string[];
   example: { title: string; intro: string; steps: { actor: "system" | "team"; title: string; body: string }[] };
   build: {
-    layers: { title: string; body: string }[];
     systems: { title: string; items: string[]; note: string };
     phases: { title: string; body: string }[];
   };

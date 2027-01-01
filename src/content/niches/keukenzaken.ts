@@ -32,6 +32,11 @@ export const keukenzaken: Niche = {
     include: ["Zelfstandige keukenwinkel, showroom of keukenstudio", "Ontwerpgesprekken en offertes op maat", "Bij voorkeur een eigen showroom", "Zichtbare afspraak- of offerteflow"],
     exclude: ["Alleen webwinkel", "Hoofdkantoor bepaalt alle software, geen lokale zeggenschap", "Offertes volledig elders beheerd zonder toegankelijke bron"],
   },
+  beyond: [
+    { service: "leads-nabellen", title: "Showroomaanvragen snel gebeld", body: "Wie om contact vraagt, wordt kort daarna gebeld. Je adviseur krijgt een samenvatting en plant zelf de afspraak." },
+    { service: "offertes-opvolgen", title: "Offertes opvolgen", body: "Een overzicht van offertes die nog openstaan, met per offerte een conceptbericht. Je adviseur beslist wie er wordt gebeld." },
+    { service: "afspraken-bevestigen", title: "Inmeet- en montageafspraken bevestigd", body: "Elke afspraak wordt op tijd bevestigd, met wat er klaar moet staan. Wat niet bevestigd is, staat bovenaan de lijst." },
+  ],
   heroUseCaseId: "quote-follow-up",
   useCases: [
     {

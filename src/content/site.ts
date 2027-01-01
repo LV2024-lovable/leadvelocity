@@ -141,11 +141,10 @@ export const indexableRoutes = [
 ];
 
 /**
- * Nichepagina's (spec 2026-11-04 §5): de vier doelgroep- en de vier campagnepagina's. Bereikbaar, buiten het menu,
+ * Campagnepagina's (spec 2026-11-04 §5). De vier doelgroeppagina's verwijzen sinds 2027-01 door naar hun branchepagina. Bereikbaar, buiten het menu,
  * `noindex` en niet in de sitemap tot ze als nichepagina worden herschreven. `Seo` zet de robots-tag op basis van deze lijst.
  */
 export const nicheRoutes = [
-  "/groothandels", "/importeurs-distributeurs", "/service-onderhoud", "/maatwerk-montage",
   "/campagnes/offerte-intake", "/campagnes/aftersales", "/campagnes/service-intake", "/campagnes/project-intake",
 ];
 

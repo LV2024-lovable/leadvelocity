@@ -45,6 +45,11 @@ export const freeOffer = {
 };
 
 export const nicheLabels = {
+  beyondEyebrow: "Breder dan dit proces",
+  beyondTitle: "Wat we verder voor je bouwen.",
+  beyondIntro: "De zeven processen hierboven gaan over aanvragen en opvolging. We bouwen ook voor verkoop, klantcontact en inzicht.",
+  beyondLink: "Bekijk de dienst",
+  beyondAll: "Alle diensten",
   demoLabel: "Interactief voorbeeld · fictieve gegevens · niet aangesloten op je systemen.",
   heroPrimary: "Doe de gratis check",
   heroSecondary: "Probeer het voorbeeld",

@@ -32,6 +32,11 @@ export const restaurants: Niche = {
     include: ["Actief restaurant of evenementenlocatie in de regio Amsterdam", "Groepen vanaf circa 8 tot 10 personen", "Een apart aanvraagproces voor groepen", "Terugkerende aanvragen"],
     exclude: ["Alleen afhaal", "Franchise zonder lokale beslissingsbevoegdheid", "Gesloten of in overname", "Groepsproces al volledig geautomatiseerd, zonder ander aanknopingspunt"],
   },
+  beyond: [
+    { service: "ai-telefonist", title: "Telefoon tijdens de service", body: "De telefoon wordt opgenomen terwijl je team in de bediening staat. Reserveringsvragen worden genoteerd en klaargezet; je team bevestigt." },
+    { service: "whatsapp-assistent", title: "Vragen van gasten via WhatsApp", body: "Vaste vragen over openingstijden, menu en bereikbaarheid krijgen antwoord uit je eigen informatie. De rest gaat door naar een medewerker." },
+    { service: "dashboards-rapportages", title: "Omzet, bezetting en inkoop op één plek", body: "Cijfers uit kassa, reserveringen en inkoop in één overzicht, zodat je per week ziet wat er gebeurt." },
+  ],
   heroUseCaseId: "group-booking-intake",
   useCases: [
     {

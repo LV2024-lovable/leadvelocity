@@ -71,7 +71,7 @@ for (const p of archivedRoutes) {
 }
 
 // Nichepagina's (Task 5): bereikbaar, noindex, niet in de sitemap.
-if (nicheRoutes.length !== 8) fouten.push(`verwacht 8 nicheRoutes, kreeg ${nicheRoutes.length}`);
+if (nicheRoutes.length !== 4) fouten.push(`verwacht 4 nicheRoutes, kreeg ${nicheRoutes.length}`);
 for (const p of nicheRoutes) {
   if (!routePaths.has(p)) fouten.push(`nichepagina ${p} bestaat niet in App.tsx`);
   if (sitemapPaths.has(p)) fouten.push(`sitemap.xml bevat nichepagina ${p}`);
