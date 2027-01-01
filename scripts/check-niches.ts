@@ -2,7 +2,7 @@
 // drie demoscenario's, complete vragen, brand-safe copy, actueel manifest en (met --dist) de prerender en de gids-pdf's.
 // Run: npm run check:niches   ·   na een build: npm run check:niches -- --dist
 import { existsSync, readFileSync, statSync } from "node:fs";
-import { enabledNiches, guidePath, indexableNicheRoutes, niches, nicheEngineRoutes, nichePath, pilotOfferEnabled } from "../src/content/niches";
+import { enabledNiches, guidePath, indexableNicheRoutes, nicheLandings, niches, nicheEngineRoutes, nichePath, pilotOfferEnabled } from "../src/content/niches";
 import { processFixture } from "../src/lib/niches/demo-engine";
 import { MANIFEST_PATH, manifestJson } from "./niches-manifest";
 
@@ -60,6 +60,21 @@ for (const n of niches) {
   for (const { pad, s } of strings(n, p)) if (!/\.source\./.test(pad)) check(!/\bjullie\b/i.test(s), `${pad}: "jullie" naar de lezer: "${s.slice(0, 70)}"`);
   check(!/€|\beuro\b/i.test(JSON.stringify(n)), `${p}: geen bedragen in nichecontent (prijzen alleen in pricing.ts/pilotaanbod)`);
   check(n.guide.title.startsWith("7 processen"), `${p}: gidstitel volgt het vaste patroon`);
+}
+
+// Campagnelandingen (restaurantlanding 2027-01-01): zelfde copyregels; bedragen alleen in het rekenvoorbeeld.
+check(!dupes([...niches.map((n) => n.slug), ...nicheLandings.map((l) => l.slug)]).length, "landing-slug botst met een niche");
+for (const l of nicheLandings) {
+  const p = `landing/${l.slug}`;
+  check(/^[a-z0-9-]+$/.test(l.slug), `${p}: slug niet kebab-case`);
+  check(enabledNiches.some((n) => n.slug === l.nicheSlug), `${p}: nicheSlug ${l.nicheSlug} is geen actieve niche (niche-intake weigert hem)`);
+  check(l.seo.title.length <= 65 && l.seo.description.length >= 70 && l.seo.description.length <= 165, `${p}: seo-titel of description buiten de lengte`);
+  check(l.steps.items.length === 3 && l.faq.items.length >= 4 && l.calculator.fields.length === 4, `${p}: drie stappen, vier vragen en vier rekenvelden`);
+  for (const { pad, s } of strings(l, p)) {
+    for (const re of verboden) check(!re.test(s), `${pad}: verboden patroon ${re}: "${s.slice(0, 70)}"`);
+    check(!/\bjullie\b/i.test(s), `${pad}: "jullie" naar de lezer: "${s.slice(0, 70)}"`);
+    if (!pad.startsWith(`${p}.calculator.`)) check(!/€|\beuro\b/i.test(s), `${pad}: bedrag buiten het rekenvoorbeeld: "${s.slice(0, 70)}"`);
+  }
 }
 
 check(indexableNicheRoutes.length === 0 || process.env.ALLOW_INDEXABLE_NICHES === "true", "een nichepagina staat op indexable zonder akkoord (ALLOW_INDEXABLE_NICHES)");

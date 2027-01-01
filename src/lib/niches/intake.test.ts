@@ -170,3 +170,73 @@ test("oude versie van de site: pain als losse string wordt nog geaccepteerd", as
   assert.equal(res.status, 201);
   assert.deepEqual((rows.get("0b7a3c3e-2f7e-4c1a-9a63-6a6b8f6b9a77")!.answers as { pain: string[] }).pain, ["group-booking-intake"]);
 });
+
+// Terugbelverzoek vanaf de restaurantlanding (2027-01-01): geen e-mail en geen checkantwoorden.
+const callbackBody = (over: Record<string, unknown> = {}) => {
+  const b: Record<string, unknown> = body({
+    request_id: "5f0c9a1e-7b2d-4e3f-8a9b-1c2d3e4f5a6b",
+    intent: "callback",
+    usecase_id: undefined,
+    contact: { name: "Voorbeeld Naam", company: "Voorbeeldrestaurant", phone: "06 12345678" },
+    contact_preference: "bel",
+    note: "Elke week de roosters <i>rondsturen</i>",
+    ...over,
+  });
+  delete b.answers;
+  return b;
+};
+
+test("terugbelverzoek: opgeslagen zonder e-mail, alleen interne melding, klusje geëscapet", async () => {
+  const f = fakeDeps();
+  const r = await handle(callbackBody(), f.deps);
+  assert.equal(r.status, 201);
+  assert.deepEqual(r.body, { ok: true, status: "request_received", duplicate: false, mail: "sent" });
+  const row = [...f.rows.values()][0];
+  assert.equal(row.intent, "callback");
+  assert.equal(row.email, null);
+  assert.equal(row.phone, "06 12345678");
+  assert.equal(row.contact_preference, "bel");
+  assert.equal(row.recommendations, null);
+  assert.deepEqual(row.answers, {});
+  assert.equal(row.next_action, "Terugbellen");
+  assert.equal(f.sent.length, 1);
+  assert.equal(f.sent[0].to, "team@example.invalid");
+  assert.equal(f.sent[0].replyTo, undefined);
+  assert.match(f.sent[0].subject, /Terugbelverzoek/);
+  assert.match(f.sent[0].text, /Klusje: Elke week de roosters/);
+  assert.ok(!f.sent[0].html.includes("<i>"), "klusje geëscapet in de html");
+  assert.equal(f.jobs.size, 1);
+});
+
+test("terugbelverzoek: telefoon, naam en restaurant verplicht; klusje max 300 tekens", async () => {
+  const f = fakeDeps();
+  for (const contact of [{ name: "Voorbeeld Naam", company: "Voorbeeldrestaurant" }, { company: "Voorbeeldrestaurant", phone: "0612345678" }, { name: "Voorbeeld Naam", phone: "0612345678" }]) {
+    const r = await handle(callbackBody({ contact }), f.deps);
+    assert.equal(r.status, 400);
+  }
+  assert.equal((await handle(callbackBody({ note: "x".repeat(301) }), f.deps)).status, 400);
+  assert.equal(f.rows.size, 0);
+  assert.equal(f.sent.length, 0);
+});
+
+test("terugbelverzoek: antwoorden die toch meekomen worden niet opgeslagen", async () => {
+  const f = fakeDeps();
+  const r = await handle({ ...callbackBody(), answers: body().answers }, f.deps);
+  assert.equal(r.status, 201);
+  assert.deepEqual([...f.rows.values()][0].answers, {});
+});
+
+test("gids en gesprek blijven een e-mailadres en antwoorden vereisen", async () => {
+  const f = fakeDeps();
+  assert.equal((await handle(body({ contact: { name: "Voorbeeld Naam" } }), f.deps)).status, 400);
+  const zonder = body(); delete (zonder as Record<string, unknown>).answers;
+  assert.equal((await handle(zonder, f.deps)).status, 400);
+  assert.equal(f.rows.size, 0);
+});
+
+test("terugbelverzoek in testmodus: niets verstuurd", async () => {
+  const f = fakeDeps({ mailMode: "off" });
+  const r = await handle(callbackBody(), f.deps);
+  assert.equal(r.body.mail, "testmode");
+  assert.equal(f.sent.length, 0);
+});
