@@ -10,8 +10,11 @@ export type SubmitInput = {
   nicheSlug: string;
   usecaseId?: string;
   intent: Intent;
-  answers: Answers & { system_name?: string };
-  contact: { email: string; name?: string; company?: string; phone?: string };
+  /** Ontbreekt bij een terugbelverzoek (intent "callback"). */
+  answers?: Answers & { system_name?: string };
+  contact: { email?: string; name?: string; company?: string; phone?: string };
+  /** Vrije tekst bij een terugbelverzoek, max. 300 tekens. */
+  note?: string;
   contactPreference: "email" | "bel";
   marketingOptIn: boolean;
   honeypot?: string;
@@ -38,6 +41,7 @@ export function buildBody(i: SubmitInput) {
     answers: i.answers,
     contact: i.contact,
     contact_preference: i.contactPreference,
+    ...(i.note ? { note: i.note.slice(0, 300) } : {}),
     marketing_opt_in: i.marketingOptIn,
     privacy_version: NICHE_PRIVACY_VERSION,
     offer_version: OFFER_VERSION,

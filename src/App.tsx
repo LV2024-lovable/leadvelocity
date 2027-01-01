@@ -34,9 +34,10 @@ import RoiCalculator from "./pages/site/RoiCalculator";
 import Lokaal from "./pages/site/Lokaal";
 import { articles, knowledgePath } from "./content/kennisbank";
 import { roiCalculatorPath } from "./content/tools";
-import { enabledNiches, NICHE_BASE_PATH, nichePath } from "./content/niches";
+import { enabledNiches, NICHE_BASE_PATH, nicheLandings, nichePath } from "./content/niches";
 import Niches from "./pages/site/Niches";
 import NichePage from "./pages/site/NichePage";
+import NicheLanding from "./pages/site/NicheLanding";
 
 const Inzichten = lazy(() => import("./pages/Inzichten"));
 const AiInGroothandel2026 = lazy(() => import("./pages/inzichten/AiInGroothandel2026"));
@@ -89,6 +90,7 @@ export const AppShell = () => (
             {/* Niche-engine (build brief 2026-12-23): noindex tot Bart een niche vrijgeeft; onbekende slugs → 404 */}
             <Route path={NICHE_BASE_PATH} element={<Niches />} />
             {enabledNiches.map((n) => <Route key={n.slug} path={nichePath(n.slug)} element={<NichePage key={n.slug} slug={n.slug} />} />)}
+            {nicheLandings.map((l) => <Route key={l.slug} path={nichePath(l.slug)} element={<NicheLanding key={l.slug} slug={l.slug} />} />)}
             <Route path="/aanpak" element={<Aanpak />} />
             <Route path="/prijzen" element={<Prijzen />} />
             <Route path="/voorbeelden" element={<Voorbeelden />} />

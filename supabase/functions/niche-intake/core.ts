@@ -4,6 +4,10 @@
 // Flow: valideer → honeypot → limiet per afzender → aanbevelingen opnieuw berekenen → opslaan (uniek op request_id)
 // → mailtaken aanmaken → alleen in live-modus versturen. 201 pas na een echte opslag; een mailfout maakt de aanvraag
 // niet ongedaan. Een dubbele aanvraag verstuurt niets opnieuw.
+//
+// Terugbelverzoek (intent "callback", restaurantlanding 2027-01-01): geen checkantwoorden en geen e-mailadres, wel
+// naam, bedrijf, telefoon en een optioneel klusje. Geen aanbevelingen en geen mail naar de aanvrager; alleen de
+// interne melding.
 import { recommend, type ManifestNiche } from "./recommend.ts";
 import { makeNicheSchema, type Intent } from "./schema.ts";
 
@@ -85,13 +89,14 @@ ${calendarUrl ? `<p><a href="${esc(calendarUrl)}" style="display:inline-block;ba
 
 /** Interne melding: minimale persoonsgegevens, alle waarden geëscapet. */
 export function internalMail(meta: NicheMeta, intent: Intent, row: Record<string, unknown>, recs: { useCaseId: string; fit: string }[]): Omit<Mail, "to"> {
-  const label = intent === "session_request" ? "Gesprek aangevraagd" : "Gids per mail";
+  const label = intent === "session_request" ? "Gesprek aangevraagd" : intent === "callback" ? "Terugbelverzoek" : "Gids per mail";
   const lines: [string, unknown][] = [
     ["Soort", label], ["Branche", meta.name], ["Bedrijf", row.company], ["Naam", row.name], ["E-mail", row.email],
-    ["Contactvoorkeur", row.contact_preference], ["Telefoon", row.phone],
+    ["Contactvoorkeur", row.contact_preference], ["Telefoon", row.phone], ["Klusje", row.note],
     ["Top 3", recs.map((r, i) => `${i + 1}. ${meta.useCaseTitles[r.useCaseId] ?? r.useCaseId} (${r.fit})`).join(" · ")],
     ["Marketing", row.marketing_opt_in ? "ja" : "nee"], ["Request-ID", row.request_id],
-    ["Volgende actie", intent === "session_request" ? "Contact opnemen en gesprek plannen" : "Geen actie nodig"],
+    ["Pagina", (row.context as { page?: string } | undefined)?.page],
+    ["Volgende actie", intent === "session_request" ? "Contact opnemen en gesprek plannen" : intent === "callback" ? "Terugbellen" : "Geen actie nodig"],
   ];
   const company = oneLine(row.company, 80);
   return {
@@ -121,7 +126,8 @@ export function makeHandler(manifest: Manifest, z: unknown) {
 
     const niche = bySlug.get(v.niche_slug)!;
     const meta = manifest.meta[v.niche_slug];
-    const rec = recommend(niche, v.answers);
+    const callback = v.intent === "callback";
+    const rec = callback ? null : recommend(niche, v.answers!);
     const now = deps.now();
     const row: Record<string, unknown> = {
       request_id: v.request_id,
@@ -130,20 +136,21 @@ export function makeHandler(manifest: Manifest, z: unknown) {
       schema_version: v.schema_version,
       content_version: niche.contentVersion,
       intent: v.intent,
-      answers: v.answers,
+      answers: callback ? {} : v.answers,
       recommendations: rec,
-      email: v.contact.email.toLowerCase(),
+      email: v.contact.email ? v.contact.email.toLowerCase() : null,
       name: v.contact.name ?? null,
       company: v.contact.company ?? null,
-      phone: v.intent === "session_request" && v.contact_preference === "bel" ? v.contact.phone ?? null : null,
-      contact_preference: v.intent === "session_request" ? v.contact_preference : "email",
+      phone: callback || (v.intent === "session_request" && v.contact_preference === "bel") ? v.contact.phone ?? null : null,
+      contact_preference: callback ? "bel" : v.intent === "session_request" ? v.contact_preference : "email",
+      note: callback ? v.note ?? null : null,
       privacy_version: v.privacy_version,
       marketing_opt_in: v.marketing_opt_in,
       marketing_opt_in_at: v.marketing_opt_in ? now.toISOString() : null,
       offer_version: v.offer_version,
       context: v.context,
-      next_action: v.intent === "session_request" ? "Contact opnemen en gesprek plannen" : null,
-      next_action_date: v.intent === "session_request" ? new Date(now.getTime() + 86_400_000).toISOString().slice(0, 10) : null,
+      next_action: v.intent === "session_request" ? "Contact opnemen en gesprek plannen" : callback ? "Terugbellen" : null,
+      next_action_date: v.intent !== "guide_email" ? new Date(now.getTime() + 86_400_000).toISOString().slice(0, 10) : null,
     };
 
     const inserted = await deps.insertRequest(row);
@@ -151,7 +158,8 @@ export function makeHandler(manifest: Manifest, z: unknown) {
     if (inserted === "error") return { status: 503, body: { ok: false } };
 
     const userKind: JobKind = v.intent === "guide_email" ? "guide_email" : "session_confirm";
-    const jobs = (["internal_notify", userKind] as JobKind[]).map((kind) => ({ request_id: v.request_id, kind, idempotency_key: `${v.request_id}:${kind}` }));
+    const kinds: JobKind[] = callback ? ["internal_notify"] : ["internal_notify", userKind];
+    const jobs = kinds.map((kind) => ({ request_id: v.request_id, kind, idempotency_key: `${v.request_id}:${kind}` }));
     const jobsOk = await deps.insertJobs(jobs);
     if (!jobsOk) {
       // Aanvraag staat er; zonder jobregels versturen we niets (geen onbewaakte mail).
@@ -178,7 +186,9 @@ export function makeHandler(manifest: Manifest, z: unknown) {
       }
     };
 
-    await send(jobs[0].idempotency_key, { to: deps.notifyTo, replyTo: row.email as string, ...internalMail(meta, v.intent, row, rec.items) });
+    const internalSent = await send(jobs[0].idempotency_key, { to: deps.notifyTo, replyTo: (row.email as string | null) ?? undefined, ...internalMail(meta, v.intent, row, rec?.items ?? []) });
+    // Terugbelverzoek: er is geen adres om een bevestiging naar te sturen. De status gaat over de interne melding.
+    if (callback) return { status: 201, body: { ok: true, status: "request_received", duplicate: false, mail: internalSent ? "sent" : "failed" } };
 
     let userSent = false;
     const recipientGate = gate === "ok" ? await deps.gateRecipient(row.email as string) : "error";
@@ -187,7 +197,7 @@ export function makeHandler(manifest: Manifest, z: unknown) {
     } else {
       const mail = v.intent === "guide_email"
         ? guideMail(meta, deps.siteUrl, deps.calendarUrl, v.contact.name)
-        : sessionMail(meta, deps.calendarUrl, v.contact_preference, v.contact.name);
+        : sessionMail(meta, deps.calendarUrl, v.contact_preference as "email" | "bel", v.contact.name);
       userSent = await send(jobs[1].idempotency_key, { to: row.email as string, replyTo: deps.notifyTo, ...mail });
     }
 

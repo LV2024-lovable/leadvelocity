@@ -130,3 +130,35 @@ export type Niche = {
   faq: { q: string; a: string }[];
   closingTitle: string;
 };
+
+/**
+ * Korte campagnelanding (restaurantlanding 2027-01-01): één aanbod, drie stappen, rekenvoorbeeld, wel/niet, vragen en
+ * een terugbelformulier. Geen demo, toepassingen of check; het formulier gaat als `callback` naar niche-intake met
+ * `nicheSlug` als niche. Alle copy staat hier, niet in het sjabloon.
+ */
+export type NicheLanding = {
+  slug: string;
+  /** Bestaande niche waaronder aanvragen binnenkomen (allowlist van niche-intake). */
+  nicheSlug: string;
+  enabled: boolean;
+  seo: { title: string; description: string };
+  hero: {
+    eyebrow: string; title: string; subtitle: string; cta: string; ctaNote: string;
+    visual: { label: string; cardTitle: string; cardBody: string; chatName: string; message: string };
+  };
+  steps: { eyebrow: string; title: string; items: { title: string; body: string }[] };
+  calculator: {
+    eyebrow: string; title: string; label: string; intro: string;
+    fields: { key: "guests" | "response" | "party" | "spend"; label: string; suffix: string; value: number; min: number; max: number; step: number }[];
+    resultLabel: string;
+  };
+  scope: { eyebrow: string; doTitle: string; doItems: string[]; dontTitle: string; dontItems: string[] };
+  faq: { eyebrow: string; title: string; items: { q: string; a: string }[] };
+  form: {
+    title: string; line: string;
+    fields: { name: string; company: string; phone: string; note: string; optional: string };
+    submit: string; submitting: string; privacy: string; privacyLink: string;
+    success: string; successTestmode: string; error: string; rateLimited: string;
+    errors: { name: string; company: string; phone: string };
+  };
+};

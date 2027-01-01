@@ -6,6 +6,7 @@ import { keukenzaken } from "./keukenzaken";
 import { garages } from "./garages";
 import { verhuisbedrijven } from "./verhuisbedrijven";
 import { vveBeheer } from "./vve-beheer";
+import { restaurantsGastenlijst } from "./restaurants-gastenlijst";
 
 export * from "./types";
 export * from "./shared";
@@ -18,6 +19,11 @@ export const niches: Niche[] = [restaurants, keukenzaken, garages, verhuisbedrij
 
 export const enabledNiches = niches.filter((n) => n.enabled);
 
+/** Korte campagnelandingen onder dezelfde basis-URL (geen demo of check; terugbelformulier). Niet op het overzicht. */
+export const nicheLandings = [restaurantsGastenlijst].filter((l) => l.enabled);
+
+export const landingBySlug = (slug: string) => nicheLandings.find((l) => l.slug === slug);
+
 export const nicheBySlug = (slug: string): Niche | undefined => enabledNiches.find((n) => n.slug === slug);
 
 export const nichePath = (slug: string) => `${NICHE_BASE_PATH}/${slug}`;
@@ -26,7 +32,7 @@ export const nichePath = (slug: string) => `${NICHE_BASE_PATH}/${slug}`;
 export const guidePath = (n: Niche) => `/gidsen/${n.guide.slug}-v${n.contentVersion}.pdf`;
 
 /** Alle routes van de engine: het overzicht plus elke actieve niche. Allemaal noindex tot akkoord. */
-export const nicheEngineRoutes = [NICHE_BASE_PATH, ...enabledNiches.map((n) => nichePath(n.slug))];
+export const nicheEngineRoutes = [NICHE_BASE_PATH, ...enabledNiches.map((n) => nichePath(n.slug)), ...nicheLandings.map((l) => nichePath(l.slug))];
 
 /** Indexeerbaar pas na akkoord per niche (`indexable: true`); het overzicht pas als er minstens één is. */
 export const indexableNicheRoutes = enabledNiches.filter((n) => n.indexable).map((n) => nichePath(n.slug));
