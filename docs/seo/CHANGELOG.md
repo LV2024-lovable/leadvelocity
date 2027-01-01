@@ -21,7 +21,7 @@
 - Niet getest: gedrag op de hosting van Lovable na publicatie, en een echte IndexNow-melding.
 
 ### Blijft open (hosting of Bart)
-- Echte 404-status voor onbekende paden: alleen via Lovable of Cloudflare.
+- Echte 404-status voor onbekende paden: kan niet op de huidige hosting. De documentatie van Lovable (docs.lovable.dev/features/hosting, gelezen op 2027-01-02) zegt dat een React + Vite-app voor elk adres `index.html` teruggeeft, dat een `404.html` of `_redirects` geen effect heeft en dat er geen instelling voor is. De enige genoemde route is een overstap naar TanStack Start (rendering op de server). Dat is een beslissing voor Bart; tot dan zet de app noindex op onbekende paden en kan Search Console ze als "Soft 404" tonen.
 - Search Console en Bing Webmaster Tools koppelen en de sitemap indienen.
 
 ## 2026-12-23 · branch `seo-titels-kruimels-snelheid`

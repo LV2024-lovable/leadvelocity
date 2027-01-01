@@ -48,7 +48,7 @@ Niet getest: gedrag op de echte hosting (statuscodes, cache), Rich Results Test 
 | Search Console en Bing Webmaster Tools koppelen, sitemap indienen; op 2027-01-02 toont Google de nieuwe pagina's, het aantal is zonder Search Console niet te bepalen | Bart (DNS) | 1 |
 | Na publicatie van `seo-indexering`: IndexNow-melding versturen (`npm run seo:indexnow -- --send`) | Bart (akkoord) | 1 |
 | Plausible aanzetten | Bart | 1 |
-| Echte 404 en 301 op de hosting | Bart / Lovable | 1 |
+| Echte 404 en 301: kan niet op de huidige Lovable-hosting (zie `CHANGELOG.md`, 2027-01-02); beslissen of een overstap naar TanStack Start het waard is | Bart | 2 |
 | Rich Results Test na livegang | Na deploy | 1 |
 | Oudere dienstpagina's en cases onderling linken (`INTERNAL-LINKING.md`) | Vervolg | 2 |
 | Bundel opsplitsen | Vervolg | 2 |
