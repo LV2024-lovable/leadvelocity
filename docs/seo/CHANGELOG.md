@@ -4,7 +4,7 @@
 
 ### Gemeten op de live site
 - 63 URL's in de sitemap, allemaal status 200, eigen canonical zonder `www`, één H1, unieke titel en description, geldige JSON-LD, minstens drie inkomende interne links. `www` en `http` geven een 301 naar `https://leadvelocity.nl`.
-- `site:leadvelocity.nl` (Serper via o11, USD 0,002): Google toont de nieuwe pagina's (homepage, diensten, cases, kennisbank, prijzen, voorbeelden). Op 2026-12-22 waren dat er vier, allemaal oud. Het exacte aantal is zonder Search Console niet te bepalen.
+- `site:leadvelocity.nl` (Serper via o11): Google toont de nieuwe pagina's (homepage, diensten, cases, kennisbank, prijzen, voorbeelden). Op 2026-12-22 waren dat er vier, allemaal oud. Het exacte aantal is zonder Search Console niet te bepalen.
 - Routes zonder eigen bestand kregen van de host de homepage-HTML, met de titel en canonical van de homepage en zonder noindex: de dertien archiefroutes (`/inzichten`, whitepapers, promptpacks), `/bedankt` en `/brand`. Pas na het laden van de bundel zette de app noindex.
 - De sitemap gaf alle 52 pagina's zonder eigen datum dezelfde lastmod, die bij elke contentcommit voor allemaal versprong.
 - Een onbekend pad zonder extensie geeft nog steeds status 200 met de homepage-HTML. Een onbekend bestand (bijvoorbeeld `/x.txt`) geeft wel een 404.

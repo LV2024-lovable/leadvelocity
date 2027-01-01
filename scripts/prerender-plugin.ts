@@ -122,16 +122,20 @@ export function prerender(): Plugin {
         const lastmodPath = path.join(root, LASTMOD_FILE);
         const known: LastmodList = existsSync(lastmodPath) ? JSON.parse(readFileSync(lastmodPath, "utf8")) : {};
         const next: LastmodList = {};
+        const update = process.env.LV_UPDATE_LASTMOD === "1";
+        // Bij het bijwerken is de wijziging van nu (vaak nog niet gecommit): de datum van vandaag. Een eerste lijst en
+        // een build met een verouderde lijst vallen terug op de datum van de laatste contentcommit.
+        const changedDate = update && Object.keys(known).length ? new Date().toISOString().slice(0, 10) : fallbackDate;
         let stale = 0;
         for (const e of entries) {
           const hash = hashes.get(e.path) ?? "";
           const prev = known[e.path];
           if (prev?.hash === hash) next[e.path] = prev;
-          else { next[e.path] = { hash, date: fallbackDate }; stale++; }
+          else { next[e.path] = { hash, date: changedDate }; stale++; }
         }
-        if (process.env.LV_UPDATE_LASTMOD === "1") {
+        if (update) {
           writeFileSync(lastmodPath, `${JSON.stringify(next, null, 2)}\n`);
-          console.log(`✓ ${LASTMOD_FILE}: ${stale} pagina('s) bijgewerkt naar ${fallbackDate}`);
+          console.log(`✓ ${LASTMOD_FILE}: ${stale} pagina('s) bijgewerkt naar ${changedDate}`);
         } else if (stale) {
           console.warn(`⚠ lastmod: ${stale} pagina('s) gewijzigd sinds ${LASTMOD_FILE}; draai \`npm run seo:lastmod\` en commit het bestand`);
         }

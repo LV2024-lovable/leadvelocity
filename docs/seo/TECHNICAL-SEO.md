@@ -27,7 +27,7 @@ Datum: 2026-12-17, bijgewerkt 2027-01-02 (lege noindex-pagina's, lastmod per pag
 | `archivedRoutes` | `src/content/site.ts` | Laden pas in de browser, noindex |
 | `shellRoutes` | `src/entry-server.tsx` | Archief, `/brand` en `/bedankt`: de build schrijft een lege pagina met noindex en een eigen canonical |
 
-Stand (2027-01-02): 80 vooraf gerenderde pagina's, 63 indexeerbaar, 15 lege noindex-pagina's.
+De actuele aantallen staan in de uitvoer van `npm run build` en `node scripts/check-seo.mjs`.
 
 De host geeft bij een pad zonder eigen bestand `dist/index.html` terug, dus de homepage. Daarom krijgt elke route die de app kent een eigen bestand: volledig voorgerenderd, een lege noindex-pagina of een doorverwijspagina.
 
