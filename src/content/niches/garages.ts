@@ -32,6 +32,11 @@ export const garages: Niche = {
     include: ["Zelfstandige garage of autobedrijf met werkplaats", "Afspraakaanvraag, contactformulier of terugbelverzoek op de site", "Onderhoud en reparatie"],
     exclude: ["Alleen verkoop, geen werkplaats", "Geen servicecapaciteit", "Dealer met verplichte centrale software zonder lokale zeggenschap"],
   },
+  beyond: [
+    { service: "ai-telefonist", title: "Telefoon opgenomen tijdens het werk", body: "De telefoon wordt opgenomen terwijl de monteur onder de auto ligt. De vraag staat daarna op een kaart; de werkplaats belt terug of bevestigt." },
+    { service: "whatsapp-assistent", title: "Klantvragen via WhatsApp", body: "Vaste vragen over openingstijden, APK en ophalen krijgen antwoord uit je eigen informatie. De rest gaat door naar een medewerker." },
+    { service: "offertes-opvolgen", title: "Reparatievoorstellen opvolgen", body: "Een overzicht van voorstellen waar nog geen antwoord op is, met een conceptbericht per klant." },
+  ],
   heroUseCaseId: "workshop-intake",
   useCases: [
     {

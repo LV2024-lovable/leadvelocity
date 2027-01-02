@@ -1,5 +1,7 @@
 # Branchepagina's onder /voorbeelden
 
+> Bijgewerkt 2027-01-02: sjabloon, datamodel en checks staan nu in [`docs/branches/README.md`](../../branches/README.md). De doelgroeppagina's verwijzen door naar de branchepagina's. De opzet hieronder is de oorspronkelijke van 2026-11-04.
+
 **Doel (Bart, 2026-11-04):** een directeur die op zo'n pagina landt, snapt dat wij zijn branche begrijpen, wat de pijnpunten zijn, en vooral welke oplossingen er zijn en hoe we die bouwen. De werkwijze in het algemeen blijft op de homepage en `/aanpak`. Alles moet aansluiten op wat we echt leveren.
 
 ## Opzet (keuzes Claude, tenzij anders vermeld)

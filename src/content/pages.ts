@@ -296,26 +296,6 @@ export const home = {
   },
 };
 
-export const buildH2For = (audience?: string) => (audience ? `Wat we voor ${audience} bouwen.` : home.build.h2);
-export const categoryPricingTitle = "Een passende start, met ruimte om uit te breiden.";
-export const categoryFaqTitle = "Wat je waarschijnlijk wilt weten.";
-
-/** Vaste labels op de doelgroeppagina's (CategoryPage). */
-export const categoryPage = {
-  /** Tweede knop in de hero: naar alle voorbeelden, met de demo van deze doelgroep voorop. */
-  allExamples: home.showcase.allLink,
-  subsegmentsLabel: "Bijvoorbeeld:",
-  decidesLabel: "Jullie team beslist:",
-  /** Sectie Voorbeelden (onder de hero staat de demo al): de stappen als strook. */
-  flowTitle: "Zo loopt het van aanvraag tot actie",
-  flowIntro: "De stappen uit de demo hierboven, op een rij. Je team doet de review; daarna staat de volgende stap klaar.",
-  flowLabel: "Stappen van aanvraag tot actie",
-  examplesLink: "Bekijk alle voorbeelden",
-  fitLabel: "Passend",
-  measuresLabel: "Wat we meten",
-  notFitLabel: "Niet passend",
-};
-
 /** /voorbeelden (spec 2026-11-04 §5, §9): vijf voorbeelden voor het brede MKB, elk gelabeld "Voorbeeld". */
 export const voorbeeldenPage = {
   seoTitle: "Voorbeelden van AI in het MKB | Lead Velocity",

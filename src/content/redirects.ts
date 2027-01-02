@@ -4,9 +4,14 @@
  * Een bron die op "/*" eindigt, vangt alle onderliggende paden.
  */
 export const redirects: { from: string; to: string }[] = [
-  { from: "/groothandel", to: "/groothandels" },
-  { from: "/maakindustrie", to: "/maatwerk-montage" },
-  { from: "/transport", to: "/service-onderhoud" },
+  // Doelgroeppagina's (2026-10) zijn opgegaan in de branchepagina's (2027-01): zelfde doelgroep, bredere inhoud.
+  { from: "/groothandels", to: "/voorbeelden/technische-groothandel" },
+  { from: "/importeurs-distributeurs", to: "/voorbeelden/import-distributie" },
+  { from: "/service-onderhoud", to: "/voorbeelden/service-onderhoud" },
+  { from: "/maatwerk-montage", to: "/voorbeelden/maatwerk-montage" },
+  { from: "/groothandel", to: "/voorbeelden/technische-groothandel" },
+  { from: "/maakindustrie", to: "/voorbeelden/productie-maakindustrie" },
+  { from: "/transport", to: "/voorbeelden/transport-logistiek" },
   { from: "/over-ons", to: "/over" },
   { from: "/faq", to: "/prijzen#faq" },
   { from: "/veelgestelde-vragen", to: "/prijzen#faq" },

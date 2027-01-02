@@ -32,6 +32,11 @@ export const vveBeheer: Niche = {
     include: ["Lokaal vastgoed- of VvE-beheerkantoor", "Meerdere panden of VvE's", "Onderhoudscoördinatie", "Zichtbaar meldkanaal (mail, formulier of portaal)"],
     exclude: ["Pure makelaardij", "Alleen financiële administratie", "Geen beslisser bereikbaar"],
   },
+  beyond: [
+    { service: "ai-telefonist", title: "Telefoon buiten kantoortijd", body: "Meldingen worden opgenomen en genoteerd. Spoed gaat volgens je eigen protocol direct naar een medewerker." },
+    { service: "documentverwerking", title: "Facturen en offertes van leveranciers verwerkt", body: "Stukken worden uitgelezen en bij de juiste VvE en opdracht gelegd. Je beheerder controleert en keurt goed." },
+    { service: "ai-chatbot", title: "Vragen van eigenaren beantwoord uit je eigen stukken", body: "Vaste vragen over de splitsingsakte, het reglement en de jaarstukken krijgen antwoord met de bron erbij. De rest gaat naar de beheerder." },
+  ],
   heroUseCaseId: "maintenance-intake",
   useCases: [
     {

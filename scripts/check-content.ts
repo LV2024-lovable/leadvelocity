@@ -396,7 +396,7 @@ for (const f of scan("src")) {
   });
 }
 // --- Task 5: nichepagina's (doelgroepen + campagnes) zijn noindex en staan niet in de sitemap ---
-check(content.nicheRoutes?.length === 8, `verwacht 8 nicheRoutes, kreeg ${content.nicheRoutes?.length}`);
+check(content.nicheRoutes?.length === 4, `verwacht 4 nicheRoutes, kreeg ${content.nicheRoutes?.length}`);
 for (const r of content.nicheRoutes ?? []) check(!indexableRoutes.includes(r), `${r} is een nichepagina maar staat in indexableRoutes`);
 check(!/of automatiseren loont/i.test(JSON.stringify(content.campaignCopy)), "campaignCopy: 'of automatiseren loont' past niet bij het nieuwe verhaal");
 
@@ -417,7 +417,17 @@ for (const b of content.branches) {
   check(b.seoTitle.endsWith("| Lead Velocity") && b.seoTitle.length <= 65, `branche ${b.id}: seoTitle onjuist`);
   check(b.pains.length >= 4 && b.solutions.length >= 4 && b.practices.length >= 4, `branche ${b.id}: minstens 4 pijnpunten, oplossingen en aandachtspunten`);
   check(b.example.steps.some((s) => s.actor === "team"), `branche ${b.id}: het voorbeeld moet laten zien wat het team beslist`);
-  check(b.build.layers.length === 4 && b.build.phases.length === 4, `branche ${b.id}: 4 lagen en 4 fasen`);
+  check(b.build.phases.length === 4 && b.build.systems.items.length >= 3, `branche ${b.id}: 4 fasen en minstens 3 systemen`);
+  // Breedte (2027-01): een branchepagina draait nooit om één toepassing. Minstens zeven toepassingen in vier domeinen,
+  // waaronder verkoop, en geen domein met meer dan de helft van de toepassingen.
+  const domains = new Map<string, number>();
+  for (const s of b.solutions) domains.set(s.domain, (domains.get(s.domain) ?? 0) + 1);
+  check(b.solutions.length >= 7 && b.solutions.length <= 9, `branche ${b.id}: 7 tot 9 toepassingen (nu ${b.solutions.length})`);
+  check(domains.size >= 4 && domains.has("verkoop"), `branche ${b.id}: minstens vier domeinen, waaronder verkoop (nu ${[...domains.keys()].join(", ")})`);
+  check(Math.max(...domains.values()) <= Math.ceil(b.solutions.length / 2), `branche ${b.id}: één domein heeft meer dan de helft van de toepassingen`);
+  for (const s of b.solutions) check(!s.service || content.services.some((x) => x.slug === s.service), `branche ${b.id}: oplossing ${s.id} verwijst naar onbekende dienst ${s.service}`);
+  for (const c of b.caseSlugs ?? []) check(content.cases.some((x) => x.slug === c && x.published), `branche ${b.id}: case ${c} bestaat niet of is niet gepubliceerd`);
+  check(b.h1.length <= 90 && b.seoDescription.length >= 70 && b.seoDescription.length <= 165, `branche ${b.id}: h1 te lang of description buiten 70-165 tekens`);
   check(b.notDoing.length >= 2 && b.faqs.length >= 3, `branche ${b.id}: grenzen en vragen onvolledig`);
   check(new Set(b.solutions.map((s) => s.id)).size === b.solutions.length, `branche ${b.id}: dubbele oplossing-id`);
   check(b.solutions.every((s) => s.decides && s.measures.length >= 1 && s.sources.length >= 1 && s.packageIds.length >= 1), `branche ${b.id}: oplossing mist beslisser, meting, bron of pakket`);

@@ -110,6 +110,8 @@ export type Niche = {
   /** Pilotregel specifiek voor deze niche (alleen zichtbaar als het pilotaanbod aan staat). */
   pilotScope: string;
   fit: { include: string[]; exclude: string[] };
+  /** Drie toepassingen buiten de zeven processen (verkoop, klantcontact, inzicht), elk met een dienstpagina. Niet in het manifest. */
+  beyond: { service: string; title: string; body: string }[];
   heroUseCaseId: string;
   useCases: UseCase[];
   demo: DemoConfig;

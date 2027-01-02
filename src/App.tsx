@@ -5,7 +5,6 @@ import React, { lazy, Suspense } from "react";
 import { cases, casePath } from "./content/cases";
 import { redirects } from "./content/redirects";
 import Home from "./pages/site/Home";
-import CategoryPage from "./pages/site/CategoryPage";
 import Aanpak from "./pages/site/Aanpak";
 import Prijzen from "./pages/site/Prijzen";
 import Voorbeelden from "./pages/site/Voorbeelden";
@@ -75,10 +74,9 @@ export const AppShell = () => (
 
             <Route path="/" element={<Home />} />
             {/* Doelgroeppagina's: buiten het menu, bereikbaar via hun URL (spec §5) */}
-            <Route path="/groothandels" element={<CategoryPage key="groothandels" id="groothandels" />} />
-            <Route path="/importeurs-distributeurs" element={<CategoryPage key="importeurs-distributeurs" id="importeurs-distributeurs" />} />
-            <Route path="/service-onderhoud" element={<CategoryPage key="service-onderhoud" id="service-onderhoud" />} />
-            <Route path="/maatwerk-montage" element={<CategoryPage key="maatwerk-montage" id="maatwerk-montage" />} />
+
+
+
             <Route path="/diensten" element={<Diensten />} />
             {services.map((s) => <Route key={s.slug} path={servicePath(s.slug)} element={<Dienst key={s.slug} slug={s.slug} />} />)}
             <Route path="/oplossingen" element={<Oplossingen />} />

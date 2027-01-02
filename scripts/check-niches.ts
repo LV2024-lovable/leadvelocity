@@ -5,6 +5,7 @@ import { existsSync, readFileSync, statSync } from "node:fs";
 import { enabledNiches, guidePath, indexableNicheRoutes, nicheLandings, niches, nicheEngineRoutes, nichePath, pilotOfferEnabled } from "../src/content/niches";
 import { processFixture } from "../src/lib/niches/demo-engine";
 import { MANIFEST_PATH, manifestJson } from "./niches-manifest";
+import { services } from "../src/content/services";
 
 const errors: string[] = [];
 const check = (ok: unknown, msg: string) => { if (!ok) errors.push(msg); };
@@ -33,6 +34,7 @@ for (const n of niches) {
   check(ids.includes(n.demo.useCaseId), `${p}: demo.useCaseId bestaat niet`);
   check(new Set(n.useCases.map((u) => u.title)).size === 7 && new Set(n.useCases.map((u) => u.problem)).size === 7, `${p}: toepassingen niet inhoudelijk verschillend`);
   for (const u of n.useCases) check(u.steps.length >= 3 && u.metrics.length && u.guardrails.length && u.requiredInputs.length && u.humanDecision, `${p}/${u.id}: kaart onvolledig`);
+  check(n.beyond.length === 3 && n.beyond.every((b) => services.some((x) => x.slug === b.service)), `${p}: beyond moet drie bestaande diensten noemen`);
   check(n.recognition.length >= 1 && n.recognition.length <= 3, `${p}: 1 tot 3 herkenbare situaties`);
   check(n.faq.length >= 4, `${p}: minimaal vier nichevragen`);
   check(n.seo.title.length <= 65 && n.seo.description.length >= 70 && n.seo.description.length <= 165, `${p}: seo-titel of description buiten de lengte`);

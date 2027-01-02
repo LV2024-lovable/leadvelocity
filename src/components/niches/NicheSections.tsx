@@ -1,4 +1,5 @@
-import { Check, Download, FileText, Inbox, ListChecks, Minus, UserRound } from "lucide-react";
+import { Link } from "react-router-dom";
+import { ArrowUpRight, Check, Download, FileText, Inbox, ListChecks, Minus, UserRound } from "lucide-react";
 import { collaborationSteps, freeOffer, guidePath, nicheLabels as L, OFFER_VERSION, pilotOffer, type Niche } from "@/content/niches";
 import { showPilot } from "@/lib/niches/offer";
 import { track } from "@/lib/track";
@@ -122,6 +123,28 @@ export function GuideSection({ niche, onMail }: { niche: Niche; onMail: () => vo
             <ul className="mt-6 space-y-1.5 text-[12px] text-white/60">{niche.useCases.map((u) => <li key={u.id}>— {u.title}</li>)}</ul>
           </div>
         </Reveal>
+      </div>
+    </section>
+  );
+}
+
+/** Breedte: drie toepassingen buiten de zeven processen, met een link naar de dienstpagina. */
+export function Beyond({ niche }: { niche: Niche }) {
+  return (
+    <section data-tone="light" className="nx-section">
+      <div className="nx-gutter">
+        <SectionHead eyebrow={L.beyondEyebrow} title={L.beyondTitle} intro={L.beyondIntro} action={<TextLink to="/diensten">{L.beyondAll}</TextLink>} />
+        <ul data-niche-beyond className="mt-10 grid gap-[10px] md:grid-cols-3">
+          {niche.beyond.map((b, i) => (
+            <Reveal as="li" key={b.service} delay={i * 0.05}>
+              <Link to={`/diensten/${b.service}`} className="group flex h-full flex-col rounded-tile bg-nx-grey p-7 transition-colors hover:bg-[#ebebeb]">
+                <h3 className="nx-h4">{b.title}</h3>
+                <p className="mt-3 text-[15.5px] leading-[1.55] text-nx-body">{b.body}</p>
+                <span className="mt-auto inline-flex items-center gap-1.5 pt-7 text-[15px] font-medium">{L.beyondLink}<ArrowUpRight aria-hidden className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none" /></span>
+              </Link>
+            </Reveal>
+          ))}
+        </ul>
       </div>
     </section>
   );

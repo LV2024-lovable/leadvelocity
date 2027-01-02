@@ -10,7 +10,7 @@ import { Layout, ChatFaq, ClosingBurst } from "@/components/nx";
 import { WorkflowDemo } from "@/components/niches/WorkflowDemo";
 import { UseCaseGrid } from "@/components/niches/UseCaseGrid";
 import { NicheCheck } from "@/components/niches/NicheCheck";
-import { Collaboration, GuideSection, NicheHero, OfferSection, Recognition } from "@/components/niches/NicheSections";
+import { Beyond, Collaboration, GuideSection, NicheHero, OfferSection, Recognition } from "@/components/niches/NicheSections";
 import { showPilot } from "@/lib/niches/offer";
 
 /**
@@ -50,6 +50,7 @@ export default function NichePage({ slug }: { slug: string }) {
       <Recognition niche={niche} />
       <WorkflowDemo niche={niche} onFitClick={() => checkFor(niche.demo.useCaseId)} />
       <UseCaseGrid niche={niche} highlight={selected} onCheck={checkFor} />
+      <Beyond niche={niche} />
       <OfferSection niche={niche} onCheck={() => checkFor()} />
       <NicheCheck niche={niche} preselect={selected} preselectNonce={nonce} />
       <GuideSection niche={niche} onMail={() => checkFor()} />
