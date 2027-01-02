@@ -97,7 +97,7 @@ Stap 1 tot en met 3 zijn gedaan op 2026-12-23, met akkoord van Bart: de migratie
 2. `supabase functions deploy niche-intake`, met `NICHE_MAIL_MODE` op `off` of niet gezet.
 3. Eén proefaanvraag via een preview: de rij staat in `niche_requests`, de jobs staan op `skipped_testmode`.
 4. Pas daarna, met apart akkoord: `NICHE_MAIL_MODE=live`, één echte proefmail, controleren.
-5. De site: mergen naar `main`. Lovable deployt automatisch, dus dit is de livegang.
+5. De site: mergen naar `main`. Cloudflare Pages deployt automatisch, dus dit is de livegang.
 
 Rollback:
 

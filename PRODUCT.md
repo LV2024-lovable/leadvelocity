@@ -44,7 +44,7 @@ Aanvragen landen via een Supabase Edge Function in `info@leadvelocity.nl`.
 
 ## Capabilities and Constraints
 
-- Stack: Vite 5, React 18, TypeScript, React Router v6, Tailwind, shadcn/ui, Supabase en Resend; hosting via Lovable (auto-deploy bij push naar `main`). Prerender per route via `scripts/prerender-plugin.ts`.
+- Stack: Vite 5, React 18, TypeScript, React Router v6, Tailwind, shadcn/ui, Supabase en Resend; hosting op Cloudflare Pages (een merge op `main` gaat vanzelf live). Prerender per route via `scripts/prerender-plugin.ts`.
 - Alle copy en prijzen staan in `src/content/*`; sjablonen bevatten geen losse copy of euro-bedragen. `npx tsx scripts/check-content.ts` bewaakt de regels.
 - Taal van de site: Nederlands, zakelijk en direct, in "wij/ons" naar "jullie".
 - Deze repo is publiek: geen interne kosten, bedrijfscijfers of vertrouwelijke casegegevens in code of docs.

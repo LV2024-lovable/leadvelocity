@@ -4,9 +4,9 @@ De site is een statische build (Vite plus prerender). Cloudflare Pages bouwt hem
 
 Status: live sinds 2027-01-02. `leadvelocity.nl` draait op het Pages-project `leadvelocity`; de DNS staat bij Cloudflare, het domein zelf bij GoDaddy. De stappen hieronder zijn uitgevoerd en blijven staan als naslag. Lovable kan na een week zonder problemen worden opgezegd.
 
-## Wat de build voor Cloudflare doet
+## Wat de build doet
 
-Cloudflare Pages zet tijdens het bouwen `CF_PAGES=1`. De prerender (`scripts/prerender-plugin.ts`) schrijft dan:
+De prerender (`scripts/prerender-plugin.ts`) schrijft:
 
 - **`<route>.html` in plaats van `<route>/index.html`.** Pages serveert een `index.html` in een map alleen op het adres met schuine streep. Onze canonieke adressen hebben geen streep.
 - **`_redirects`** met een 301 per oude URL uit `src/content/redirects.ts`. De querystring gaat mee. Jokerregels (`/oplossingen/*`) staan er niet in, want een regel gaat altijd vóór een bestaand bestand.
@@ -14,12 +14,10 @@ Cloudflare Pages zet tijdens het bouwen `CF_PAGES=1`. De prerender (`scripts/pre
 
 `public/_headers` zet de cachetijd voor `/assets` en `/fonts`, drie beveiligingsheaders en `noindex` op de `*.pages.dev`-adressen.
 
-Zonder `CF_PAGES` bouwt `npm run build` de oude indeling (voor Lovable). Die tak kan weg zodra Lovable is opgezegd.
-
 ## Lokaal nabootsen
 
 ```bash
-npm run build:cf
+npm run build
 node scripts/check-seo.mjs
 npx wrangler pages dev dist
 ```
@@ -33,6 +31,8 @@ curl -sI localhost:8788/bestaat-niet | head -1                # 404
 ```
 
 ## Overstap in stappen
+
+Uitgevoerd op 2027-01-02. De tekst beschrijft de situatie vóór de overstap en blijft staan als naslag.
 
 1. **Project aanmaken.** Cloudflare-dashboard, Workers & Pages, Create, Pages, Connect to Git, repo `leadvelocity`.
    - Production branch: `main`
@@ -59,4 +59,4 @@ curl -sI localhost:8788/bestaat-niet | head -1                # 404
 ## Na de overstap
 
 - Een merge op `main` gaat vanzelf live. Elke PR krijgt een eigen previewadres.
-- Opruimen in een aparte taak: de oude indeling in de prerender, de map `public/lovable-uploads` (39 afbeeldingen, nergens in de code gebruikt), de Edge Function `hr-chat` (gebruikt een sleutel van Lovable) en de naam van de GitHub-organisatie.
+- Opgeruimd op 2027-01-02: de oude bouwindeling voor Lovable, de map `public/lovable-uploads` en de broncode van de Edge Function `hr-chat`. Nog open voor de eigenaar: de uitgerolde functie `hr-chat` in Supabase verwijderen, Lovable opzeggen en eventueel de GitHub-organisatie hernoemen (dan ook de `github.actor`-filters in `.github/workflows` en de koppeling met Cloudflare aanpassen).

@@ -23,7 +23,7 @@ node scripts/check-seo.mjs
 
 ## Hosting
 
-Statische build in `dist`. De overstap naar Cloudflare Pages staat in [docs/hosting/cloudflare-pages.md](docs/hosting/cloudflare-pages.md); `npm run build:cf` bouwt de indeling voor Cloudflare.
+Statische build in `dist`. De site draait op Cloudflare Pages; een merge op `main` gaat vanzelf live. Zie [docs/hosting/cloudflare-pages.md](docs/hosting/cloudflare-pages.md). Lokaal nabootsen: `npm run build` en `npx wrangler pages dev dist`.
 
 ## Waar staat wat
 

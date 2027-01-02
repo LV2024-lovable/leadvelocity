@@ -84,7 +84,7 @@ Dat betekent dat PDFs op die URL moeten staan.
    - `prompts-maakindustrie-2026.pdf`
    - `prompts-transport-2026.pdf`
 3. Commit + push
-4. Lovable deployt automatisch; PDFs staan op `leadvelocity.nl/downloads/*`
+4. Cloudflare Pages deployt automatisch; PDFs staan op `leadvelocity.nl/downloads/*`
 
 Let op: commit-hashes zitten in filenames niet — dus bestandsnamen moeten exact matchen met wat in de Edge Function staat.
 
@@ -141,7 +141,7 @@ Ga naar resend.com → **Emails** tab. Je ziet alle verzonden e-mails, inclusief
 **E-mail is verstuurd maar link werkt niet?**
 - PDF staat niet op de juiste URL
 - Check dat filename exact matcht (zie 3.1)
-- Check dat `public/downloads/` is deployed (kan zijn dat Lovable nog aan het bouwen is)
+- Check dat `public/downloads/` is deployed (kan zijn dat Cloudflare Pages nog aan het bouwen is)
 
 **`email-notify` werkt, `auto-respond-asset` niet?**
 - Function is mogelijk niet gedeployed
@@ -196,7 +196,7 @@ Elke keer dat je een nieuwe PDF maakt (Canva export → PDF):
 - [ ] PDF-bestand heeft exact de filename die de Edge Function verwacht
 - [ ] Upload naar `public/downloads/`
 - [ ] Commit + push
-- [ ] Lovable heeft ~1-3 min gedeployed
+- [ ] Cloudflare Pages heeft ~1-3 min gedeployed
 - [ ] Test de link: `https://www.leadvelocity.nl/downloads/[filename].pdf` → werkt?
 - [ ] Test een form: vul e-mail in, verwacht binnen 2 min een mail met werkende link
 

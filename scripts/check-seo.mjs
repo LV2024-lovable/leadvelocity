@@ -5,9 +5,8 @@ import { join, relative } from "node:path";
 
 const DIST = "dist";
 const HOST = "https://leadvelocity.nl";
-// Twee indelingen: <route>/index.html (standaard) en <route>.html (Cloudflare Pages, `npm run build:cf`).
-const FLAT = existsSync(join(DIST, "_redirects"));
-const walk = (d) => readdirSync(d).flatMap((f) => { const p = join(d, f); return statSync(p).isDirectory() ? walk(p) : f === "index.html" || (FLAT && f.endsWith(".html") && p !== join(DIST, "404.html")) ? [p] : []; });
+// Indeling voor Cloudflare Pages: dist/index.html voor de homepage, dist/<route>.html voor de rest.
+const walk = (d) => readdirSync(d).flatMap((f) => { const p = join(d, f); return statSync(p).isDirectory() ? walk(p) : f.endsWith(".html") && p !== join(DIST, "404.html") ? [p] : []; });
 const pages = walk(DIST).map((file) => {
   const html = readFileSync(file, "utf8");
   const path = "/" + relative(DIST, file).replace(/(^|\/)index\.html$/, "").replace(/\.html$/, "").replace(/\/$/, "");
@@ -32,10 +31,10 @@ const byPath = new Map(pages.map((p) => [p.path, p]));
 const errors = [], warnings = [];
 // Cloudflare Pages: de doorverwijzingen staan als 301 in _redirects. Elk doel moet een pagina zijn, elke bron juist niet
 // (een regel gaat vóór een bestand), en een map met index.html zou op Pages een adres met schuine streep opleveren.
-let redirectCount = pages.length - real.length;
-if (FLAT) {
+let redirectCount = 0;
+if (!existsSync(join(DIST, "_redirects"))) errors.push("_redirects ontbreekt; zonder dat bestand zijn er geen 301's voor de oude URL's");
+else {
   const rules = readFileSync(join(DIST, "_redirects"), "utf8").split("\n").filter((l) => l && !l.startsWith("#")).map((l) => l.split(/\s+/));
-  redirectCount = 0;
   for (const [from, to, code] of rules) {
     if (code !== "301") errors.push(`_redirects: ${from} heeft code ${code}, verwacht 301`);
     if (from.includes("*") || from.includes(":")) errors.push(`_redirects: ${from} is een jokerregel; die stuurt ook bestaande pagina's door`);
