@@ -1,5 +1,15 @@
 # Wijzigingen SEO
 
+## 2027-01-02 · overstap naar Cloudflare Pages
+
+### Aangepast
+- De site draait op Cloudflare Pages in plaats van Lovable (PR #52 en #57). De build schrijft `dist/<route>.html`, `dist/_redirects` en `dist/404.html`; `public/_headers` zet cache en beveiligingsheaders.
+- Hiermee zijn twee open punten uit het blok hieronder opgelost: oude adressen geven een echte 301 met behoud van de querystring, en een onbekend pad geeft status 404. Een overstap naar TanStack Start is daarvoor niet meer nodig.
+
+### Gemeten op de live site
+- Pagina's status 200 zonder schuine streep; een adres met streep gaat met een 308 naar het adres zonder. Oude adressen 301, onbekend pad 404, `www` en `http` 301 naar `https://leadvelocity.nl`. 63 URL's in de sitemap.
+- Niet gemeten: het effect op indexering. Search Console en Bing Webmaster Tools zijn nog niet gekoppeld.
+
 ## 2027-01-02 · branch `seo-indexering`
 
 ### Gemeten op de live site
@@ -21,7 +31,7 @@
 - Niet getest: gedrag op de hosting van Lovable na publicatie, en een echte IndexNow-melding.
 
 ### Blijft open (hosting of Bart)
-- Echte 404-status voor onbekende paden: kan niet op de huidige hosting. De documentatie van Lovable (docs.lovable.dev/features/hosting, gelezen op 2027-01-02) zegt dat een React + Vite-app voor elk adres `index.html` teruggeeft, dat een `404.html` of `_redirects` geen effect heeft en dat er geen instelling voor is. De enige genoemde route is een overstap naar TanStack Start (rendering op de server). Dat is een beslissing voor Bart; tot dan zet de app noindex op onbekende paden en kan Search Console ze als "Soft 404" tonen.
+- Echte 404-status voor onbekende paden (opgelost op 2027-01-02, zie het blok hierboven). Toen: kan niet op de huidige hosting. De documentatie van Lovable (docs.lovable.dev/features/hosting, gelezen op 2027-01-02) zegt dat een React + Vite-app voor elk adres `index.html` teruggeeft, dat een `404.html` of `_redirects` geen effect heeft en dat er geen instelling voor is. De enige genoemde route is een overstap naar TanStack Start (rendering op de server). Dat is een beslissing voor Bart; tot dan zet de app noindex op onbekende paden en kan Search Console ze als "Soft 404" tonen.
 - Search Console en Bing Webmaster Tools koppelen en de sitemap indienen.
 
 ## 2026-12-23 · branch `seo-titels-kruimels-snelheid`
