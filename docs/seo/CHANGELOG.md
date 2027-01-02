@@ -1,5 +1,29 @@
 # Wijzigingen SEO
 
+## 2027-01-02 · branch `seo-indexering`
+
+### Gemeten op de live site
+- 63 URL's in de sitemap, allemaal status 200, eigen canonical zonder `www`, één H1, unieke titel en description, geldige JSON-LD, minstens drie inkomende interne links. `www` en `http` geven een 301 naar `https://leadvelocity.nl`.
+- `site:leadvelocity.nl` (Serper via o11): Google toont de nieuwe pagina's (homepage, diensten, cases, kennisbank, prijzen, voorbeelden). Op 2026-12-22 waren dat er vier, allemaal oud. Het exacte aantal is zonder Search Console niet te bepalen.
+- Routes zonder eigen bestand kregen van de host de homepage-HTML, met de titel en canonical van de homepage en zonder noindex: de dertien archiefroutes (`/inzichten`, whitepapers, promptpacks), `/bedankt` en `/brand`. Pas na het laden van de bundel zette de app noindex.
+- De sitemap gaf alle 52 pagina's zonder eigen datum dezelfde lastmod, die bij elke contentcommit voor allemaal versprong.
+- Een onbekend pad zonder extensie geeft nog steeds status 200 met de homepage-HTML. Een onbekend bestand (bijvoorbeeld `/x.txt`) geeft wel een 404.
+
+### Aangepast
+- De build schrijft voor de vijftien routes hierboven een lege pagina met `noindex, follow` en een eigen canonical (`shellRoutes` in `src/entry-server.tsx`). De app vult de pagina in de browser; de head-tags worden overgenomen, dus geen dubbele canonical. `/bedankt` is bewust niet volledig voorgerenderd: dat gaf een hydratiefout.
+- Lastmod per pagina: `src/content/lastmod.json` houdt per route een vingerafdruk van titel, description en zichtbare tekst bij, met de datum van de laatste wijziging. Bijwerken met `npm run seo:lastmod`. Artikelen houden hun eigen `updated`.
+- IndexNow voor Bing en andere deelnemers: sleutelbestand in `public/` en `scripts/indexnow.mjs` (`npm run seo:indexnow`, standaard een proefrun). Nog niets gemeld; dat kan pas na publicatie en met akkoord.
+- `check-seo.mjs`: kent de lege noindex-pagina's en controleert dat elke sitemap-URL een geldige lastmod heeft die niet in de toekomst ligt.
+
+### Getest
+- `npm run build`: 80 routes, 15 lege noindex-pagina's, 63 URL's in de sitemap. `check-seo.mjs`: geen fouten, geen waarschuwingen. `tsc`, `check-content.ts`, `check:niches` en `npm test` (61 tests) slagen.
+- Chromium tegen `vite preview`: `/inzichten`, `/bedankt`, `/brand` en een whitepaper tonen hun inhoud, met één canonical en één robots-tag, zonder consolefouten; `/`, `/prijzen` en een dienstpagina ongewijzigd.
+- Niet getest: gedrag op de hosting van Lovable na publicatie, en een echte IndexNow-melding.
+
+### Blijft open (hosting of Bart)
+- Echte 404-status voor onbekende paden: kan niet op de huidige hosting. De documentatie van Lovable (docs.lovable.dev/features/hosting, gelezen op 2027-01-02) zegt dat een React + Vite-app voor elk adres `index.html` teruggeeft, dat een `404.html` of `_redirects` geen effect heeft en dat er geen instelling voor is. De enige genoemde route is een overstap naar TanStack Start (rendering op de server). Dat is een beslissing voor Bart; tot dan zet de app noindex op onbekende paden en kan Search Console ze als "Soft 404" tonen.
+- Search Console en Bing Webmaster Tools koppelen en de sitemap indienen.
+
 ## 2026-12-23 · branch `seo-titels-kruimels-snelheid`
 
 ### Gemeten vooraf

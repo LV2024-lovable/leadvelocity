@@ -6,10 +6,15 @@ import { branchRoutes } from "./content/branches";
 import { publishedCaseRoutes } from "./content/cases";
 import { redirects } from "./content/redirects";
 import { allIndexableRoutes, sitemapEntries } from "./content/routes";
-import { nicheRoutes, SITE_URL } from "./content/site";
+import { archivedRoutes, nicheRoutes, SITE_URL } from "./content/site";
 import { nicheEngineRoutes } from "./content/niches";
 
 export const routes = [...new Set([...allIndexableRoutes, ...nicheRoutes, ...branchRoutes, ...publishedCaseRoutes, ...nicheEngineRoutes])];
+/**
+ * Routes die pas in de browser laden (archief, /brand) of van de browser afhangen (/bedankt). Zonder eigen bestand geeft de host hier de homepage-HTML
+ * terug, met de titel en canonical van de homepage. Ze krijgen daarom een lege pagina met noindex en een eigen canonical.
+ */
+export const shellRoutes = [...archivedRoutes, "/brand", "/bedankt"].filter((r) => !routes.includes(r));
 /** Routes die de prerender móét schrijven; ontbreekt er één, dan faalt de build (brief §13). */
 export const requiredRoutes = nicheEngineRoutes;
 /** Voor de sitemap, de doorverwijzingen en de canonieke host in scripts/prerender-plugin.ts. */

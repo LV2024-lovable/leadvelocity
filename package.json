@@ -14,7 +14,9 @@
     "test": "tsx --test src/lib/niches/*.test.ts src/lib/*.test.ts",
     "check:niches": "tsx scripts/check-niches.ts",
     "niches:manifest": "tsx scripts/niches-manifest.ts",
-    "niches:guides": "tsx scripts/generate-niche-guides.ts"
+    "niches:guides": "tsx scripts/generate-niche-guides.ts",
+    "seo:lastmod": "LV_UPDATE_LASTMOD=1 vite build",
+    "seo:indexnow": "node scripts/indexnow.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.32.0",

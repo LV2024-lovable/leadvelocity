@@ -1,6 +1,6 @@
 # Technische SEO
 
-Datum: 2026-12-17. Beschrijft de stand in branch `seo-groei`.
+Datum: 2026-12-17, bijgewerkt 2027-01-02 (lege noindex-pagina's, lastmod per pagina, IndexNow).
 
 ## Opbouw
 
@@ -24,13 +24,17 @@ Datum: 2026-12-17. Beschrijft de stand in branch `seo-groei`.
 | `toolRoutes` | `src/content/tools.ts` | `/ai-roi-calculator` |
 | `allIndexableRoutes` | `src/content/routes.ts` | Alles hierboven; bron voor prerender en sitemap |
 | `nicheRoutes` | `src/content/site.ts` | Prerender, maar noindex en niet in de sitemap |
-| `archivedRoutes` | `src/content/site.ts` | Alleen SPA, noindex |
+| `archivedRoutes` | `src/content/site.ts` | Laden pas in de browser, noindex |
+| `shellRoutes` | `src/entry-server.tsx` | Archief, `/brand` en `/bedankt`: de build schrijft een lege pagina met noindex en een eigen canonical |
 
-Stand: 68 vooraf gerenderde pagina's, 58 indexeerbaar.
+De actuele aantallen staan in de uitvoer van `npm run build` en `node scripts/check-seo.mjs`.
+
+De host geeft bij een pad zonder eigen bestand `dist/index.html` terug, dus de homepage. Daarom krijgt elke route die de app kent een eigen bestand: volledig voorgerenderd, een lege noindex-pagina of een doorverwijspagina.
 
 ## Sitemap en robots
 
-- `dist/sitemap.xml` wordt bij de build geschreven uit `sitemapEntries`. `lastmod`: de datum `updated` van een artikel, anders de datum van de laatste commit in `src/content`.
+- `dist/sitemap.xml` wordt bij de build geschreven uit `sitemapEntries`. `lastmod`: de datum `updated` van een artikel, anders de datum uit `src/content/lastmod.json`. Dat bestand houdt per route een vingerafdruk van titel, description en zichtbare tekst bij; alleen een pagina die echt is gewijzigd krijgt een nieuwe datum. Bijwerken: `npm run seo:lastmod`. Is het bestand niet bijgewerkt, dan waarschuwt de build en krijgt de gewijzigde pagina de datum van de laatste contentcommit.
+- IndexNow (Bing, Yandex, Naver, Seznam; niet Google): sleutelbestand `public/fac907135ffb7489bb7e22c7bc9d05ad.txt`, melden met `npm run seo:indexnow -- --send` na een publicatie. Zonder `--send` is het een proefrun. De sleutel is openbaar; dat hoort zo.
 - `public/sitemap.xml` bestaat nog voor de ontwikkelserver en voor `check-redirects.ts`; bijwerken met `npx tsx scripts/generate-sitemap.ts`. De build overschrijft hem in `dist`.
 - `public/robots.txt`: alles toegestaan, verwijzing naar de sitemap.
 
@@ -40,7 +44,7 @@ Stand: 68 vooraf gerenderde pagina's, 58 indexeerbaar.
 - Voor crawlers schrijft de build per oud adres een HTML-bestand met een canonical naar het nieuwe adres, een directe doorverwijzing in een klein script en een meta refresh. Querystring en hash blijven behouden. 22 stuks.
 - `dist/404.html`: de foutpagina, met noindex.
 
-**Open op hostingniveau:** een echte 301 en een echte 404-status kunnen alleen bij Lovable of Cloudflare worden ingesteld. Tot dan geeft een onbekend adres status 200. Nagaan na de eerste deploy van deze branch: `curl -I https://leadvelocity.nl/bestaat-niet`.
+**Open op hostingniveau:** een echte 301 en een echte 404-status kunnen niet vanuit de repo. Volgens de documentatie van Lovable (docs.lovable.dev/features/hosting, gelezen op 2027-01-02) hebben `404.html` en `_redirects` geen effect en is er geen instelling; een echte 404 kan volgens die documentatie alleen na een overstap naar TanStack Start. Tot dan geeft een onbekend adres status 200 (gemeten op 2027-01-02: nog zo; een onbekend bestand met extensie geeft wel een 404). Nagaan na de eerste deploy van deze branch: `curl -I https://leadvelocity.nl/bestaat-niet`.
 
 ## Structured data
 
