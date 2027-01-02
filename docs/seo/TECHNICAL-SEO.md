@@ -7,7 +7,7 @@ Datum: 2026-12-17, bijgewerkt 2027-01-02 (lege noindex-pagina's, lastmod per pag
 - Vite 5, React 18, TypeScript. De site is een SPA met prerender bij de build.
 - `scripts/prerender-plugin.ts` rendert elke route uit `allIndexableRoutes` (`src/content/routes.ts`) en `nicheRoutes` naar `dist/<pad>.html`, met tekst en head-tags.
 - De browser neemt de HTML over (hydration) als `#root[data-route]` gelijk is aan het pad.
-- Hosting: Cloudflare Pages (sinds 2027-01-02). Op Cloudflare schrijft de build `dist/<pad>.html` in plaats van `dist/<pad>/index.html`; 301's (`_redirects`), de 404 (`404.html`) en headers (`public/_headers`) komen uit de repo. Zie `docs/hosting/cloudflare-pages.md`.
+- Hosting: Cloudflare Pages (sinds 2027-01-02). De 301's (`_redirects`), de 404 (`404.html`) en de headers (`public/_headers`) komen uit de repo. Zie `docs/hosting/cloudflare-pages.md`.
 
 ## Host en canonical
 
@@ -29,7 +29,7 @@ Datum: 2026-12-17, bijgewerkt 2027-01-02 (lege noindex-pagina's, lastmod per pag
 
 De actuele aantallen staan in de uitvoer van `npm run build` en `node scripts/check-seo.mjs`.
 
-De host geeft bij een pad zonder eigen bestand `dist/index.html` terug, dus de homepage. Daarom krijgt elke route die de app kent een eigen bestand: volledig voorgerenderd, een lege noindex-pagina of een doorverwijspagina.
+Cloudflare Pages geeft bij een pad zonder eigen bestand `dist/404.html` terug met status 404. Daarom krijgt elke route die de app kent een eigen bestand: volledig voorgerenderd of een lege noindex-pagina. Oude adressen staan niet als bestand in `dist`, maar als regel in `dist/_redirects`.
 
 ## Sitemap en robots
 
@@ -40,8 +40,8 @@ De host geeft bij een pad zonder eigen bestand `dist/index.html` terug, dus de h
 
 ## Doorverwijzingen en 404
 
-- `src/content/redirects.ts` bevat de oude adressen. In de browser regelt React Router de doorverwijzing.
-- Voor crawlers schrijft de build per oud adres een HTML-bestand met een canonical naar het nieuwe adres, een directe doorverwijzing in een klein script en een meta refresh. Querystring en hash blijven behouden. 22 stuks.
+- `src/content/redirects.ts` bevat de oude adressen. De build schrijft er `dist/_redirects` uit: een 301 per adres, met en zonder schuine streep. Cloudflare neemt de querystring mee. Jokerpaden (`/oplossingen/*`) staan er niet in, omdat een regel vóór een bestaand bestand gaat; zo'n pad krijgt een 404, waarna React Router de bezoeker in de browser doorstuurt.
+- `check-seo.mjs` controleert `_redirects`: code 301, geen jokers, elk doel is een pagina en geen bron is zelf een pagina. Het actuele aantal staat in de uitvoer van `npm run build`.
 - `dist/404.html`: de foutpagina, met noindex.
 
 **Opgelost (2027-01-02):** de site draait op Cloudflare Pages. Oude URL's geven een echte 301 met behoud van de querystring en een onbekend adres geeft status 404; live gecontroleerd met curl. Zie `docs/hosting/cloudflare-pages.md`.
