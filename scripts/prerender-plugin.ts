@@ -16,8 +16,29 @@ import { build, type Plugin } from "vite";
  *   zodat de host daar niet de homepage-HTML voor teruggeeft;
  * - dist/404.html (noindex) voor hosts die bij een onbekend pad een 404-pagina uitserveren;
  * - per oude URL uit content/redirects.ts een klein HTML-bestand dat direct doorverwijst (canonical + meta refresh),
- *   zodat zoekmachines de verhuizing ook zonder JavaScript zien. De host kent geen 301-regels.
+ *   zodat zoekmachines de verhuizing ook zonder JavaScript zien (alleen op een host zonder 301-regels).
+ *
+ * Op Cloudflare Pages (de build daar zet CF_PAGES=1; lokaal: `npm run build:cf`) wijkt de uitvoer op twee punten af:
+ * - een pagina staat als dist/<route>.html in plaats van dist/<route>/index.html. Pages serveert een index.html in een
+ *   map alleen op het adres mét schuine streep en stuurt het adres zonder streep daarheen door; onze canonieke adressen
+ *   hebben geen streep;
+ * - de oude URL's gaan als echte 301 in dist/_redirects in plaats van als HTML-bestandje. Een onbekend adres krijgt
+ *   dist/404.html met status 404.
  */
+const FLAT = process.env.CF_PAGES === "1";
+
+/** Schrijft de HTML van één route op de plek waar de host hem verwacht. */
+function writePage(root: string, route: string, page: string) {
+  if (FLAT && route !== "/") {
+    const file = path.join(root, "dist", `${route}.html`);
+    mkdirSync(path.dirname(file), { recursive: true });
+    writeFileSync(file, page);
+    return;
+  }
+  const dir = path.join(root, "dist", route);
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(path.join(dir, "index.html"), page);
+}
 
 /** Datum van de laatste wijziging aan de site-inhoud (git), als lastmod voor pagina's zonder eigen datum. */
 function contentDate(root: string): string {
@@ -98,9 +119,7 @@ export function prerender(): Plugin {
           const page = template
             .replace("</head>", `${head}\n  </head>`)
             .replace('<div id="root"></div>', `<div id="root" data-route="${route}">${html}</div>`);
-          const dir = path.join(root, "dist", route);
-          mkdirSync(dir, { recursive: true });
-          writeFileSync(path.join(dir, "index.html"), page);
+          writePage(root, route, page);
           if ((requiredRoutes as string[]).includes(route) && !/<h1[\s>]/.test(html)) throw new Error(`prerender: ${route} heeft geen H1`);
         }
         for (const r of requiredRoutes as string[]) if (!(routes as string[]).includes(r)) throw new Error(`prerender: vereiste route ${r} ontbreekt`);
@@ -112,9 +131,7 @@ export function prerender(): Plugin {
         // Routes die pas in de browser laden: lege pagina met noindex en een eigen canonical (geen data-route, dus een schone render).
         for (const route of shellRoutes as string[]) {
           const head = `<title data-rh="true">Lead Velocity</title><meta data-rh="true" name="robots" content="noindex, follow" /><link data-rh="true" rel="canonical" href="${escapeHtml(siteUrl + route)}" />`;
-          const dir = path.join(root, "dist", route);
-          mkdirSync(dir, { recursive: true });
-          writeFileSync(path.join(dir, "index.html"), template.replace("</head>", `${head}\n  </head>`));
+          writePage(root, route, template.replace("</head>", `${head}\n  </head>`));
         }
         // Sitemap uit dezelfde lijst als de prerender. Lastmod: eigen datum van een artikel, anders de datum uit LASTMOD_FILE.
         const fallbackDate = contentDate(root);
@@ -143,17 +160,19 @@ export function prerender(): Plugin {
           .map((e) => `  <url><loc>${siteUrl}${e.path === "/" ? "/" : e.path}</loc><lastmod>${e.lastmod ?? next[e.path].date}</lastmod></url>`)
           .join("\n")}\n</urlset>\n`;
         writeFileSync(path.join(root, "dist/sitemap.xml"), xml);
-        // Oude URL's: statische doorverwijzing. Jokerpaden ("/*") en paden die al een echte pagina zijn, slaan we over.
+        // Oude URL's. Jokerpaden ("/*") en paden die al een echte pagina zijn, slaan we over: een regel in _redirects
+        // gaat altijd vóór een bestaand bestand, dus "/oplossingen/*" zou ook de echte oplossingspagina's doorsturen.
+        // Een onbekend pad onder zo'n joker krijgt op Cloudflare de 404-pagina; de app stuurt de bezoeker daarna zelf door.
         const written = new Set([...(routes as string[]), ...(shellRoutes as string[])]);
-        let stubs = 0;
-        for (const r of redirectList as { from: string; to: string }[]) {
-          if (r.from.includes("*") || written.has(r.from)) continue;
-          const dir = path.join(root, "dist", r.from);
-          mkdirSync(dir, { recursive: true });
-          writeFileSync(path.join(dir, "index.html"), redirectStub(siteUrl, r.to));
-          stubs++;
+        const moved = (redirectList as { from: string; to: string }[]).filter((r) => !r.from.includes("*") && !written.has(r.from));
+        if (FLAT) {
+          // Cloudflare neemt de querystring van het verzoek mee naar het doel (gecontroleerd met `wrangler pages dev`).
+          const lines = moved.flatMap((r) => [`${r.from} ${r.to} 301`, `${r.from}/ ${r.to} 301`]);
+          writeFileSync(path.join(root, "dist/_redirects"), `# Gegenereerd uit src/content/redirects.ts door scripts/prerender-plugin.ts. Niet met de hand wijzigen.\n${lines.join("\n")}\n`);
+        } else {
+          for (const r of moved) writePage(root, r.from, redirectStub(siteUrl, r.to));
         }
-        console.log(`✓ prerender: ${routes.length} routes, ${shellRoutes.length} lege noindex-pagina's, sitemap met ${entries.length} URL's, ${stubs} doorverwijzingen, 404.html`);
+        console.log(`✓ prerender${FLAT ? " (Cloudflare Pages)" : ""}: ${routes.length} routes, ${shellRoutes.length} lege noindex-pagina's, sitemap met ${entries.length} URL's, ${moved.length} doorverwijzingen${FLAT ? " in _redirects" : ""}, 404.html`);
       } catch (error) {
         console.error("✗ prerender mislukt:", error);
         throw error;

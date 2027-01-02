@@ -91,8 +91,10 @@ for (const n of enabledNiches) {
 }
 
 if (process.argv.includes("--dist")) {
+  // Cloudflare Pages-build (`npm run build:cf`): dist/<route>.html; anders dist/<route>/index.html.
+  const pageFile = (route: string) => (existsSync(`dist${route}.html`) ? `dist${route}.html` : `dist${route}/index.html`);
   for (const route of nicheEngineRoutes) {
-    const f = `dist${route}/index.html`;
+    const f = pageFile(route);
     if (!existsSync(f)) { errors.push(`${f}: geen prerender`); continue; }
     const html = readFileSync(f, "utf8");
     check((html.match(/<h1[\s>]/g) ?? []).length === 1, `${f}: niet precies één H1`);
@@ -100,13 +102,13 @@ if (process.argv.includes("--dist")) {
     check(html.includes(`rel="canonical" href="https://leadvelocity.nl${route}"`), `${f}: canonical zonder query ontbreekt`);
   }
   for (const n of enabledNiches) {
-    const html = readFileSync(`dist${nichePath(n.slug)}/index.html`, "utf8");
+    const html = readFileSync(pageFile(nichePath(n.slug)), "utf8");
     check(html.includes(n.useCases[6].title.replace(/&/g, "&amp;")), `${n.slug}: zevende toepassing niet in de HTML zonder JavaScript`);
     check(!html.includes("data-pilot-offer"), `${n.slug}: pilotaanbod in een productiebuild`);
   }
   const sitemap = readFileSync("dist/sitemap.xml", "utf8");
   for (const r of nicheEngineRoutes) check(sitemap.includes(`${r}<`) === indexableNicheRoutes.includes(r), `sitemap: ${r} klopt niet met indexable`);
-  check(existsSync("dist/automatisering/bestaat-niet/index.html") === false, "onbekende slug heeft een prerender");
+  check(!existsSync("dist/automatisering/bestaat-niet/index.html") && !existsSync("dist/automatisering/bestaat-niet.html"), "onbekende slug heeft een prerender");
 }
 
 if (errors.length) { for (const e of errors) console.log("✗", e); console.log(`✗ ${errors.length} fout(en)`); process.exit(1); }

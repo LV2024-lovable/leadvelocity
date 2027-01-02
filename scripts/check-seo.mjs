@@ -5,10 +5,12 @@ import { join, relative } from "node:path";
 
 const DIST = "dist";
 const HOST = "https://leadvelocity.nl";
-const walk = (d) => readdirSync(d).flatMap((f) => { const p = join(d, f); return statSync(p).isDirectory() ? walk(p) : f === "index.html" ? [p] : []; });
+// Twee indelingen: <route>/index.html (standaard) en <route>.html (Cloudflare Pages, `npm run build:cf`).
+const FLAT = existsSync(join(DIST, "_redirects"));
+const walk = (d) => readdirSync(d).flatMap((f) => { const p = join(d, f); return statSync(p).isDirectory() ? walk(p) : f === "index.html" || (FLAT && f.endsWith(".html") && p !== join(DIST, "404.html")) ? [p] : []; });
 const pages = walk(DIST).map((file) => {
   const html = readFileSync(file, "utf8");
-  const path = "/" + relative(DIST, file).replace(/index\.html$/, "").replace(/\/$/, "");
+  const path = "/" + relative(DIST, file).replace(/(^|\/)index\.html$/, "").replace(/\.html$/, "").replace(/\/$/, "");
   const pick = (re) => (html.match(re) || [])[1];
   const decode = (s) => s?.replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#x27;/g, "'");
   return {
@@ -28,6 +30,25 @@ const pages = walk(DIST).map((file) => {
 const real = pages.filter((p) => !p.stub);
 const byPath = new Map(pages.map((p) => [p.path, p]));
 const errors = [], warnings = [];
+// Cloudflare Pages: de doorverwijzingen staan als 301 in _redirects. Elk doel moet een pagina zijn, elke bron juist niet
+// (een regel gaat vóór een bestand), en een map met index.html zou op Pages een adres met schuine streep opleveren.
+let redirectCount = pages.length - real.length;
+if (FLAT) {
+  const rules = readFileSync(join(DIST, "_redirects"), "utf8").split("\n").filter((l) => l && !l.startsWith("#")).map((l) => l.split(/\s+/));
+  redirectCount = 0;
+  for (const [from, to, code] of rules) {
+    if (code !== "301") errors.push(`_redirects: ${from} heeft code ${code}, verwacht 301`);
+    if (from.includes("*") || from.includes(":")) errors.push(`_redirects: ${from} is een jokerregel; die stuurt ook bestaande pagina's door`);
+    if (!byPath.has(to.split("#")[0])) errors.push(`_redirects: doel ${to} van ${from} is geen pagina`);
+    if (from.endsWith("/")) continue;
+    redirectCount++;
+    if (byPath.has(from)) errors.push(`_redirects: ${from} is ook een pagina`);
+    byPath.set(from, { path: from, stub: true });
+  }
+  for (const p of real) if (p.path !== "/" && existsSync(join(DIST, p.path, "index.html"))) errors.push(`${p.path}: index.html in een map; Cloudflare Pages verwacht ${p.path}.html`);
+  if (!existsSync(join(DIST, "404.html"))) errors.push("404.html ontbreekt; zonder dat bestand geeft Cloudflare Pages de homepage terug bij een onbekend adres");
+  if (!existsSync(join(DIST, "_headers"))) errors.push("_headers ontbreekt");
+}
 const sitemap = existsSync(join(DIST, "sitemap.xml")) ? [...readFileSync(join(DIST, "sitemap.xml"), "utf8").matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]) : [];
 if (!sitemap.length) errors.push("sitemap.xml ontbreekt of is leeg");
 const sitemapPaths = new Set(sitemap.map((u) => u.replace(HOST, "").replace(/\/$/, "") || "/"));
@@ -68,7 +89,7 @@ if (lastmods.length !== sitemap.length) errors.push("sitemap: niet elke URL heef
 for (const s of sitemapPaths) if (!byPath.has(s)) errors.push(`sitemap: ${s} heeft geen pagina`);
 for (const [path, n] of inbound) { const pg = byPath.get(path); if (!pg.noindex && n === 0) errors.push(`${path}: weespagina (geen interne links)`); else if (!pg.noindex && n < 3) warnings.push(`${path}: maar ${n} pagina('s) linken hierheen`); }
 
-console.log(`${real.length} pagina's (${real.filter((p) => !p.noindex).length} indexeerbaar, ${real.filter((p) => p.shell).length} leeg met noindex), ${pages.length - real.length} doorverwijzingen, ${sitemap.length} URL's in de sitemap`);
+console.log(`${real.length} pagina's (${real.filter((p) => !p.noindex).length} indexeerbaar, ${real.filter((p) => p.shell).length} leeg met noindex), ${redirectCount} doorverwijzingen, ${sitemap.length} URL's in de sitemap`);
 if (process.argv.includes("--table")) for (const p of real.filter((p) => !p.noindex)) console.log(`${p.path}\t${p.title?.length}\t${p.description?.length}\t${inbound.get(p.path)}\t${p.title}`);
 for (const w of warnings) console.log("⚠", w);
 for (const e of errors) console.log("✗", e);
