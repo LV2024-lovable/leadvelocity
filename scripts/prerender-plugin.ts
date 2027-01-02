@@ -14,30 +14,19 @@ import { build, type Plugin } from "vite";
  * - dist/sitemap.xml met alleen indexeerbare routes en een lastmod per pagina (zie LASTMOD_FILE);
  * - per route die pas in de browser laadt (archief, /brand, /bedankt) een lege pagina met noindex en een eigen canonical,
  *   zodat de host daar niet de homepage-HTML voor teruggeeft;
- * - dist/404.html (noindex) voor hosts die bij een onbekend pad een 404-pagina uitserveren;
- * - per oude URL uit content/redirects.ts een klein HTML-bestand dat direct doorverwijst (canonical + meta refresh),
- *   zodat zoekmachines de verhuizing ook zonder JavaScript zien (alleen op een host zonder 301-regels).
+ * - dist/404.html (noindex): Cloudflare Pages geeft die bij een onbekend adres terug met status 404;
+ * - dist/_redirects met een echte 301 per oude URL uit content/redirects.ts. De querystring gaat mee.
  *
- * Op Cloudflare Pages (de build daar zet CF_PAGES=1; lokaal: `npm run build:cf`) wijkt de uitvoer op twee punten af:
- * - een pagina staat als dist/<route>.html in plaats van dist/<route>/index.html. Pages serveert een index.html in een
- *   map alleen op het adres mét schuine streep en stuurt het adres zonder streep daarheen door; onze canonieke adressen
- *   hebben geen streep;
- * - de oude URL's gaan als echte 301 in dist/_redirects in plaats van als HTML-bestandje. Een onbekend adres krijgt
- *   dist/404.html met status 404.
+ * Een pagina staat als dist/<route>.html, niet als dist/<route>/index.html. Cloudflare Pages serveert een index.html in
+ * een map alleen op het adres mét schuine streep en stuurt het adres zonder streep daarheen door; onze canonieke
+ * adressen hebben geen streep. Lokaal nabootsen: `npm run build` en `npx wrangler pages dev dist`.
  */
-const FLAT = process.env.CF_PAGES === "1";
 
-/** Schrijft de HTML van één route op de plek waar de host hem verwacht. */
+/** Schrijft de HTML van één route naar dist/<route>.html (de homepage naar dist/index.html). */
 function writePage(root: string, route: string, page: string) {
-  if (FLAT && route !== "/") {
-    const file = path.join(root, "dist", `${route}.html`);
-    mkdirSync(path.dirname(file), { recursive: true });
-    writeFileSync(file, page);
-    return;
-  }
-  const dir = path.join(root, "dist", route);
-  mkdirSync(dir, { recursive: true });
-  writeFileSync(path.join(dir, "index.html"), page);
+  const file = path.join(root, "dist", route === "/" ? "index.html" : `${route}.html`);
+  mkdirSync(path.dirname(file), { recursive: true });
+  writeFileSync(file, page);
 }
 
 /** Datum van de laatste wijziging aan de site-inhoud (git), als lastmod voor pagina's zonder eigen datum. */
@@ -67,23 +56,6 @@ function fingerprint(html: string, head: string): string {
 
 const escapeHtml = (v: string) => v.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 
-function redirectStub(siteUrl: string, to: string): string {
-  const [pathPart, hash = ""] = to.split("#");
-  const target = escapeHtml(to);
-  const js = `location.replace(${JSON.stringify(pathPart)}+location.search+(location.hash||${JSON.stringify(hash ? `#${hash}` : "")}))`;
-  return `<!DOCTYPE html>
-<html lang="nl">
-  <head>
-    <meta charset="UTF-8" />
-    <title>Deze pagina is verhuisd | Lead Velocity</title>
-    <link rel="canonical" href="${escapeHtml(siteUrl + (pathPart === "/" ? "/" : pathPart))}" />
-    <script>${js}</script>
-    <meta http-equiv="refresh" content="0; url=${target}" />
-  </head>
-  <body><p>Deze pagina is verhuisd. <a href="${target}">Ga verder</a>.</p></body>
-</html>
-`;
-}
 export function prerender(): Plugin {
   let root = "";
   let define: Record<string, unknown> | undefined;
@@ -165,14 +137,10 @@ export function prerender(): Plugin {
         // Een onbekend pad onder zo'n joker krijgt op Cloudflare de 404-pagina; de app stuurt de bezoeker daarna zelf door.
         const written = new Set([...(routes as string[]), ...(shellRoutes as string[])]);
         const moved = (redirectList as { from: string; to: string }[]).filter((r) => !r.from.includes("*") && !written.has(r.from));
-        if (FLAT) {
-          // Cloudflare neemt de querystring van het verzoek mee naar het doel (gecontroleerd met `wrangler pages dev`).
-          const lines = moved.flatMap((r) => [`${r.from} ${r.to} 301`, `${r.from}/ ${r.to} 301`]);
-          writeFileSync(path.join(root, "dist/_redirects"), `# Gegenereerd uit src/content/redirects.ts door scripts/prerender-plugin.ts. Niet met de hand wijzigen.\n${lines.join("\n")}\n`);
-        } else {
-          for (const r of moved) writePage(root, r.from, redirectStub(siteUrl, r.to));
-        }
-        console.log(`✓ prerender${FLAT ? " (Cloudflare Pages)" : ""}: ${routes.length} routes, ${shellRoutes.length} lege noindex-pagina's, sitemap met ${entries.length} URL's, ${moved.length} doorverwijzingen${FLAT ? " in _redirects" : ""}, 404.html`);
+        // Cloudflare neemt de querystring van het verzoek mee naar het doel (gecontroleerd met `wrangler pages dev`).
+        const lines = moved.flatMap((r) => [`${r.from} ${r.to} 301`, `${r.from}/ ${r.to} 301`]);
+        writeFileSync(path.join(root, "dist/_redirects"), `# Gegenereerd uit src/content/redirects.ts door scripts/prerender-plugin.ts. Niet met de hand wijzigen.\n${lines.join("\n")}\n`);
+        console.log(`✓ prerender: ${routes.length} routes, ${shellRoutes.length} lege noindex-pagina's, sitemap met ${entries.length} URL's, ${moved.length} doorverwijzingen in _redirects, 404.html`);
       } catch (error) {
         console.error("✗ prerender mislukt:", error);
         throw error;

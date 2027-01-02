@@ -91,8 +91,7 @@ for (const n of enabledNiches) {
 }
 
 if (process.argv.includes("--dist")) {
-  // Cloudflare Pages-build (`npm run build:cf`): dist/<route>.html; anders dist/<route>/index.html.
-  const pageFile = (route: string) => (existsSync(`dist${route}.html`) ? `dist${route}.html` : `dist${route}/index.html`);
+  const pageFile = (route: string) => `dist${route}.html`;
   for (const route of nicheEngineRoutes) {
     const f = pageFile(route);
     if (!existsSync(f)) { errors.push(`${f}: geen prerender`); continue; }
@@ -108,7 +107,7 @@ if (process.argv.includes("--dist")) {
   }
   const sitemap = readFileSync("dist/sitemap.xml", "utf8");
   for (const r of nicheEngineRoutes) check(sitemap.includes(`${r}<`) === indexableNicheRoutes.includes(r), `sitemap: ${r} klopt niet met indexable`);
-  check(!existsSync("dist/automatisering/bestaat-niet/index.html") && !existsSync("dist/automatisering/bestaat-niet.html"), "onbekende slug heeft een prerender");
+  check(!existsSync("dist/automatisering/bestaat-niet.html"), "onbekende slug heeft een prerender");
 }
 
 if (errors.length) { for (const e of errors) console.log("✗", e); console.log(`✗ ${errors.length} fout(en)`); process.exit(1); }

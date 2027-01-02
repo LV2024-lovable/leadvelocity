@@ -5,7 +5,7 @@ Datum: 2026-12-17, bijgewerkt 2027-01-02 (lege noindex-pagina's, lastmod per pag
 ## Opbouw
 
 - Vite 5, React 18, TypeScript. De site is een SPA met prerender bij de build.
-- `scripts/prerender-plugin.ts` rendert elke route uit `allIndexableRoutes` (`src/content/routes.ts`) en `nicheRoutes` naar `dist/<pad>/index.html`, met tekst en head-tags.
+- `scripts/prerender-plugin.ts` rendert elke route uit `allIndexableRoutes` (`src/content/routes.ts`) en `nicheRoutes` naar `dist/<pad>.html`, met tekst en head-tags.
 - De browser neemt de HTML over (hydration) als `#root[data-route]` gelijk is aan het pad.
 - Hosting: Cloudflare Pages (sinds 2027-01-02). Op Cloudflare schrijft de build `dist/<pad>.html` in plaats van `dist/<pad>/index.html`; 301's (`_redirects`), de 404 (`404.html`) en headers (`public/_headers`) komen uit de repo. Zie `docs/hosting/cloudflare-pages.md`.
 
