@@ -44,7 +44,7 @@ De host geeft bij een pad zonder eigen bestand `dist/index.html` terug, dus de h
 - Voor crawlers schrijft de build per oud adres een HTML-bestand met een canonical naar het nieuwe adres, een directe doorverwijzing in een klein script en een meta refresh. Querystring en hash blijven behouden. 22 stuks.
 - `dist/404.html`: de foutpagina, met noindex.
 
-**Oplossing voorbereid (2027-01-02):** op Cloudflare Pages geeft de build echte 301's en een echte 404; lokaal gecontroleerd met `wrangler pages dev`. Zie `docs/hosting/cloudflare-pages.md`. Tot de overstap geldt het onderstaande.
+**Opgelost (2027-01-02):** de site draait op Cloudflare Pages. Oude URL's geven een echte 301 met behoud van de querystring en een onbekend adres geeft status 404; live gecontroleerd met curl. Zie `docs/hosting/cloudflare-pages.md`. De tekst hieronder beschrijft de situatie op Lovable en is alleen nog naslag.
 
 **Open op hostingniveau:** een echte 301 en een echte 404-status kunnen niet vanuit de repo. Volgens de documentatie van Lovable (docs.lovable.dev/features/hosting, gelezen op 2027-01-02) hebben `404.html` en `_redirects` geen effect en is er geen instelling; een echte 404 kan volgens die documentatie alleen na een overstap naar TanStack Start. Tot dan geeft een onbekend adres status 200 (gemeten op 2027-01-02: nog zo; een onbekend bestand met extensie geeft wel een 404). Nagaan na de eerste deploy van deze branch: `curl -I https://leadvelocity.nl/bestaat-niet`.
 
