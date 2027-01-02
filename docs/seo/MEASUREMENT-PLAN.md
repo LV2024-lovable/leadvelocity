@@ -65,4 +65,4 @@ Wat wel nu al geldt, als ondergrens:
 
 ## Toegang die ontbreekt
 
-Search Console, Bing Webmaster Tools, Plausible, DNS-beheer (voor verificatie), hostinginstellingen bij Lovable (statuscodes, cache), een linkdatabase (Ahrefs of vergelijkbaar; de koppeling is aanwezig maar niet geautoriseerd).
+Search Console, Bing Webmaster Tools, Plausible, DNS-beheer (voor verificatie), hostinginstellingen bij Cloudflare (statuscodes, cache), een linkdatabase (Ahrefs of vergelijkbaar; de koppeling is aanwezig maar niet geautoriseerd).

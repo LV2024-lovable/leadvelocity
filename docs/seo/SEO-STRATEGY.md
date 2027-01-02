@@ -68,7 +68,7 @@ Zelfde basis als gewone SEO: tekst in de HTML, heldere antwoorden, structured da
 **Eerste 30 dagen (na akkoord en livegang)**
 1. Branch live zetten, Search Console en Bing Webmaster Tools koppelen, sitemap indienen.
 2. Plausible aanzetten.
-3. Hosting: echte 404 en 301's regelen als Lovable dat toelaat.
+3. Hosting: echte 404 en 301's. Gedaan op 2027-01-02 met de overstap naar Cloudflare Pages.
 4. Google-bedrijfsprofiel, als het adres in aanmerking komt.
 
 **Dag 30–60**

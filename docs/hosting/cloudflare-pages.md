@@ -14,7 +14,7 @@ Cloudflare Pages zet tijdens het bouwen `CF_PAGES=1`. De prerender (`scripts/pre
 
 `public/_headers` zet de cachetijd voor `/assets` en `/fonts`, drie beveiligingsheaders en `noindex` op de `*.pages.dev`-adressen.
 
-Zonder `CF_PAGES` bouwt `npm run build` de oude indeling (voor Lovable). Die tak kan weg zodra Lovable is opgezegd.
+Zonder `CF_PAGES` bouwt `npm run build` de oude indeling (`<route>/index.html` met doorverwijspagina's), die de site op Lovable gebruikte. De lokale checks draaien daar nog op. Die tak kan weg in de opruimtaak hieronder.
 
 ## Lokaal nabootsen
 
@@ -33,6 +33,8 @@ curl -sI localhost:8788/bestaat-niet | head -1                # 404
 ```
 
 ## Overstap in stappen
+
+Uitgevoerd op 2027-01-02. De tekst beschrijft de situatie vóór de overstap en blijft staan als naslag.
 
 1. **Project aanmaken.** Cloudflare-dashboard, Workers & Pages, Create, Pages, Connect to Git, repo `leadvelocity`.
    - Production branch: `main`
