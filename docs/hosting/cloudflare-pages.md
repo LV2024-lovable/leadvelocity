@@ -2,7 +2,7 @@
 
 De site is een statische build (Vite plus prerender). Cloudflare Pages bouwt hem vanuit GitHub en serveert de map `dist`. Formulieren lopen via Supabase en Resend en staan los van de hosting.
 
-Status: de build is voorbereid (branch `cloudflare-pages`, 2027-01-02). De site draait nog op Lovable tot de DNS is omgezet.
+Status: live sinds 2027-01-02. `leadvelocity.nl` draait op het Pages-project `leadvelocity`; de DNS staat bij Cloudflare, het domein zelf bij GoDaddy. De stappen hieronder zijn uitgevoerd en blijven staan als naslag. Lovable kan na een week zonder problemen worden opgezegd.
 
 ## Wat de build voor Cloudflare doet
 
